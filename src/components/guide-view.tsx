@@ -263,6 +263,16 @@ export function GuideView({ guide, selection, path }: { guide: GuidePost; select
             {AFFITOR_LINE.after}
           </p>
 
+          {guide.affitorNote && (
+            <p data-affitor-note className={`${prose} mt-4`}>
+              {guide.affitorNote.before}
+              <AffitorLink href={affitorUrl("blog", guide.slug, guide.affitorNote.href)} source="blog" cta={guide.affitorNote.cta} newTab className={linkClass}>
+                {guide.affitorNote.anchor}
+              </AffitorLink>
+              {guide.affitorNote.after}
+            </p>
+          )}
+
           <ReadMore id="read-more" links={readMore} />
 
           {guide.faq.length > 0 && (

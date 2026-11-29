@@ -1,4 +1,5 @@
 import type { GuidePost } from "@/lib/guides"
+import { AFFITOR_BRAND_QUICKSTART } from "@/lib/affitor-link"
 
 /**
  * Editorial copy for /blog/how-to-start-affiliate-marketing. No figures in
@@ -130,4 +131,11 @@ export const guide: GuidePost = {
     },
   ],
   related: ["affiliate-programs-for-beginners", "free-affiliate-programs", "recurring-affiliate-programs"],
+  affitorNote: {
+    before: "Running a brand and want affiliates of your own? ",
+    anchor: "Launch your affiliate program on Affitor",
+    after: ".",
+    href: AFFITOR_BRAND_QUICKSTART,
+    cta: "brand_quickstart",
+  },
 }

@@ -289,13 +289,14 @@ test("a guide page: takeaways at the top, compact programs with one tracked link
       // The tracked Apply link sits inside the program's paragraph, exactly once; no button.
       assert.equal(html.split(`href="${href.replaceAll("&", "&amp;")}"`).length - 1, 1, `${g.slug}: ${program.slug} needs one inline Apply link`)
     }
-    // One Affitor link: the marketplace line, blog medium, the guide's slug as campaign, tracked.
+    // Affitor links: the marketplace line, plus the guide's own affitorNote when it sets one; blog medium, the guide's slug as campaign, tracked.
     const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replaceAll("&amp;", "&"))
     const affitor = blogAffitorHref(g.slug)
     assert.equal(new URL(affitor).searchParams.get("utm_medium"), "blog")
     assert.equal(new URL(affitor).searchParams.get("utm_campaign"), g.slug)
     const programHrefs = new Set(selection.shown.map(({ program }) => blogApplyHref(program, g.slug)))
-    assert.deepEqual(hrefs.filter((h) => isAffitorHref(h) && !programHrefs.has(h)), [affitor], `${g.slug}: Affitor links`)
+    const note = g.affitorNote ? [affitorUrl("blog", g.slug, g.affitorNote.href)] : []
+    assert.deepEqual(hrefs.filter((h) => isAffitorHref(h) && !programHrefs.has(h)), [affitor, ...note], `${g.slug}: Affitor links`)
     const tag = [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]).find((t) => t.includes(`href="${affitor.replaceAll("&", "&amp;")}"`))
     assert.ok(tag && tag.includes(`${AFFITOR_ATTR}="blog"`), `${g.slug}: the marketplace link is not tracked`)
     assert.ok(hrefs.includes(DISCLOSURE_SOURCE.href), `${g.slug}: the disclosure does not cite its source`)

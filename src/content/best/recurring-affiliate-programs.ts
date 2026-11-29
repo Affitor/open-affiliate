@@ -1,4 +1,5 @@
 import type { BestPost } from "@/lib/best-posts"
+import { AFFITOR_SAAS_SOFTWARE_POST } from "@/lib/affitor-link"
 
 /**
  * Editorial copy for /best/recurring-affiliate-programs, on the standard
@@ -123,4 +124,11 @@ export const post: BestPost = {
   howWeChose:
     "We started from the programs in our registry whose commission is recurring and whose terms we verified on the brand's own page, then picked a mix across email, web, sales, developer and business tools, starting with the programs readers find us for in search. A commission that recurs for a year and one that recurs for life sit side by side here, so check the length in each section.",
   related: ["ai-affiliate-programs", "security-recurring-affiliate-programs", "high-paying-affiliate-programs"],
+  affitorNote: {
+    before: "Comparing affiliate platforms? See the ",
+    anchor: "best affiliate software for SaaS",
+    after: ", Affitor included.",
+    href: AFFITOR_SAAS_SOFTWARE_POST,
+    cta: "best_software_saas",
+  },
 }

@@ -26,6 +26,16 @@ export const SUBMISSION_AFFITOR = {
 /** Affitor's pillar post comparing affiliate software for SaaS, Affitor included; linked from /networks. */
 export const AFFITOR_SAAS_SOFTWARE_POST = "https://affitor.com/blog/best-affiliate-software-saas"
 
+/** Affitor's quickstart for a brand launching its own affiliate program. */
+export const AFFITOR_BRAND_QUICKSTART = "https://affitor.com/docs/brand/quickstart"
+
+/**
+ * One extra sentence to an Affitor page, under the marketplace line on a
+ * guide or a standard post that sets it. `href` is one of the constants above;
+ * the page adds the UTM (utm_medium=blog, utm_campaign=<post slug>).
+ */
+export type AffitorNote = { before: string; anchor: string; after: string; href: string; cta: string }
+
 /** Where a brand moves an existing program to Affitor (live, takes only UTM params). */
 export const AFFITOR_SWITCH = "https://affitor.com/switch"
 

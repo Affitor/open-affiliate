@@ -1,3 +1,4 @@
+import type { AffitorNote } from "@/lib/affitor-link"
 import { confirmedTerms, livePrograms } from "./programs"
 import { paysBy } from "./payout-filters"
 import { selectPrograms, type PostProgram, type PostSelection } from "./best-posts"
@@ -64,6 +65,8 @@ export interface GuidePost {
   faq: Faq[]
   /** BestList slugs. */
   related: string[]
+  /** Optional sentence to an Affitor page, under the marketplace line. */
+  affitorNote?: AffitorNote
 }
 
 export const GUIDES: GuidePost[] = [howToStart, whatIs, withoutAWebsite, forBloggers, makeMoney]
@@ -111,6 +114,7 @@ export function guideCopyStrings(g: GuidePost): string[] {
     ...g.mistakes.flatMap((m) => [m.lead, m.text]),
     g.disclosure,
     ...g.faq.flatMap((f) => [f.q, f.a]),
+    ...(g.affitorNote ? [g.affitorNote.before, g.affitorNote.anchor, g.affitorNote.after] : []),
   ].filter(Boolean)
 }
 
