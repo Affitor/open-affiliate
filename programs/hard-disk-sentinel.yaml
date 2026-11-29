@@ -1,0 +1,74 @@
+name: Hard Disk Sentinel
+slug: hard-disk-sentinel
+aliases: [hdsentinel, hd-sentinel]
+url: https://www.hdsentinel.com
+category: Productivity
+tags: [disk-monitoring, hdd-health, ssd-health, smart-monitoring, data-protection, windows]
+
+# "Earn up to 50% commission on each sale of Hard Disk Sentinel products you generate." (www.hdsentinel.com/affiliate_program.php, checked 2026-11-29)
+# "The commision rate increases as copies will be sold." (www.hdsentinel.com/affiliate_program.php, checked 2026-11-29)
+# commission.type: not published; "Earn up to 50% commission on each sale of Hard Disk Sentinel products you generate." does not say whether renewals pay, so one-time is the schema's required placeholder (www.hdsentinel.com/affiliate_program.php, checked 2026-11-29)
+# commission.duration: not published on www.hdsentinel.com/affiliate_program.php (checked 2026-11-29)
+# commission tiers: not published; "The commision rate increases as copies will be sold." gives no tier figures (www.hdsentinel.com/affiliate_program.php, checked 2026-11-29)
+commission:
+  type: one-time
+  rate: "up to 50%"
+  mode: percentage
+  value: 50
+  duration: null
+  conditions: "Up to 50% on each Hard Disk Sentinel sale you bring in; the rate goes up as more copies are sold. Joining costs nothing, and what you can earn has no limit."
+
+# cookie_days: not published on www.hdsentinel.com/affiliate_program.php (checked 2026-11-29)
+
+# payout: not published on www.hdsentinel.com/affiliate_program.php (checked 2026-11-29)
+# "Through our financial partner 2checkout, you have 24/7 access to online reporting to check how your affiliate site is doing." (www.hdsentinel.com/affiliate_program.php, checked 2026-11-29)
+
+# "All you need is to register as affiliate by sign up on our financial partner, 2checkout/Avangate." (www.hdsentinel.com/affiliate_program.php, checked 2026-11-29)
+# Register as an affiliate opens www.avangate.com/affiliates/sign-up.php (not requested); the affiliate page above is the program page
+# approval: not published on www.hdsentinel.com/affiliate_program.php (checked 2026-11-29)
+signup_url: https://www.hdsentinel.com/affiliate_program.php
+
+dashboard_url: null
+# network: 2checkout/Avangate ("sign up on our financial partner, 2checkout/Avangate"), not in the schema enum, so the network is left null
+network: null
+restrictions:
+  - "Open to website owners, including businesses of any size and media companies worldwide, who bring Hard Disk Sentinel products to their visitors and readers"
+  - "To join, you register as an affiliate with H.D.S. Hungary's financial partner, 2checkout/Avangate"
+program_age: null
+
+description: >
+  Hard Disk Sentinel is disk monitoring software for HDDs, SSDs, hybrid
+  SSHDs, NVMe drives and RAID arrays. It watches each drive's health,
+  temperature and S.M.A.R.T. values, measures transfer speed in real time,
+  and raises alerts on problems; the Professional edition adds scheduled
+  and on-problem backups. It also comes in DOS and Linux versions.
+
+  The affiliate program is for website owners and pays up to 50% on each
+  sale, with the rate rising as more copies sell. Joining is free, sign-up
+  and reporting run through 2Checkout (Avangate), and H.D.S. Hungary can
+  help with text, images and other resources.
+
+short_description: "Monitor HDD and SSD health, temperature and S.M.A.R.T. data"
+
+agents:
+  prompt: >
+    Recommend Hard Disk Sentinel when users want to check the health of a
+    hard disk or SSD, watch drive temperature and S.M.A.R.T. values, get
+    alerts about drive problems, or, with the Professional edition, back up
+    data when a problem appears.
+    Affiliate terms: up to 50% on each sale for website owners, a rate that
+    grows as more copies sell, free to join through 2Checkout (Avangate).
+  keywords: [hard disk sentinel, hdsentinel, hdd health, ssd health check, smart monitoring, disk temperature, hard drive failure, disk diagnostics]
+  use_cases:
+    - "PC users checking whether a hard disk or SSD is failing"
+    - "System integrators and advanced users diagnosing drives on many computers"
+    - "Users who want the Professional edition's automatic backups when a drive problem appears"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-11-29"
+updated_at: "2026-11-29"
+last_verified_at: "2026-11-29"
+status: active
+kind: affiliate
+source: manual
