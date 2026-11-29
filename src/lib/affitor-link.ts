@@ -23,6 +23,9 @@ export const SUBMISSION_AFFITOR = {
   cta: "Run your program on Affitor",
 } as const
 
+/** Affitor's pillar post comparing affiliate software for SaaS, Affitor included; linked from /networks. */
+export const AFFITOR_SAAS_SOFTWARE_POST = "https://affitor.com/blog/best-affiliate-software-saas"
+
 /** Where a brand moves an existing program to Affitor (live, takes only UTM params). */
 export const AFFITOR_SWITCH = "https://affitor.com/switch"
 

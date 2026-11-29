@@ -6,6 +6,9 @@ import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ProgramLogo } from "@/components/program-logo";
 import { serializeJsonLd } from "@/lib/json-ld";
+import { AffitorLink } from "@/components/affitor-link";
+import { affitorUrl, AFFITOR_SAAS_SOFTWARE_POST } from "@/lib/affitor-link";
+import { NETWORKS_POST_PATH } from "@/lib/networks-post";
 import {
   networksByProgramCount,
   networkToSlug,
@@ -175,6 +178,12 @@ export default function NetworksPage() {
         <p className="oa-label">Directory</p>
         <h1 className="mt-2 text-title md:text-display font-semibold tracking-[-0.03em]">Affiliate Networks</h1>
         <p className="mt-1 font-mono text-meta text-muted-foreground tabular-nums">{cards.length} networks · {inHouse} {inHouse === 1 ? "program" : "programs"} in-house</p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Not sure which to join?{" "}
+          <Link href={NETWORKS_POST_PATH} className="text-foreground underline underline-offset-4 decoration-line-strong hover:decoration-current">Compare the best affiliate networks</Link>
+          , or see the{" "}
+          <AffitorLink href={affitorUrl("list", "networks", AFFITOR_SAAS_SOFTWARE_POST)} source="list" cta="best_software_saas" className="text-foreground underline underline-offset-4 decoration-line-strong hover:decoration-current">best affiliate software for SaaS</AffitorLink>.
+        </p>
       </header>
 
       <section className="oa-band" aria-label="Networks">

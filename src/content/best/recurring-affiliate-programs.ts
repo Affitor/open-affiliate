@@ -122,5 +122,5 @@ export const post: BestPost = {
   ],
   howWeChose:
     "We started from the programs in our registry whose commission is recurring and whose terms we verified on the brand's own page, then picked a mix across email, web, sales, developer and business tools, starting with the programs readers find us for in search. A commission that recurs for a year and one that recurs for life sit side by side here, so check the length in each section.",
-  related: ["ai-affiliate-programs", "saas-recurring-affiliate-programs", "high-paying-affiliate-programs"],
+  related: ["ai-affiliate-programs", "security-recurring-affiliate-programs", "high-paying-affiliate-programs"],
 }

@@ -115,5 +115,5 @@ export const post: BestPost = {
   ],
   howWeChose:
     "We started from the programs at the high end of our registry, kept those whose terms we verified on the brand's own page in the last few months, and ordered them by commission as the registry records it.",
-  related: ["recurring-affiliate-programs", "saas-affiliate-programs", "free-affiliate-programs"],
+  related: ["recurring-affiliate-programs", "saas-affiliate-programs", "hosting-affiliate-programs"],
 }
