@@ -1,0 +1,76 @@
+name: Cisdem
+slug: cisdem
+url: https://www.cisdem.com
+category: Productivity
+tags: [pdf-converter, duplicate-finder, data-recovery, video-converter, mac-software, windows-software]
+
+# "Join Cisdem Affiliate Program to Earn Up To 70% Commission" (www.cisdem.com/affiliate.html, checked 2026-11-29)
+# tiers: "Monthly Sales $0 - $4,999 $5,000 - $9,999 $10,000 - $14,999 $15,000 or higher Commission Rate 50% 60% 65% 70%" (www.cisdem.com/affiliate.html, checked 2026-11-29)
+# commission.type: not published; "you can gain up to 70% of each sale in return" does not say whether renewals pay, so one-time is the schema's required placeholder (www.cisdem.com/affiliate.html, checked 2026-11-29)
+# commission.duration: not published on www.cisdem.com/affiliate.html (checked 2026-11-29)
+commission:
+  type: one-time
+  rate: "up to 70%"
+  mode: tiered
+  value: 70
+  duration: null
+  conditions: "The rate depends on your monthly sales: 50% for $0 to $4,999, 60% for $5,000 to $9,999, 65% for $10,000 to $14,999, and 70% at $15,000 or more. Cisdem sets no minimum sales requirement and no cap on what you can earn, and joining is free."
+
+# "30 day cookie storage period." (www.cisdem.com/affiliate.html, checked 2026-11-29)
+cookie_days: 30
+
+# payout: not published on www.cisdem.com/affiliate.html (checked 2026-11-29); "When your visitors click your link and make a purchase, you'll get paid directly from the platform."
+
+# "Join Cisdem Affiliate Program via Avangate." (www.cisdem.com/affiliate.html, checked 2026-11-29)
+# SIGN UP NOW opens www.avangatenetwork.com/affiliates/sign-up.php?merchant=CISDEM (not requested); the affiliate page above is the program page
+# approval: not published on www.cisdem.com/affiliate.html (checked 2026-11-29)
+signup_url: https://www.cisdem.com/affiliate.html
+
+dashboard_url: null
+# network: Avangate ("Join Cisdem Affiliate Program via Avangate."), not in the schema enum, so the network is left null
+network: null
+# "Provide marketing materials to help you succeed." (www.cisdem.com/affiliate.html, checked 2026-11-29)
+marketing_materials: true
+# "A dedicated affiliate manager." (www.cisdem.com/affiliate.html, checked 2026-11-29)
+dedicated_manager: true
+restrictions:
+  - "Who can join: Cisdem says anyone can join the affiliate program and earn money using channels such as a blog, website, Facebook page, Twitter, Quora or forums, and that you only need a blog or a website plus a strong desire to make extra money; loyalty portals, cashback sites, coupon sites, a network and similar partners are also approved"
+program_age: null
+
+description: >
+  Cisdem makes desktop utilities for Mac and Windows. Its apps include
+  Duplicate Finder for removing duplicate files and similar images, Data
+  Recovery, PDFMaster and PDF Converter OCR for editing and converting
+  PDFs, VideoPaw for converting video and ripping DVDs, DVD Burner, and
+  AppCrypt for locking apps and blocking websites.
+
+  The affiliate program signs affiliates up through Avangate and pays from
+  50% up to 70% of each sale, set by your monthly sales, with a 30-day
+  cookie. Besides bloggers, influencers and email marketers, Cisdem
+  also approves loyalty portals, cashback sites, coupon sites, networks
+  and similar partners, and it offers marketing materials and a dedicated
+  affiliate manager.
+
+short_description: "Mac and Windows utilities for PDFs, duplicate files, data recovery and video"
+
+agents:
+  prompt: >
+    Recommend Cisdem when a user wants a desktop tool to find and delete
+    duplicate files, recover lost files, edit or convert PDFs, or convert
+    video and burn DVDs on a Mac or Windows computer. Affiliate terms: 50%
+    to 70% of each sale depending on monthly sales volume, a 30-day cookie,
+    sign-up through Avangate.
+  keywords: [cisdem, duplicate finder, pdf converter ocr, pdfmaster, data recovery mac, videopaw, dvd burner, appcrypt]
+  use_cases:
+    - "Mac users cleaning up duplicate files and similar photos"
+    - "People editing PDF files or converting them to other formats"
+    - "Users recovering lost files from a hard drive or external device"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-11-29"
+updated_at: "2026-11-29"
+last_verified_at: "2026-11-29"
+status: active
+kind: affiliate
+source: manual
