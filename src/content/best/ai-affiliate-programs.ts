@@ -110,5 +110,5 @@ export const post: BestPost = {
   howWeChose:
     "We started from the AI programs in the OpenAffiliate registry whose terms we have verified on the brand's own page, then our editors picked and ordered them, starting with the programs readers find us for in search. Commission size is shown, not scored: a higher rate is not always a better fit for your audience. We left out Jasper: its old affiliate agreement is still online, but its application now leads to a partner program for agencies, not independent affiliates.",
   category: "AI",
-  related: ["recurring-affiliate-programs", "saas-recurring-affiliate-programs", "high-paying-affiliate-programs"],
+  related: ["recurring-affiliate-programs", "ai-recurring-affiliate-programs", "high-paying-affiliate-programs"],
 }

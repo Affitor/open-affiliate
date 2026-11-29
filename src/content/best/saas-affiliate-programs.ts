@@ -128,5 +128,5 @@ export const post: BestPost = {
   ],
   howWeChose:
     "We started from the programs tagged SaaS in our registry whose terms we verified on the brand's own page, picked a mix across marketing, security, finance, sales and support tools, starting with the programs readers find us for in search, and left out the ones our AI and recurring lists already cover.",
-  related: ["saas-recurring-affiliate-programs", "recurring-affiliate-programs", "ai-affiliate-programs"],
+  related: ["saas-recurring-affiliate-programs", "recurring-affiliate-programs", "rewardful-affiliate-programs"],
 }
