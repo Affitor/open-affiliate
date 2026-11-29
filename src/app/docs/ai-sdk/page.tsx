@@ -5,6 +5,8 @@ import { DocsPagination } from "@/components/docs-pagination";
 
 export const metadata: Metadata = {
   title: "AI SDK",
+  description:
+    "Build AI affiliate tools with the Vercel AI SDK and OpenAffiliate, so your model can search and compare affiliate programs from the registry.",
 };
 
 export default function AISDKPage() {

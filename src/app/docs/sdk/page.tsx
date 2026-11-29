@@ -5,6 +5,8 @@ import { DocsPagination } from "@/components/docs-pagination";
 
 export const metadata: Metadata = {
   title: "TypeScript SDK",
+  description:
+    "The OpenAffiliate TypeScript SDK: a typed client for the affiliate program API, to search programs and read program details from your own app.",
 };
 
 export default function SDKPage() {

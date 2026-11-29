@@ -15,7 +15,7 @@ export const post: BestPost = {
   description:
     "Sales tool affiliate programs for lead finding, cold email, CRM and AI sales agents. Most pay recurring commission, terms checked on each brand page.",
   intro:
-    "Sales tools suit any site that writes for founders, sales teams or agencies: prospecting, outreach and CRM software sits at the center of how they win customers, and most of it bills every month.",
+    "The best sales affiliate programs pay you to recommend prospecting, cold email and CRM tools to founders, sales teams and agencies, and because most of this software bills every month, many pay a recurring commission.",
   lookFor: {
     heading: "How to choose a sales affiliate program",
     intro: "Sales programs pay in very different ways under similar headlines. Check these before you apply:",

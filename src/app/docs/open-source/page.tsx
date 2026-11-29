@@ -5,6 +5,8 @@ import { DocsPagination } from "@/components/docs-pagination";
 
 export const metadata: Metadata = {
   title: "What is Open Source?",
+  description:
+    "OpenAffiliate is an open source affiliate program registry: anyone can read it, use it, suggest a fix or add a program through GitHub.",
 };
 
 export default function OpenSourcePage() {

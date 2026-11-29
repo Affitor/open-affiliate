@@ -6,6 +6,8 @@ import { DocsPagination } from "@/components/docs-pagination";
 
 export const metadata: Metadata = {
   title: "Features",
+  description:
+    "What the OpenAffiliate affiliate program directory does: search and filter programs, OAS rankings, community votes, side-by-side compare and integrations.",
 };
 
 export default function FeaturesPage() {

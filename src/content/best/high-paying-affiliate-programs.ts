@@ -15,7 +15,7 @@ export const post: BestPost = {
   description:
     "High paying affiliate programs, from big payouts per customer to recurring commission on every payment. See what each rate means and when you get paid.",
   intro:
-    "High-paying programs pay in very different ways: a large flat amount per customer, milestones as a deal moves forward, or a share of every payment. We read each one's own terms for how and when it pays.",
+    "The highest paying affiliate programs pay in very different ways: a large flat amount per customer, milestones as a deal moves forward, or a share of every payment. We read each one's own terms for how and when it pays.",
   lookFor: {
     heading: "How to choose a high-paying affiliate program",
     intro: "A big headline figure is only part of the deal. Check these before you apply:",
