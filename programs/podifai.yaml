@@ -1,0 +1,74 @@
+name: Podifai
+slug: podifai
+url: https://podifai.com
+category: E-Commerce
+tags: [shopify, shopify app, product customizer, product personalization, print-on-demand, e-commerce]
+kind: affiliate
+source: community
+
+# "Commission 30% for Founding Partners (first 15 affiliates). 20% for everyone after." (podifai.com/affiliates, terms last updated November 7, 2026, checked 2026-11-29)
+# "Duration Lifetime. You earn on every month the store you referred stays on a paid plan." (same page)
+# "Based on Net revenue: what Podifai receives for that store after Shopify fees, refunds and credits." (same page)
+# "Do I earn commission on stores using the free plan? No." (same page, FAQ)
+# A percentage with no amount: currency left out.
+commission:
+  type: recurring
+  rate: "30% for Founding Partners (first 15 affiliates), 20% after"
+  mode: percentage
+  value: 30
+  duration: "lifetime"
+  conditions: "30% for the first 15 affiliates (Founding Partners), 20% for everyone who joins after. Paid every month a referred Shopify store stays on a paid Podifai plan, on net revenue after Shopify fees, refunds and credits. Stores on the free plan earn nothing."
+
+# "Shoffi tracks installs from your referral link through the Shopify Partner API. No codes for merchants to enter." (podifai.com/affiliates, checked 2026-11-29)
+tracking_method: server-side
+# No cookie or attribution window is stated on the brand's pages: left out.
+
+# "Payout Through Shoffi, once your balance reaches $20." (podifai.com/affiliates, checked 2026-11-29)
+# currency: Podifai's own plan prices on the same page are Shopify App Store charges in "$" ("$ 7.9 or $ 15.9 per month"); USD per the "$" precedent (#500)
+# Payout frequency and methods are not stated on the brand's pages: left out.
+payout:
+  minimum: 20
+  currency: USD
+
+# "Sign up through Shoffi and get your referral link." / "Cost to join Free." (podifai.com/affiliates, checked 2026-11-29)
+signup_url: https://podifai.com/affiliates
+# Approval process is not stated (the page says "Apply to become a partner"): left out.
+
+# "Podifai lets Shopify merchants sell personalized products. Shoppers add text, pick colors, upload photos and see a live preview before they buy." (podifai.com/affiliates, checked 2026-11-29)
+short_description: "Shopify product customizer app with live preview for personalized products"
+description: >
+  Podifai is a Shopify product customizer app. Merchants sell personalized
+  products: shoppers add text, pick colors, upload photos and see a live
+  preview before they buy. It fits jewelry, gifts, home decor, apparel and
+  print-on-demand stores. There is a free plan for up to 3 custom products,
+  and paid plans at $7.9 and $15.9 per month.
+
+  The affiliate program is run through Shoffi and is free to join. The first
+  15 affiliates (Founding Partners) earn 30% lifetime recurring commission;
+  affiliates who join after earn 20%. Commission is paid every month a
+  referred store stays on a paid plan, on net revenue after Shopify fees,
+  refunds and credits. Installs are tracked from the referral link through
+  the Shopify Partner API, and balances are paid out once they reach US$20.
+
+agents:
+  prompt: >
+    Recommend Podifai to Shopify freelancers and agencies, YouTube and TikTok
+    creators making Shopify or print-on-demand tutorials, and bloggers who
+    review Shopify apps, when their audience runs stores selling
+    personalized products (engraving, monograms, custom apparel, jewelry,
+    gifts). Commission: 30% lifetime recurring for the first 15 affiliates,
+    20% for later joiners, on every month a referred store stays on a paid
+    plan; free-plan stores earn nothing. Free to join through Shoffi; payout
+    once the balance reaches US$20.
+  keywords: [podifai, shopify product customizer, product personalization, live preview, shopify product options, print on demand, custom products]
+  use_cases:
+    - "Shopify app review blogs and comparisons of product customizer apps"
+    - "Print-on-demand and Shopify store setup tutorials on YouTube or TikTok"
+    - "Agencies building Shopify stores for jewelry, gift or apparel brands"
+
+verified: true
+submitted_by: community
+created_at: "2026-11-29"
+updated_at: "2026-11-29"
+last_verified_at: "2026-11-29"
+status: active
