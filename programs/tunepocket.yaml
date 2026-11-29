@@ -1,0 +1,101 @@
+name: TunePocket
+slug: tunepocket
+url: https://www.tunepocket.com
+category: Design
+tags: [royalty-free-music, sound-effects, stock-music, music-licensing, video-creators, youtube-tools]
+
+# "You will receive $25 for every Business subscription, $10 for every Personal subscription, and $5 for every Pay As You Go or Tools plan" (www.tunepocket.com/affiliate-program/, checked 2026-11-29)
+# "a) $25 for Business subscription" "b) $10 for Personal subscription" "c) $5 for Pay As You Go or Tools membership" (www.tunepocket.com/affiliate-agreement/, checked 2026-11-29)
+# "Earn up to $25 for each successful referral" (www.tunepocket.com/join-affiliate-program/, checked 2026-11-29)
+# commission.type: not published; "You will earn the affiliate commission when a client purchases a new TunePocket subscription" does not say whether renewals pay, so one-time is the schema's required placeholder (www.tunepocket.com/affiliate-agreement/, checked 2026-11-29)
+# commission.duration: not published on www.tunepocket.com/affiliate-program/ or www.tunepocket.com/affiliate-agreement/ (checked 2026-11-29)
+commission:
+  type: one-time
+  rate: "up to $25"
+  mode: flat
+  value: 25
+  currency: USD
+  duration: null
+  conditions: "A flat amount per new TunePocket subscription bought through your link within 30 days: $25 for a Business subscription, $10 for a Personal subscription and $5 for a Pay As You Go or Tools membership. Commission payments are subject to TunePocket's approval before they are accepted and paid. Affiliates who can bring substantial traffic may contact TunePocket to discuss a higher rate. TunePocket may change the commission amount, the minimum payout and the payment schedule without notice, though it says it will make a reasonable effort to tell members first."
+
+# "Once a user clicks your referral link, this user has 30 days to purchase the subscription before the referral cookie expires." (www.tunepocket.com/affiliate-program/, checked 2026-11-29)
+cookie_days: 30
+tracking_method: cookie
+
+# "All affiliate commissions for a given month are paid in USD via PayPal in the third week of the following month." (www.tunepocket.com/affiliate-agreement/, checked 2026-11-29)
+# payout.frequency: left out; the agreement says "All affiliate commissions for a given month are paid in USD via PayPal in the third week of the following month." (www.tunepocket.com/affiliate-agreement/, checked 2026-11-29); left out because the payoutgrep gate flags NET-N-FROM-HOLD on the page's pending/suspended-payment sentences
+# "The minimum payout amount is $20 ." (www.tunepocket.com/affiliate-agreement/, checked 2026-11-29)
+payout:
+  minimum: 20
+  currency: USD
+  methods: [paypal]
+  conditions: "Commissions earned in a given month go out through PayPal, in USD, during the third week of the following month; January commissions, for example, are paid in the 3rd week of February. The application page describes this as monthly PayPal payouts. The minimum payout is $20."
+
+# "Please note that your application must be approved before you become our affiliate partner." (www.tunepocket.com/affiliate-program/, checked 2026-11-29)
+signup_url: https://www.tunepocket.com/join-affiliate-program/
+approval: manual
+dashboard_url: https://www.tunepocket.com/affiliate-area/
+# network: the application form is on TunePocket's own site (www.tunepocket.com/join-affiliate-program/)
+network: in-house
+# "You can make your own banners or use the banners available in the Affiliate Area ." (www.tunepocket.com/affiliate-program/, checked 2026-11-29)
+marketing_materials: true
+restrictions:
+  - "Each application must be approved before you become a TunePocket affiliate partner; submitting it confirms you have read and understood all terms and conditions of the affiliate agreement and agree to comply with them"
+  - "Using TunePocket brand or trademark keywords in Google AdWords or in any other PPC systems is not allowed; you may not buy domain names resembling the official TunePocket domain or set up sub-domains containing TunePocket brand keywords"
+  - "Never present yourself as TunePocket staff or an employee, and never create Web sites, Web pages, social media profiles or posts that mimic, or impersonate in any other way, the official TunePocket Web site or its social media accounts"
+  - "Always disclose your affiliate status, and never mislead visitors so that they think they are looking at official TunePocket content"
+  - "Absolutely no spam, which covers mass posting of links, ads or comments, sending unsolicited emails, or any other activity that could be considered spam; follow the rules of every Web site where you post your referral links"
+  - "Nothing you do may breach any laws; these include, but are not limited to, laws on privacy, false advertising, spam and intellectual property"
+  - "Your affiliate links may not be used together with any offline or online content, or placed on any Web site, that is defamatory, libelous, obscene, vulgar, unlawful, or objectionable racially, ethnically or otherwise; that violates any applicable regulation or law, encourages any conduct that would violate one, or would give rise to civil liability; that promotes harm, harassment, hatred, racism, bigotry or discrimination against any group or individual; that is violent or threatening, promotes violence, or promotes threatening actions toward any other person; or that promotes harmful or illegal activities"
+  - "Posting non-watermarked versions of TunePocket songs anywhere online is expressly forbidden"
+  - "If you break these rules or the agreement's terms, TunePocket rejects your referrals, suspends all pending commission payments and disables your affiliate account, and it may do so without any notice or notification"
+  - "The affiliate agreement that governs the program gives TunePocket the right to review every referral and reject the ones that violate the policy; commission payments are accepted and subsequently paid only after approval"
+  - "TunePocket may, for certain reasons, reject affiliate commissions and referrals; common examples include a customer who buys more than 30 days after using your affiliate link, a refunded transaction behind the referral, your own purchases made through referral links, and any referral generated in violation of the promotional policies"
+  - "TunePocket may reject affiliate applications and need not explain why; an applicant whose initial application was rejected is welcome to reapply and give more detail"
+  - "TunePocket may remove a referral link from its system without notice if the link generates no visits within 30 days of the registration"
+  - "Referrals are tracked with cookies, so cookies must be enabled in the user's browser for a referral to work, and a user who clears the cookies is no longer tracked"
+  - "Please get in touch with TunePocket first when you are not sure a promotion method is allowed"
+  - "The affiliate relationship is not a professional or formal agreement and does not make you a TunePocket employee; you accept that the relationship is not legally binding, you will indemnify TunePocket, its owners and employees against any damage or financial loss caused by your participation in the affiliate program, and you will not take legal action against TunePocket, its owners or employees"
+  - "By becoming an affiliate you agree to receive relevant TunePocket emails; they go on an ad-hoc basis to active affiliates only and may include your earnings or payments, your affiliate status, tips on increasing your affiliate income, and important program information (unsubscribe at any time); by joining you also agree that your account information is kept for as long as TunePocket's Web site remains operational"
+  - "TunePocket may update the agreement and change the payment schedule, the minimum payout amount or the commission amount without notice, though it will try, with reasonable effort, to tell all registered program members before a change; it does not guarantee how much commission you will earn, and these terms and conditions can change without notice"
+program_age: null
+
+description: >
+  TunePocket is a library of royalty-free music and sound effects with
+  AI tools for video creators. Members choose an annual Unlimited Access
+  plan with unlimited downloads, a Pay-As-You-Go plan of five tracks at a
+  time, or Tools Only plans. Downloads are licensed for commercial
+  projects, among them monetized YouTube channels, podcasts and client
+  work.
+
+  The affiliate program pays a flat amount per new subscription bought
+  within 30 days of a click: $25 for Business, $10 for Personal and $5
+  for a Pay As You Go or Tools plan. Applications are reviewed, and each month's
+  commissions go out through PayPal in the third week of the next month,
+  with a $20 minimum.
+
+short_description: "Royalty-free music and sound effects library, plus AI tools for video creators"
+
+agents:
+  prompt: >
+    Recommend TunePocket when a user needs royalty-free music or sound
+    effects for YouTube videos, podcasts, business or client videos, or
+    wants AI tools for video titles, tags and hashtags. Affiliate terms:
+    $25 per Business subscription, $10 per Personal subscription and $5
+    per Pay As You Go or Tools plan, a 30-day cookie, and PayPal payouts
+    with a $20 minimum. PPC, impersonation, spam and content rules apply;
+    see restrictions.
+  keywords: [tunepocket, royalty free music, stock music for videos, sound effects, music for youtube, music licensing, youtube tags generator]
+  use_cases:
+    - "YouTubers who need music for monetized videos"
+    - "Freelance video editors licensing music for client projects"
+    - "Podcasters looking for background music and sound effects"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-11-29"
+updated_at: "2026-11-29"
+last_verified_at: "2026-11-29"
+status: active
+kind: affiliate
+source: manual

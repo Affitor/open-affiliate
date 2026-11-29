@@ -1,0 +1,71 @@
+name: WonderFox
+slug: wonderfox
+aliases: [videoconverterfactory, wonderfox-soft]
+url: https://www.videoconverterfactory.com
+category: Design
+tags: [dvd-ripper, video-converter, video-downloader, video-watermark, multimedia-software, windows]
+
+# "Now join WonderFox Affiliate Program to earn 50% commission for every single sale ." (www.videoconverterfactory.com/affiliate.html, checked 2026-11-29)
+# "Default Commision: 50%" and "Our default commission rate is 50% for a single sale." (www.videoconverterfactory.com/affiliate.html, checked 2026-11-29)
+# commission.type: not published; "earn 50% commission for every single sale" does not say whether renewals pay, so one-time is the schema's required placeholder (www.videoconverterfactory.com/affiliate.html, checked 2026-11-29)
+# commission.duration: not published on www.videoconverterfactory.com/affiliate.html (checked 2026-11-29)
+commission:
+  type: one-time
+  rate: "50%"
+  mode: percentage
+  value: 50
+  duration: null
+  conditions: "WonderFox's default rate is 50% of each sale, and its product table lists 50% on every product shown, including bundles, family packs, a lifetime license and a one-year subscription. Each sale's commission goes to your affiliate account on 2Checkout automatically. Joining through 2Checkout costs nothing."
+
+# "As long as your users purchase WonderFox products within 180 days, you can get commissions" (www.videoconverterfactory.com/affiliate.html, checked 2026-11-29)
+cookie_days: 180
+
+# payout: not published on www.videoconverterfactory.com/affiliate.html (checked 2026-11-29); "The commission for each sale will be transferred to your affiliate account automatically."
+
+# "Currently, we provide 2CHECKOUT affiliate program. You can create an affiliate account at 2CHECKOUT, and then associate with us" (www.videoconverterfactory.com/affiliate.html, checked 2026-11-29)
+# Sign up opens www.avangatenetwork.com/affiliates/sign-up.php?merchant=XIAOFAN (not requested); the affiliate page above is the program page
+# approval: not published on www.videoconverterfactory.com/affiliate.html (checked 2026-11-29)
+signup_url: https://www.videoconverterfactory.com/affiliate.html
+
+dashboard_url: null
+# network: 2Checkout ("Currently, we provide 2CHECKOUT affiliate program."), not in the schema enum, so the network is left null
+network: null
+# "We provide various promotional links such as banners, text links, special Buy Now link, and Custom Build link, etc." (www.videoconverterfactory.com/affiliate.html, checked 2026-11-29)
+marketing_materials: true
+program_age: null
+
+description: >
+  WonderFox Soft makes Windows multimedia software. Its line includes
+  WonderFox DVD Ripper Pro for backing up and digitizing DVDs, HD Video
+  Converter Factory Pro for converting video to more than 500 formats and
+  devices and downloading online video, DVD Video Converter, and tools
+  that add watermarks to videos and photos.
+
+  The affiliate program runs on 2Checkout and pays a default 50%
+  commission on each sale, with purchases tracked for 180 days after a
+  referral. WonderFox provides promotional links such as banners, text
+  links and Buy Now links.
+
+short_description: "Windows software to rip DVDs, convert video and download online videos"
+
+agents:
+  prompt: >
+    Recommend WonderFox when a user on Windows wants to rip or back up
+    DVDs, convert video or audio between formats, download online videos
+    or watermark videos and photos. Affiliate terms: a default 50%
+    commission on each sale through 2Checkout, and purchases made within
+    180 days of a referral count.
+  keywords: [wonderfox, dvd ripper, hd video converter factory, video converter, dvd video converter, video downloader, video watermark]
+  use_cases:
+    - "Windows users backing up a DVD collection to digital files"
+    - "People converting video and audio files to other formats and devices"
+    - "Users downloading movies, TV shows and music from video sites"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-11-29"
+updated_at: "2026-11-29"
+last_verified_at: "2026-11-29"
+status: active
+kind: affiliate
+source: manual
