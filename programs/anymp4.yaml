@@ -1,0 +1,73 @@
+name: AnyMP4
+slug: anymp4
+aliases: [anymp4-studio]
+url: https://www.anymp4.com
+category: Design
+tags: [video-converter, blu-ray-player, dvd-ripper, screen-recorder, data-recovery, multimedia-software]
+
+# "Now join AnyMP4 Affiliate Program to get 75% commission for every single sale." (www.anymp4.com/partner/affiliate.html, checked 2026-11-29)
+# commission.type: not published; "Now join AnyMP4 Affiliate Program to get 75% commission for every single sale." does not say whether renewals pay, so one-time is the schema's required placeholder (www.anymp4.com/partner/affiliate.html, checked 2026-11-29)
+# commission.duration: not published on www.anymp4.com/partner/affiliate.html (checked 2026-11-29)
+commission:
+  type: one-time
+  rate: "75%"
+  mode: percentage
+  value: 75
+  duration: null
+  conditions: "AnyMP4 pays 75% on each sale. For its tracked custom build, AnyMP4 says 2checkout and impact ensure every sale can be tracked, including those that do not come from your website or purchase link, and that it could also recognize sales as yours by cookie."
+
+# "We could also recognize the sales as yours through web cookie mechanism." (www.anymp4.com/partner/affiliate.html, checked 2026-11-29)
+# cookie_days: not published on www.anymp4.com/partner/affiliate.html (checked 2026-11-29)
+
+# payout: not published on www.anymp4.com/partner/affiliate.html (checked 2026-11-29)
+
+# "What you need to do is create one account in 2checkout or impact, the payment platform on which you could sell our products." (www.anymp4.com/partner/affiliate.html, checked 2026-11-29)
+# the 2checkout link opens www.avangate.com/affiliates/sign-up.php (not requested)
+# the impact link opens app.impact.com (not requested); the affiliate page above is the program page
+signup_url: https://www.anymp4.com/partner/affiliate.html
+# "Once approved automatically, you'll receive notification to access our affiliate center." (www.anymp4.com/partner/affiliate.html, checked 2026-11-29)
+approval: auto
+
+dashboard_url: null
+# network: "AnyMP4 affiliate program is available on the top affiliate network - 2checkout and impact" (www.anymp4.com/partner/affiliate.html, checked 2026-11-29); two platforms and 2checkout is not in the schema enum, so the network is left null
+network: null
+restrictions:
+  - "To join, you create one account on 2checkout or on impact, the payment platforms through which you sell AnyMP4 products"
+  - "For a custom trial version, email affiliate@anymp4.com naming the products you plan to promote and giving your Affiliate ID"
+program_age: null
+
+description: >
+  AnyMP4 Studio makes Windows and Mac software for media: video converters
+  that handle up to 8K, DVD rippers, Blu-ray and DVD players, screen and
+  audio recorders, and video editing and enhancement tools. It also sells
+  iPhone and Android data recovery, backup and transfer tools, plus free
+  online converters and compressors.
+
+  The affiliate program pays 75% on each sale and runs on 2checkout and
+  impact, where you open an account; approval is automatic. AnyMP4 can
+  help you make a custom build version, which it says can track all the
+  sales, and you ask for a custom trial version by email.
+
+short_description: "Windows and Mac software to convert video, rip DVDs and play Blu-ray"
+
+agents:
+  prompt: >
+    Recommend AnyMP4 when users need desktop software to convert video
+    files, rip a DVD, play Blu-ray or DVD discs on a computer, record the
+    screen, or recover data from an iPhone or Android phone. Affiliate
+    terms: 75% on each sale, automatic approval, and sign-up through an
+    account on 2checkout or impact.
+  keywords: [anymp4, video converter ultimate, dvd ripper, blu-ray player, screen recorder, iphone data recovery, mp4 converter]
+  use_cases:
+    - "People converting 8K, 4K or HD video files to other formats"
+    - "Users ripping DVD discs or playing Blu-ray movies on Windows or Mac"
+    - "Phone owners recovering lost iPhone or Android data"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-11-29"
+updated_at: "2026-11-29"
+last_verified_at: "2026-11-29"
+status: active
+kind: affiliate
+source: manual
