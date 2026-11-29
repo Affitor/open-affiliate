@@ -307,6 +307,16 @@ export function BestPostStandard({
             {AFFITOR_LINE.after}
           </p>
 
+          {post.affitorNote && (
+            <p data-affitor-note className={`${prose} mt-4`}>
+              {post.affitorNote.before}
+              <AffitorLink href={affitorUrl("blog", post.slug, post.affitorNote.href)} source="blog" cta={post.affitorNote.cta} newTab className={linkClass}>
+                {post.affitorNote.anchor}
+              </AffitorLink>
+              {post.affitorNote.after}
+            </p>
+          )}
+
           <ReadMore id="read-more" links={readMore} />
 
           <Tinted id="faq" aria-labelledby="faq-title" data-faq>

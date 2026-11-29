@@ -1,3 +1,4 @@
+import type { AffitorNote } from "@/lib/affitor-link"
 import { countTitle, getBestList, listCommissionText, type BestList } from "./best-lists"
 import { commissionUnknown, getProgram, isLive, type Program } from "./programs"
 import { hasNoProgram } from "./no-program"
@@ -58,6 +59,8 @@ export interface BestPost {
   faq?: Faq[]
   /** The one sentence linking the Affitor marketplace (only the posts the plan marks). */
   affitor?: { before: string; anchor: string; after: string }
+  /** Standard layout: optional sentence to an Affitor page, under the marketplace line. */
+  affitorNote?: AffitorNote
   /** BestList slugs. */
   related: string[]
   /** The registry category whose /categories page links to this post under "Posts about". */
@@ -312,6 +315,7 @@ export function copyStrings(post: BestPost): string[] {
     ...(post.leftOut ?? []).flatMap((l) => [l.name, l.reason]),
     ...(post.faq ?? []).flatMap((f) => [f.q, f.a]),
     ...(post.affitor ? [post.affitor.before, post.affitor.anchor, post.affitor.after] : []),
+    ...(post.affitorNote ? [post.affitorNote.before, post.affitorNote.anchor, post.affitorNote.after] : []),
     ...(post.lookFor ? [post.lookFor.heading, post.lookFor.intro, ...post.lookFor.criteria.flatMap((c) => [c.name, c.text, c.link?.label ?? ""])] : []),
   ].filter(Boolean)
 }
