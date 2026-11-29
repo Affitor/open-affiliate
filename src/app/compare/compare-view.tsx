@@ -222,16 +222,8 @@ function CompareContent({ programs }: { programs: CompareProgram[] }) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-10">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight">
-          Compare Programs
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Select up to {MAX_COMPARE} programs to compare side-by-side
-        </p>
-      </div>
+    <div className="mx-auto max-w-6xl px-6 pb-10">
+      {/* The page header (h1 and intro) is rendered on the server in page.tsx, so search engines read it. */}
 
       {/* Brands in the link with no program to compare */}
       {notLive.length > 0 && (

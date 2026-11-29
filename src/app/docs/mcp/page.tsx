@@ -5,6 +5,8 @@ import { DocsPagination } from "@/components/docs-pagination";
 
 export const metadata: Metadata = {
   title: "MCP Server",
+  description:
+    "Affiliate MCP server: connect Claude, ChatGPT, Cursor and other AI agents to the OpenAffiliate registry. Hosted, public, no API key needed.",
 };
 
 export default function MCPPage() {

@@ -4,6 +4,8 @@ import { DocsPagination } from "@/components/docs-pagination";
 
 export const metadata: Metadata = {
   title: "CLI",
+  description:
+    "Search and inspect affiliate programs from your terminal with the OpenAffiliate CLI. No install needed, and every command can output JSON.",
 };
 
 export default function CLIPage() {

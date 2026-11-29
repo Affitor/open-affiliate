@@ -55,5 +55,17 @@ function withoutUndefined<T extends object>(o: T): T {
 }
 
 export default function ComparePage() {
-  return <CompareView programs={programs.map(toCompare)} />;
+  return (
+    <>
+      {/* Server-rendered so the heading and intro are in the HTML; the view below renders on the client. */}
+      <header className="mx-auto max-w-6xl px-6 pt-10 pb-8">
+        <h1 className="text-2xl font-bold tracking-tight">Compare Affiliate Programs Side by Side</h1>
+        <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
+          Pick up to four affiliate programs to see their commission, cookie window, payout terms and approval next to each
+          other, read from each program&apos;s listing in the OpenAffiliate registry.
+        </p>
+      </header>
+      <CompareView programs={programs.map(toCompare)} />
+    </>
+  );
 }

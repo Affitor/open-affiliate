@@ -6,6 +6,8 @@ import { DocsPagination } from "@/components/docs-pagination";
 
 export const metadata: Metadata = {
   title: "Quick Start",
+  description:
+    "Quick start for the OpenAffiliate affiliate program database: search programs from the CLI, add the MCP server to your AI client, or call the REST API.",
 };
 
 export default function QuickStartPage() {

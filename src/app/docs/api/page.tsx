@@ -5,6 +5,8 @@ import { DocsPagination } from "@/components/docs-pagination";
 
 export const metadata: Metadata = {
   title: "REST API",
+  description:
+    "Affiliate program API: query the OpenAffiliate registry over a public JSON REST API with no auth. List, filter and sort programs, or fetch one by slug.",
 };
 
 export default function APIPage() {
