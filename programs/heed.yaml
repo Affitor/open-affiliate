@@ -31,8 +31,8 @@ payout:
 
 # "Create a partner account in Affonso and find your unique referral link in the portal." (getheed.app/partners, checked 2026-11-26)
 signup_url: https://getheed.app/partners/
-# The page's "Partner sign in" link goes to getheed.affonso.io/auth (getheed.app/partners, checked 2026-11-26)
-dashboard_url: https://getheed.affonso.io/auth
+# The page's "Partner sign in" link goes to partners.getheed.app/auth (getheed.app/partners, checked 2026-11-29)
+dashboard_url: https://partners.getheed.app/auth
 # "Share your link with people who need help researching contacts or public profiles. Tell them you may earn a commission." (getheed.app/partners, checked 2026-11-26)
 restrictions:
   - "Tell the people you refer that you may earn a commission"
