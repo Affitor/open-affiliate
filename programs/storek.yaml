@@ -25,7 +25,12 @@ payout:
   frequency: net-30
 signup_url: https://storek.io/partners
 approval: manual
-restrictions: "FTC affiliate disclosures required. No bidding on Storek or storek.io brand keywords in paid search, no coupon/deal-scraper sites, no self-referrals, and only accurate published claims."
+restrictions:
+  - "FTC affiliate disclosures required"
+  - "No bidding on Storek or storek.io brand keywords in paid search"
+  - "No coupon or deal-scraper sites"
+  - "No self-referrals"
+  - "Only accurate published claims"
 marketing_materials: true
 network: in-house
 short_description: "Self-organizing data lake and plain-English BI workspace with 15%-20% recurring commissions."
