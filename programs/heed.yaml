@@ -13,7 +13,12 @@ commission:
   rate: "20%"
   mode: percentage
   value: 20
-  conditions: "20% on eligible one-time purchases attributed to the partner's referral. Each commission is reviewed manually before it can be paid."
+  # Commission examples in "What a referral can earn" (getheed.app/partners, checked 2026-11-29).
+  conditions: >-
+    20% on eligible one-time purchases attributed to the partner's referral.
+    Each commission is reviewed manually before it can be paid.
+    At listed prices, an approved $49 Contacts 25 order earns $9.80
+    and an approved $99 Instagram 1,000 order earns $19.80.
 
 # "When a visitor allows affiliate tracking, HEED can store the latest referral for up to 30 days and attach it to checkout." (getheed.app/partners, checked 2026-11-26)
 cookie_days: 30
@@ -58,8 +63,8 @@ agents:
     referral may be credited for up to 30 days.
   keywords: [HEED, B2B contact lists, sales prospecting, Instagram research, TikTok research]
   use_cases:
-    - "Sales teams and agencies seeking managed U.S. B2B contact lists"
-    - "Creator teams seeking public Instagram or TikTok profile research"
+    - "Outbound agencies building a client list and sales teams targeting a new U.S. market"
+    - "Creator teams scouting partners and agencies mapping public Instagram or TikTok audiences"
 
 verified: true
 created_at: "2026-11-25"
