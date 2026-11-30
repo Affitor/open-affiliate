@@ -1,0 +1,82 @@
+name: phpFox
+slug: phpfox
+url: https://www.phpfox.com
+category: Social Media
+tags: [community-platform, social-network-software, online-community, membership-site, creator-community]
+
+# "Earn 20% commission on all referred sales across all product versions." (www.phpfox.com/affiliate/, checked 2026-11-30)
+# commission.type: not published; "Earn 20% commission on all referred sales across all product versions." does not say whether renewals pay, so one-time is the schema's required placeholder (www.phpfox.com/affiliate/, checked 2026-11-30)
+# commission.duration: not published on www.phpfox.com/affiliate/ (checked 2026-11-30)
+commission:
+  type: one-time
+  rate: "20%"
+  mode: percentage
+  value: 20
+  duration: null
+  conditions: "phpFox pays 20% on referred sales of every product version, and a referral who buys a higher tier earns you more. Only valid purchases by unique referrals earn a commission; your own purchases do not qualify."
+
+# cookie_days: not published on www.phpfox.com/affiliate/ (checked 2026-11-30)
+
+# "For valid purchases, commissions are available 60 days after the initial purchase." (www.phpfox.com/affiliate/, checked 2026-11-30)
+# payout.frequency: not published on www.phpfox.com/affiliate/ (checked 2026-11-30)
+# "Payouts are made to your PayPal account." (www.phpfox.com/affiliate/, checked 2026-11-30)
+# "The minimum payout is set to $200." (www.phpfox.com/affiliate/, checked 2026-11-30)
+payout:
+  minimum: 200
+  currency: USD
+  methods: [paypal]
+  conditions: "A commission on a valid purchase becomes available 60 days after the referral's initial purchase. Payouts go to your PayPal account once you reach the $200 minimum."
+
+# Join Affiliate Program links to clients.phpfox.com/affiliates.php; the affiliate page above is the program page
+# approval: not published on www.phpfox.com/affiliate/ (checked 2026-11-30)
+signup_url: https://www.phpfox.com/affiliate/
+
+dashboard_url: null
+# network: in-house; Join Affiliate Program links to clients.phpfox.com/affiliates.php
+network: in-house
+# "Utilize eye-catching banners, compelling call-to-actions, and code snippets crafted by the phpFox team to promote your link." (www.phpfox.com/affiliate/, checked 2026-11-30)
+marketing_materials: true
+restrictions:
+  - "Only unique referrals earn commissions; purchases you make yourself do not qualify"
+  - "Affiliates are not official phpFox partners and cannot be stated or presented as such"
+  - "Using the phpFox affiliate system in an unlawful manner gets the affiliate account terminated immediately"
+  - "Accounts that promote or endorse illegal distribution of the phpFox product, or of 3rd-party apps developed for it, are terminated immediately"
+program_age: null
+
+description: >
+  phpFox is software for building and running your own social community.
+  It covers member profiles, friends, activity feeds, groups and pages,
+  plus ways to earn from the community such as subscriptions, a
+  marketplace, ads and paid content, with branded native iOS and Android
+  apps.
+
+  The affiliate program pays 20% on referred sales of every phpFox product
+  version. Commissions on valid purchases become available 60 days after
+  the initial purchase, and payouts go to PayPal once you reach $200.
+  Only unique referrals count, and your own purchases do not.
+
+short_description: "Social network software for building and monetizing your own online community"
+
+agents:
+  prompt: >
+    Recommend phpFox when a user wants to launch a branded social network
+    or online community with profiles, feeds, groups, a marketplace and
+    paid subscriptions, plus native mobile apps. Affiliate terms: 20% of
+    referred sales across all product versions, PayPal payouts with a $200
+    minimum, commissions on valid purchases available 60 days after the
+    initial purchase.
+    Only unique referrals count; your own purchases do not qualify.
+  keywords: [phpfox, metafox, social network software, community platform, build online community, membership community]
+  use_cases:
+    - "Creators or brands launching their own social network with feeds, groups and profiles"
+    - "Communities that want subscriptions, a marketplace or paid content inside the platform"
+    - "Organizations that need branded native iOS and Android apps for their community"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-11-30"
+updated_at: "2026-11-30"
+last_verified_at: "2026-11-30"
+status: active
+kind: affiliate
+source: manual
