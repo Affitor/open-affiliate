@@ -22,7 +22,7 @@ commission:
 # payout.minimum and payout.methods: not published on www.hdd-tool.com/partner/affiliate.html (checked 2026-11-30)
 payout:
   frequency: monthly
-  conditions: "Payouts are monthly, and the page says PayPro Global takes care of everything else once you are signed up."
+  conditions: "Payouts are monthly, and the page says PayPro Global will handle everything else."
 
 # "Get Approved : Once your affiliate agreement is activated, you'll be good to go." (www.hdd-tool.com/partner/affiliate.html, checked 2026-11-30)
 approval: manual
