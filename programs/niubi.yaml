@@ -14,7 +14,7 @@ commission:
   mode: tiered
   value: 70
   duration: null
-  conditions: "The rate is set by your monthly sales: 40% below USD 1,500, 45% from USD 1,500 to 1,999, 50% from USD 2,000 to 3,999, 55% from USD 4,000 to 5,999, 60% from USD 6,000 to 7,999, and 70% at USD 8,000 or more. Your links carry your PayPro Global affiliation agreement ID."
+  conditions: "The rate is set by your monthly sales: 40% for monthly sales of less than USD 1,499, 45% from USD 1,500 to 1,999, 50% from USD 2,000 to 3,999, 55% from USD 4,000 to 5,999, 60% from USD 6,000 to 7,999, and 70% at USD 8,000 or more. Your links carry your PayPro Global affiliation agreement ID."
 
 # cookie_days: not published on www.hdd-tool.com/partner/affiliate.html (checked 2026-11-30)
 
@@ -22,7 +22,7 @@ commission:
 # payout.minimum and payout.methods: not published on www.hdd-tool.com/partner/affiliate.html (checked 2026-11-30)
 payout:
   frequency: monthly
-  conditions: "Payouts are monthly through PayPro Global."
+  conditions: "Payouts are monthly, and the page says PayPro Global takes care of everything else once you are signed up."
 
 # "Get Approved : Once your affiliate agreement is activated, you'll be good to go." (www.hdd-tool.com/partner/affiliate.html, checked 2026-11-30)
 approval: manual
@@ -30,7 +30,7 @@ approval: manual
 signup_url: https://www.hdd-tool.com/partner/affiliate.html
 
 dashboard_url: null
-# network: PayPro Global ("Discover the power of PayPro Global's affiliate system"), not in the schema enum, so the network is left null
+# network: PayPro Global ("Discover the power of PayPro Global's affiliate system" www.hdd-tool.com/partner/affiliate.html, checked 2026-11-30), not in the schema enum, so the network is left null
 network: null
 restrictions:
   - "Protected keywords may not be used in your domain name, including (the list is not exhaustive) NIUBI, NIUBI Partition Editor or NIUBI software"
@@ -50,13 +50,13 @@ description: >
   Windows PCs and servers. It resizes, moves, merges and clones partitions
   and disks, converts MBR disks to GPT and NTFS partitions to FAT32, and wipes or
   defragments drives. Changes stay pending until you apply them, can be
-  cancelled mid-operation, and roll back after an unexpected error. It
+  cancelled mid-operation, and roll back automatically if an unexpected interruption or a known error is detected. It
   comes in a Free edition for home users plus Professional, Server,
   Enterprise and Technician editions.
 
   The affiliate program runs on PayPro Global and pays 40% to 70% of each
   referred sale, set by your monthly sales, with monthly payouts once
-  NIUBI activates your affiliation agreement. Domain, advertising,
+  your affiliate agreement is activated. Domain, advertising,
   reselling and coupon rules apply; see restrictions.
 
 short_description: "Disk partition manager for Windows PCs and servers, with a free home edition"
