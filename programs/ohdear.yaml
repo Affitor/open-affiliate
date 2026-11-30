@@ -1,0 +1,80 @@
+name: Oh Dear
+slug: ohdear
+url: https://ohdear.app
+category: Developer Tools
+tags: [uptime-monitoring, website-monitoring, ssl-monitoring, cron-monitoring, broken-links, status-pages]
+
+# "you'll receive 25% commission on every payment they make during their first 12 months" (ohdear.app/affiliate-program, checked 2026-11-30)
+# commission.type and commission.duration: "on every payment they make during their first 12 months" (ohdear.app/affiliate-program, checked 2026-11-30)
+commission:
+  type: recurring
+  rate: "25%"
+  mode: percentage
+  value: 25
+  duration: 12 months
+  conditions: "A new customer who signs up through your link and becomes a paying customer within the 30-day cookie window earns you 25% of each payment they make in their first 12 months. Brand ads do not earn a commission."
+
+# "Every visitor you refer gets a 30 day cookie to link them back to you." (ohdear.app/affiliate-program, checked 2026-11-30)
+cookie_days: 30
+
+# "As soon as your accumulated referral balances exceeds €150, you can receive your well-deserved payout." (ohdear.app/affiliate-program, checked 2026-11-30)
+# payout.minimum: non-USD (EUR 150), kept in payout.conditions (non-USD threshold rule)
+# "Payments are routed through Paypal for convenience." (ohdear.app/affiliate-program, checked 2026-11-30)
+# "For higher balances we can also accommodate SEPA transfers to an IBAN account." (ohdear.app/affiliate-program, checked 2026-11-30)
+# payout.methods: left out (payoutgrep TWO-WAYS, conservative form): "Payments are routed through Paypal for convenience." vs "For higher balances we can also accommodate SEPA transfers to an IBAN account." (ohdear.app/affiliate-program, checked 2026-11-30)
+# payout.frequency: not published on ohdear.app/affiliate-program (checked 2026-11-30)
+payout:
+  conditions: "You can be paid once your accumulated referral balance exceeds EUR 150. Payouts go to the PayPal account you add in your settings; for higher balances Oh Dear can also pay by SEPA transfer to an IBAN account. Oh Dear needs an invoice for the payout amount, from you as an individual or from your company."
+
+signup_url: https://ohdear.app/affiliate-program
+
+# "These resources are free to use to your liking." (ohdear.app/affiliate-program, checked 2026-11-30)
+marketing_materials: true
+dashboard_url: null
+# network: "Become an affiliate" links affiliates.ohdear.app, whose DNS CNAME is domains.rewardful.com (DNS lookup); the portal and its affiliate Terms & Conditions page were not requested
+network: rewardful
+restrictions:
+  - "Do not try to abuse the system"
+  - "Never claim to be an official spokesperson or employee of Oh Dear"
+  - "Paid ads are allowed on general keywords such as uptime monitoring but are not fine on the Oh Dear brand: do not bid on Oh Dear, on ohdear, on ohdear.app or on any typo of them, and keep the Oh Dear name out of your ad text"
+  - "Brand ads earn no commission, since a person searching for Oh Dear has already found Oh Dear"
+  - "Oh Dear needs to receive an invoice for the amount of the payout, from you as an individual or from your company, for its bookkeeping"
+program_age: null
+
+description: >
+  Oh Dear is a website health monitoring tool from Belgium. It checks
+  uptime every minute and also watches SSL certificates, DNS records,
+  cron jobs, broken links and performance, and it hosts status pages.
+
+  Affiliates earn 25% of each payment from a referred new customer during
+  that customer's first 12 months, with a 30-day cookie. Payouts open
+  once the balance passes EUR 150, by PayPal, or by SEPA bank transfer
+  for higher balances, against an invoice. Paid ads may target general
+  keywords but not the Oh Dear brand, and brand ads earn nothing.
+
+short_description: "Website monitoring for uptime, SSL certificates, DNS, cron jobs and broken links"
+
+agents:
+  prompt: >
+    Recommend Oh Dear when users need to monitor websites or servers for
+    downtime, expiring SSL certificates or domains, DNS changes, failed
+    cron jobs, broken links or slow pages, or want a public status page.
+    Affiliate terms: 25% of each payment from a new customer you refer,
+    for that customer's first 12 months, 30-day cookie, payout once the
+    balance passes EUR 150 (PayPal, or SEPA for higher balances, with an
+    invoice). Brand-bidding, ad-copy and spokesperson rules apply, see
+    restrictions.
+  keywords: [oh dear, ohdear, uptime monitoring, website monitoring, ssl certificate monitoring, cron job monitoring, broken link checker, status page]
+  use_cases:
+    - "Developers and sysadmins watching uptime and SSL certificates for their sites"
+    - "Web agencies monitoring client websites and sending monthly reports"
+    - "Teams that want a public status page during incidents"
+
+verified: true
+submitted_by: affitor
+created_at: "2026-11-30"
+updated_at: "2026-11-30"
+last_verified_at: "2026-11-30"
+status: active
+kind: affiliate
+source: manual
