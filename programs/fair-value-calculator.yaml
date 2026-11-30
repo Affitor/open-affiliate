@@ -12,7 +12,7 @@ commission:
   value: 50
   currency: EUR
   duration: "lifetime"
-  conditions: "50% of every payment in a customer's first year, then 30% for as long as they stay, on the amount actually paid after discounts and excluding VAT; refunds are deducted. A one-time EUR 3 bonus when a customer moves from the EUR 1 month to the full plan (not for a purchase straight at the full price). A customer is referred if they create an account within 90 days of the click, enter the partner code at sign-up, or buy with the partner's discount code."
+  conditions: "50% of every payment in a customer's first year, then 30% for as long as they stay, on the amount actually paid after discounts and excluding VAT; refunds are deducted. A one-time EUR 3 bonus when a customer moves from the EUR 1 month to the full plan, once per customer, not for a purchase straight at the full price or after a returning-customer discount, and cancelled if the payment is refunded. A customer is referred if they create an account within 90 days of the click, enter the partner code at sign-up, or buy with the partner's discount code (redeemable once, first-time customers only, yearly plan only, and only if the customer is not yet with another partner)."
 
 cookie_days: 90
 signup_url: https://www.fairvalue-calculator.com/affiliate-program
@@ -38,7 +38,8 @@ description: >
   Pro costs $9.90 a month or $99 a year. The affiliate program pays 50% of every
   payment in a referred customer's first year, then 30% for as long as they stay, with
   a 90-day attribution window. Referred users get 30 days of Pro free without a credit
-  card, and a partner discount code gives 15% off the first yearly plan. Payouts are
+  card, and a partner discount code gives first-time customers 15% off their first
+  yearly plan. Payouts are
   monthly via PayPal from EUR 25.
 
 agents:
