@@ -35,7 +35,7 @@ dashboard_url: null
 network: rewardful
 restrictions:
   - "Do not try to abuse the system"
-  - "Never present yourself as an Oh Dear employee or as the official spokesperson of Oh Dear"
+  - "Never claim to be an official spokesperson or employee of Oh Dear"
   - "Paid ads are allowed on general keywords such as uptime monitoring but are not fine on the Oh Dear brand: do not bid on Oh Dear, on ohdear, on ohdear.app or on any typo of them, and keep the Oh Dear name out of your ad text"
   - "Brand ads earn no commission, since a person searching for Oh Dear has already found Oh Dear"
   - "Oh Dear needs to receive an invoice for the amount of the payout, from you as an individual or from your company, for its bookkeeping"

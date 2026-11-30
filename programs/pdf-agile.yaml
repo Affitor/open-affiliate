@@ -39,7 +39,7 @@ restrictions:
   - "Trademark bidding is strictly prohibited. On any PPC ad platform (such as Google Ads, Bing Ads, etc.) you may not bid on a keyword that contains PDF Agile, PDFagile, or a variation or misspelling of the brand name"
   - "Trademark bidding and aggressive promotion methods are not allowed; any aggressive or misleading method is banned, for example forced redirects or fake discount claims"
   - "Any violation leads to immediate termination of the affiliate account, and all pending commissions are forfeited"
-  - "You join on PDF Agile's affiliate network platform and fill out your profile; each application is manually reviewed by PDF Agile's growth operations team"
+  - "You join on PDF Agile's affiliate network platform and fill out your profile; PDF Agile welcomes applications from content creators, tech bloggers, productivity influencers, software reviewers, and from website owners with relevant audience traffic, and each application is manually reviewed by PDF Agile's growth operations team to ensure quality alignment"
 program_age: null
 
 description: >
@@ -69,7 +69,7 @@ agents:
   keywords: [pdf agile, pdfagile, pdf editor, pdf converter, pdf to word, esign pdf, adobe acrobat alternative, compress pdf]
   use_cases:
     - "Office workers editing and converting PDF files"
-    - "Tech bloggers and software reviewers comparing PDF editors"
+    - "People comparing PDF editors before buying one"
     - "Teams that need to sign, merge or compress PDF documents"
 
 conflicts:

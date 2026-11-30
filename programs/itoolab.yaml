@@ -36,7 +36,7 @@ dashboard_url: null
 # network: "Select the affiliate network you want to enroll on." (itoolab.com/affiliate/, checked 2026-11-30); the two sign-up buttons open publisherpro.flexoffers.com and www.linkconnector.com (not requested); neither is in the schema enum, so the network is left null
 network: null
 restrictions:
-  - "You enroll through one of the affiliate networks the page lists (FlexOffers or LinkConnector): search for iToolab there and apply; your promotion begins only once your application request has been approved"
+  - "You enroll through one of the affiliate networks the page lists (FlexOffers or LinkConnector): search for iToolab there and apply; your promotion begins only once your application request has been approved. Enrolling is free, and there is no limit to how many affiliate programs you can join across platforms"
   - "iToolab reserves the right to withdraw the commission on a sale that is reimbursed, cancelled or removed in the monthly pay period, before its commission is apportioned"
   - "iToolab supplies materials so that its products are promoted effectively and honestly"
   - "The page's promotion step: adverts for iToolab products go on your web pages or your social media channels"
