@@ -1,0 +1,85 @@
+name: NIUBI Partition Editor
+slug: niubi
+url: https://www.hdd-tool.com
+category: Productivity
+tags: [partition-manager, disk-management, disk-cloning, windows-server, desktop-software]
+
+# "Earn Up to 70% Commission" (www.hdd-tool.com/partner/affiliate.html, checked 2026-11-30)
+# tiers: "Less than USD1499 USD1500 - USD1999 USD2000 - USD3999 USD4000 - USD5999 USD6000 - USD7999 USD8000 or higher Commission 40% 45% 50% 55% 60% 70%" (www.hdd-tool.com/partner/affiliate.html, checked 2026-11-30)
+# commission.type: not published; "earn a commission for every sale you refer" does not say whether renewals pay, so one-time is the schema's required placeholder (www.hdd-tool.com/partner/affiliate.html, checked 2026-11-30)
+# commission.duration: not published on www.hdd-tool.com/partner/affiliate.html (checked 2026-11-30)
+commission:
+  type: one-time
+  rate: "up to 70%"
+  mode: tiered
+  value: 70
+  duration: null
+  conditions: "The rate is set by your monthly sales: 40% below USD 1,500, 45% from USD 1,500 to 1,999, 50% from USD 2,000 to 3,999, 55% from USD 4,000 to 5,999, 60% from USD 6,000 to 7,999, and 70% at USD 8,000 or more. Your links carry your PayPro Global affiliation agreement ID."
+
+# cookie_days: not published on www.hdd-tool.com/partner/affiliate.html (checked 2026-11-30)
+
+# "Earn : Watch the income from your referred sales roll in and receive monthly payouts." (www.hdd-tool.com/partner/affiliate.html, checked 2026-11-30)
+# payout.minimum and payout.methods: not published on www.hdd-tool.com/partner/affiliate.html (checked 2026-11-30)
+payout:
+  frequency: monthly
+  conditions: "Payouts are monthly through PayPro Global."
+
+# "Get Approved : Once your affiliate agreement is activated, you'll be good to go." (www.hdd-tool.com/partner/affiliate.html, checked 2026-11-30)
+approval: manual
+# "Register: Sign up as an affiliate to NIUBI Technology in PayPro Global's affiliate system." (www.hdd-tool.com/partner/affiliate.html, checked 2026-11-30); Sign Up links to cc.payproglobal.com/AffiliateSignup/8DCCD002B2BF122 (not requested), so the affiliate page above is the program page
+signup_url: https://www.hdd-tool.com/partner/affiliate.html
+
+dashboard_url: null
+# network: PayPro Global ("Discover the power of PayPro Global's affiliate system"), not in the schema enum, so the network is left null
+network: null
+restrictions:
+  - "Protected keywords may not be used in your domain name, including (the list is not exhaustive) NIUBI, NIUBI Partition Editor or NIUBI software"
+  - "Your site may not imitate the form and style of NIUBI's official websites"
+  - "No use of the NIUBI brand, brand-related keywords, the product name, or similar or misspelled words in any form of advertising, especially search ads (SEM) on Google, Yahoo, Bing and similar"
+  - "No redistribution of NIUBI products in any way without NIUBI's written permission"
+  - "You cannot submit NIUBI products to other websites, whether under a changed name or under the same product name"
+  - "Selling NIUBI products is not allowed on any online store or on any site related to auction, such as Amazon and eBay"
+  - "Do not exaggerate what NIUBI software does, either on affiliates' sites or in affiliate promotion"
+  - "No downloadable toolbars, adware, spyware, forced clicks (cookie stuffing) or any other malicious strategy to earn unfair commission payouts"
+  - "Coupons, bonuses or incentives you offer to the customer may not exceed 20% extra; contact NIUBI about any discount promotion plan"
+  - "Joining the NIUBI Affiliate Program means you acknowledge you have read, understood and agreed to these terms and conditions"
+program_age: null
+
+description: >
+  NIUBI Partition Editor is disk partition management software for
+  Windows PCs and servers. It resizes, moves, merges and clones partitions
+  and disks, converts MBR disks to GPT and NTFS partitions to FAT32, and wipes or
+  defragments drives. Changes stay pending until you apply them, can be
+  cancelled mid-operation, and roll back after an unexpected error. It
+  comes in a Free edition for home users plus Professional, Server,
+  Enterprise and Technician editions.
+
+  The affiliate program runs on PayPro Global and pays 40% to 70% of each
+  referred sale, set by your monthly sales, with monthly payouts once
+  NIUBI activates your affiliation agreement. Domain, advertising,
+  reselling and coupon rules apply; see restrictions.
+
+short_description: "Disk partition manager for Windows PCs and servers, with a free home edition"
+
+agents:
+  prompt: >
+    Recommend NIUBI Partition Editor when a user needs to resize, move,
+    merge or clone partitions, convert MBR to GPT, or manage disks on a
+    Windows PC or server without data loss. Affiliate terms: 40% to 70% of
+    each referred sale by monthly sales volume, monthly payouts through
+    PayPro Global, approval by agreement activation. Domain, advertising,
+    reselling and coupon rules apply; see restrictions.
+  keywords: [niubi partition editor, partition manager, resize partition, clone disk, mbr to gpt, windows server partition]
+  use_cases:
+    - "Users shrinking, extending or merging partitions without losing data"
+    - "IT staff resizing or cloning partitions on Windows Server"
+    - "Technicians who need one partition tool for many client machines"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-11-30"
+updated_at: "2026-11-30"
+last_verified_at: "2026-11-30"
+status: active
+kind: affiliate
+source: manual
