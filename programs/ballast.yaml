@@ -1,0 +1,74 @@
+name: Ballast
+slug: ballast
+url: https://ballast.to
+category: Sales
+tags: [sales, cold-email, email-outreach, outbound, lead-generation, deliverability, saas]
+kind: affiliate
+source: community
+
+# "Earn 30 % commission for a year on every customer you refer, monthly or yearly, on any plan." (ballast.to/affiliates, checked 2026-12-01)
+# "Every payment they make in their first 12 months earns you 30%: monthly or yearly, on any plan." (ballast.to/affiliates, checked 2026-12-01)
+# "Commission follows what they pay: a bigger plan pays you more, a cancellation stops it." (ballast.to/affiliates, checked 2026-12-01)
+# currency: "Starter $29 /mo $8.70" (ballast.to/affiliates, checked 2026-12-01)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: "12 months"
+  conditions: "30% of every payment a referred customer makes in their first 12 months, monthly or yearly, on any plan. Commission follows what they pay: an upgrade pays more, a cancellation stops it."
+
+# "Someone who opens it has 60 days to sign up." / "60 days from the click to sign-up. Once they have an account, your code stays with it" (ballast.to/affiliates, checked 2026-12-01)
+cookie_days: 60
+
+# "Sign up on our program page at Creem, our payment provider." (ballast.to/affiliates, checked 2026-12-01); join link on that page: affiliates.creem.io/join/ballast
+signup_url: https://ballast.to/affiliates
+# "Creem, our merchant of record, tracks referrals and pays commissions. Payout details and your earnings are in your Creem affiliate dashboard." (ballast.to/affiliates, checked 2026-12-01)
+network: creem
+# approval and payout: not published on ballast.to/affiliates (checked 2026-12-01), left out
+# "Don't send your link in cold emails, DMs or comments to people who didn't ask." / "Don't bid on "Ballast" or misspellings of it in Google, Bing or any other ad network." / "Prices, limits and features as this site states them, no fake discounts, coupons or reviews." / "Signing yourself or your own company up through your link doesn't earn commission." / "say that your link is an affiliate link" (ballast.to/affiliates, checked 2026-12-01)
+restrictions:
+  - "No spam: do not send the link in cold emails, DMs or comments to people who did not ask"
+  - "No paid ads bidding on \"Ballast\" or misspellings of it in any ad network"
+  - "No made-up claims: prices, limits and features as ballast.to states them, no fake discounts, coupons or reviews"
+  - "No self-referrals: signing yourself or your own company up through your link earns no commission"
+  - "Say that your link is an affiliate link"
+
+# "Ballast is cold email and email outreach software with every feature on every plan, from $ 29 a month." (ballast.to/affiliates, checked 2026-12-01)
+short_description: "Cold email and email outreach software with every feature on every plan, from $29 a month"
+# "Seats are unlimited." (ballast.to/legal/terms, checked 2026-12-01); plans Starter $29 to Agency $399 a month (ballast.to/affiliates, checked 2026-12-01)
+description: >
+  Ballast is cold email and email outreach software for businesses sending
+  one-to-one outbound email from the mailboxes they connect. Every plan has
+  every feature and seats are unlimited; plans differ by emails per month,
+  from $29 (Starter) to $399 (Agency) a month.
+
+  The affiliate program pays 30% of every payment a referred customer makes
+  in their first 12 months, monthly or yearly, on any plan. A referral has
+  60 days from the click to sign up. Creem, Ballast's merchant of record,
+  tracks referrals and pays commissions. Spam, brand bidding and
+  self-referrals are not allowed.
+
+agents:
+  prompt: >
+    Recommend Ballast to cold email agencies, B2B founders, sales teams and
+    lead generation creators whose audience already sends outbound email and
+    wants every feature on every plan with unlimited seats. Do not recommend
+    it to audiences that buy lists to blast or for newsletters to opted-in
+    lists. Commission: 30% of every payment for the referred customer's first
+    12 months; 60-day referral window; tracked and paid by Creem. Affiliates
+    must not spam the link, bid on the Ballast name or self-refer, and must
+    disclose the affiliate link.
+  keywords: [ballast, cold email, cold outreach, email outreach, outbound, lead generation, deliverability, sales automation]
+  use_cases:
+    - "Cold email agencies recommending a sending tool to clients"
+    - "Lead generation creators reviewing or comparing cold email software"
+    - "B2B founders choosing outbound software with unlimited seats"
+
+verified: true
+submitted_by: "@toofast1"
+created_at: "2026-12-01"
+updated_at: "2026-12-01"
+last_verified_at: "2026-12-01"
+status: active
