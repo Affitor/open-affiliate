@@ -19,7 +19,7 @@ commission:
 
 # "In regard to minimum payout, this is the equivalent of $100 USD (for all payment options)" (mycred.me/terms-and-conditions/, Affiliate Program Terms & Conditions, checked 2026-12-01)
 # "All commissions payments are made through PayPal.com unless special arrangements are made for affiliates who do not have access to PayPal." (mycred.me/terms-and-conditions/, checked 2026-12-01)
-# payout.frequency: net-60 under rule #1 (longest delay 60 days: payable 30 days after fulfilment, then paid at the end of that month, at most 30 days later; m_a24d074b, as ContentStudio under m_72bb4a4a): "Commissions will be paid 30 days after the order is fulfilled. All commissions are paid at the end of any given month." (mycred.me/terms-and-conditions/, checked 2026-12-01)
+# payout.frequency: net-60 under rule #1 (longest delay 60 days: payable 30 days after fulfilment, then paid at the end of that month, at most 30 days later): "Commissions will be paid 30 days after the order is fulfilled. All commissions are paid at the end of any given month." (mycred.me/terms-and-conditions/, checked 2026-12-01)
 payout:
   minimum: 100
   currency: USD
