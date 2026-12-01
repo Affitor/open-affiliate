@@ -93,5 +93,5 @@ conflicts:
   - field: cookie_days
     quote: 'Program page: "90-day cookie life" … "There is a 90-day recommendation period for each banner and text link." (https://mycred.me/affiliate-area/). Affiliate Program Terms & Conditions: "Our cookies are non-expiring, so repeat visitors that do not come directly from your web site will still count toward your commissions if the cookie is not otherwise removed by the user." (https://mycred.me/terms-and-conditions/). Checked 2026-12-01.'
     values:
-      - "90"
-      - "non-expiring"
+      - "90 days"
+      - "indefinitely"
