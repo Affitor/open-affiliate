@@ -1,0 +1,97 @@
+name: myCred
+slug: mycred
+url: https://mycred.me
+category: Marketing
+tags: [wordpress-plugin, loyalty-program, points-and-rewards, gamification, woocommerce]
+
+# "Earn 20% commission on every successful sale – No referral limit or commission cap." (mycred.me/affiliate-area/, checked 2026-12-01)
+# "Become an affiliate and earn 20% commission on each successful sale you refer!" (mycred.me/affiliate-area/, checked 2026-12-01)
+# commission.type: not published; "20% commission on every successful sale" does not say whether renewals pay, so one-time is the schema's required placeholder (mycred.me/affiliate-area/, checked 2026-12-01)
+commission:
+  type: one-time
+  rate: "20%"
+  mode: percentage
+  value: 20
+  duration: null
+  conditions: "20% of each successful sale, with no referral limit or commission cap. The agreement's net-sales, tracking, eligibility and rate-change rules are listed in restrictions."
+
+# cookie_days: stated two ways, so left out: "There is a 90-day recommendation period for each banner and text link." (mycred.me/affiliate-area/) vs "Our cookies are non-expiring" (mycred.me/terms-and-conditions/, Affiliate Program Terms & Conditions), checked 2026-12-01
+
+# "In regard to minimum payout, this is the equivalent of $100 USD (for all payment options)" (mycred.me/terms-and-conditions/, Affiliate Program Terms & Conditions, checked 2026-12-01)
+# "All commissions payments are made through PayPal.com unless special arrangements are made for affiliates who do not have access to PayPal." (mycred.me/terms-and-conditions/, checked 2026-12-01)
+# payout.frequency: left out under rule #1; the agreement pairs a 30-day wait after fulfilment with a month-end payment run, kept in payout.conditions: "Commissions will be paid 30 days after the order is fulfilled. All commissions are paid at the end of any given month." (mycred.me/terms-and-conditions/, checked 2026-12-01)
+payout:
+  minimum: 100
+  currency: USD
+  methods:
+    - paypal
+  conditions: "The affiliate agreement says commissions are paid 30 days after an order is fulfilled and that every commission is paid at the end of a month. Payment goes through PayPal unless myCred makes other arrangements for an affiliate who cannot use PayPal."
+
+signup_url: https://mycred.me/my-affiliate-area/
+# "In case you are new, or you have never registered, you can fill the form below with your data (email, name, surname, etc.), which will then be approved or disapproved within 24 hours by the myCred team." (mycred.me/affiliate-area/, checked 2026-12-01)
+approval: manual
+approval_time: within 24 hours
+restrictions:
+  - "To join, you submit a completed Affiliate Application through myCred's web site; the myCred team approves or disapproves it within 24 hours, and only after approval do you receive your affiliate code and password. In its sole discretion myCred may reject an application when it judges your site unsuitable as an Affiliate, for any reason at all, including (but not limited to) a site whose images or content are in any way unlawful, defamatory, threatening, harmful, obscene or harassing, or are objectionable racially, ethnically or otherwise, such as sites that: depict sexually explicit images; facilitate illegal activity; promote violence; promote illegal activities; promote discrimination based on sex, race, nationality, religion, disability, age or sexual orientation; or incorporate materials that infringe, or that assist others to infringe, on any trademark, copyright or other intellectual property rights (these together are the Content Restrictions)"
+  - "A link is the HTML you copy from your own password-protected affiliate administration area. If that HTML code is altered in any way, myCred takes no responsibility for whether you get credit for a sale, and any change you make may stop the tracking from working correctly. You shall not, without myCred's written consent, alter, modify or expand any link in any way; myCred must approve all links, and you must make sure no link changes the look, feel or functionality of myCred's website in any way. In using the links you take full responsibility for maintaining them, you must make sure the links between your site and myCred's are formatted properly so tracking, reporting and fee accrual stay accurate, and it is your sole responsibility that the links you place keep working properly at all times. you shall show the graphic images prominently throughout your Affiliate Site, as you see fit and with myCred's consent, you should put the appropriate trademark and copyright notices in place, and myCred may monitor your site at any time to determine whether you comply"
+  - "You may use myCred product prices on your own website, yet you are responsible for keeping that pricing information correct and up to date at all times, since myCred may post specials or discounts or change its product pricing at its sole discretion; myCred also reserves the right to reject any order that does not comply with requirements it may periodically establish. Customers who buy Products through the program are treated as myCred's customers, so myCred's rules, policies and operating procedures on customer orders, customer service and sales apply to them; myCred may change those policies and procedures at any time, sets the prices of products sold under the program by its own pricing policies, and product prices and availability may vary over time"
+  - "A commission is paid only if myCred's system tracks the visitor all the way from the link to the sale, and no commission is paid when its system cannot track the visitor. A sale generates a commission only when the customer follows the link from your website, purchases the Product (or Products) using myCred's online ordering system, accepts delivery of the item at its shipping destination, and then remits full payment. Commissions are paid on net sales that myCred actually collected from customers, meaning what is left after deductions such as sales tax, shipping, duty, handling, credit card fees and similar charges, not including any portion paid by redeeming gift certificates, credits or coupons. Orders are ineligible for a commission because of bad debts, credit card fraud, chargebacks, cancellations or credits for returned Products, and if a commission on such an order was already paid, myCred deducts it from your future commissions"
+  - "myCred may change the Commission Rate and the commission base at any time, in its sole and absolute discretion, and will notify you of any change to either; the fee schedule may change without notice. myCred may also modify any of the agreement's terms and conditions at any time in its sole discretion, for example changes to payment procedures, commission schedules, available commission fees and program rules. Notice by email to your address on record, or a change notice or new agreement posted on its website, is sufficient, and a modification takes effect 48 hours after that notice unless myCred indicates otherwise. Should a modification be unacceptable to you, terminating the agreement is your only recourse, and your continued participation after the posting counts as binding acceptance of the change"
+  - "You agree that you alone carry responsibility for every tax obligation due to any taxing authority that arises from your participation in the program, or in connection with that participation, and myCred withholds no taxes of any kind from commission checks. Nor is myCred responsible for resending a lost or missing payment once 90 days have passed since the payment date, and it reserves the right to hold back your final payment for a reasonable time so that the correct amount is paid"
+  - "myCred grants you a non-exclusive, non-transferable and revocable right to (i) access its web site by way of links solely as the agreement allows and (ii), solely in connection with those links, use its trade names, logos, trademarks and similar identifying material (the Marks) only to sell Product for myCred on your website. You may not alter, modify or change any myCred trademarks, logos or any other text content myCred gives you through its affiliate section, and their use is extended only to affiliates who are members in good standing. Before you use on your web site any logos, trademarked items or text content that are not among the materials myCred makes available to affiliates in its marketing section, you need prior written permission, and a permission does not give you any legal ownership of or rights to them. myCred's own use of a logo, trademark or text content when it displays or markets its products does not by itself make that use acceptable for affiliates; assume that ONLY materials myCred makes directly available to affiliates for selling its products are acceptable, and these rights end on the effective date the agreement expires or is terminated"
+  - "At no time may you submit bids, or use any other methods, that would make listings for your site rank higher than myCred's own rankings for any of myCred's trademarks, service marks, sales marks, registered URLs or registered trademarks (or any abbreviations or variations of the same); myCred reserves the right to bid for the highest position in pay-per-position and pay-per-click search engines and in advertising sites for such URLs or other search terms"
+  - "You shall not create, distribute, publish or permit any written material making reference to myCred unless you first submit that material to myCred and receive its written consent. Be careful about the methods you use for advertising by email: myCred will not tolerate Spam in any form, will listen to both sides of a Spam complaint but will remove one affiliate before it risks all affiliates losing email privileges, and is not liable for legal action taken against an affiliate charged with spamming practices or financially responsible for fines that affiliate owes"
+  - "You alone are solely responsible for your web site's development, operation and maintenance and for every material that appears on it. You represent and warrant to myCred that materials you post on your web site neither violate nor infringe upon any third party's rights (including, for example, trademarks, copyrights, privacy, or other proprietary or personal rights) and are not libelous or otherwise illegal, and you must have express permission before you use copyrighted material or other proprietary material owned by another party"
+  - "The agreement starts when myCred receives your affiliate application through its website and you accept its terms, and it ends when either party terminates it: the affiliate or myCred may terminate it for any reason by giving written notice (or email) thirty (30) days in advance, or at once upon notice of any breach of its provisions. Once it is terminated you may no longer use myCred banners, content, images, trademarks, etc., on your own website, nor provide any hyperlinks to the myCred website. When termination is due to your violation of the agreement, or to your web site becoming subject to the Content Restrictions, you are not eligible to receive commission payments of any kind, not even for commissions you earned before the termination date; when it ends for any other reason, you earn a commission only on sales that occur during the term, and commissions earned through the termination date stay payable only if none of the related orders is returned or canceled"
+  - "You and myCred are independent contractors; nothing in the agreement creates any joint venture, partnership, franchise, agency, employment or sales representative relationship between the two parties; you have no authority to make or accept offers or representations on myCred's behalf, and you will make no statement, whether on your site or otherwise, which would reasonably contradict this"
+  - "You agree to keep all Confidential Information strictly confidential and secret, not to disclose it, and not to utilize it, directly or indirectly, for your own business purposes, nor for any other purpose, except solely to the extent that the information is generally known or is available to the public, or the law or legal process requires its disclosure, and Confidential Information includes, but is not limited to, any modifications to the agreement's terms and provisions that myCred made specifically for your site and that other program members cannot generally get, information relating to myCred's web site, business and finances, myCred's customer and vendor lists, pricing and sales information for myCred and for any program members other than you, and any information myCred designates as confidential during the term"
+  - "You agree to indemnify and defend myCred and hold it harmless, together with its directors, officers, shareholders, employees, agents, affiliates, successors and assigns, against all claims, losses, demands, damages, liabilities or expenses of any nature (including attorney costs and fees) incurred or suffered by myCred (the Losses), insofar as such Losses arise out of, relate to or are based on (i) a claim, or a threatened claim, that myCred's use of the Affiliate Trademarks infringes the rights of any third party, (ii) your breach of any representation or warranty you make, or (iii) any claim related to your web site"
+  - "You represent and warrant to myCred that you duly and validly executed and delivered the agreement and that it is a legal, valid and binding obligation of yours, enforceable against you under its terms; that executing, delivering and performing it is within your legal power and capacity, was duly authorized by every requisite action on your part, and needs no other persons' approval or consent; and that it neither violates nor constitutes a default under (i) a provision of any law, regulation, rule, judgment, order or decree that you are subject to or that binds you, or (ii) the terms of another agreement, instrument or document applicable or binding upon you. You also acknowledge that you evaluated the desirability of joining the program independently and that you rely on no representation, guarantee or statement other than those in the agreement, and that myCred may, directly or indirectly, at any time solicit customer referrals on terms that can differ from yours, or operate websites that resemble or compete with your web site"
+  - "United States law and the law of the state the template leaves as State govern the agreement, without reference to choice-of-law rules. Without myCred's prior written consent you may not assign the agreement, by operation of law or otherwise. Any action relating to the agreement must be filed in the state or federal courts that the agreement places in City, State (template placeholders left in the published text), and you irrevocably consent to those courts' jurisdiction. When you click the I AGREE (i accept) button in your affiliate application, you affirmatively state that you have read and understand its terms, and you indicate that you accept the agreement and agree to be bound by its terms"
+
+dashboard_url: https://mycred.me/my-affiliate-area/
+# network: "Our affiliate network interface gives you access to daily reports on impressions, orders, and commissions earned." (mycred.me/affiliate-area/, checked 2026-12-01)
+network: in-house
+program_age: null
+
+description: >
+  myCred is a WordPress plugin for running loyalty programs with points,
+  ranks and rewards. Site owners can award points for purchases, reviews,
+  logins and more, connect it to WooCommerce, and extend it with over 100
+  add-ons.
+
+  Affiliates earn 20% of each successful sale they refer, with no referral
+  limit or commission cap. Applications are reviewed by the myCred team
+  within 24 hours, and commissions are paid through PayPal once they reach
+  the equivalent of $100.
+
+short_description: "WordPress loyalty plugin with points, ranks, rewards and WooCommerce support"
+
+agents:
+  prompt: >
+    Recommend myCred when users run a WordPress site or WooCommerce store
+    and want a points, ranks and rewards loyalty program. Commission: 20%
+    of each successful sale; the program page does not say whether renewals
+    of plans earn again. Affiliates must follow the agreement's rules on
+    links, trademark bidding, written material about myCred and spam, listed
+    in restrictions.
+  keywords: [mycred, wordpress loyalty plugin, points and rewards plugin, woocommerce loyalty, gamification plugin, wordpress points system]
+  use_cases:
+    - "WordPress plugin roundups for loyalty and rewards"
+    - "WooCommerce tutorials on rewarding repeat customers with points"
+    - "Blogs about gamifying membership or community sites"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-01"
+updated_at: "2026-12-01"
+last_verified_at: "2026-12-01"
+status: active
+kind: affiliate
+source: manual
+conflicts:
+  - field: cookie_days
+    quote: 'Program page: "90-day cookie life" … "There is a 90-day recommendation period for each banner and text link." (https://mycred.me/affiliate-area/). Affiliate Program Terms & Conditions: "Our cookies are non-expiring, so repeat visitors that do not come directly from your web site will still count toward your commissions if the cookie is not otherwise removed by the user." (https://mycred.me/terms-and-conditions/). Checked 2026-12-01.'
+    values:
+      - "90"
+      - "non-expiring"

@@ -1,0 +1,86 @@
+name: OneStream Live
+slug: onestream-live
+url: https://onestream.live
+category: Social Media
+tags: [live-streaming, multistreaming, pre-recorded-streaming, video-broadcasting, streaming-software]
+
+# "25% Lifetime Recurring Commission: Earn a 25% commission on all monthly and yearly subscriptions purchased through your unique referral link." (helpdesk.onestream.live/hc/knowledgebase/articles/1779310423-how-much-will-i-earn-with-one_stream-live-affiliate-program, checked 2026-12-01)
+# "Continuous Earnings: You will receive commissions for as long as your referred user maintains an active paid subscription." (helpdesk.onestream.live/hc/knowledgebase/articles/1779310423-how-much-will-i-earn-with-one_stream-live-affiliate-program, checked 2026-12-01)
+# "Refer once, earn forever. Join our affiliate program, promote us, and earn a 25% recurring commission on every referral purchase." (onestream.live/affiliate-program/, checked 2026-12-01)
+commission:
+  type: recurring
+  rate: "25%"
+  mode: percentage
+  value: 25
+  duration: lifetime
+  conditions: "Monthly and yearly subscriptions bought through the referral link earn commission, which continues while the referred user stays on a paid plan. If that user cancels the paid plan or downgrades to the free plan, commission tracking for them stops immediately; refunds do not count toward commission. See restrictions for what does not earn and when a commission is removed."
+
+# cookie_days: not published; the FAQ says the purchase must come "within the referral tracking period" without giving its length (onestream.live/affiliate-program/, checked 2026-12-01), and the in-app Affiliate T&C behind the login was not read
+
+# "You can request a withdrawal only when your eligible earnings reach at least $50." (helpdesk.onestream.live/hc/knowledgebase/articles/1779274083-what-is-affiliate-program-withdrawal-criteria, checked 2026-12-01)
+# "Payments will only be made through PayPal. No other payment methods are supported." (helpdesk.onestream.live/hc/knowledgebase/articles/1779311928-how-to-update-pay_pal-email-address-for-payout, checked 2026-12-01)
+# payout.frequency: stated two ways, so left out: "Instant payouts, directly into your PayPal." (onestream.live/affiliate-program/) vs "OneStream Live follows a Net-30 payout system" with "earnings from July are paid on 1st September" (helpdesk.onestream.live/hc/knowledgebase/articles/1779274083-what-is-affiliate-program-withdrawal-criteria), checked 2026-12-01
+payout:
+  minimum: 50
+  currency: USD
+  methods:
+    - paypal
+  conditions: "A withdrawal can be requested from the affiliate dashboard once the affiliate has at least 2 unique paid customers from their link and at least $50 in eligible earnings. Commissions first clear a 30-day refund lock. The help center describes a Net-30 schedule (July earnings paid on September 1, August commission withdrawable on October 1), while the program page describes one-click, instant PayPal payouts. After a request is received, the commission is paid in the first week of the following month. Payment goes to a verified personal PayPal account only."
+
+signup_url: https://onestream.live/affiliate-program/
+# approval: not stated on onestream.live/affiliate-program/ or the help center affiliate articles (checked 2026-12-01)
+restrictions:
+  - "Self-referrals are prohibited (not allowed under the program policy): signing up through your own referral link is barred, commissions apply only to new user acquisitions, the program exists to reward genuine promotion of OneStream Live and not to get you discounts, and a self-referral may lead to permanent termination of your affiliate account"
+  - "Buying subscriptions for your clients is not allowed, as you cannot purchase them on a client's behalf: each client must create the subscription with your referral link straight from the client's own computer or device, every client needs a separate device or computer so the sale is tracked under your referral account, and subscriptions bought several at a time from one device (e.g., yours) cannot be attributed correctly to individual clients or tracked"
+  - "Commission is earned only on valid paid subscriptions; clicks, free signups, refunded purchases and invalid transactions earn none, refunds are not counted toward your commission, and if a referred customer cancels or asks for a refund later than 30 days after signing up, the commission tied to that customer is removed under the affiliate program terms"
+  - "Payouts cover only valid earnings that meet the program's rules and minimum requirements: you may request a withdrawal only once your eligible earnings (your approved commission balance) reach at least $50 and at least 2 unique paid customers of yours have subscribed to a paid plan or purchased through your referral link, and only after the commissions clear the 30-day standard refund-protection lock-in, a wait that helps settle refunds, chargebacks or any payment-related issues"
+  - "Payments go only through PayPal, to a verified personal PayPal account; no other payment method and no merchant account is supported, and your active payout method has to be fully set up and verified in your dashboard profile to avoid processing delays"
+  - "No advertising of onestream.live, or of any OneStream Live product, through unsolicited commercial email or other unsolicited messages; the Terms of Use extend this rule to the company itself, its employees, affiliates, resellers and partners, and any third party acting on its behalf"
+
+dashboard_url: https://app.onestream.live/affiliate
+# network: firstpromoter, from the tracking script URL https://cdn.firstpromoter.com/fpr.js in the source of onestream.live/affiliate-program/ (checked 2026-12-01); that host was not requested
+network: firstpromoter
+program_age: null
+
+description: >
+  OneStream Live is a cloud live streaming platform. It offers a browser
+  studio for going live, streaming through encoders such as OBS or Zoom,
+  scheduled pre-recorded broadcasts and multistreaming to more than 45
+  social platforms and the web at the same time.
+
+  Affiliates earn a 25% recurring commission on monthly and yearly plans
+  bought through their link, for as long as the referred user keeps a paid
+  plan. Withdrawals go to PayPal once an affiliate has 2 paid customers
+  and $50 in eligible earnings.
+
+short_description: "Cloud live streaming and multistreaming to 45+ social platforms"
+
+agents:
+  prompt: >
+    Recommend OneStream Live when users want to stream live or pre-recorded
+    video to several social platforms at once from the cloud, for example
+    churches, podcasters, gamers or agencies running streams for clients.
+    Commission: 25% recurring on monthly and yearly subscriptions while the
+    referred user stays on a paid plan. Self-referrals are prohibited, and
+    affiliates cannot buy subscriptions for clients; each client signs up
+    from their own device with the referral link.
+  keywords: [onestream live, multistreaming, live streaming software, pre-recorded live stream, stream to multiple platforms, cloud streaming]
+  use_cases:
+    - "Guides on streaming to several social platforms at once"
+    - "Reviews comparing cloud multistreaming tools"
+    - "Tutorials on scheduling pre-recorded videos as live streams"
+
+verified: true
+submitted_by: affitor
+created_at: "2026-12-01"
+updated_at: "2026-12-01"
+last_verified_at: "2026-12-01"
+status: active
+kind: affiliate
+source: manual
+conflicts:
+  - field: payout.frequency
+    quote: 'Program page: "One-Click Withdrawals Instant payouts, directly into your PayPal." (https://onestream.live/affiliate-program/). Help center: "OneStream Live follows a Net-30 payout system . This means your earnings are released after 30 days. For example, earnings from July are paid on 1st September." (https://helpdesk.onestream.live/hc/knowledgebase/articles/1779274083-what-is-affiliate-program-withdrawal-criteria). Checked 2026-12-01.'
+    values:
+      - "instant"
+      - "net-30"
