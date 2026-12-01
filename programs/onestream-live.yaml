@@ -13,7 +13,7 @@ commission:
   mode: percentage
   value: 25
   duration: lifetime
-  conditions: "Monthly and yearly subscriptions bought through the referral link earn commission, which continues while the referred user stays on a paid plan. If that user cancels the paid plan or downgrades to the free plan, commission tracking for them stops immediately; refunds do not count toward commission. See restrictions for what does not earn and when a commission is removed."
+  conditions: "Commission is earned when a person who used your affiliate link buys a OneStream Live subscription inside the referral tracking period, whose length is not published. Monthly and yearly subscriptions bought through the referral link earn commission, which continues while the referred user stays on a paid plan. If that user cancels the paid plan or downgrades to the free plan, commission tracking for them stops immediately; refunds do not count toward commission. See restrictions for what does not earn and when a commission is removed."
 
 # cookie_days: not published; the FAQ says the purchase must come "within the referral tracking period" without giving its length (onestream.live/affiliate-program/, checked 2026-12-01), and the in-app Affiliate T&C behind the login was not read
 
@@ -31,9 +31,9 @@ signup_url: https://onestream.live/affiliate-program/
 # approval: not stated on onestream.live/affiliate-program/ or the help center affiliate articles (checked 2026-12-01)
 restrictions:
   - "Self-referrals are prohibited (not allowed under the program policy): signing up through your own referral link is barred, commissions apply only to new user acquisitions, the program exists to reward genuine promotion of OneStream Live and not to get you discounts, and a self-referral may lead to permanent termination of your affiliate account"
-  - "Buying subscriptions for your clients is not allowed, as you cannot purchase them on a client's behalf: each client must create the subscription with your referral link straight from the client's own computer or device, every client needs a separate device or computer so the sale is tracked under your referral account, and subscriptions bought several at a time from one device (e.g., yours) cannot be attributed correctly to individual clients or tracked"
+  - "Buying subscriptions for your clients is not allowed, as you cannot purchase them on a client's behalf: each client must create the subscription with your referral link straight from the client's own computer or device, every client needs a separate device or computer so the sale is tracked under your referral account, and multiple subscriptions purchased from the same device (for example, yours) cannot be tracked or correctly attributed to individual clients"
   - "Commission is earned only on valid paid subscriptions; clicks, free signups, refunded purchases and invalid transactions earn none, refunds are not counted toward your commission, and if a referred customer cancels or asks for a refund later than 30 days after signing up, the commission tied to that customer is removed under the affiliate program terms"
-  - "Payouts cover only valid earnings that meet the program's rules and minimum requirements: you may request a withdrawal only once your eligible earnings (your approved commission balance) reach at least $50 and at least 2 unique paid customers of yours have subscribed to a paid plan or purchased through your referral link, and only after the commissions clear the 30-day standard refund-protection lock-in, a wait that helps settle refunds, chargebacks or any payment-related issues"
+  - "Earned commissions become eligible for a payout after verification and compliance, and payouts cover only valid earnings that meet the program's rules and minimum requirements: you may request a withdrawal only once your eligible earnings (your approved commission balance) reach at least $50 and at least 2 unique paid customers of yours have subscribed to a paid plan or purchased through your referral link, and only after the commissions clear the 30-day standard refund-protection lock-in, a wait that helps settle refunds, chargebacks or any payment-related issues"
   - "Payments go only through PayPal, to a verified personal PayPal account; no other payment method and no merchant account is supported, and your active payout method has to be fully set up and verified in your dashboard profile to avoid processing delays"
   - "No advertising of onestream.live, or of any OneStream Live product, through unsolicited commercial email or other unsolicited messages; the Terms of Use extend this rule to the company itself, its employees, affiliates, resellers and partners, and any third party acting on its behalf"
 
@@ -50,8 +50,9 @@ description: >
 
   Affiliates earn a 25% recurring commission on monthly and yearly plans
   bought through their link, for as long as the referred user keeps a paid
-  plan. Withdrawals go to PayPal once an affiliate has 2 paid customers
-  and $50 in eligible earnings.
+  plan. Withdrawals go to PayPal once an affiliate has 2 unique paid
+  customers and $50 in eligible earnings, and the commissions have cleared
+  a 30-day refund lock.
 
 short_description: "Cloud live streaming and multistreaming to 45+ social platforms"
 
