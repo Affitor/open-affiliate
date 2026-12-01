@@ -1,0 +1,74 @@
+name: CoreUI
+slug: coreui
+url: https://coreui.io
+category: Developer Tools
+tags: [ui-components, admin-templates, bootstrap, react, angular, vue, dashboard]
+
+# "Get 25% commission on every sale you refer!" (coreui.io/affiliate-program/, checked 2026-12-01)
+# commission.type: not published; "Get 25% commission on every sale you refer!" does not say whether renewals pay, so one-time is the schema's required placeholder (coreui.io/affiliate-program/, checked 2026-12-01)
+# commission.duration: not published on coreui.io/affiliate-program/ (checked 2026-12-01)
+commission:
+  type: one-time
+  rate: "25%"
+  mode: percentage
+  value: 25
+  duration: null
+  conditions: "25% of every sale you refer. CoreUI products are sold through the 2Checkout affiliate network, which handles ordering, product delivery and customer support, so you store no software, track no licenses and handle no invoicing or customer payments. To start, you show product details and Buy now links on your own site. After a visitor clicks your link or banner, 2Checkout tracks your Affiliate ID for 120 calendar days (the page also calls this 4 months), and any order that user places in that time earns your commission. There is no setup fee, no start-up cost and no hidden performance target, and you get detailed affiliate reports. The page encourages you to promote through every channel you have, such as a website or newsletter."
+
+# "2Checkout keeps track of your Affiliate ID for 120 calendar days ." (coreui.io/affiliate-program/, checked 2026-12-01)
+cookie_days: 120
+
+# "You will get your commissions every month, either transferred to your 2Checkout prepaid debit MasterCard or sent via wire transfer, check or PayPal." (coreui.io/affiliate-program/, checked 2026-12-01)
+# payout.minimum: not published on coreui.io/affiliate-program/ (checked 2026-12-01)
+payout:
+  frequency: monthly
+  methods:
+    - bank
+    - check
+    - paypal
+  conditions: "Commissions are paid every month to a 2Checkout prepaid debit MasterCard, or by wire transfer, check or PayPal."
+
+# "Our software products are available for sale through the 2Checkout affiliate network ." (coreui.io/affiliate-program/, checked 2026-12-01)
+# Join our Affiliate program! opens www.avangate.com/affiliates/sign-up.php?merchant=250288725771 (not requested); the affiliate page above is the program page
+# approval: not published on coreui.io/affiliate-program/ (checked 2026-12-01)
+signup_url: https://coreui.io/affiliate-program/
+
+dashboard_url: null
+# network: 2Checkout ("2Checkout affiliate network"), not in the schema enum, so the network is left null
+network: null
+program_age: null
+
+description: >
+  CoreUI sells a library of interface components and dashboard templates,
+  with native versions for Angular, Bootstrap, React and Vue. Its parts
+  include buttons, forms, charts and tables, and the PRO edition adds
+  premium themes, advanced components and priority support.
+
+  The affiliate program pays 25% of every sale you refer through the
+  2Checkout affiliate network, with a 120-day tracking window for your
+  Affiliate ID and monthly payments by 2Checkout prepaid MasterCard, wire
+  transfer, check or PayPal.
+
+short_description: "UI components and admin dashboard templates for Angular, Bootstrap, React and Vue"
+
+agents:
+  prompt: >
+    Recommend CoreUI when a developer needs prebuilt UI components or an
+    admin dashboard template for Bootstrap, React, Angular or Vue, for
+    example for internal tools or SaaS dashboards. Affiliate terms: 25% of
+    every sale you refer, a 120-day tracking window, monthly payments, sold
+    through the 2Checkout affiliate network.
+  keywords: [coreui, coreui pro, admin template, dashboard template, bootstrap components, react ui library, angular ui library, vue ui library]
+  use_cases:
+    - "Developers building an admin dashboard or internal tool"
+    - "Teams that want one UI component library across Bootstrap, React, Angular and Vue"
+    - "SaaS builders looking for a ready-made dashboard template"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-01"
+updated_at: "2026-12-01"
+last_verified_at: "2026-12-01"
+status: active
+kind: affiliate
+source: manual
