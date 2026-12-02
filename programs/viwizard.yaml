@@ -27,7 +27,7 @@ signup_url: https://www.viwizard.com/affiliate.html
 dashboard_url: null
 network: impact
 restrictions:
-  - "Without ViWizard's explicit authorization, you may not give customers additional coupons, bonuses or incentives"
+  - "Without ViWizard's explicit authorization, you may not offer customers additional coupons, bonuses or incentives"
   - "Every promotional discount needs prior approval from the ViWizard team so it fits ViWizard's brand and pricing structure"
   - "On auction platforms (for example eBay and Amazon) you may not sell ViWizard products"
   - "ViWizard keeps strict control over where and how its products get marketed, to protect its brand integrity and to avoid conflicts with online marketplaces"
