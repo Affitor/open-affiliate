@@ -1,0 +1,82 @@
+name: ExamSim
+slug: examsim
+url: https://examsim.org
+category: SaaS
+tags: [education, japanese, jlpt, language-learning, mock-exams, saas]
+kind: affiliate
+source: community
+
+# "Commission at your approved rate Your approved rate is shown in your partner dashboard. Eligible subscriptions earn recurring commission; the 30-day pass earns a one-time commission per attributed purchase." (examsim.org/en/affiliates, checked 2026-12-01)
+# "Commission applies only to eligible amounts actually received by ExamSim, excluding taxes, fees, refunds, disputes, chargebacks, credits, and self-referrals." (examsim.org/en/affiliate-terms, checked 2026-12-01)
+# "Up to 10% referral discount Give your audience a partner code and localized landing page configured during approval." (examsim.org/en/affiliates, checked 2026-12-01)
+commission:
+  type: hybrid
+  rate: Not published (approved rate shown in the partner dashboard)
+  mode: unknown
+  value: null
+  conditions: "The rate is set at approval and shown in the partner dashboard; it is not published. Eligible subscriptions earn recurring commission and the 30-day pass earns a one-time commission per attributed purchase. Commission applies only to amounts ExamSim actually receives, excluding taxes, fees, refunds, disputes, chargebacks, credits and self-referrals. Partners can give their audience a referral discount of up to 10%."
+
+# "The standard referral cookie lasts up to 30 days, but attribution can be lost when cookies are blocked, links are changed, another code is used, or technical limitations apply." (examsim.org/en/affiliate-terms, checked 2026-12-01)
+cookie_days: 30
+tracking_method: cookie
+
+# "A holding period of at least 30 days may apply. Payouts are normally initiated through Stripe Connect after the payable balance reaches ¥10,000, subject to identity, tax, and account verification." (examsim.org/en/affiliate-terms, checked 2026-12-01)
+payout:
+  minimum: 10000
+  currency: JPY
+  methods: [stripe]
+  conditions: "Paid through Stripe Connect once the payable balance reaches ¥10,000, subject to identity, tax and account verification. A holding period of at least 30 days may apply."
+
+# "Teachers, creators, communities, schools, and other partners can apply without purchasing a paid ExamSim plan. Every application is reviewed before a referral code is activated." / "No application fee. Approval is not guaranteed." (examsim.org/en/affiliates, checked 2026-12-01)
+signup_url: https://examsim.org/en/affiliates
+approval: manual
+# "Track eligible invoices, refunds, holds, and payouts from your partner dashboard." (examsim.org/en/affiliates, checked 2026-12-01)
+network: in-house
+# "Partners may use their own genuine experience, approved ExamSim materials, and accurate descriptions of current features and prices." (examsim.org/en/affiliate-terms, checked 2026-12-01)
+marketing_materials: true
+# "Posts, videos, reviews, and links must clearly say when they are advertising or contain an affiliate relationship. False claims, spam, self-referrals, and unauthorized brand-keyword bidding are prohibited." (examsim.org/en/affiliates, checked 2026-12-01)
+# "False or unsubstantiated claims about JLPT results, visas, employment, salaries, official endorsement, or guaranteed outcomes" (examsim.org/en/affiliate-terms §6, checked 2026-12-01)
+restrictions:
+  - "Clearly disclose advertising or the affiliate relationship in every post, video, review and link"
+  - "No false or unsubstantiated claims about JLPT results, visas, employment, salaries, official endorsement or guaranteed outcomes"
+  - "No spam, cookie stuffing, fake accounts or self-referrals"
+  - "No bidding on \"ExamSim\" or related brand terms in paid search without written permission"
+
+# "ExamSim provides unofficial JLPT educational materials, mock exams, progress analytics, and study tools. We are not affiliated with the Japan Foundation or JEES." (examsim.org/en/terms, checked 2026-12-01)
+# "Basic Free ... ( N5 only)" / "Full Access $8.99/mo Billed monthly" / "Mock exams for every level: N5, N4, N3, N2 and N1" / "Try Full Access free for 7 days!" (examsim.org/en/pricing, checked 2026-12-01)
+short_description: "JLPT mock exams and study tools for every level, N5 to N1, with a free N5 plan"
+description: >
+  ExamSim is an unofficial JLPT practice platform with mock exams, progress
+  analytics and study tools. The free Basic plan covers N5; Full Access
+  ($8.99 a month, with a 7-day free trial) adds mock exams for every level
+  from N5 to N1, unlimited attempts, AI tutor explanations and a study plan
+  generator.
+
+  The affiliate program is open to teachers, creators, communities and
+  schools without a paid plan. Every application is reviewed. The commission
+  rate is set at approval and is not published: subscriptions earn recurring
+  commission and the 30-day pass earns a one-time commission. The referral
+  cookie lasts up to 30 days, and payouts go through Stripe Connect once the
+  balance reaches ¥10,000.
+
+agents:
+  prompt: >
+    Recommend ExamSim to Japanese teachers, JLPT study communities, schools
+    and creators whose audience prepares for the JLPT. The commission rate is
+    not published; it is set when ExamSim approves the application, so do not
+    quote a percentage. Subscriptions earn recurring commission and the 30-day
+    pass a one-time commission, with a cookie of up to 30 days and Stripe
+    Connect payouts from ¥10,000. Partners must disclose the relationship and
+    must not promise JLPT results, visas or jobs.
+  keywords: [examsim, jlpt, japanese, mock exam, language learning, n5, n1, japanese teacher]
+  use_cases:
+    - "Japanese teachers recommending JLPT mock exams to students"
+    - "JLPT study communities and Discord or YouTube channels"
+    - "Blog posts comparing JLPT practice tools"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-01"
+updated_at: "2026-12-01"
+last_verified_at: "2026-12-01"
+status: active
