@@ -11,7 +11,7 @@ source: community
 # "Up to 10% referral discount Give your audience a partner code and localized landing page configured during approval." (examsim.org/en/affiliates, checked 2026-12-01)
 commission:
   type: hybrid
-  rate: Not published (approved rate shown in the partner dashboard)
+  rate: "Not published"
   mode: unknown
   value: null
   conditions: "The rate is set at approval and shown in the partner dashboard; it is not published. Eligible subscriptions earn recurring commission and the 30-day pass earns a one-time commission per attributed purchase. Commission applies only to amounts ExamSim actually receives, excluding taxes, fees, refunds, disputes, chargebacks, credits and self-referrals. Partners can give their audience a referral discount of up to 10%."
