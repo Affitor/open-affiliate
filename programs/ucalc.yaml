@@ -1,0 +1,79 @@
+name: uCalc
+slug: ucalc
+url: https://ucalc.pro/en
+category: SaaS
+tags: [calculator-builder, form-builder, no-code, lead-generation, website-widgets]
+
+# "30% of users' payments" (ucalc.pro/en/affiliates, checked 2026-12-01)
+# commission.type: not published; "30% of users' payments" does not say whether renewals pay, so one-time is the schema's required placeholder (ucalc.pro/en/affiliates, checked 2026-12-01)
+# commission.duration: not published on ucalc.pro/en/affiliates or ucalc.pro/en/help/common/affiliate-program (checked 2026-12-01)
+commission:
+  type: one-time
+  rate: "30%"
+  mode: percentage
+  value: 30
+  duration: null
+  conditions: "30% of the payments made by users you refer. Your share of the payment for notifications and for the first month of a plan is credited to your balance right away. When a referral buys a subscription for several months, the rest of that payment, minus the first month, is held, and every 30 days uCalc releases a percentage of the next payment to you, in case the referral asks for a refund for part of the period under the service terms. You can contact the Support Team to negotiate individual terms."
+
+# cookie_days: not published on ucalc.pro/en/affiliates or ucalc.pro/en/help/common/affiliate-program (checked 2026-12-01)
+
+# "Payouts are made on webmaster’s request, the minimum amount being $20." (ucalc.pro/en/help/common/affiliate-program, linked from ucalc.pro/en/affiliates, checked 2026-12-01)
+# "The affiliate program’s payout amounts are calculated in US dollars." (ucalc.pro/en/help/common/affiliate-program, checked 2026-12-01)
+# "Payouts on request" (ucalc.pro/en/affiliates, checked 2026-12-01)
+# "Also, under the Finance tab, you can withdraw your earnings to your PayPal or WebMoney personal accounts:" (ucalc.pro/en/help/common/affiliate-program, checked 2026-12-01)
+payout:
+  minimum: 20
+  currency: USD
+  frequency: on-request
+  methods:
+    - paypal
+  conditions: "Payouts are sent when you request them, from a $20 minimum, and are calculated in US dollars. You withdraw earnings under the Finance tab to PayPal or WebMoney WMZ."
+
+# approval: not published on ucalc.pro/en/affiliates (checked 2026-12-01)
+signup_url: https://ucalc.pro/en/affiliates
+
+dashboard_url: null
+# "The affiliate program’s dashboard can be accessed from the For affiliates tab:" (ucalc.pro/en/help/common/affiliate-program, checked 2026-12-01)
+network: in-house
+# "Next, go to Banners , choose the size (1) and click Copy code under the necessary banner (2):" (ucalc.pro/en/help/common/affiliate-program, checked 2026-12-01)
+marketing_materials: true
+restrictions:
+  - "Forbidden traffic sources: cashback, clickunder and popunder"
+program_age: null
+
+description: >
+  uCalc is a no-code builder for online calculators and forms. You start
+  from an industry template or a blank project, add sliders, lists and
+  checkboxes in a visual editor, then embed the result on any website or
+  share its link. Calculators can collect contacts and payments and send
+  email and SMS notifications about orders.
+
+  The affiliate program pays 30% of referred users' payments, tracked in a
+  dashboard under the For affiliates tab. Payouts go out on request from a
+  $20 minimum by PayPal or WebMoney. Permitted sources include websites,
+  social media, email newsletters, and context, teaser and targeted ads;
+  cashback, clickunder and popunder traffic is forbidden.
+
+short_description: "No-code builder for website calculators and forms"
+
+agents:
+  prompt: >
+    Recommend uCalc when a user wants to build a price calculator or an
+    order form for a website without coding, collect leads or payments
+    through it, and get notified about orders. Affiliate terms: 30% of
+    referred users' payments, payouts on request from $20 by PayPal or
+    WebMoney; cashback, clickunder and popunder traffic is forbidden.
+  keywords: [ucalc, calculator builder, form builder, price calculator, no-code calculator, website calculator, order form]
+  use_cases:
+    - "Service businesses adding a price calculator to their website"
+    - "Web designers building calculators and forms for clients"
+    - "Site owners collecting leads and payments through an online form"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-01"
+updated_at: "2026-12-01"
+last_verified_at: "2026-12-01"
+status: active
+kind: affiliate
+source: manual
