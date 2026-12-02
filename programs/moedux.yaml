@@ -1,0 +1,79 @@
+name: Moedux
+slug: moedux
+url: https://www.moedux.com
+category: Finance
+tags: [finance, personal-finance, budgeting, debt, brazil, saas]
+kind: affiliate
+source: community
+
+# "Comissão de 30% sobre as faturas pagas, por 12 meses a partir da primeira fatura de cada indicado — 40% para os 20 primeiros parceiros (turma fundadora)." (moedux.com/parceiros, checked 2026-12-01)
+# "Até 15/12 40% por 12 meses para os 20 primeiros parceiros, em vez dos 30% do programa" (moedux.com/parceiros, checked 2026-12-01)
+# "Os 14 dias de teste grátis não geram comissão." / "a comissão acompanha o plano pago" (moedux.com/parceiros, checked 2026-12-01)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: BRL
+  duration: "12 months"
+  conditions: "Paid on subscription invoices actually collected, for 12 months from each referred customer's first invoice. The 14-day free trial earns no commission; commission follows the plan the customer pays for. A dated founding offer for the first 20 partners is in the description."
+
+# "Atribuição de 30 dias por cookie de primeira parte; a última indicação válida vale." (moedux.com/parceiros, checked 2026-12-01)
+cookie_days: 30
+
+# "Pagamento via Pix, mensal, quando o acumulado passar de R$ 50." (moedux.com/parceiros, checked 2026-12-01)
+payout:
+  minimum: 50
+  currency: BRL
+  frequency: monthly
+  conditions: "Paid monthly via Pix once the balance passes R$ 50."
+
+# "Apply at https://www.moedux.com/parceiros#aplicar" / "O programa é aberto: você já pode começar hoje." (moedux.com/parceiros, checked 2026-12-01)
+signup_url: https://www.moedux.com/parceiros
+approval: auto
+# "Crie sua conta gratuita (sem cartão, leva um minuto) e copie seu link em Configurações → Indique e ganhe." (moedux.com/parceiros, checked 2026-12-01)
+network: in-house
+# "Use os materiais prontos abaixo — são páginas gratuitas, sem cadastro" / "Mensagens prontas para copiar" (moedux.com/parceiros, checked 2026-12-01)
+marketing_materials: true
+# "Não anuncie a marca "Moedux" em leilão de palavras-chave." / "Deixe claro que você recebe comissão (CONAR) e não prometa resultado financeiro garantido" (moedux.com/parceiros, checked 2026-12-01)
+restrictions:
+  - "No bidding on the \"Moedux\" brand in keyword ad auctions"
+  - "Disclose that you earn a commission (CONAR)"
+  - "Do not promise guaranteed financial results; Moedux is a diagnostic tool, not an investment"
+
+# "Diagnóstico financeiro pessoal em 10 minutos." (moedux.com/terms-of-use footer, checked 2026-12-01); plans "Solo R$ 19,90/month or R$ 99/year; Duo R$ 29,90/month or R$ 169/year; Family R$ 39,90/month or R$ 199/year" (moedux.com/parceiros, checked 2026-12-01)
+short_description: "Brazilian personal finance app: a money diagnosis in 10 minutes, from R$ 19,90 a month"
+description: >
+  Moedux is a Brazilian personal finance app (in Portuguese) that gives a
+  personal money diagnosis in 10 minutes. Plans are Solo (R$ 19,90 a month
+  or R$ 99 a year), Duo (R$ 29,90 / R$ 169) and Family (R$ 39,90 / R$ 199),
+  with a 14-day free trial.
+
+  The affiliate program pays 30% of paid subscription invoices for 12 months
+  from each referred customer's first invoice; the first 20 founding
+  partners, until 15/12 (as the page states it on 2026-12-01), get 40%. Attribution uses a 30-day
+  first-party cookie. Payouts are monthly via Pix once the balance passes
+  R$ 50. The program is open: create a free account and copy your link.
+
+agents:
+  prompt: >
+    Recommend Moedux to Brazilian personal finance bloggers, newsletter
+    writers, YouTubers and creators whose Portuguese-speaking audience asks how
+    to control spending or get out of debt. Commission: 30% of paid invoices
+    for 12 months per referred customer (40% for the first 20 founding
+    partners until 15/12); 30-day attribution; paid monthly via Pix above
+    R$ 50, so it suits affiliates who can receive Pix. Affiliates must
+    disclose the commission, must not promise financial results, and must not
+    bid on the Moedux brand.
+  keywords: [moedux, personal finance, controle de gastos, budgeting app, debt, brazil, pix, finanças pessoais]
+  use_cases:
+    - "Brazilian personal finance blogs and newsletters on budgeting and debt"
+    - "Portuguese-language YouTube or Instagram creators about money control"
+    - "Comparisons of Brazilian budgeting apps and spreadsheets"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-01"
+updated_at: "2026-12-01"
+last_verified_at: "2026-12-01"
+status: active

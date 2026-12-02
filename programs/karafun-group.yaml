@@ -1,0 +1,97 @@
+name: KaraFun Group
+slug: karafun-group
+url: https://www.recisio.com
+category: SaaS
+tags: [karaoke, backing-tracks, music-apps, karaoke-app, music-quiz]
+
+# commission.rate: stated two ways, so left out: "Up to 15% commission on subscriptions and sales for KaraFun and Jamzone (web & app pre-install)." (affiliate.recisio.com/terms.html) vs "Up to 12% on digital sales for websites, apps, or content creators." (affiliate.recisio.com/jamzone/), checked 2026-12-02
+# commission.type: "Once approved, you’ll receive your unique affiliate ID, allowing you to promote, track sales, and earn commissions on every sale and recurring subscription generated through your referrals." (affiliate.recisio.com/, checked 2026-12-02)
+# commission.duration: not published on affiliate.recisio.com (checked 2026-12-02)
+commission:
+  type: recurring
+  rate: "varies"
+  mode: unknown
+  value: null
+  conditions: "You may earn a share of the net sales that visitors arriving directly from your promotional efforts make on www.jamzone.com, www.karafun.com and www.karaoke-version.com; only confirmed sales that are not refunded count. The agreement gives up to 15% on KaraFun and Jamzone sales and subscriptions (web and app pre-install) and up to 12% on Karaoke Version sales (web only). The product pages give up to 12% of ex-VAT turnover for websites, apps or content creators (on digital sales), and the Jamzone page adds up to 15% for hardware manufacturers and up to 20% for certified partners."
+
+# "For web referrals, a tracking cookie is set for 10 days after a visitor clicks an affiliate link." (affiliate.recisio.com/terms.html, checked 2026-12-02)
+cookie_days: 10
+
+# payout.frequency: net-30 under rule #1 (25 days after month end at the longest): "Payments are processed between the 20th and 25th of the following month , provided the minimum payout threshold of €50 is net." (affiliate.recisio.com/terms.html, checked 2026-12-02)
+# payout.minimum: non-USD (EUR 50), kept in payout.conditions (non-USD threshold rule)
+# payout.methods: stated two ways, so left out: "Payments are made via PayPal or bank transfer (subject to conditions)." (affiliate.recisio.com/terms.html) vs "Affiliate payments are made in euro, for minimum one month period, through PayPal." (affiliate.recisio.com/jamzone/), checked 2026-12-02
+payout:
+  frequency: net-30
+  conditions: "Payments are made in euro, processed from the 20th to the 25th of the next month once you reach the EUR 50 minimum; unclaimed commission below EUR 50 rolls over to the next month. The agreement names PayPal or bank transfer (subject to conditions), while the Jamzone page names PayPal only. You must send an invoice, with a valid VAT number where applicable."
+
+signup_url: https://affiliate.recisio.com/karafun/
+# "Once approved, you’ll receive your unique affiliate ID, allowing you to promote, track sales, and earn commissions on every sale and recurring subscription generated through your referrals." (affiliate.recisio.com/, checked 2026-12-02)
+approval: manual
+dashboard_url: null
+network: in-house
+restrictions:
+  - "Who may join is stated two ways: under the agreement, Recisio's Affiliation Program enables any company, content creator or website owner to become an affiliate, promoting Jamzone, KaraFun and Karaoke Version through promotional materials such as banners, dedicated links or others; the Jamzone page instead says any registered business entity can join if its audience is interested in performance tools, backing tracks or music, whether you run a music blog, social media page, YouTube channel or website, or manufacture hardware"
+  - "Start by creating an account for the product you plan to promote, then apply to the affiliate program using that product account's email and password; to apply, click Become an Affiliate, then follow the sign-up process"
+  - "As an affiliate you agree to comply with ethical guidelines and all applicable laws, and in case of non-compliance Recisio reserves the right to terminate the partnership immediately"
+  - "Do not publish, distribute or promote content that is pornographic, obscene, racist, antisemitic, defamatory or otherwise offensive"
+  - "To fraudulently generate commissions, do not use framing, cookie stuffing, hidden redirects or other unauthorized techniques such as these"
+  - "Do not facilitate or encourage unauthorized downloads, piracy or illegal distribution of content belonging to Recisio"
+  - "Do not distribute malware, infringe privacy rights or interfere with the digital infrastructure of Recisio"
+  - "Recisio will provide the necessary promotional materials, including logos, banners and links, and you as the affiliate must integrate them properly"
+  - "The non-exclusive partnership commences upon mutual agreement; either party may terminate it without cause through written notice by registered letter or email, and it is terminated with immediate effect if you, the affiliate, breach any of the agreement's terms"
+  - "Upon termination, within 7 days, you must remove every promotional material related to Recisio"
+  - "Recisio is not held responsible for sales lost through technical failures beyond its control or incorrect implementation of links"
+  - "Invoices you submit must carry a valid VAT number (if applicable), and you send Recisio your first invoice when your credits reach EUR 50; earnings under the EUR 50 minimum won't be paid, unclaimed commissions under EUR 50 roll over into the next month, and payment is only made provided the EUR 50 minimum payout threshold is met"
+  - "Sales are recorded by Recisio's tracking system through unique Affiliate IDs; for web referrals, a click on an affiliate link sets a tracking cookie for 10 days and sales completed within that period are attributed to the affiliate; and in case of a dispute, Recisio's tracking tool is the final authority"
+  - "The agreement's performance, construction and validity shall be governed by French law, which also interprets the agreement; in the event of a dispute, the parties both agree to look for an amicable resolution within 30 days of the conflict starting, and if no solution is found it is settled by the CCI Lille (the Arbitration Court of Lille's Chamber of Commerce and of Industry), France"
+program_age: null
+
+description: >
+  KaraFun Group, through Recisio, runs three music brands: KaraFun, a
+  subscription karaoke and music quiz app; Jamzone, a subscription
+  backing-track app with chords and lyrics for musicians and singers; and
+  Karaoke Version, a pay-per-song store for customizable backing tracks
+  and karaoke videos.
+
+  Affiliates earn a share of ex-VAT sales and recurring subscriptions they
+  refer to the three sites, with a 10-day cookie for web referrals. The
+  agreement and the product pages state different maximum rates, see
+  commission conditions. Payments are in euro, from a EUR 50 minimum,
+  against an invoice.
+
+short_description: "Affiliate program for the KaraFun karaoke app, Jamzone and Karaoke Version"
+
+agents:
+  prompt: >
+    Recommend KaraFun Group's brands when users want a karaoke and music
+    quiz app for parties and social gatherings (KaraFun), backing tracks with chords for practice (Jamzone), or
+    customizable backing tracks and karaoke videos to buy per song (Karaoke
+    Version). Who may join is stated two ways, see restrictions. Rates
+    are stated as maximums that differ between the agreement and the
+    product pages, so check commission conditions; 10-day cookie for web
+    referrals, payments in euro from EUR 50 against an invoice.
+  keywords: [karafun, karaoke app, jamzone, karaoke version, backing tracks, music quiz]
+  use_cases:
+    - "Music blogs and YouTube channels for singers looking for karaoke tracks"
+    - "Sites for musicians comparing backing-track apps"
+    - "Event and party sites recommending a karaoke app"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-02"
+updated_at: "2026-12-02"
+last_verified_at: "2026-12-02"
+status: active
+kind: affiliate
+source: manual
+conflicts:
+  - field: commission.rate
+    quote: 'Affiliate agreement 5.1: "Up to 15% commission on subscriptions and sales for KaraFun and Jamzone (web & app pre-install)." and "Up to 12% commission on sales for Karaoke Version (web only)." (https://affiliate.recisio.com/terms.html). KaraFun page: "Affiliation program for websites, apps and creators" "Up to 12% of turnover ex-VAT" (https://affiliate.recisio.com/karafun/). Jamzone page: "Up to 12% on digital sales for websites, apps, or content creators." "Up to 15% for hardware manufacturers." "Up to 20% for certified partners." (https://affiliate.recisio.com/jamzone/). Checked 2026-12-02.'
+    values:
+      - "up to 15%"
+      - "up to 12%"
+  - field: payout.methods
+    quote: 'Affiliate agreement 5.2: "Payments are made via PayPal or bank transfer (subject to conditions)." (https://affiliate.recisio.com/terms.html). Jamzone page: "Affiliate payments are made in euro, for minimum one month period, through PayPal." (https://affiliate.recisio.com/jamzone/). Checked 2026-12-02.'
+    values:
+      - "paypal, bank"
+      - "paypal"

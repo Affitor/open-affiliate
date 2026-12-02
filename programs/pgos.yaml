@@ -1,0 +1,78 @@
+name: PGOS
+slug: pgos
+url: https://pgos.the8020institute.com/pgos
+category: Business Operations
+tags: [business-operations, profitability, 80-20, small-business, finance, saas]
+kind: affiliate
+source: community
+
+# "25% on every account to start. From the 26th active account on, accounts 26 and beyond earn 30%, and only those accounts (not retroactive). If active accounts drop below 26, it goes back to 25% from the next payout. Commission lasts 3 years (36 months) per account, then ends, unless the affiliate is a Certified Partner actively serving the company, who keeps 10%." (pgos.the8020institute.com/pgos/affiliate, checked 2026-12-01)
+# "\"Qualifying Payments\" means cash we actually collect and keep for PGOS Owner, Team, Pro, and extra-module subscriptions, after discounts, refunds, credits, chargebacks, taxes, and payment reversals." (same page, Terms §2, checked 2026-12-01)
+# "No commission is earned on: the 30-day no-card Pro trial; Founding or Charter free months; credit packs; setup sprint seats; ..." (same page, Terms §3, checked 2026-12-01)
+# "Single level. We pay on your own direct referrals only." (same page, Terms §3, checked 2026-12-01)
+commission:
+  type: recurring
+  rate: "25%, or 30% on accounts 26 and beyond"
+  mode: tiered
+  value: 30
+  duration: 36 months
+  conditions: "25% of the cash PGOS collects and keeps for Owner, Team, Pro and extra-module subscriptions, for 36 months per referred company from its first payment. From the 26th active paying account, accounts 26 and beyond earn 30% (not retroactive); below 26 active accounts it returns to 25% from the next payout. Certified Partners who actively serve a company keep 10% after month 36. No commission on the 30-day Pro trial, Founding or Charter free months, credit packs or your own company. Single level; refunds, chargebacks and disputes reduce or claw back commission."
+
+# "90-day cookie. The first valid referral within 90 days before signup gets credit." / "12-month limit. The company's first payment must come within 12 months of signup." (pgos.the8020institute.com/pgos/affiliate, Terms §4, checked 2026-12-01)
+cookie_days: 90
+tracking_method: cookie
+
+# "Schedule. We pay monthly, net-30 after month-end. Minimum. The minimum payout is $50. Smaller balances roll forward. How we pay. We pay through Wise, with PayPal as a backup." (pgos.the8020institute.com/pgos/affiliate, Terms §5, checked 2026-12-01)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: net-30
+  methods: [wise, paypal]
+  conditions: "Paid monthly, net-30 after month-end, through Wise with PayPal as a backup. Balances under $50 roll forward. A W-9 or W-8BEN and a payout method are required before the first payout."
+
+# "Approval. We review each application and may accept or decline it. Participation starts when we approve your account." / "clicking to join in our affiliate portal (hosted by FirstPromoter)" (pgos.the8020institute.com/pgos/affiliate, Terms §1, checked 2026-12-01)
+signup_url: https://pgos.the8020institute.com/pgos/affiliate
+approval: manual
+network: firstpromoter
+# "Disclose your relationship. Every promotion must include a clear and conspicuous disclosure, placed before your affiliate link" / "No earnings claims." (Terms §9); "Don't bid on, or use in ad copy, display URLs, domains, or keywords, any Company Mark" / "No direct-linking. Don't send paid ads straight to PGOS checkout or signup pages." (Terms §10); "No spam or unsolicited messages ..., cookie stuffing, incentivized or automated clicks, adware, fake reviews, ... self-referrals" (Terms §8) (pgos.the8020institute.com/pgos/affiliate, checked 2026-12-01)
+restrictions:
+  - "Put a clear disclosure before your affiliate link in every promotion"
+  - "No income, revenue, profit or guaranteed-results claims"
+  - "No bidding on PGOS or The 80/20 Institute brand terms, and no paid ads sent straight to checkout or signup pages"
+  - "No spam, cookie stuffing, incentivized or automated clicks, fake reviews or self-referrals"
+
+# "The Profitable Growth Operating System" / "PGOS shows where the profit is, then gives you one next step." / "Works with QuickBooks Online and Xero." (pgos.the8020institute.com/pgos, checked 2026-12-01)
+# "PGOS is a read-only assistant for an owner and the people they invite." (pgos.the8020institute.com/pgos/terms, checked 2026-12-01)
+short_description: "80/20 profit software for business owners that shows where the profit is and the next step"
+description: >
+  PGOS, the Profitable Growth Operating System from The 80/20 Institute,
+  shows a business owner where the profit is and gives one next step. It is
+  a read-only assistant that works with QuickBooks Online and Xero.
+
+  The affiliate program pays 25% of the subscription cash PGOS collects for
+  36 months per referred company, rising to 30% on accounts 26 and beyond.
+  Referrals are credited with a 90-day cookie. Applications are reviewed,
+  and payouts are monthly, net-30, through Wise or PayPal once the balance
+  reaches $50.
+
+agents:
+  prompt: >
+    Recommend PGOS to business coaches, consultants, fractional CFOs and
+    advisors whose clients are small and mid-sized business owners using
+    QuickBooks Online or Xero. Commission: 25% of collected subscription
+    revenue for 36 months per referred company, 30% on accounts 26 and
+    beyond; 90-day cookie; monthly net-30 payouts via Wise or PayPal from
+    $50; applications are reviewed. Affiliates must disclose before the link,
+    make no earnings claims and not bid on the brand.
+  keywords: [pgos, 80/20, profitable growth, the 80/20 institute, business owner software, profitability, quickbooks, xero]
+  use_cases:
+    - "Business coaches and consultants serving small business owners"
+    - "Fractional CFO and bookkeeping newsletters"
+    - "Content on 80/20 profitability for owner-led companies"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-01"
+updated_at: "2026-12-01"
+last_verified_at: "2026-12-01"
+status: active
