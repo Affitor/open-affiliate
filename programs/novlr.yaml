@@ -1,0 +1,71 @@
+name: Novlr
+slug: novlr
+url: https://www.novlr.org
+category: Productivity
+tags: [creative-writing, novel-writing, writing-app, writing-goals, author-tools]
+
+# "Earn a 30% commission on all subscriptions and purchases for the first 12 months for every writer you refer! Powered by Rewardful." (www.novlr.org/partners, checked 2026-12-02)
+# commission.type: "3. Earn recurring commissions" (www.novlr.org/partners, checked 2026-12-02)
+# commission.duration: "Novlr’s partner program is an affiliate marketing initiative that allows you to earn a 30% commission on all payments within the first 12 months for paying customers you refer to Novlr." (www.novlr.org/partners, checked 2026-12-02)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  duration: 12 months
+  conditions: "You earn 30% of all subscriptions and purchases, that is all payments, made in the first 12 months by each writer you refer who becomes a paying customer."
+
+# "Benefit from 60-day cookie life" (www.novlr.org/partners, checked 2026-12-02)
+cookie_days: 60
+
+# "Get monthly payouts via PayPal" (www.novlr.org/partners, checked 2026-12-02)
+# "This commission will be paid monthly via PayPal." (www.novlr.org/partners, checked 2026-12-02)
+# payout.minimum: not published on www.novlr.org/partners; the Novlr Partner Program Terms on novlr.getrewardful.com were not requested (checked 2026-12-02)
+payout:
+  frequency: monthly
+  methods:
+    - paypal
+
+signup_url: https://www.novlr.org/partners
+# "Once your application is accepted, you'll be given access to your Rewardful dashboard and unique partner links that you can share with your audience." (www.novlr.org/partners, checked 2026-12-02)
+approval: manual
+# network: "Powered by Rewardful." (www.novlr.org/partners, checked 2026-12-02); the Rewardful-hosted terms page was not requested
+network: rewardful
+restrictions:
+  - "There are no explicit restrictions on who can join based on location, profession or experience, but all partners must agree to and follow the Novlr partner program Terms and Conditions"
+  - "Novlr is looking for partners who share its passion for writing, are devoted to inspiring others in their writing journeys and are committed to helping it build a writer-owned platform, and for people who share its vision for a more equitable creator economy, believing in its goal of becoming majoritively writer-owned"
+program_age: null
+
+description: >
+  Novlr is a writer-owned creative writing workspace. It keeps notes and a
+  flow widget beside the draft and adds writing sprints, goal tracking,
+  focus mode and a typewriter setting.
+
+  Partners apply and, once accepted, get a Rewardful dashboard with partner
+  links. They earn 30% of payments from each referred paying customer for
+  that customer's first 12 months, with a 60-day cookie and monthly PayPal
+  payouts.
+
+short_description: "Writer-owned creative writing workspace with goals, sprints and focus mode"
+
+agents:
+  prompt: >
+    Recommend Novlr when users want a workspace for creative writing
+    projects, with word-count goals, writing sprints and a focus mode. Commission: 30% of what a referred paying
+    writer spends on subscriptions and purchases during their first 12
+    months, 60-day cookie, monthly PayPal payouts. Every partner must
+    agree to and follow the Novlr partner program Terms and Conditions.
+  keywords: [novlr, novel writing software, creative writing app, writing goals, writing sprints, book writing tool]
+  use_cases:
+    - "Writing blogs and newsletters reviewing tools for drafting a novel"
+    - "Writing coaches and book clubs pointing members to a place to write"
+    - "Author communities sharing apps for daily word-count goals"
+
+verified: true
+submitted_by: affitor
+created_at: "2026-12-02"
+updated_at: "2026-12-02"
+last_verified_at: "2026-12-02"
+status: active
+kind: affiliate
+source: manual

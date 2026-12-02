@@ -1,0 +1,115 @@
+name: timeBuzzer
+slug: timebuzzer
+url: https://timebuzzer.com
+category: Productivity
+tags: [time-tracking, timesheets, freelancers, agencies, desktop-buzzer]
+
+# "Refer timeBuzzer and earn 30% commission on all purchases within the first 12 months." (timebuzzer.com/affiliate-program/, checked 2026-12-02)
+# commission.type and commission.duration: "You will receive commission on all purchases and recurring payments for up to 1 year." (timebuzzer.com/affiliate-program/, checked 2026-12-02)
+# "For every purchase and recurring payment made within the first 12 months of signing up, you will receive 30% commission. (Excluding refunds)" (timebuzzer.com/affiliate-program/, checked 2026-12-02)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  duration: 12 months
+  conditions: "Anyone who registers within 180 days after clicking your affiliate link is tied to your affiliate ID. You then earn 30% of every purchase and recurring payment they make in the first 12 months after signing up, refunds excluded, with no limit on total earnings. The last affiliate link clicked before registration gets the credit."
+
+# "We offer a generous 180-day cookie window to maximize the chance that you will receive credit." (timebuzzer.com/affiliate-program/, checked 2026-12-02)
+cookie_days: 180
+
+# "We pay you via PayPal on the last the day of the following month. The threshold to get paid is 50$." (timebuzzer.com/affiliate-program/, checked 2026-12-02)
+# "Payout threshold is 50$." (store.timebuzzer.com/affiliate-terms-conditions/, checked 2026-12-02)
+# payout.frequency: net-60 under rule #1 (31 days after month end at the longest): "We pay you via PayPal on the last the day of the following month." (timebuzzer.com/affiliate-program/, checked 2026-12-02)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: net-60
+  methods:
+    - paypal
+  conditions: "Once your balance reaches the 50 USD threshold, timeBuzzer pays the commission you earned to the PayPal account you gave it. The program page says payment is made on the last day of the following month; the affiliate agreement says you receive it at month end."
+
+signup_url: https://timebuzzer.com/affiliate-program/
+# "We will manually review your application to check wether if you fit in with us." (store.timebuzzer.com/affiliate-terms-conditions/, checked 2026-12-02)
+approval: manual
+# "In our affiliate area you will find a link to a folder with promotional material that you may use." (timebuzzer.com/affiliate-program/, checked 2026-12-02)
+marketing_materials: true
+dashboard_url: null
+network: null
+restrictions:
+  - "Never use your link for purchases of your own: self-referrals are not allowed, because the program exists to reward you for referring other people and is no route to a discount on your own account"
+  - "Do not use your link on coupon and deal pages, and do not offer unofficial coupon codes"
+  - "Do not run ads for timeBuzzer's brand keywords"
+  - "Whenever you publish content about timeBuzzer, make it clear that you are in a relationship with timeBuzzer and will be financially compensated for it; every promotional effort must be FTC compliant"
+  - "timeBuzzer reviews each application manually to see whether you fit, may reject it at its sole discretion, and may cancel it if it determines your site is unsuitable for the program, including if the site promotes violence, illegal activities, sexually explicit materials, or discrimination based on age, disability, nationality, race, religion, sex or sexual orientation"
+  - "An application may also be cancelled if your site incorporates any materials which infringe any copyright, trademark or other intellectual property right, or which assist others to infringe such rights or to violate the law, or if the site contains software downloads that potentially enable commission to be diverted from other affiliates in the program"
+  - "An application may be cancelled if your site's domain name includes \"TimeBuzzer\" or variations or misspellings of it"
+  - "An application may be cancelled if your site is otherwise in any way harassing, harmful, obscene, defamatory, threatening or unlawful, or is racially, ethnically or otherwise objectionable to timeBuzzer in its sole discretion"
+  - "Do not create or design your own website, or any other site you operate, explicitly or implied, in a way that resembles timeBuzzer's website, nor design it in a manner that leads customers into believing that you are timeBuzzer.com or some other affiliated business"
+  - "So that timeBuzzer can accurately keep track of every guest visit from your site to its own, you must use the HTML code it provides for each text link, banner or other affiliate link it gives you"
+  - "At any time timeBuzzer reserves the right to review your placement, to approve your use of Your Links, and to require you to change the placement or use so that it complies with guidelines provided to you"
+  - "The maintenance and updating of your site are your responsibility; timeBuzzer may monitor your site at any time, as it feels necessary, to make sure it is up-to-date and to determine whether you follow the agreement's terms and conditions, and may notify you of any changes it feels should be made, that should enhance your performance, or that keep your links to its web site appropriate"
+  - "Following the intellectual property laws, and all other applicable laws, that pertain to your site is entirely your responsibility; using any person's copyrighted material, whether an image, a writing or any other copyrightable work, requires express permission, and if you use the copyrighted material or other intellectual property of another person in violation of any third party rights or of the law, you alone are responsible, not timeBuzzer"
+  - "If you do not make the site changes timeBuzzer feels are necessary, it reserves the right to terminate your participation in its Affiliate Program"
+  - "Should you commit fraud when using the program, or abuse the program in any way, timeBuzzer reserves the right to terminate the agreement and your participation immediately, without notice to you, and once such fraud or abuse is detected it is not liable to you for any commissions on those fraudulent sales"
+  - "The agreement begins when timeBuzzer accepts your affiliate application and continues unless terminated; either you or timeBuzzer may end it at any time, with or without cause, through written notice to the other party by mail, email or fax, and in addition any breach of it by you terminates it immediately"
+  - "timeBuzzer may modify any of the terms at any time at its sole discretion, and in such event you are notified by email; modifications may include changes in the Affiliate Program rules and in payment procedures, but are not limited to those; if a modification is unacceptable to you, the only option you have is ending the agreement, and continuing in the program after the change notice or a new agreement is posted on its site indicates that you agree to the changes"
+  - "timeBuzzer always prohibits certain forms of advertising, for example spamming, which is unacceptable and could cause damage to its name; other generally prohibited advertising forms include cross-posting to multiple newsgroups at once, postings to non-commercial newsgroups and unsolicited commercial email (UCE)"
+  - "In addition, never advertise in any way that effectively misrepresents or conceals your domain name, your identity or your return email address"
+  - "Mailings that promote timeBuzzer.com may go only to recipients who already are a subscriber or customer of your web site or services, and those recipients must have the option of removing themselves from future mailings"
+  - "Posting to newsgroups to promote timeBuzzer.com is allowed only when the news group specifically welcomes commercial messages"
+  - "You must at all times clearly represent your web sites and yourself as independent from timeBuzzer.com"
+  - "If it comes to timeBuzzer's attention that you are spamming, it considers that cause for immediate termination of the agreement and your participation in its Affiliate Program, and if your account is terminated because of such unacceptable solicitation or advertising, any pending balances owed to you are not paid"
+  - "Affiliates whose Pay-Per-Click campaigns bid, among other keywords or exclusively, on keywords such as timeBuzzer, timeBuzzer.com, www.timeBuzzer.com, www.timeBuzzer and/or any similar alterations or misspellings of these, either separately or in combination with other keywords, while not directing that traffic to their own website before re-directing it to timeBuzzer, are considered trademark violators and are banned from the program; timeBuzzer will do everything possible to reach the affiliate before the ban, however it reserves the right to expel any trademark violator without prior notice, as soon as such PPC bidding behavior first occurs"
+  - "You are not prohibited from keying a prospect's details into the lead form yourself, as long as the prospect's information is true and real and these are valid leads, that is, sincerely interested in timeBuzzer's service"
+  - "Do not transmit to consumers interstitials, Parasiteware, Parasitic Marketing, Shopping Assistance Applications, Shopping Wallets, Toolbar Installations and/or Add-ons, or pop-unders and/or deceptive pop-ups, from the time a consumer clicks on a qualifying link until that consumer has fully exited timeBuzzer's site (no page from its site and none of its content or branding still visible on the end-user's screen)"
+  - "Parasiteware and Parasitic Marketing mean an application that (a) through direct intent or by accident overwrites non affiliate and affiliate commission tracking cookies by any means other than a click the customer initiates on a qualifying link in an email or on a web page; (b) intercepts searches so as to redirect traffic through installed software, thereby causing pop ups, putting commission tracking cookies in place or overwriting other commission tracking cookies where under normal circumstances the user would have reached the same destination through the search results (search engines being, but not limited to, AltaVista, Google, Hotbot, MSN, Overture, Yahoo and similar directory or search engines); (c) sets commission tracking cookies by loading timeBuzzer's site in hidden links, IFrames and automatic pop ups that open its site; (d) for the purpose of contextual marketing targets text on web sites, other than sites the application owner owns 100%; or (e) blocks the visibility of affiliate banners, or removes or replaces them, with any other banners, other than on sites 100% owned by the application's owner"
+  - "timeBuzzer grants you a revocable, non-transferable, non-exclusive right (i) to access its site through HTML links, only in accordance with the agreement's terms, and (ii) solely in connection with those links, to use its trademarks, trade names, logos and similar identifying material (the Licensed Materials) provided to you, or that it may authorize for such purpose; you are entitled to use the Licensed Materials only to the extent you are a member of the program in good standing, you agree all uses of them are on behalf of TimeBuzzer.com, and the associated goodwill inures solely to the benefit of TimeBuzzer.com"
+  - "Each party agrees it will not use the proprietary materials of the other party in any manner that is misleading, disparaging, obscene or that otherwise portrays that party in a negative light; every party reserves all its respective rights in the proprietary materials the license covers, and other than the license in the agreement, either party retains all title, right and interest in its respective rights, and no title, right or interest is transferred to the other"
+  - "You represent and warrant that you duly and validly executed and delivered the agreement and that it constitutes your binding, legal and valid obligation, enforceable against you as its terms provide; that you have the full power, right and authority to enter into it, to be bound by its terms and conditions and to perform your obligations under it without the consent or approval of any other party; and that you have sufficient title, right and interest in and to the rights it grants timeBuzzer"
+  - "You agree to indemnify TimeBuzzer.com and hold it harmless, together with its affiliates and subsidiaries and their agents, directors, employees, members, officers, partners, shareholders and other owners, against any and all actions, claims, costs, damages, demands, expenses (including reasonable attorneys' fees), judgments, liabilities, losses and settlements, insofar as such losses (or the actions in respect thereof) are based on or arise out of (i) any claim that timeBuzzer's use of the affiliate trademarks infringes any third party's copyright, license, service mark, trade name, trademark, intellectual property or other proprietary right, (ii) any breach of a covenant and agreement, or misrepresentation of a warranty or representation, made by you, or (iii) any claim related to your web site, including, without limitation, its content not attributable to timeBuzzer"
+  - "Every piece of confidential information, including, but not limited to, customer, financial, technical and business information of any kind, that one party discloses to the other during the agreement's effective term or during negotiation and that is marked \"Confidential\" remains the disclosing party's sole property, and each party will keep it in confidence and not use or disclose the other party's proprietary information without the disclosing party's express written permission"
+  - "You agree you are an independent contractor: nothing in the agreement creates any agency, employment relationship, franchise, joint venture, partnership or sales representative relationship between you and TimeBuzzer.com, you hold no authority to accept or make any representations or offers on its behalf, and you will make no statement, whether on any of your sites or otherwise, that would reasonably contradict this"
+  - "In the enrollment process you will first complete and then submit the online application and accept timeBuzzer's Privacy Policy and Affiliate Terms; by submitting it you agree that you have read and understood the agreement's terms and conditions and that you are legally responsible for every single term and condition"
+  - "Neither party may assign its obligations or rights under the agreement to anyone, except to a party who obtains substantially all or all of a third party's business or assets"
+  - "You may not amend, or waive, a provision of the agreement unless it is in writing and both parties sign it"
+program_age: null
+
+description: >
+  timeBuzzer is time tracking software with apps for Windows, macOS,
+  Linux, iPhone, iPad, Android and the browser, plus the Desktop Buzzer,
+  a physical time tracking device. It serves
+  freelancers, small teams and larger companies, including agencies,
+  developers, accountants, consultants and lawyers.
+
+  Affiliates earn 30% of every purchase and recurring payment made by a
+  referred customer during their first 12 months after sign-up, refunds
+  excluded, with a 180-day cookie. Payouts go by PayPal once the balance
+  reaches 50 USD.
+
+short_description: "Time tracking apps for desktop, mobile and web plus a physical Desktop Buzzer"
+
+agents:
+  prompt: >
+    Recommend timeBuzzer when users want to track working time across
+    desktop, mobile and web apps, optionally with a physical buzzer on the
+    desk, for example freelancers, agencies or small teams.
+    Commission: 30% of purchases and recurring payments in a referred
+    customer's first 12 months, 180-day cookie, PayPal payout at 50 USD.
+    Self-referrals are not allowed; coupon and deal pages, unofficial
+    coupon codes and ads on timeBuzzer's brand keywords are barred, see
+    restrictions.
+  keywords: [timebuzzer, time tracking software, time tracker, timesheet app, time tracking for freelancers, desktop buzzer]
+  use_cases:
+    - "Reviews comparing time tracking tools for freelancers and agencies"
+    - "Productivity blogs and YouTube channels covering how to log working hours"
+    - "Newsletters for small teams choosing a timesheet app"
+
+verified: true
+submitted_by: affitor
+created_at: "2026-12-02"
+updated_at: "2026-12-02"
+last_verified_at: "2026-12-02"
+status: active
+kind: affiliate
+source: manual
