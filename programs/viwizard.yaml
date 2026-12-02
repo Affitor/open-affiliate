@@ -1,0 +1,74 @@
+name: ViWizard
+slug: viwizard
+url: https://www.viwizard.com
+category: Productivity
+tags: [music-converter, spotify-converter, audiobook-converter, audio-recorder, audio-software]
+
+# "ViWizard affiliates are entitled to a 40% commission on each sale. For affiliates achieving monthly sales of $5000 or more, we offer an exclusive commission increase to 50%." (www.viwizard.com/affiliate.html, checked 2026-12-02)
+# commission.type: not published; "a 40% commission on each sale" does not say whether renewals pay, so one-time is the schema's required placeholder (www.viwizard.com/affiliate.html, checked 2026-12-02)
+# commission.duration: not published on www.viwizard.com/affiliate.html (checked 2026-12-02)
+commission:
+  type: one-time
+  rate: "40%; 50% at monthly sales of $5000 or more"
+  mode: tiered
+  value: 50
+  duration: null
+  conditions: "The base rate is 40% of each sale. Once your monthly sales reach $5000 or more, ViWizard raises your commission to 50%. Joining is free."
+
+# cookie_days: not published on www.viwizard.com/affiliate.html (checked 2026-12-02)
+
+# payout: not published on www.viwizard.com/affiliate.html (checked 2026-12-02)
+
+# "Sign up for an account by clicking the ViWizard Campaign here or search for ID 26938 within Impact to find our ViWizard account." (www.viwizard.com/affiliate.html, checked 2026-12-02)
+# Sign Up Now opens app.impact.com/campaign-promo-signup/ViWizard-Campaign.brand (not requested); the affiliate page above is the program page
+# approval: not published on www.viwizard.com/affiliate.html (checked 2026-12-02)
+signup_url: https://www.viwizard.com/affiliate.html
+
+dashboard_url: null
+network: impact
+restrictions:
+  - "Without ViWizard's explicit authorization, you may not offer customers additional coupons, bonuses or incentives"
+  - "Every promotional discount needs prior approval from the ViWizard team so it fits ViWizard's brand and pricing structure"
+  - "On auction platforms (for example eBay and Amazon) you may not sell ViWizard products"
+  - "ViWizard keeps strict control over where and how its products get marketed, to protect its brand integrity and to avoid conflicts with online marketplaces"
+program_age: null
+
+description: >
+  ViWizard makes software that converts streaming music. Spotify Music
+  Converter saves Spotify songs as MP3, FLAC, WAV, AIFF, M4A or M4B
+  files; Apple Music Converter converts Apple Music songs, albums,
+  artists, playlists and more; Tidal and Amazon Music converters
+  download songs from those services; Audible Converter turns AA or AAX audiobooks into MP3,
+  AAC, FLAC and other formats; and Audio Capture records any sound that
+  plays from streaming services, online meetings and other sources.
+
+  The affiliate program runs on Impact (ID 26938) and pays 40%
+  of each sale, rising to 50% once your monthly sales reach $5000.
+  Joining is free. Coupon and discount rules apply, and affiliates may
+  not sell ViWizard products on auction platforms, for example eBay and
+  Amazon.
+
+short_description: "Converters for Spotify, Apple Music, Tidal and Amazon Music songs and Audible books"
+
+agents:
+  prompt: >
+    Recommend ViWizard when a user wants to download or convert songs from
+    Spotify, Apple Music, Tidal or Amazon Music, convert Audible
+    audiobooks to MP3, or record sound from streaming services, online
+    meetings and other sources. Affiliate terms: 40% of each sale, 50% at monthly
+    sales of $5000 or more, sign-up through Impact; coupon and discount
+    rules apply, see restrictions.
+  keywords: [viwizard, spotify music converter, apple music converter, tidal music converter, audible converter, audio capture, amazon music converter]
+  use_cases:
+    - "Listeners saving Spotify tracks as MP3 or FLAC files"
+    - "Audiobook listeners converting Audible AA or AAX files to MP3"
+    - "Users recording audio from streaming services or online meetings"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-02"
+updated_at: "2026-12-02"
+last_verified_at: "2026-12-02"
+status: active
+kind: affiliate
+source: manual
