@@ -12,7 +12,7 @@ commission:
   rate: "varies"
   mode: unknown
   value: null
-  conditions: "You may earn a share of the net sales (ex-VAT turnover) that visitors arriving directly from your promotional efforts make on www.jamzone.com, www.karafun.com and www.karaoke-version.com; only confirmed sales that are not refunded count. The agreement gives up to 15% on KaraFun and Jamzone sales and subscriptions (web and app pre-install) and up to 12% on Karaoke Version sales (web only). The product pages give up to 12% of ex-VAT turnover for websites, apps or content creators (on digital sales), and the Jamzone page adds up to 15% for hardware manufacturers and up to 20% for certified partners."
+  conditions: "You may earn a share of the net sales that visitors arriving directly from your promotional efforts make on www.jamzone.com, www.karafun.com and www.karaoke-version.com; only confirmed sales that are not refunded count. The agreement gives up to 15% on KaraFun and Jamzone sales and subscriptions (web and app pre-install) and up to 12% on Karaoke Version sales (web only). The product pages give up to 12% of ex-VAT turnover for websites, apps or content creators (on digital sales), and the Jamzone page adds up to 15% for hardware manufacturers and up to 20% for certified partners."
 
 # "For web referrals, a tracking cookie is set for 10 days after a visitor clicks an affiliate link." (affiliate.recisio.com/terms.html, checked 2026-12-02)
 cookie_days: 10

@@ -20,10 +20,11 @@ cookie_days: 180
 
 # "We pay you via PayPal on the last the day of the following month. The threshold to get paid is 50$." (timebuzzer.com/affiliate-program/, checked 2026-12-02)
 # "Payout threshold is 50$." (store.timebuzzer.com/affiliate-terms-conditions/, checked 2026-12-02)
-# payout.frequency: stated two ways, so left out: "We pay you via PayPal on the last the day of the following month." (timebuzzer.com/affiliate-program/) vs "When this limit is reached you will receive your earned commision to the PayPal account you provided to us at the end of a month." (store.timebuzzer.com/affiliate-terms-conditions/), checked 2026-12-02
+# payout.frequency: net-60 under rule #1 (31 days after month end at the longest): "We pay you via PayPal on the last the day of the following month." (timebuzzer.com/affiliate-program/, checked 2026-12-02)
 payout:
   minimum: 50
   currency: USD
+  frequency: net-60
   methods:
     - paypal
   conditions: "Once your balance reaches the 50 USD threshold, timeBuzzer pays the commission you earned to the PayPal account you gave it. The program page says payment is made on the last day of the following month; the affiliate agreement says you receive it at month end."
@@ -112,9 +113,3 @@ last_verified_at: "2026-12-02"
 status: active
 kind: affiliate
 source: manual
-conflicts:
-  - field: payout.frequency
-    quote: 'Program page: "We pay you via PayPal on the last the day of the following month." (https://timebuzzer.com/affiliate-program/; net-60 under rule #1, 31 days after month end at the longest). Affiliate agreement: "When this limit is reached you will receive your earned commision to the PayPal account you provided to us at the end of a month." (https://store.timebuzzer.com/affiliate-terms-conditions/; monthly, the month is not named). Checked 2026-12-02.'
-    values:
-      - "net-60"
-      - "monthly"

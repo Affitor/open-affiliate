@@ -33,6 +33,7 @@ approval: manual
 network: rewardful
 restrictions:
   - "There are no explicit restrictions on who can join based on location, profession or experience, but all partners must agree to and follow the Novlr partner program Terms and Conditions"
+  - "Novlr is looking for partners who share its passion for writing, are devoted to inspiring others in their writing journeys and are committed to helping it build a writer-owned platform, and for people who share its vision for a more equitable creator economy, believing in its goal of becoming majoritively writer-owned"
 program_age: null
 
 description: >

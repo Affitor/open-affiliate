@@ -34,7 +34,7 @@ dashboard_url: null
 # network: "Create an account on the AWin affiliate system, verify your identity and choose how to get paid." (www.flashbackrecorder.com/partners/affiliate/, checked 2026-12-02); the AWIN sign-up link ui.awin.com was not requested
 network: awin
 restrictions:
-  - "The program is open to anyone, and the program page calls it free to join, without setup fees or any hidden start-up costs; new affiliates sign up through AWIN, where joining carries a $1 fee that is refunded within the first commission payment, and affiliates already on AWIN search its advertisers for Flashback Express, apply to join the partner network and also send Flashback an email so it can find the application"
+  - "The program is open to anyone, and the program page calls it free to join, without setup fees or any hidden start-up costs; new affiliates create an account on AWIN, verify their identity and choose how to get paid, and joining AWIN carries a $1 fee that is refunded within the first commission payment, and affiliates already on AWIN search its advertisers for Flashback Express, apply to join the partner network and also send Flashback an email so it can find the application"
   - "Always get the link URL from Blueberry, so that your sales are attributed to you correctly"
 program_age: null
 
@@ -49,7 +49,8 @@ description: >
   Affiliates earn 30% of the initial sale, excluding VAT, with no
   commission on subscription renewals, and a 30-day cookie with last-click
   attribution plus an exclusive coupon code. Sign-up and payments run
-  through AWIN, which pays twice a month by bank transfer or Payoneer.
+  through AWIN; twice a month the commission owed is checked and paid, by
+  bank transfer or Payoneer, once it is above your threshold.
 
 short_description: "Windows screen recorder and video editor for tutorials, demos and training videos"
 
