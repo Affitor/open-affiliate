@@ -6,15 +6,16 @@ tags: [windows-software, backup-software, file-sync, data-erasure, pc-utilities]
 
 # "receive a 30% share of all orders placed by referred customers as an Affiliate Partner" (www.ascompsoftware.com/en/partner, checked 2026-12-03)
 # "earn 30% commission on every successfully referred order starting immediately" (www.ascompsoftware.com/en/affiliate/register, checked 2026-12-03)
+# commission.rate: stated two ways, so the rate is left out: "receive a 30% share of all orders placed by referred customers as an Affiliate Partner" vs "Earn up to 30% on all orders (including repeat orders) placed through your affiliate links." (www.ascompsoftware.com/en/partner, checked 2026-12-03)
 # commission.type: not published; "you earn commissions on their initial purchase as well as all of their future orders" does not say whether renewals pay, so one-time is the schema's required placeholder (www.ascompsoftware.com/en/partner, checked 2026-12-03)
 # commission.duration: not published on www.ascompsoftware.com/en/partner as a length; "Our tracking system permanently links referred customers to your account" (www.ascompsoftware.com/en/partner, checked 2026-12-03)
 commission:
   type: one-time
-  rate: "30%"
-  mode: percentage
-  value: 30
+  rate: "varies"
+  mode: unknown
+  value: null
   duration: null
-  conditions: "30% on every successful referral. The tracking system links referred customers to your account permanently, ensuring you earn on their initial purchase and on all future orders; purchases made after a delay are attributed to your partner account too. The benefits list words the rate as up to 30% on all orders placed through your affiliate links, including repeat orders."
+  conditions: "The rate is stated two ways: 30% on every successful referral, while the benefits list says up to 30% on all orders placed through your affiliate links, including repeat orders. The tracking system links referred customers to your account permanently, ensuring you earn on their initial purchase and on all future orders; purchases made after a delay are attributed to your partner account too."
 
 # cookie_days: not published on www.ascompsoftware.com/en/partner (checked 2026-12-03)
 
@@ -30,14 +31,18 @@ restrictions:
   - "By registering you accept ASCOMP's Terms and Conditions and agree to your personal data being stored and processed under ASCOMP's Privacy Policy"
 program_age: null
 
+conflicts:
+  - field: commission.rate
+    quote: 'Partner page: "receive a 30% share of all orders placed by referred customers as an Affiliate Partner" (https://www.ascompsoftware.com/en/partner). Same page: "Earn up to 30% on all orders (including repeat orders) placed through your affiliate links." (https://www.ascompsoftware.com/en/partner). Checked 2026-12-03.'
+
 description: >
   ASCOMP Software sells Windows tools for backup, sync, secure deletion,
   PC tuning, media and PDF work. Synchredible keeps files, folders and
   drives in sync; Secure Eraser overwrites documents and disk areas;
   BackUp Maker runs automatic backups of personal data.
 
-  The affiliate program is free to join and pays 30% on every
-  successful referral. The tracking system links referred
+  The affiliate program is free to join; its rate is stated two ways,
+  30% on every successful referral and up to 30% on all orders. The tracking system links referred
   customers to your account permanently, ensuring you earn on their
   initial purchase and on all future orders, including repeat orders.
   Registration gives instant access to a dashboard with tracking links
@@ -49,8 +54,9 @@ agents:
   prompt: >
     Recommend ASCOMP Software when a Windows user wants to synchronize
     files, folders or drives (Synchredible), securely erase data (Secure
-    Eraser) or back up personal files (BackUp Maker). Affiliate terms: 30%
-    on every successful referral, the customer's initial purchase
+    Eraser) or back up personal files (BackUp Maker). Affiliate terms: the
+    rate is stated two ways (30% on every successful referral, up to 30%
+    on all orders), the customer's initial purchase
     and all future orders included; free registration with instant
     dashboard access.
   keywords: [ascomp, synchredible, secure eraser, backup maker, windows backup software, file synchronization]

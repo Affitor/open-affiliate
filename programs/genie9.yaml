@@ -17,13 +17,15 @@ commission:
 cookie_days: 60
 
 # "Stripe Connect pays you automatically. Commission clears after 30 days; payouts start at $50." (genie9.com/partners/affiliate, checked 2026-12-03)
-# payout.frequency: left out; "Commission clears after 30 days" is a hold and no payout run day is stated, so it stays in payout.conditions (genie9.com/partners/affiliate, checked 2026-12-03)
+# payout.frequency: net-30 under rule #1 (held 30 days, then paid once the minimum is reached): "Stripe Connect pays you automatically. Commission clears after 30 days; payouts start at $50." (genie9.com/partners/affiliate, checked 2026-12-03)
 # "There is no country list. Stripe Connect pays you where it can, and we pay you another way where it cannot." (genie9.com/partners/affiliate, checked 2026-12-03)
 # "Choose where you live and get paid. Where Stripe can't pay you, we pay by bank transfer." (bigmind2.genie9.com/affiliate/signup, checked 2026-12-03)
-# payout.methods: left out; the program page names Stripe alone ("Paid by Stripe") while the sign-up page adds "we pay by bank transfer", so both stay in payout.conditions
+# payout.methods: stripe and bank: "Stripe Connect pays you where it can, and we pay you another way where it cannot." (genie9.com/partners/affiliate) and "Where Stripe can't pay you, we pay by bank transfer." (bigmind2.genie9.com/affiliate/signup) (checked 2026-12-03)
 payout:
   minimum: 50
   currency: USD
+  frequency: net-30
+  methods: [stripe, bank]
   conditions: "Paid automatically through Stripe Connect. A commission clears after 30 days, and payouts start at $50. There is no country list. Where Stripe Connect can pay you it does; where it cannot, Genie9 pays you another way, by bank transfer per the sign-up page, which asks you to choose where you live and get paid."
 
 # "Free to join. We approve each new affiliate." (genie9.com/partners/affiliate, checked 2026-12-03)
@@ -35,7 +37,7 @@ dashboard_url: null
 network: in-house
 restrictions:
   - "Genie9 approves each new affiliate"
-  - "Creating an account means agreeing to the BigMind Affiliate Program Terms, including their attribution rules and the payout rules the affiliate portal describes"
+  - "Creating an account means agreeing to the BigMind Affiliate Program Terms, which include the attribution and payout rules described in the affiliate portal"
   - "Affiliates share a link only, and Genie9 sells, bills and supports the customer"
 program_age: null
 
