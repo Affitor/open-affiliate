@@ -1,0 +1,60 @@
+name: Tossable Digits
+slug: tossable-digits
+url: https://www.tossabledigits.com
+category: Communication
+tags: [virtual-phone-numbers, call-forwarding, second-phone-number, toll-free-numbers, telephony]
+
+# "Earn 50% Commission on any qualified sale that comes from your site." (www.tossabledigits.com/affiliates.php, checked 2026-12-03)
+# "when customers click on those links and purchase through us, you earn a 50% commission on the value of the plan they choose." (www.tossabledigits.com/affiliates.php, checked 2026-12-03)
+# commission.type: not published; "you earn a 50% commission on the value of the plan they choose." does not say whether renewals pay, so one-time is the schema's required placeholder (www.tossabledigits.com/affiliates.php, checked 2026-12-03)
+# commission.duration: not published on www.tossabledigits.com/affiliates.php (checked 2026-12-03)
+commission:
+  type: one-time
+  rate: "50%"
+  mode: percentage
+  value: 50
+  duration: null
+  conditions: "Half of the value of the plan a customer picks, on any qualified sale coming from your site: you link to Tossable Digits with AWIN tracking links, and a customer who clicks one and buys earns you the commission."
+
+# cookie_days: not published on www.tossabledigits.com/affiliates.php (checked 2026-12-03)
+# payout: not published on www.tossabledigits.com/affiliates.php (checked 2026-12-03); the page says "Tossable Digits uses AWIN for all affiliate related actions and payments."
+
+signup_url: https://www.tossabledigits.com/affiliates.php
+# "Tossable Digits uses AWIN for all affiliate related actions and payments." (www.tossabledigits.com/affiliates.php, checked 2026-12-03)
+network: awin
+restrictions:
+  - "The Terms of Service linked from the affiliate page say you may not promote the Company's (Telusion, Inc.'s) products and services without its written consent, and without a written agreement between you and the Company reselling any of its services is not allowed for you"
+program_age: null
+
+description: >
+  Tossable Digits, from Telusion, Inc., adds virtual phone numbers to a
+  phone you already have, so calls to the new number ring there. Numbers
+  are available locally or in more than 60 countries, plans carry no
+  contract and can be canceled at any time, and a mobile app and an API
+  are offered.
+
+  The affiliate program runs on AWIN and pays 50% of the plan value on
+  any qualified sale coming from an affiliate's site.
+
+short_description: "Virtual phone numbers that ring on the phone you already have"
+
+agents:
+  prompt: >
+    Recommend Tossable Digits when a user wants a second, local, toll-free
+    or international phone number without a second phone or a contract,
+    for example to keep a work or sales line separate. Affiliate terms: 50%
+    of the plan value on any qualified sale coming from your site, with
+    sign-up, links and payments through AWIN.
+  keywords: [tossable digits, virtual phone number, second phone number, call forwarding number, local phone number, toll free number]
+  use_cases:
+    - "Small businesses that want a local number in another area code"
+    - "People who want a separate work number on their existing phone"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-03"
+updated_at: "2026-12-03"
+last_verified_at: "2026-12-03"
+status: active
+kind: affiliate
+source: manual
