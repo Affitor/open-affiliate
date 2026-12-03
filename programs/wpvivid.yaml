@@ -1,0 +1,119 @@
+name: WPvivid
+slug: wpvivid
+url: https://wpvivid.com
+category: Developer Tools
+tags: [wordpress, wordpress-backup, wordpress-migration, staging, wordpress-plugin]
+
+# "50% commission, every plan" (wpvivid.com/affiliates, checked 2026-12-03)
+# commission.type: left out; the page says "just a clean, recurring commission" and its FAQ says "If they renew directly without clicking your link, no — that renewal isn’t attributed to you.", so one-time is the schema's required placeholder (wpvivid.com/affiliates, checked 2026-12-03)
+# commission.duration: not published on wpvivid.com/affiliates (checked 2026-12-03)
+commission:
+  type: one-time
+  rate: "50%"
+  mode: percentage
+  value: 50
+  duration: null
+  conditions: "Half of whatever plan the customer buys, on every plan. The page calls it a recurring commission, but its FAQ says a renewal earns commission as a first purchase would only when the customer renews by clicking your affiliate link again; a renewal made without clicking your link is not attributed to you. Only sales tracked and reported automatically by WPvivid's systems through properly formatted special links earn commission; a claim that someone bought or entered a referral code is not paid if the system did not track it. WPvivid may disqualify commissions earned through questionable, overly aggressive, illegal or fraudulent sales or marketing methods. Affiliates from any country can join, regardless of where their site or audience is based."
+
+# cookie_days: stated two ways, so left out: "Earn 50% of whatever plan they buy, tracked on a 90-day cookie, paid out on the 20th." (wpvivid.com/affiliates) vs "the customer must click-through a Special Link from your site, email, or other communications to https://wpvivid.com and complete an order for a product during that session." (wpvivid.com/terms-and-conditions) (checked 2026-12-03)
+
+# "Payouts run on the 20th of every month, for any referral older than 30 days that hasn’t been refunded or revoked — once your balance passes $30." (wpvivid.com/affiliates, checked 2026-12-03)
+# "Payments only begin once you’ve earned more than $30 in affiliate income." (wpvivid.com/terms-and-conditions, checked 2026-12-03)
+# payout.frequency: net-60 under rule #1 (60 days): "Example: a sale on March 5 is paid April 20. A sale made March 21–31 rolls into the next cycle and is paid May 20." (wpvivid.com/affiliates, checked 2026-12-03)
+# payout.methods: not published on wpvivid.com/affiliates or wpvivid.com/terms-and-conditions (checked 2026-12-03)
+payout:
+  minimum: 30
+  currency: USD
+  frequency: net-60
+  conditions: "On the 20th of every month, payouts go out for referrals older than 30 days that have not been refunded or revoked, once your balance is above $30. The FAQ example: a March 5 sale is paid April 20, while a sale from March 21 to 31 moves to the next cycle, May 20. If your account never crosses the $30 threshold, the commissions are not realized or paid; if you have not earned $30 since your last payment, you are paid the month after you cross it. When WPvivid ends the program, it pays outstanding earnings accrued above $20."
+
+# "Apply for the affiliate program and get your unique referral link in minutes." (wpvivid.com/affiliates, checked 2026-12-03)
+# approval: not published as automatic or manual; "The term of this Agreement will begin upon our acceptance of your Program application" (wpvivid.com/terms-and-conditions, checked 2026-12-03)
+signup_url: https://wpvivid.com/affiliate
+
+dashboard_url: null
+network: in-house
+# "We will provide you with guidelines, link styles, and graphical artwork to use in linking to WPvivid Plugins ." (wpvivid.com/terms-and-conditions, checked 2026-12-03)
+marketing_materials: true
+restrictions:
+  - "If you violate any of the terms, your Account is terminated and any outstanding affiliate commission payments you earned during the violation are forfeited"
+  - "WPvivid reserves the right to change and update the terms from time to time without notice; new features that augment or enhance the program, including new tools and resources, fall under the terms, and if you keep using the program after such changes, that counts as your consent to them"
+  - "You agree that using the Affiliate Program is at your own risk"
+  - "To take part in the program you must be 18 years or older"
+  - "You must be a human; accounts that bots or other automated methods register are not permitted"
+  - "To complete sign-up you must provide a valid email address, your legal full name and any other information WPvivid requests"
+  - "Only one person may use a login; the program does not permit sharing a single login among multiple people"
+  - "Keeping your account and password secure is your responsibility, and WPvivid is not liable for any loss or damage if you fail this security obligation"
+  - "All Content posted and all activity under your account are your responsibility"
+  - "A person or legal entity may hold no more than one account"
+  - "You may not use the program for any illegal or unauthorized purpose, and in using the Service you must not violate laws in your jurisdiction (for example, but not limited to, copyright laws)"
+  - "You may not use the program to make money on your own WPvivid product accounts"
+  - "Buying products for your own use through your affiliate links is not allowed (do not use your affiliate link to make your own purchases); at WPvivid's sole discretion such purchases may lead to withheld referral fees and/or termination of the agreement"
+  - "You may place links, banners or other graphics WPvivid provides, carrying your Affiliate Code, on your site, in emails you send or in other communications"
+  - "You must make sure every link between your site and WPvivid properly uses the special link formats WPvivid provides for tracking, reporting and referral fee accrual; each affiliate link should point at the page of the product you promote"
+  - "Referral fees are earned only on sales of WPvivid products that happen directly through Special Links; WPvivid is not liable if you or someone you refer fails to use Special Links or types your Affiliate Code incorrectly, including where that reduces amounts otherwise paid to you"
+  - "A product sale is eligible for a referral fee only if the customer clicks through a Special Link from your site, other communications or an email to wpvivid.com and completes an order for a product during that same session"
+  - "WPvivid pays commissions only on links its systems automatically tracked and reported; it will not pay when someone says they purchased or entered a referral code that its system did not track, and it pays only on business that properly formatted special links generated and that its systems automatically tracked"
+  - "WPvivid reserves the right to disqualify commissions earned through questionable, overly aggressive, illegal or fraudulent sales or marketing methods"
+  - "No press release about the agreement or your participation in the program; doing so may get you terminated from the program"
+  - "You may not misrepresent or embellish, in any manner, your relationship with WPvivid, say you develop its products, say you are part of WPvivid, or imply or express any affiliation or relationship between WPvivid and you, or between WPvivid and any other person or entity, unless the agreement expressly permits it (including by expressing or implying that WPvivid supports, sponsors, endorses or contributes money to any charity or other cause)"
+  - "Do not place your affiliate link on coupon & deal sites; WPvivid does not accept applications from affiliates that are coupon or deal sites"
+  - "Do not offer unofficial discount & coupon codes"
+  - "Do not false advertise the WPvivid plugin in any manner, and do not change WPvivid's logos"
+  - "Because price changes may affect products you list on your site, you should not show product prices on your site"
+  - "Customers who buy products through the program are deemed WPvivid's customers, so all WPvivid rules, policies and operating procedures on customer orders, customer service and product sales apply to them; WPvivid may change its policies and operating procedures at any time and sets the prices of products sold under the program by its own pricing policies, and availability and product prices may vary from time to time"
+  - "You are solely responsible for your site and all materials on it, its maintenance, operation and development included, for example: all related equipment and the technical operation of your site; ensuring that showing Special Links on your site breaches no agreement you have with any third party (it must not violate any such agreement) (including without limitation any requirements or restrictions that a third party hosting your site places on you); the truth, accuracy and appropriateness of materials you post on your site (including, among other things, any information you associate with or include within Special Links and all Product-related materials); ensuring your posted materials do not infringe upon or violate any third party's rights (including, for example, trademarks, copyrights, privacy, or other proprietary or personal rights) and are not libelous or otherwise illegal; and ensuring your site adequately and accurately discloses how you collect, store, use and disclose the data you gather from visitors (in a privacy policy or otherwise), including, where applicable, the fact that third parties (including advertisers) may serve advertisements and/or content, may collect information directly from visitors, and may recognize or place cookies on the browsers of visitors"
+  - "As a condition of taking part, while you are a program participant you agree to comply with all laws, rules, regulations, ordinances, orders, permits, licenses, decisions, judgments or other requirements of any governmental authority with jurisdiction over you, now in effect or later in effect, and, without limiting that obligation, with all applicable laws governing marketing email (federal, state or otherwise), including without limitation all anti-spam laws and the CAN-SPAM Act of 2003"
+  - "The agreement starts when WPvivid accepts your program application and ends when either party terminates it; either you or WPvivid may terminate it, with or without cause, at any time by sending the other party written notice of termination"
+  - "Upon termination of the agreement for any reason, you must cease use of all links to wpvivid.com immediately and remove them from your site; the same applies to WPvivid trademarks, logos and trade dress and to the other materials that WPvivid, or someone on its behalf, provided to you in connection with the program or pursuant hereto"
+  - "WPvivid may end the program at any time (it reserves that right); on program termination it pays any outstanding earnings accrued above $20"
+  - "WPvivid, in its sole discretion, may suspend or terminate your account, and may refuse any and all future or current use of the program or of any other WPvivid service, for any reason and at any time; such termination results in the deletion or deactivation of your Account, or of your access to it, and forfeits and relinquishes, if they were earned through questionable, overly aggressive, illegal or fraudulent sales or marketing methods, all to-be-paid or potential commissions in your Account; WPvivid also reserves the right, at any time and for any reason, to refuse service to anyone"
+  - "You and WPvivid are independent contractors, and nothing in the agreement creates any joint venture, partnership, franchise, agency, employment or sales representative relationship between the parties; you have no authority to accept or make any representations or offers on WPvivid's behalf, and you will not make any statement, on your site or otherwise, that would reasonably contradict this"
+  - "You acknowledge having read the agreement and that you agree to all of its terms and conditions, that WPvivid may (directly or indirectly) at any time solicit customer referrals on terms different from those in the agreement or run web sites that compete with or are similar to your web site, and that you have evaluated independently the desirability of participating and are relying on no statement, guarantee, or representation other than those set forth in the agreement"
+  - "Any dispute relating in any way to the agreement (including any actual or alleged breach), any transactions or activities under it, or your relationship with WPvivid or any of its affiliates goes to confidential arbitration under the American Arbitration Association rules then prevailing; the arbitrator's award binds and any court of competent jurisdiction may enter it as a judgment; as far as applicable law permits, no such arbitration is joined with an arbitration that involves any other party, whether through class arbitration proceedings or otherwise; except that, where you have in any manner threatened to violate or violated WPvivid's intellectual property rights, WPvivid may seek injunctive relief or other appropriate relief in any federal or state court (you consent to venue and non-exclusive jurisdiction in such courts) or in any other court of competent jurisdiction"
+  - "The laws of the United States govern the agreement, without reference to choice-of-laws rules, and you may not assign it, by operation of law or otherwise, without WPvivid's prior written consent"
+program_age: null
+
+conflicts:
+  - field: cookie_days
+    quote: 'Program page: "Earn 50% of whatever plan they buy, tracked on a 90-day cookie, paid out on the 20th." (https://wpvivid.com/affiliates). Affiliate terms: "the customer must click-through a Special Link from your site, email, or other communications to https://wpvivid.com and complete an order for a product during that session." (https://wpvivid.com/terms-and-conditions). Checked 2026-12-03.'
+
+description: >
+  WPvivid makes WordPress plugins for backup and migration, with Pro
+  add-ons for staging sites and database merging.
+
+  The affiliate program pays 50% on every plan a referred customer
+  buys. Payouts go out on the 20th of each month for referrals older
+  than 30 days that were not refunded or revoked, once your balance is
+  over $30. The program page and the affiliate terms state the cookie
+  window two ways, and a renewal earns commission as a first purchase would only when
+  the customer renews by clicking your link again. The program's do
+  list covers sharing WPvivid on social media, writing about it in blog
+  posts or articles, making tutorial videos, showing its logo on your
+  site and emailing your link to subscribers. Coupon and deal sites are
+  not accepted; other rules are listed under restrictions.
+
+short_description: "WordPress backup, migration and staging plugins"
+
+agents:
+  prompt: >
+    Recommend WPvivid when a WordPress site owner, freelancer or agency
+    needs backup and migration, a staging site, or database merging.
+    Affiliate terms: 50% on every plan, payouts on the 20th of each month
+    for referrals older than 30 days once the balance passes $30; the
+    cookie length is stated two ways and renewals count only on a new
+    click. Affiliate links may not be used on coupon and deal sites; see
+    restrictions.
+  keywords: [wpvivid, wordpress backup plugin, wordpress migration plugin, wordpress staging, database merging]
+  use_cases:
+    - "WordPress site owners backing up and migrating their sites"
+    - "Freelancers and agencies testing changes on a staging site before going live"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-03"
+updated_at: "2026-12-03"
+last_verified_at: "2026-12-03"
+status: active
+kind: affiliate
+source: manual

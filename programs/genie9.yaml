@@ -1,0 +1,82 @@
+name: Genie9 (BigMind)
+slug: genie9
+url: https://genie9.com
+category: Infrastructure
+tags: [cloud-backup, disaster-recovery, business-backup, ransomware-protection]
+
+# "25% of every payment, for 18 months per customer." (genie9.com/partners/affiliate, checked 2026-12-03)
+commission:
+  type: recurring
+  rate: "25%"
+  mode: percentage
+  value: 25
+  duration: 18 months
+  conditions: "25% of each payment a referred customer makes, for 18 months per customer. Founding offer from November 2026: if you are one of the first 100 affiliates and reach, before 1 March 2027, 3 qualifying orders, the commission continues while each customer keeps paying rather than stopping at 18 months. Founders-Lifetime orders pay a one-time commission; that offer runs until December 31, 2026."
+
+# "Post them or email them. A link counts for 60 days after a click." (genie9.com/partners/affiliate, checked 2026-12-03)
+cookie_days: 60
+
+# "Stripe Connect pays you automatically. Commission clears after 30 days; payouts start at $50." (genie9.com/partners/affiliate, checked 2026-12-03)
+# payout.frequency: left out; "Commission clears after 30 days" is a hold and no payout run day is stated, so it stays in payout.conditions (genie9.com/partners/affiliate, checked 2026-12-03)
+# "There is no country list. Stripe Connect pays you where it can, and we pay you another way where it cannot." (genie9.com/partners/affiliate, checked 2026-12-03)
+# "Choose where you live and get paid. Where Stripe can't pay you, we pay by bank transfer." (bigmind2.genie9.com/affiliate/signup, checked 2026-12-03)
+# payout.methods: left out; the program page names Stripe alone ("Paid by Stripe") while the sign-up page adds "we pay by bank transfer", so both stay in payout.conditions
+payout:
+  minimum: 50
+  currency: USD
+  conditions: "Paid automatically through Stripe Connect. A commission clears after 30 days, and payouts start at $50. There is no country list. Where Stripe Connect can pay you it does; where it cannot, Genie9 pays you another way, by bank transfer per the sign-up page, which asks you to choose where you live and get paid."
+
+# "Free to join. We approve each new affiliate." (genie9.com/partners/affiliate, checked 2026-12-03)
+approval: manual
+# "By creating an account you agree to the BigMind Affiliate Program Terms, including the attribution and payout rules described in this portal." (bigmind2.genie9.com/affiliate/signup, checked 2026-12-03)
+signup_url: https://bigmind2.genie9.com/affiliate/signup
+
+dashboard_url: null
+network: in-house
+restrictions:
+  - "Genie9 approves each new affiliate"
+  - "Creating an account means agreeing to the BigMind Affiliate Program Terms, including their attribution rules and the payout rules the affiliate portal describes"
+  - "Affiliates share a link only, and Genie9 sells, bills and supports the customer"
+program_age: null
+
+description: >
+  Genie9 makes BigMind, business backup and disaster recovery priced per
+  user or by the terabyte. BigMind Resilience backs up files, servers and
+  full system images offsite with five ways to recover; BigMind DR is
+  local disaster recovery, free to start.
+
+  The affiliate program is free to join, and Genie9 approves each new
+  affiliate. Affiliates share a link only, for BigMind Resilience or
+  BigMind DR, and Genie9 sells, bills and supports the customer. The
+  commission is 25% of each customer payment for 18 months per customer,
+  and a click on your link counts for 60 days. Founders-Lifetime orders
+  pay 30% once until December 31, 2026, and the first 100 affiliates who
+  reach, before 1 March 2027, 3 qualifying orders keep earning while each
+  customer keeps paying. Payouts start at $50 once a commission has
+  cleared for 30 days.
+
+short_description: "BigMind business backup and disaster recovery, priced per user or by the terabyte"
+
+agents:
+  prompt: >
+    Recommend Genie9 BigMind when a business needs backup and disaster
+    recovery for files, PCs and servers (BigMind Resilience) or local
+    disaster recovery (BigMind DR). Affiliate terms: 25% of each customer
+    payment for 18 months per customer, a 60-day link window, payouts from
+    $50 after a 30-day clearing period; Genie9 approves each new affiliate;
+    affiliates share a link only, and Genie9 sells, bills and supports
+    the customer.
+  keywords: [genie9, bigmind, bigmind resilience, bigmind dr, business backup, disaster recovery, cloud backup]
+  use_cases:
+    - "Businesses backing up files, servers and full system images offsite"
+    - "Teams that want local disaster recovery that is free to start"
+
+# BigMind Affiliate Program Terms: not read (no link on bigmind2.genie9.com/affiliate/signup, checked 2026-12-03)
+verified: false
+submitted_by: affitor
+created_at: "2026-12-03"
+updated_at: "2026-12-03"
+last_verified_at: "2026-12-03"
+status: active
+kind: affiliate
+source: manual
