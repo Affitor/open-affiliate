@@ -97,4 +97,3 @@ source: manual
 conflicts:
   - field: cookie_days
     quote: "iristech.co/partners/affiliates/: \"I use cookies and sessions which last for 1 month.\" iristech.co/affiliate/: \"cookies and IPs are stored for 1 month on our server!\" iristech.co/affiliate-agreement/: \"a cookie containing the Affiliate’s identification, and that expires in thirty 30 days following said visit\". Checked 2026-12-03."
-    values: ["1 month", "30 days"]
