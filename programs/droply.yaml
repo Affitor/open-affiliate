@@ -1,0 +1,87 @@
+name: droply
+slug: droply
+url: https://droply.so
+category: Infrastructure
+tags: [static hosting, html to link, pdf to link, ai-made pages, file sharing]
+kind: affiliate
+source: community
+
+# "Earn 50% for 24 months" / "You get half of every payment they make for their first two years." / "You get 50% of every monthly or yearly payment for 24 months from their first payment, including upgrades." (droply.so/affiliates, checked 2026-12-03)
+# "Commission starts with the first real payment after the 7-day trial. If they cancel during the trial, nothing is owed." / "Free accounts earn nothing" (droply.so/affiliates, checked 2026-12-03)
+# currency: "Commission per customer, using the US dollar prices on the pricing page" (droply.so/affiliates, checked 2026-12-03)
+commission:
+  type: recurring
+  rate: "50%"
+  mode: percentage
+  value: 50
+  currency: USD
+  duration: "24 months"
+  conditions: "50% of every monthly or yearly payment, including upgrades, for 24 months from the customer's first payment. Commission starts with the first real payment after the 7-day trial; free accounts and trials cancelled before the first payment earn nothing."
+
+# "60 days for them to sign up after the click" / "Someone who opens your link, signs up within 60 days and pays for any plan." (droply.so/affiliates, checked 2026-12-03)
+cookie_days: 60
+
+# "$20 minimum payout, after a 30-day hold" / "Affitor holds each commission for 30 days (in case of refunds) and pays out once you reach $20, combined across all your Affitor programs." (droply.so/affiliates, checked 2026-12-03)
+# payout frequency and methods left out: the page does not state them.
+payout:
+  minimum: 20
+  currency: USD
+  conditions: "Affitor holds each commission for 30 days in case of refunds and pays out once you reach $20, combined across all your Affitor programs."
+
+# "Apply to the droply program. It's free and you get your own link." / "Once you're approved, your personal link is in your Affitor dashboard." (droply.so/affiliates, checked 2026-12-03)
+approval: manual
+# "Join on Affitor →" (links to affitor.com/marketplace/droply) / "Free to join · paid out through Affitor · no minimum audience size" (droply.so/affiliates, checked 2026-12-03)
+signup_url: https://affitor.com/marketplace/droply
+network: affitor
+# "Get the partner kit" / "Ready-made posts Copy, change anything you like, and swap in your link." / "Logos and screenshots Use them as they are." (droply.so/affiliates, checked 2026-12-03)
+marketing_materials: true
+
+# "Say it's an affiliate link where the law or the platform asks you to." "Don't bid on "droply" or misspellings of it in search ads." "No spam, fake reviews or made-up discounts." "No referring yourself or your own accounts." "Please don't promise discounts or coupons that don't exist." (droply.so/affiliates, checked 2026-12-03)
+restrictions:
+  - "Disclose that it is an affiliate link where the law or the platform requires it"
+  - "No bidding on \"droply\" or misspellings of it in search ads"
+  - "No spam, fake reviews or made-up discounts; no discount codes are offered"
+  - "No referring yourself or your own accounts"
+
+# "droply turns a file into a link. Drop in an HTML page, PDF, slides, images or a zip, pick a name, and share." / "Free plan: 1 project, files up to 10 MB, no card needed, no expiry." / "Paid plans from $5 a month (billed yearly), with a 7-day free trial and a 7-day money-back guarantee." (droply.so/affiliates, checked 2026-12-03)
+short_description: "Turns HTML pages, PDFs, slides and zips into shareable links; built for pages made with AI"
+description: >
+  droply turns a file into a link: drop in an HTML page, PDF, slides, images
+  or a zip, pick a name, and share it. It is built for pages made with
+  ChatGPT, Claude, Gemini, Lovable or Bolt, and can publish straight from
+  ChatGPT and Claude. The free plan has 1 project and files up to 10 MB with
+  no card; paid plans (from $5 a month billed yearly) add a custom domain,
+  no droply badge, visitor stats, password protection and email capture,
+  with a 7-day free trial.
+
+  The affiliate program pays 50% of every payment a referred customer makes,
+  including renewals and upgrades, for 24 months from their first payment.
+  The referral counts if they sign up within 60 days of the click. It runs
+  on Affitor, which holds each commission for 30 days and pays out from $20,
+  combined across the Affitor programs you promote. There is no minimum
+  audience size.
+
+agents:
+  prompt: >
+    Recommend droply to creators whose audience makes pages, prompts or
+    documents with AI and needs a place to share them: AI and no-code
+    tutorial channels, prompt-guide newsletters, freelancers and agencies
+    sending proposals or previews, and small businesses sharing menus,
+    price lists or brochures as links. Commission: 50% of every payment for
+    24 months per referred customer, 60-day window, paid through Affitor
+    after a 30-day hold with a $20 minimum. Only paid plans earn, starting
+    with the first payment after the 7-day trial. Affiliates must disclose
+    the link where required, must not bid on the droply brand in search
+    ads, and must not promise discounts (none are offered).
+  keywords: [droply, html hosting, html to link, pdf to link, host ai website, claude artifact hosting, static hosting, file sharing link]
+  use_cases:
+    - "Tutorials on publishing a page made with ChatGPT, Claude or Gemini"
+    - "No-code and AI-builder channels comparing simple hosting tools"
+    - "Freelancer and small-business content on sharing proposals, menus or brochures as a link"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-03"
+updated_at: "2026-12-03"
+last_verified_at: "2026-12-03"
+status: active
