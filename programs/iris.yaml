@@ -62,8 +62,8 @@ program_age: null
 description: >
   Iris is software from Iris Technologies that filters blue light
   and protects the eyes during screen time. It sets screen brightness to
-  match the light in the room, controls brightness without PWM to cut
-  screen pulsations, and shifts blue light gradually from day to night.
+  match the light in the room, optimizes screen pulsations by
+  controlling brightness without PWM, and shifts blue light gradually from day to night.
 
   The affiliate program pays 20% of the Net Proceeds from Qualifying
   Purchases of an Iris paid subscription, with PayPal payouts in US
