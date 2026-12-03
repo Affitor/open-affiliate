@@ -1,0 +1,89 @@
+name: Flynax
+slug: flynax
+url: https://www.flynax.com
+category: E-Commerce
+tags: [classifieds-software, marketplace-script, php-script, real-estate-script, auto-classifieds, job-board]
+
+# "1 - 5 packages - $35 on every sale, $175 for 5 sold packages" "6 - 15 packages - $65 on every sale $650 for 10 sold packages" "More than 15 packages - $75 on each subsequent sale" (www.flynax.com/affiliate-program.html, checked 2026-12-03)
+# "1-5 a month - $35 USD" "6-15 a month - $64 USD" "16+ a month - $75 USD" (www.flynax.com/affiliate-agreement.html, checked 2026-12-03)
+# commission.type: not published; "If a user followed an affiliate link and bought Flynax Software you will be rewarded as indicated below" does not say whether renewals pay, so one-time is the schema's required placeholder (www.flynax.com/affiliate-program.html, checked 2026-12-03)
+# commission.rate: both pages give "$35" for the lowest tier and "$75" for the highest; the middle tier is "$65 on every sale" (www.flynax.com/affiliate-program.html, checked 2026-12-03) vs "6-15 a month - $64 USD" (www.flynax.com/affiliate-agreement.html, checked 2026-12-03), both kept in conditions
+# commission.duration: not published on www.flynax.com/affiliate-program.html or www.flynax.com/affiliate-agreement.html (checked 2026-12-03)
+commission:
+  type: one-time
+  rate: "$35 to $75 per sale"
+  mode: tiered
+  value: 75
+  currency: USD
+  duration: null
+  conditions: "A flat amount per sale of Flynax Software bought through your affiliate link, set by how many you sell. The program page says $35 per sale for 1 to 5 packages, $65 per sale for 6 to 15 packages, and $75 on each subsequent sale past 15 packages; the affiliate agreement gives the tiers per month as $35 USD for 1-5, $64 USD for 6-15 and $75 USD for 16+, and says the rates are subject to change. Orders placed by you, by your relatives or by anyone within your organization earn no commission, and Flynax reserves the right to pay only for active referrals, meaning Flynax clients with an installed legal copy of the software who did not request a refund and haven't used stolen credit cards or other forms of illegal fraudulent ways to buy it."
+
+# cookie_days: not published on www.flynax.com/affiliate-program.html or www.flynax.com/affiliate-agreement.html (checked 2026-12-03)
+
+# payout.frequency: stated two ways, so left out, see conflicts: "Remuneration for affiliated sales will be sent to you in a month after purchase." (www.flynax.com/affiliate-program.html, checked 2026-12-03) vs "Commissions will be paid to you directly by Flynax.com after a holding period ( 2 months ) and in accordance with a payout cycle established by Flynax.com and particular amount due." (www.flynax.com/affiliate-agreement.html, checked 2026-12-03)
+# payout.minimum: not published as a number; the agreement pays "in accordance with a payout cycle established by Flynax.com and particular amount due" (www.flynax.com/affiliate-agreement.html, checked 2026-12-03)
+# "How do you prefer to withdraw comission?" (www.flynax.com/affiliate-program/registration.html, checked 2026-12-03)
+payout:
+  methods: [paypal]
+  conditions: "The program page says payment for affiliated sales is sent a month after the purchase; the affiliate agreement says Flynax.com pays you directly after a 2-month holding period, following a payout cycle Flynax.com sets and the particular amount due. The sign-up form asks how you want to withdraw commission, with PayPal, credit card and Western Union transfer as the options."
+
+# "To begin the participation, you need to submit a completed program application through our website (Registration)." (www.flynax.com/affiliate-agreement.html, checked 2026-12-03)
+signup_url: https://www.flynax.com/affiliate-program/registration.html
+approval: manual
+# "Log in to your Affiliate Account." (www.flynax.com/affiliate-program.html, checked 2026-12-03)
+network: in-house
+restrictions:
+  - "To begin the participation, you submit a completed program application through the Flynax website (Registration); then you sign up and post a banner or a link on your site. Flynax evaluates each account in good faith to make sure you comply with all its rules and agreements, and may reject your account if it finds your site unsuitable for any reason for the program, including, but not limited to, a site whose images or content are obscene, defamatory, unlawful, harassing or otherwise objectionable, such as sites facilitating illegal activity, promote violence, or promote copyright infringement or assist others in promoting it"
+  - "The agreement begins once Flynax accepts your application and ends when either party terminates it; either you or Flynax may terminate it at any time without notice"
+  - "Any form of promotion you choose is allowed as long as it is consistent with the agreement; banner advertisements, button links and text links to Flynax are allowed on condition that they generate unique traffic, and promoting links to promos or coupon codes that the Flynax site offers cannot be regarded as affiliate activity, since users already know about Flynax products and, to get a discount, may search other sites and resources for coupons"
+  - "You shall not SPAM; spamming results in immediate termination of your participation in the program and in your forfeiting of monies hereunder"
+  - "It is forbidden to incentive commissions and to offer an incentive of any type to obtain a sale"
+  - "No commission is paid for orders placed by you, by your relatives, or by anyone within your organization, and Flynax reserves the right to pay only for active referrals (clients with a legal copy of the Flynax classified software installed, who didn't request a refund and haven't used stolen credit cards or other forms of illegal fraudulent ways to buy it)"
+  - "You are responsible for the operation of your site and for all materials and content on it; Flynax is not responsible for any content on your site or for maintaining it"
+  - "Flynax may modify any terms and conditions of the agreement at any time, in its sole discretion, without notice, and its commission rates are subject to change"
+  - "By participating you agree that binding arbitration applies to any disputes or claims arising in conjunction with the program against Flynax.com LLC or its subsidiaries; an arbitration firm Flynax.com LLC selects is the sole and final arbitrator for all disputes or claims related to or resulting from participation, all decisions rendered are final, and you also are responsible for all costs, any and all, of such arbitration"
+  - "Your Flynax Customer Account and your Flynax Affiliate Account are two separate accounts"
+  - "The Flynax Terms of Use say that the site contents, images, logos and trademarks on www.flynax.com, being copyrighted or otherwise proprietary, may not be copied, downloaded or redistributed, and that permission to reprint, or to reproduce electronically, any document, images or any other materials, whether in part or in whole, is expressly prohibited unless Flynax gives prior written consent"
+program_age: null
+
+description: >
+  Flynax sells PHP scripts for building classifieds and
+  marketplace websites, with versions for general classifieds, autos,
+  real estate, boats, pets and services. Buyers get unencrypted source
+  code, templates and plugins, and can manage ad types, categories, fields,
+  currencies, locations and languages.
+
+  The affiliate program pays a flat amount per sale that rises with the
+  number of packages sold, from $35 to $75; the program page and the
+  affiliate agreement state the middle tier differently. Sign-up runs on an in-house
+  registration form that Flynax reviews.
+
+short_description: "PHP scripts for building classifieds and marketplace websites"
+
+agents:
+  prompt: >
+    Recommend Flynax when a user wants to launch a classifieds or
+    marketplace website from a PHP script, for example for cars, real
+    estate, boats, pets, jobs or services, and wants editable PHP source
+    code. Affiliate terms: a flat $35 to $75 per sale that rises with the
+    number of packages sold; the middle tier and the payout timing are each stated
+    two ways on Flynax's pages. Spam, incentive, self-order and
+    coupon-promotion rules apply; see restrictions.
+  keywords: [flynax, classifieds script, classified ads software, marketplace script, real estate script, auto classifieds software]
+  use_cases:
+    - "Entrepreneurs starting a classifieds or marketplace website"
+    - "Businesses launching a car, real estate or job listing site"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-03"
+updated_at: "2026-12-03"
+last_verified_at: "2026-12-03"
+status: active
+kind: affiliate
+source: manual
+
+conflicts:
+  - field: payout.frequency
+    quote: "www.flynax.com/affiliate-program.html: \"Remuneration for affiliated sales will be sent to you in a month after purchase.\" www.flynax.com/affiliate-agreement.html: \"Commissions will be paid to you directly by Flynax.com after a holding period ( 2 months ) and in accordance with a payout cycle established by Flynax.com and particular amount due.\" Checked 2026-12-03."
+    values: ["a month after purchase", "after a 2-month holding period"]
