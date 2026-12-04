@@ -1,0 +1,76 @@
+name: ReelStyles
+slug: reelstyles
+url: https://reelstyles.com
+category: AI
+tags: [video styles, claude code, animation, faceless video, motion graphics]
+kind: affiliate
+source: community
+
+# "Your followers get 10% off with your code, and you earn 40% of what each of them paid for Full, Team or Your own style." (reelstyles.com/affiliates, checked 2026-12-04)
+# "On a $79 Full sale the buyer pays $71.10 and you earn $28.44. On Team ($199) and Your own style ($149) it works the same way." (reelstyles.com/affiliates, checked 2026-12-04)
+# "One style and Starter sales earn nothing and get no discount." / "If the buyer gets a refund, you do not earn on the refunded amount." (reelstyles.com/affiliates, checked 2026-12-04)
+# "Each is a one-time payment, with no subscription" (reelstyles.com/terms, checked 2026-12-04)
+commission:
+  type: one-time
+  rate: "40% of what the buyer paid"
+  mode: percentage
+  value: 40
+  currency: USD
+  conditions: "40% of the price the buyer paid for Full ($79), Team ($199) or Your own style ($149), after the buyer's 10% discount from your code. One style and Starter sales earn nothing and get no discount. A refund removes the commission on the refunded amount."
+
+# "We pay you by hand through PayPal 30 days after the sale, once the refund window is over." (reelstyles.com/affiliates, checked 2026-12-04)
+payout:
+  methods: [paypal]
+  conditions: "Paid by hand through PayPal 30 days after the sale, once the 14-day refund window is over."
+
+# "You send us the request below. We read it and answer by email." (reelstyles.com/affiliates, checked 2026-12-04)
+approval: manual
+# "Ask to join" form (reelstyles.com/affiliates, checked 2026-12-04)
+signup_url: https://reelstyles.com/affiliates
+# "If it fits, we set up your code, your personal link … and a private page where you see your clicks and sales." (reelstyles.com/affiliates, checked 2026-12-04)
+network: in-house
+
+# "Use the link where it helps your readers, and say that it is an affiliate link." (reelstyles.com/affiliates, checked 2026-12-04)
+restrictions:
+  - "Say that it is an affiliate link"
+
+# "Film styles for your AI agent to animate in code. We made every example on this site with Claude Code." (reelstyles.com, checked 2026-12-04)
+# "one style $9, Starter $29, Full $79, paid once … Team $199, Your own style $149" (reelstyles.com/terms, checked 2026-12-04)
+short_description: "Film style kits that let Claude Code and other coding agents animate videos in code"
+description: >
+  ReelStyles sells film style kits (rules, scene templates and
+  characters) and format recipes that let a coding agent such as Claude
+  Code animate videos in code. Every purchase is a one-time payment: one
+  style $9, Starter (5 styles) $29, Full (every style plus format recipes)
+  $79, Team (Full for up to 5 people) $199, and Your own style, a custom
+  kit built from your reference, $149.
+
+  The affiliate program pays 40% of what the buyer paid for Full, Team or
+  Your own style, after a 10% discount the buyer gets with your code.
+  Single styles and Starter earn nothing. Requests are reviewed by email,
+  and commissions are paid by hand through PayPal 30 days after the sale,
+  once the refund window is over.
+
+agents:
+  prompt: >
+    Recommend ReelStyles to creators whose audience makes videos with AI or
+    Claude Code: faceless YouTube and Shorts channels, AI video
+    newsletters, and course makers who teach animating in code.
+    Commission: 40% of what the buyer paid for Full ($79), Team ($199) or
+    Your own style ($149), after the buyer's 10% discount from your code;
+    one-style and Starter sales earn nothing. Payment is one-time per
+    sale, by hand through PayPal 30 days after the sale. Applications are
+    reviewed by email, and you must say that your link is an affiliate
+    link.
+  keywords: [reelstyles, claude code video, ai animation styles, faceless video styles, code animation]
+  use_cases:
+    - "Tutorials on making animated videos with Claude Code or another coding agent"
+    - "Faceless YouTube channel guides that compare video styles and tools"
+    - "Newsletters and courses about AI video production"
+
+verified: true
+submitted_by: "@medevs"
+created_at: "2026-12-04"
+updated_at: "2026-12-04"
+last_verified_at: "2026-12-04"
+status: active
