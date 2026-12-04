@@ -15,7 +15,7 @@ commission:
   mode: percentage
   value: 30
   duration: null
-  conditions: "The Infinite Kind pays 30% on each Moneydance sale that follows your special link, and says a high rate of referrals can earn a larger percentage. An example table on the page shows one daily conversion as $15.00 of daily income. Joining is free."
+  conditions: "Moneydance affiliate sales earn the referrer a 30% share of every sale that results from following your special link, and The Infinite Kind says a high rate of referrals can earn a larger percentage. An example table on the page shows one daily conversion as $15.00 of daily income. Joining is free."
 
 # cookie_days: not published on infinitekind.com/affiliates (checked 2026-12-04)
 
@@ -32,7 +32,7 @@ network: impact
 restrictions:
   - "Affiliates are not allowed to offer extra coupons, bonuses or incentives; any Moneydance discount promotion by an affiliate needs authorisation from The Infinite Kind"
   - "Affiliates may not sell Moneydance through auction sales on sites such as eBay or Amazon; this is not permitted"
-  - "Sales driven by bulk unsolicited email campaigns are not permitted for affiliates; an affiliate who relies on them is banned from the system"
+  - "Affiliate sales based on campaigns of bulk unsolicited email are not permitted, and they will result in the affiliate's ban from the system"
 program_age: null
 
 description: >
