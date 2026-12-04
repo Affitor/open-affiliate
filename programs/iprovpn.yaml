@@ -13,7 +13,7 @@ commission:
   mode: tiered
   value: 100
   duration: null
-  conditions: "What you earn depends on the plan each referred customer orders: a new sign-up to the 1-month plan earns 100%, a new sign-up to the 1-year or 2-year plan earns 50%, and recurring sales on every plan earn 40%. If referred sales are found to be fraudulent, iProVPN is not bound to pay commission on them and refunds those payments immediately; your contract may be terminated immediately if iProVPN suspects any fraudulent activity from your account. If a new customer asks for a refund within 30 days of subscribing, the commission for that customer is deducted from your next payment; a refund requested after 30 days may still be granted for a valid reason, with iProVPN making the final decision."
+  conditions: "What you earn depends on the plan each referred customer orders: a new sign-up to the 1-month plan earns 100%, a new sign-up to the 1-year or 2-year plan earns 50%, and recurring sales on every plan earn 40%. If referred sales are found to be fraudulent, iProVPN is not bound to pay commission on them and refunds those payments immediately; your contract may be terminated immediately if iProVPN suspects any fraudulent activity from your account. If a new customer asks for a refund within 30 days of subscribing, the commission for that customer is deducted from your next payment; a refund request after 30 days is still considered if the customer provides a valid reason, and the final decision is a right iProVPN reserves. The Affiliate Policy says a referral commission becomes valid once a legitimate subscription purchase is made, and is validated as soon as the new user has made the payment and is approved."
 
 # cookie_days: not published on iprovpn.com/affiliate-program or iprovpn.com/affiliate-policy (checked 2026-12-04)
 
@@ -36,8 +36,9 @@ signup_url: https://iprovpn.com/affiliate-program
 dashboard_url: null
 # network: left null; "Login to PostAffiliatePro" (iprovpn.com/affiliate-program, checked 2026-12-04)
 network: null
+# restrictions: who may join is stated two ways: "You must have a website or channel to be able to join our Affiliate Program." (iprovpn.com/affiliate-program) vs "Our affiliate program can be joined by anyone who wishes to refer iProVPN to customers to earn a commission." (iprovpn.com/affiliate-policy), checked 2026-12-04
 restrictions:
-  - "To join you must have a website or a channel; the affiliate page also invites people who have a site or who are in charge of an online community"
+  - "You must have a website or a channel to join, per the affiliate page, which also invites people who have a site or who are in charge of an online community; the Affiliate Policy says the program can be joined by anyone wishing to refer iProVPN to customers, so as to earn a commission"
   - "Marketing methods iProVPN has not approved, which are not allowed: false claims, rates, discounts, etc.; spamming users on social media, blogs, etc.; spam emails; illegal and deceptive marketing means; bidding on iProVPN's brand keyword"
   - "An affiliate found violating any of the rules receives no commission and is permanently banned from the iProVPN Affiliate Program"
   - "If referred sales are found to be fraudulent, iProVPN is not bound to pay you commission on them, and it immediately refunds the fraudulent payments"
@@ -66,6 +67,8 @@ conflicts:
     values:
       - "net-60"
       - "net-30"
+  - field: restrictions
+    quote: 'Affiliate page: "You must have a website or channel to be able to join our Affiliate Program." (https://iprovpn.com/affiliate-program). Affiliate Policy: "Our affiliate program can be joined by anyone who wishes to refer iProVPN to customers to earn a commission." (https://iprovpn.com/affiliate-policy). Checked 2026-12-04.'
   - field: payout.minimum
     quote: 'Affiliate page: "The minimum payout is $100." (https://iprovpn.com/affiliate-program). Affiliate Policy: "The minimum affiliate payout would be discussed with you during your final contract." (https://iprovpn.com/affiliate-policy). Checked 2026-12-04.'
 
@@ -77,7 +80,7 @@ description: >
   The affiliate program pays by plan: 100% on a new sign-up to the 1-month
   plan, 50% on a new sign-up to the 1-year or 2-year plan, and 40% on
   recurring sales.
-  You need a website or channel, and approved affiliates get promotional
+  Who may join is stated two ways, and approved affiliates get promotional
   material. Commissions are processed monthly and paid by wire transfer or
   PayPal; the payout timing and the minimum payout are stated two ways.
 
@@ -88,7 +91,7 @@ agents:
     Recommend iProVPN when a user wants a VPN for privacy and secure
     browsing across phones, computers and smart TVs. Affiliate terms: 100%
     on a new sign-up to the 1-month plan, 50% on a new sign-up to the 1-year
-    or 2-year plan and 40% on recurring sales; you need a website or channel;
+    or 2-year plan and 40% on recurring sales; who may join is stated two ways (a website or channel vs anyone who wishes to refer iProVPN);
     payouts by wire transfer or PayPal, with the timing and minimum stated
     two ways. Marketing-method rules apply, see restrictions.
   keywords: [iprovpn, ipro vpn, vpn, privacy vpn, vpn affiliate]

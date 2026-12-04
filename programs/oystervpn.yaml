@@ -37,7 +37,7 @@ dashboard_url: null
 # network: left null; the program's sign-up and login pages are on vpn.oysteraffiliates.com
 network: null
 restrictions:
-  - "Open to you if you run a blog, a website, a YouTube TV channel or a review and comparison website, or can advertise digitally through an affiliate network"
+  - "Open to you if you run a blog, a website, a YouTube TV channel or a review and comparison website, or if you have the capacity to advertise digitally via a network of affiliates"
   - "You must have legal control over the platforms where you promote OysterVPN; joining means you own them or have authority to promote OysterVPN on them, and you are liable for any breach of the Affiliate Policy"
   - "To apply you must enter your information and submit an application; OysterVPN reviews it manually and approves based on eligibility; it reserves the right of admission and can reject an application without explanation, and being rejected once does not stop you from applying again"
   - "Every affiliate must carefully read the Affiliate Policy and agree to all of it; joining also signals acceptance of OysterVPN's privacy policy"
@@ -48,7 +48,7 @@ restrictions:
   - "An agency with a network of affiliates is responsible for managing those affiliates under the terms of the Affiliate Policy"
   - "Do not attempt to modify, to copy, to resell or to repackage OysterVPN"
   - "Self-purchases through your affiliate link are strictly prohibited, and you shall not use a VPN to make purchases; OysterVPN does not consider sales made via the IP address you used for logging in to the affiliate dashboard"
-  - "Promoting OysterVPN on websites whose content is illegal and objectionable is strictly not allowed, for example (the list is not limited to these) hate speech, pornographic material and copyright material"
+  - "Promoting OysterVPN on any websites that contain illegal and objectionable content, for example (the list is not limited to these) hate speech, pornographic material and copyright material: such promotion is strictly not allowed"
   - "A high chargeback count can lead to your suspension or termination from the affiliate program"
   - "You agree not to share any of OysterVPN's marketing information, marketing techniques, business details, business practices or any other type of information that comes to you as a benefit of being an affiliate; that information is OysterVPN's sole property, available only while you remain an affiliate, and you are liable for any damages to OysterVPN that your sharing of confidential information causes"
   - "You agree that OysterVPN may offer different or cheaper deals to other affiliates, and deals for affiliates are at OysterVPN's sole discretion"
@@ -67,8 +67,9 @@ description: >
   you stream shows from services such as Netflix, Hulu and Disney Plus from
   anywhere.
 
-  The affiliate program is aimed at publishers, bloggers, review and
-  comparison sites, cashback and coupon sites and YouTube creators. Its
+  The affiliate page calls the program perfect for every professional and
+  gives publishers, bloggers, cashback and coupon sites and YouTube creators
+  as examples; the Affiliate Policy's eligibility rule is in restrictions. Its
   commission is stated two ways: the affiliate page and the Affiliate Policy
   give different rates per plan, and both pay on renewals for yearly plans.
   OysterVPN reviews each application by hand, gives approved affiliates a
