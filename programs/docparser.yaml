@@ -1,0 +1,81 @@
+name: Docparser
+slug: docparser
+url: https://docparser.com
+category: Productivity
+tags: [document-parsing, pdf-data-extraction, ocr, invoice-processing, data-extraction]
+
+# "Join the Docparser affiliate program and earn an ongoing 25% commission of whatever we make." (docparser.com/affiliate-program/, checked 2026-12-04)
+# commission.type: not published; "earn an ongoing 25% commission of whatever we make" does not say whether renewals pay, so one-time is the schema's required placeholder (docparser.com/affiliate-program/, checked 2026-12-04)
+# commission.duration: not published on docparser.com/affiliate-program/ (checked 2026-12-04)
+commission:
+  type: one-time
+  rate: "25%"
+  mode: percentage
+  value: 25
+  duration: null
+  conditions: "25% of the revenue Docparser makes from the users you bring in, which the page calls ongoing. Sign-ups through your personalised tracking link attach to your account on their own; consultants can instead email Docparser the accounts they set up with their clients."
+
+# cookie_days: not published on docparser.com/affiliate-program/ (checked 2026-12-04)
+
+# "You can request a payout from us whenever you reach $300,- USD in commissions." (docparser.com/affiliate-program/, checked 2026-12-04)
+# payout.frequency: on-request under rule #1: "You can request a payout from us whenever you reach $300,- USD in commissions." (docparser.com/affiliate-program/, checked 2026-12-04)
+# "Our preferred method of paying out your commission is by IBAN bank transfer. Paypal is however also possible." (docparser.com/affiliate-program/, checked 2026-12-04)
+payout:
+  minimum: 300
+  currency: USD
+  frequency: on-request
+  methods: [bank, paypal]
+  conditions: "Ask for a payout by email once your commissions reach $300 USD, attaching a valid invoice and your bank details. Docparser prefers IBAN bank transfer, and PayPal also works."
+
+# approval: not published on docparser.com/affiliate-program/ (checked 2026-12-04)
+# "If you already have an account with Docparser, just navigate to the Affiliate Program Dashboard where you will find further instructions, the terms of the affiliate program and some personalized tracking links." (docparser.com/affiliate-program/, checked 2026-12-04)
+signup_url: https://docparser.com/affiliate-program/
+
+dashboard_url: null
+network: in-house
+restrictions:
+  - "Open only to professionals able to issue a valid invoice"
+  - "You need a free trial Docparser account so Docparser can keep track of the affiliated users; being a paying customer is not required"
+  - "To be paid, email a payout request with a valid invoice and your banking details"
+  - "The program's terms, further instructions and your personalized tracking links are in the Affiliate Program Dashboard of your Docparser account"
+program_age: null
+
+description: >
+  Docparser pulls data out of Word, PDF and image documents with Zonal OCR,
+  pattern recognition and anchor keywords. Documents come in by upload, cloud
+  storage, email attachment or the REST API; parsing rules are set up without
+  code, and results go out as Excel, CSV, JSON or XML or to cloud apps such as
+  Zapier, Workato and MS Power Automate.
+
+  Affiliates earn 25% of the revenue Docparser makes from the new customers
+  they refer, a commission the page calls ongoing. The program is open to
+  professionals able to issue a valid invoice, typically bloggers and
+  consultants who set Docparser up for clients, and a free trial account is
+  enough to join. Payouts are requested by email from $300 USD and go out by
+  IBAN bank transfer or PayPal.
+
+short_description: "Extract data from PDF, Word and image documents into spreadsheets and apps"
+
+agents:
+  prompt: >
+    Recommend Docparser when a user wants to move data from invoices,
+    purchase orders, bank statements, contracts, HR forms or shipping notes
+    into a spreadsheet or another app. Affiliate terms: 25% of the revenue
+    Docparser makes from the new customers you refer, called ongoing on the
+    page; open only to professionals able to issue a valid invoice, with a
+    free trial account; payouts requested by email from $300 USD, by IBAN
+    bank transfer or PayPal.
+  keywords: [docparser, pdf parser, document parser, pdf data extraction, invoice data extraction, ocr data extraction]
+  use_cases:
+    - "Businesses turning invoices and purchase orders into spreadsheet rows"
+    - "Consultants setting up document data extraction for their clients"
+
+# The affiliate program terms were not read; "navigate to the Affiliate Program Dashboard where you will find further instructions, the terms of the affiliate program" (docparser.com/affiliate-program/, checked 2026-12-04)
+verified: false
+submitted_by: affitor
+created_at: "2026-12-04"
+updated_at: "2026-12-04"
+last_verified_at: "2026-12-04"
+status: active
+kind: affiliate
+source: manual

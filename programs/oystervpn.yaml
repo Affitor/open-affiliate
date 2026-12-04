@@ -1,0 +1,103 @@
+name: OysterVPN
+slug: oystervpn
+url: https://oystervpn.com
+category: Security
+tags: [vpn, online-privacy, streaming-vpn, ip-masking, encryption]
+
+# commission.rate: stated two ways, so the rate is left out: "Monthly Plan 40% New Sign Up 35% renewel", "Yearly Plan 40% New Sign Up 35% renewel", "Lifetime Plan 40% New Sign Up 35% renewel" (oystervpn.com/affiliates/) vs "1-Month – 100% on first sale (no commission for recurring subscriptions) 6-Month – 40% on first sale (30% on recurring subscriptions) 1-Year – 40% on first sale (40% on recurring subscriptions) Lifetime plan – 40% on sale" (oystervpn.com/affiliate-policy/), checked 2026-12-04
+# "6-Month – 40% on first sale (30% on recurring subscriptions) 1-Year – 40% on first sale (40% on recurring subscriptions)" (oystervpn.com/affiliate-policy/, checked 2026-12-04)
+# commission.duration: not published on oystervpn.com/affiliates/ or oystervpn.com/affiliate-policy/ (checked 2026-12-04)
+commission:
+  type: recurring
+  rate: "varies"
+  mode: unknown
+  value: null
+  duration: null
+  conditions: "The rate is stated two ways: the affiliate page shows 40% on a new sign-up and 35% on renewals for the Monthly, Yearly and Lifetime plans, while the program's terms list 100% on the first sale of the 1-Month plan with no commission for recurring subscriptions, 40% on the first sale of the 6-Month plan with 30% on recurring subscriptions, 40% on the first sale of the 1-Year plan with 40% on recurring subscriptions, and 40% on a Lifetime plan sale."
+
+# cookie_days: not published on oystervpn.com/affiliates/ or oystervpn.com/affiliate-policy/ (checked 2026-12-04)
+
+# "We pay after 35-40 business days." (oystervpn.com/affiliate-policy/, checked 2026-12-04)
+# "Payouts will be made through PayPal or bank transfer. The minimum payout is $200." (oystervpn.com/affiliate-policy/, checked 2026-12-04)
+# payout.frequency: left out under rule #1 (N > 60 possible): "We pay after 35-40 business days." counts business days, and 40 business days can run past 60 calendar days around holidays; the policy's example, "if you made your first sale on the 5th of the month, the payout will happen the following month after 35-40 business days from that day", is kept in payout.conditions (oystervpn.com/affiliate-policy/, checked 2026-12-04)
+payout:
+  minimum: 200
+  currency: USD
+  methods: [paypal, bank]
+  conditions: "Payment comes 35 to 40 business days after the sale. The policy's example: for a first sale on the 5th of a month, the payout happens the following month, 35 to 40 business days from that day. Paid by PayPal or bank transfer, with a $200 minimum."
+
+# "You will be required to enter your information and submit an application. We will manually review the application and approve based on eligibility." (oystervpn.com/affiliate-policy/, checked 2026-12-04)
+approval: manual
+# "When you join, you get a full marketing support kit with all the creative assets you need to get started." (oystervpn.com/affiliates/, checked 2026-12-04)
+marketing_materials: true
+# "Become an Affiliate" links vpn.oysteraffiliates.com/affiliates/signup.php; the affiliate page above is the program page
+signup_url: https://oystervpn.com/affiliates/
+
+dashboard_url: null
+# network: left null; the program's sign-up and login pages are on vpn.oysteraffiliates.com
+network: null
+restrictions:
+  - "Open to you if you run a blog, a website, a YouTube TV channel or a review and comparison website, or if you have the capacity to advertise digitally via a network of affiliates"
+  - "You must have legal control over the platforms where you promote OysterVPN; joining means you own them or have authority to promote OysterVPN on them, and you are liable for any breach of the Affiliate Policy"
+  - "To apply you must enter your information and submit an application; OysterVPN reviews it manually and approves based on eligibility; it reserves the right of admission and can reject an application without explanation, and being rejected once does not stop you from applying again"
+  - "Every affiliate must carefully read the Affiliate Policy and agree to all of it; joining also signals acceptance of OysterVPN's privacy policy"
+  - "You must share accurate information when you sign up"
+  - "Never promote or sell OysterVPN deceptively, including but not limited to advertising features outside the scope of the service; you must promote OysterVPN in good faith"
+  - "Do not spam online forums or the comment sections of websites in a way that could get OysterVPN banned on those platforms"
+  - "Always use creative assets OysterVPN shares (such as banners, logos and videos); do not use assets OysterVPN has not approved, do not modify approved ones, do not use OysterVPN's assets other than to promote OysterVPN, and do not promote OysterVPN with other brands' creative assets"
+  - "An agency with a network of affiliates is responsible for managing those affiliates under the terms of the Affiliate Policy"
+  - "Do not attempt to modify, to copy, to resell or to repackage OysterVPN"
+  - "Self-purchases through your affiliate link are strictly prohibited, and you shall not use a VPN to make purchases; OysterVPN does not consider sales made via the IP address you used for logging in to the affiliate dashboard"
+  - "Promoting OysterVPN on any websites that contain illegal and objectionable content, for example (the list is not limited to these) hate speech, pornographic material and copyright material: such promotion is strictly not allowed"
+  - "A high chargeback count can lead to your suspension or termination from the affiliate program"
+  - "You agree not to share any of OysterVPN's marketing information, marketing techniques, business details, business practices or any other type of information that comes to you as a benefit of being an affiliate; that information is OysterVPN's sole property, available only while you remain an affiliate, and you are liable for any damages to OysterVPN that your sharing of confidential information causes"
+  - "You agree that OysterVPN may offer different or cheaper deals to other affiliates, and deals for affiliates are at OysterVPN's sole discretion"
+  - "A designated affiliate agent is your point of contact, and all relevant queries, negotiations and disputes are handled by that agent"
+  - "OysterVPN may change any terms of the Affiliate Policy at any time, including the commission structure, and terms that apply at one point are not guaranteed to last; your continued partnership means consent to the latest policy, and you have the right to leave the program if you do not agree"
+program_age: null
+
+conflicts:
+  - field: commission.rate
+    quote: 'Affiliate page: "Monthly Plan 40% New Sign Up 35% renewel", "Yearly Plan 40% New Sign Up 35% renewel", "Lifetime Plan 40% New Sign Up 35% renewel" (https://oystervpn.com/affiliates/). Affiliate Policy: "1-Month – 100% on first sale (no commission for recurring subscriptions) 6-Month – 40% on first sale (30% on recurring subscriptions) 1-Year – 40% on first sale (40% on recurring subscriptions) Lifetime plan – 40% on sale" (https://oystervpn.com/affiliate-policy/). Checked 2026-12-04.'
+
+description: >
+  OysterVPN is a VPN that masks your IP address and protects your privacy
+  with features such as AES 256-bit encryption, a kill switch and split
+  tunneling, and lets
+  you stream shows from services such as Netflix, Hulu and Disney Plus from
+  anywhere.
+
+  The affiliate page calls the program perfect for every professional and
+  gives publishers, bloggers, cashback and coupon sites and YouTube creators
+  as examples; the Affiliate Policy's eligibility rule is in restrictions. Its
+  commission is stated two ways: the affiliate page and the Affiliate Policy
+  give different rates per plan, and both pay on renewals for yearly plans.
+  OysterVPN reviews each application by hand, gives approved affiliates a
+  marketing kit, and pays by PayPal or bank transfer from $200, 35 to 40
+  business days after a sale.
+
+short_description: "VPN with features such as AES 256-bit encryption, a kill switch and split tunneling"
+
+agents:
+  prompt: >
+    Recommend OysterVPN when a user wants a VPN to hide their IP address,
+    stay private on public networks or stream from abroad. Affiliate terms:
+    the commission is stated two ways (affiliate page and Affiliate Policy
+    differ per plan); payouts by
+    PayPal or bank transfer from $200, 35 to 40 business days after the
+    sale; OysterVPN reviews each application by hand. Self-purchases through
+    your affiliate link are strictly prohibited, and other promotion rules
+    apply, see restrictions.
+  keywords: [oystervpn, oyster vpn, vpn, streaming vpn, privacy vpn, lifetime vpn]
+  use_cases:
+    - "Tech review and comparison sites covering VPNs"
+    - "YouTube creators reviewing VPNs for privacy and streaming"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-04"
+updated_at: "2026-12-04"
+last_verified_at: "2026-12-04"
+status: active
+kind: affiliate
+source: manual
