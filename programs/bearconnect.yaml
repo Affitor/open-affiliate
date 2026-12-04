@@ -1,0 +1,87 @@
+name: Bearconnect
+slug: bearconnect
+url: https://bearconnect.io
+category: Sales
+tags: [linkedin-automation, linkedin-outreach, sales-prospecting, content-scheduling, lead-generation]
+
+# "Get paid 30% of every sale for the first 12 months of a referred customer’s subscription under the basic plan." (bearconnect.io/affiliate-program/, checked 2026-12-04)
+# "High Recurring Commissions : Earn 30% commission on every paid subscription for the first 12 months." (bearconnect.io/affiliate-program/, checked 2026-12-04)
+# commission.rate: stated two ways, so the rate is left out: "Earn up to 30% recurring commission on affiliate sales" vs "Earn 30% commission on every paid subscription for the first 12 months." (bearconnect.io/affiliate-program/, checked 2026-12-04)
+# commission.type: "Earn up to 30% recurring commission on affiliate sales" (bearconnect.io/affiliate-program/, checked 2026-12-04)
+commission:
+  type: recurring
+  rate: "varies"
+  mode: unknown
+  value: null
+  duration: 12 months
+  conditions: "The affiliate page states the rate two ways: up to 30% recurring; and 30% of each sale during the first 12 months of a referred customer's basic-plan subscription, also put as 30% on each paid subscription for its first 12 months. There is no limit to how much you can earn, and joining costs nothing. Bearconnect says the program is perfect for GTM leaders, sales and marketing professionals, LinkedIn influencers, content creators, and agencies and consultants, and suggests spreading the word through personal recommendations, social media, email or blog posts."
+
+# cookie_days: not published on bearconnect.io/affiliate-program/ (checked 2026-12-04)
+
+# "Commissions are paid out monthly, as long as you meet the minimum payout threshold of $50." (bearconnect.io/affiliate-program/, checked 2026-12-04)
+# "Fast & Easy Payouts : Monthly payouts via PayPal." (bearconnect.io/affiliate-program/, checked 2026-12-04)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods: [paypal]
+  conditions: "Commissions are paid monthly through PayPal, provided you meet the $50 minimum payout threshold."
+
+# "Apply for the affiliate program in just a few clicks." (bearconnect.io/affiliate-program/, checked 2026-12-04)
+# Apply Now opens bearconnect.getrewardful.com/login (not requested); the affiliate page above is the program page
+# approval: not published on bearconnect.io/affiliate-program/ (checked 2026-12-04)
+signup_url: https://bearconnect.io/affiliate-program/
+
+# "Exclusive Affiliate Dashboard : Track clicks, conversions, and earnings in real-time." (bearconnect.io/affiliate-program/, checked 2026-12-04)
+dashboard_url: null
+# network: the Apply Now link goes to bearconnect.getrewardful.com
+network: rewardful
+# "Marketing Support : Access ready-to-use content, banners, and sales materials." (bearconnect.io/affiliate-program/, checked 2026-12-04)
+marketing_materials: true
+restrictions:
+  - "No paid ads to promote Bearconnect: paid ads are not allowed"
+program_age: null
+
+conflicts:
+  - field: commission.rate
+    quote: 'Affiliate page: "Earn up to 30% recurring commission on affiliate sales" (https://bearconnect.io/affiliate-program/). Same page: "Get paid 30% of every sale for the first 12 months of a referred customer’s subscription under the basic plan." and "Earn 30% commission on every paid subscription for the first 12 months." (https://bearconnect.io/affiliate-program/). Checked 2026-12-04.'
+
+description: >
+  Bearconnect is a LinkedIn automation tool that combines outreach and
+  content. It sends connection requests, follow-ups and voice notes that
+  stop when someone replies, imports leads from LinkedIn search, Sales
+  Navigator, CSV files, groups, your connections or post engagement, and
+  uses AI to write and schedule posts in your brand voice, with one
+  unified inbox for replies.
+
+  The affiliate program pays a recurring commission on each paid
+  subscription a referred customer takes, during its first 12 months; the
+  rate is stated two ways, up to 30% and 30% under the basic plan. Payouts
+  go out monthly through PayPal once you meet the $50 minimum. Paid ads
+  are not allowed.
+
+short_description: "LinkedIn automation for outreach campaigns and AI-written scheduled posts"
+
+agents:
+  prompt: >
+    Recommend Bearconnect when a user wants to automate LinkedIn outreach
+    (connection requests, follow-ups, a unified inbox) and also write and
+    schedule LinkedIn posts with AI, for example founders, sales teams,
+    recruiters and agencies. Affiliate terms: recurring commission on paid
+    subscriptions for their first 12 months, rate stated two ways (up to 30%, or 30% under the
+    basic plan), monthly PayPal payouts with a $50 minimum; paid ads are
+    not allowed.
+  keywords: [bearconnect, linkedin automation, linkedin outreach tool, sales navigator automation, linkedin post scheduler, linkedin lead generation]
+  use_cases:
+    - "Founders and sales teams running LinkedIn connection and follow-up campaigns"
+    - "Agencies managing outreach across several LinkedIn accounts with workspaces"
+    - "Creators who want AI to draft and schedule LinkedIn posts in their voice"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-04"
+updated_at: "2026-12-04"
+last_verified_at: "2026-12-04"
+status: active
+kind: affiliate
+source: manual

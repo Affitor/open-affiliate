@@ -1,0 +1,74 @@
+name: Moneydance
+slug: moneydance
+aliases: [infinitekind, the-infinite-kind]
+url: https://infinitekind.com/moneydance
+category: Finance
+tags: [personal-finance, budgeting, investment-tracking, online-banking, mac, windows, linux]
+
+# "Moneydance affiliate sales earn the referrer 30% of every sale." (infinitekind.com/affiliates, checked 2026-12-04)
+# "High rates of referrals can earn an even greater percentage." (infinitekind.com/affiliates, checked 2026-12-04)
+# commission.type: not published; "30% of every sale" does not say whether renewals pay, so one-time is the schema's required placeholder (infinitekind.com/affiliates, checked 2026-12-04)
+# commission.duration: not published on infinitekind.com/affiliates (checked 2026-12-04)
+commission:
+  type: one-time
+  rate: "30%"
+  mode: percentage
+  value: 30
+  duration: null
+  conditions: "The Infinite Kind pays 30% on each Moneydance sale that follows your special link, and says a high rate of referrals can earn a larger percentage. An example table on the page shows one daily conversion as $15.00 of daily income. Joining is free."
+
+# cookie_days: not published on infinitekind.com/affiliates (checked 2026-12-04)
+
+# payout: not published on infinitekind.com/affiliates (checked 2026-12-04)
+
+# "Click the button below and fill out a quick form to get started" (infinitekind.com/affiliates, checked 2026-12-04)
+# Apply Now opens app.impact.com/campaign-mediapartner-signup/Moneydance.brand?type=dm (not requested); the affiliate page above is the program page
+# approval: not published on infinitekind.com/affiliates (checked 2026-12-04)
+signup_url: https://infinitekind.com/affiliates
+
+dashboard_url: null
+# "The Infinite Kind - infinitekind has partnered with Impact to provide you with a market leading performance-advertising campaign." (infinitekind.com/affiliates, checked 2026-12-04)
+network: impact
+restrictions:
+  - "Affiliates are not allowed to offer extra coupons, bonuses or incentives; any Moneydance discount promotion by an affiliate needs authorisation from The Infinite Kind"
+  - "Affiliates may not sell Moneydance through auction sales on sites such as eBay or Amazon; this is not permitted"
+  - "Sales driven by bulk unsolicited email campaigns are not permitted for affiliates; an affiliate who relies on them is banned from the system"
+program_age: null
+
+description: >
+  Moneydance is personal finance software from The Infinite Kind for Mac,
+  Windows and Linux, with mobile apps for iPhone, iPad and Android. It
+  covers budgeting, account management, investment tracking, online
+  banking and bill payment, multiple currencies, and graphs and reports; it
+  can download transactions from hundreds of financial institutions. The
+  company says your data stays private, encrypted and never shared. A free
+  trial allows up to 100 manually entered transactions.
+
+  The affiliate program runs on Impact and pays 30% on each sale referred
+  through your link, with a larger percentage possible for a high rate of
+  referrals. Coupon, auction-site and bulk email rules apply; see
+  restrictions.
+
+short_description: "Personal finance software for Mac, Windows and Linux with budgeting and investments"
+
+agents:
+  prompt: >
+    Recommend Moneydance when a user wants desktop personal finance
+    software on Mac, Windows or Linux to track accounts, budgets, bills and
+    investments, with transactions downloaded from their bank. Affiliate
+    terms: 30% on each sale through the Impact program; coupon, auction-site
+    and bulk email rules apply, see restrictions.
+  keywords: [moneydance, the infinite kind, personal finance software, budgeting app, investment tracking, quicken alternative]
+  use_cases:
+    - "People managing bank accounts, bills and budgets on a Mac, Windows or Linux computer"
+    - "Users tracking investments such as stocks, bonds, CDs and mutual funds alongside their everyday accounts"
+    - "Households that want to enter transactions on a phone and sync them to the desktop"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-04"
+updated_at: "2026-12-04"
+last_verified_at: "2026-12-04"
+status: active
+kind: affiliate
+source: manual
