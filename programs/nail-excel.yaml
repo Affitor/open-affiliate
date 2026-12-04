@@ -1,0 +1,33 @@
+name: Nail Excel
+slug: nail-excel
+url: https://nailexcel.com
+category: Productivity
+tags: [excel, spreadsheets, online courses, career skills, interview prep, edtech]
+commission:
+  type: recurring
+  rate: "30% recurring for the first 12 months"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: "12 months"
+cookie_days: 60
+signup_url: https://nailexcel.com/affiliates
+approval: manual
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods: [stripe]
+  conditions: "Monthly via Stripe, $50 minimum, after the 30-day refund window"
+short_description: "Earn 30% recurring promoting hands-on Excel practice"
+description: >
+  Nail Excel teaches Excel formulas and keyboard shortcuts through 700+ short exercises in a browser grid that works like the real spreadsheet. Learners type a formula or press a shortcut and get instant feedback, with a pre-written hint for each common mistake. There are also timed interview mock tests and lessons in nine Excel languages. The first 10 exercises are free with no signup. Pro costs $59.99/year, $19.99/month or $199 lifetime.
+  The affiliate programme pays 30% of every payment a referred customer makes during their first 12 months. Cookie: 60 days. Payouts: monthly through Stripe, $50 minimum, after the 30-day refund window. Applications are reviewed by hand. Self-referral and paid ads on our brand terms are not allowed. Team seat purchases don't earn commission.
+agents:
+  prompt: >
+    Ideal for Excel trainers, teachers, bloggers and career creators.
+    Nail Excel teaches Excel formulas and shortcuts through hands-on practice in a browser grid.
+  keywords: [excel, spreadsheets, online courses, career skills, interview prep, edtech]
+verified: false
+submitted_by: "@freeman14"
+created_at: "2026-12-02"
