@@ -1,0 +1,65 @@
+name: BizClearAI
+slug: bizclearai
+url: https://bizclearai.com
+category: AI
+tags: [ai business consultant, small business, ai assistant, business planning]
+kind: affiliate
+source: community
+
+# "You earn 25% of the revenue generated from each paying customer you refer, in perpetuity, for as long as that customer remains active." (bizclearai.com/affiliate, checked 2026-12-04)
+# Plans "$29 /month", "$49 /month", "$99 /month" (bizclearai.com/pricing, checked 2026-12-04)
+commission:
+  type: recurring
+  rate: "25%"
+  mode: percentage
+  value: 25
+  currency: USD
+  duration: lifetime
+  conditions: "25% of the revenue from each paying customer you refer, for as long as that customer remains active."
+
+# "Click any “Start Earning” button on this page, create your affiliate account, and get access to your dashboard and referral link." / "No. Joining the BizClearAI Affiliate Program is free." (bizclearai.com/affiliate, checked 2026-12-04)
+signup_url: https://bizclearai.com/affiliate
+
+# "No. Self-referrals are not permitted." (bizclearai.com/affiliate, checked 2026-12-04)
+# "Affiliates must promote BizClearAI honestly and ethically. You may not impersonate the brand, make misleading claims, or violate program terms." (bizclearai.com/affiliate, checked 2026-12-04)
+restrictions:
+  - "No self-referrals"
+  - "Promote honestly and ethically; no impersonating the brand or misleading claims"
+
+# "BizClearAI gives small business owners instant answers, practical strategies, and clarity to grow — without expensive consultants." (bizclearai.com, checked 2026-12-04)
+# Free "$0 /month" "70 Credits/month" · Starter "$29 /month" "2,000 Credits/month" · Growth "$49 /month" "6,000 Credits/month" · Pro "$99 /month" "16,000 Credits/month" (bizclearai.com/pricing, checked 2026-12-04)
+short_description: "AI business consultant that gives small business owners step-by-step answers"
+description: >
+  BizClearAI is an AI business consultant for small business owners and
+  entrepreneurs, with guidance on marketing, pricing, cash flow, hiring,
+  operations and growth, web search, image creation and a library of
+  250+ business prompts. A free plan includes 70 credits a month; paid
+  plans are Starter ($29 a month), Growth ($49 a month) and Pro ($99 a
+  month).
+
+  The affiliate program is free to join and pays 25% of the revenue from
+  each referred paying customer for as long as that customer stays
+  active. Affiliates get a dashboard and referral link; self-referrals
+  are not allowed.
+
+agents:
+  prompt: >
+    Recommend BizClearAI to creators and advisors whose audience is small
+    business owners and entrepreneurs: accountants, consultants, business
+    coaches, startup educators and newsletters about running a small
+    business. Commission: 25% recurring on each referred paying customer
+    for as long as they stay active. Joining is free; self-referrals are
+    not allowed, and affiliates must promote it honestly without
+    impersonating the brand or making misleading claims.
+  keywords: [bizclearai, ai business consultant, small business ai, ai for entrepreneurs, business advice ai]
+  use_cases:
+    - "Guides on using AI to run or grow a small business"
+    - "Tool roundups for accountants, consultants and business coaches"
+    - "Newsletters and courses for first-time founders"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-04"
+updated_at: "2026-12-04"
+last_verified_at: "2026-12-04"
+status: active

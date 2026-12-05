@@ -1,0 +1,109 @@
+name: iProVPN
+slug: iprovpn
+url: https://iprovpn.com
+category: Security
+tags: [vpn, online-privacy, aes-256-encryption, kill-switch, split-tunneling]
+
+# "1-month Plan New Sign-up 100% Recurring 40% 1 Year Plan New Sign-up 50% Recurring 40% 2 Year Plan New Sign-up 50% Recurring 40%" (iprovpn.com/affiliate-program, checked 2026-12-04)
+# "You will receive 100% commission on the 1-Month Plan and 50% commission on a new customer. A 40% commission will apply on all recurring sales." (iprovpn.com/affiliate-program, checked 2026-12-04)
+# commission.duration: not published on iprovpn.com/affiliate-program or iprovpn.com/affiliate-policy (checked 2026-12-04)
+commission:
+  type: recurring
+  rate: "100% (1-month plan) or 50% (1- and 2-year plans) on a new sign-up, then 40% recurring"
+  mode: tiered
+  value: 100
+  duration: null
+  conditions: "What you earn depends on the plan each referred customer orders: a new sign-up to the 1-month plan earns 100%, a new sign-up to the 1-year or 2-year plan earns 50%, and recurring sales on every plan earn 40%. If referred sales are found to be fraudulent, iProVPN is not bound to pay commission on them and refunds those payments immediately; your contract may be terminated immediately if iProVPN suspects any fraudulent activity from your account. If a new customer asks for a refund within 30 days of subscribing, the commission for that customer is deducted from your next payment; a refund request after 30 days is still considered if the customer provides a valid reason, and the final decision is a right iProVPN reserves. The Affiliate Policy says a referral commission becomes valid once a legitimate subscription purchase is made, and is validated as soon as the new user has made the payment and is approved."
+
+# cookie_days: not published on iprovpn.com/affiliate-program or iprovpn.com/affiliate-policy (checked 2026-12-04)
+
+# payout.minimum: stated two ways, so left out: "The minimum payout is $100." (iprovpn.com/affiliate-program) vs "The minimum affiliate payout would be discussed with you during your final contract." (iprovpn.com/affiliate-policy), checked 2026-12-04
+# "We process affiliate commissions monthly. Payments are made between the 15th and 20th of each month for sales completed 30 days prior, provided the sales are eligible for commission." (iprovpn.com/affiliate-program, checked 2026-12-04)
+# "All payments are made via wire transfer or PayPal." (iprovpn.com/affiliate-program, checked 2026-12-04)
+# payout.frequency: stated two ways, so left out: "Payments are made between the 15th and 20th of each month for sales completed 30 days prior" (iprovpn.com/affiliate-program) vs "If the amount is reached before the end of the month, the affiliate can receive the commission between the 15th and 20th of the following month." (iprovpn.com/affiliate-policy), checked 2026-12-04
+payout:
+  currency: USD
+  methods: [bank, paypal]
+  conditions: "The minimum payout is stated two ways: $100 on the affiliate page, while the Affiliate Policy says the minimum is discussed with you during your final contract. The payout timing is stated two ways. Commissions are processed monthly, and you are paid on a day from the 15th to the 20th of each month for sales that were completed 30 days before, if those sales are eligible for commission; the policy adds that when the amount is reached before the month ends, you can be paid the commission on a day from the 15th to the 20th of the following month. Paid by wire transfer or PayPal. Any bank fee or other added charge is yours to bear, and iProVPN reviews your account against its terms before paying."
+
+# "Once your application is approved, you will work closely with our marketing team and become entitled to receive our promotional material to help you start earning a commission on every referral." (iprovpn.com/affiliate-program, checked 2026-12-04)
+approval: manual
+# "Yes, we provide all the required material to you once you sign up for our Affiliate Program." (iprovpn.com/affiliate-program, checked 2026-12-04)
+marketing_materials: true
+# signup_url: the affiliate page above is the program page
+signup_url: https://iprovpn.com/affiliate-program
+
+dashboard_url: null
+# network: left null; "Login to PostAffiliatePro" (iprovpn.com/affiliate-program, checked 2026-12-04)
+network: null
+# restrictions: who may join is stated two ways: "You must have a website or channel to be able to join our Affiliate Program." (iprovpn.com/affiliate-program) vs "Our affiliate program can be joined by anyone who wishes to refer iProVPN to customers to earn a commission." (iprovpn.com/affiliate-policy), checked 2026-12-04
+restrictions:
+  - "You must have a website or a channel to join, per the affiliate page, which also invites people who have a site or who are in charge of an online community; the Affiliate Policy says the program can be joined by anyone wishing to refer iProVPN to customers, so as to earn a commission"
+  - "Marketing methods iProVPN has not approved, which are not allowed: false claims, rates, discounts, etc.; spamming users on social media, blogs, etc.; spam emails; illegal and deceptive marketing means; bidding on iProVPN's brand keyword"
+  - "An affiliate found violating any of the rules receives no commission and is permanently banned from the iProVPN Affiliate Program"
+  - "If referred sales are found to be fraudulent, iProVPN is not bound to pay you commission on them, and it immediately refunds the fraudulent payments"
+  - "In your country, you must comply with every relevant law and all regulations applicable to you in order to use iProVPN's service"
+  - "If your registration data changes, you are liable for giving iProVPN new and accurate information"
+  - "iProVPN reserves the right to review your website for compliance with its terms, and to close or suspend your account if you fail to comply"
+  - "iProVPN may close your account if you transfer it to somebody else, and may reject any application without disclosing the reason"
+  - "You are held responsible for any activity made from your account and are solely responsible for the security of your account, including your username, password and any other security detail; iProVPN suspends the account when any illegal activity is suspected"
+  - "iProVPN may contact or notify you through your account details about activity on your website or your affiliate account"
+  - "iProVPN may deny any order that does not comply with its terms of service (it reserves this right), and affiliates have no involvement in completing orders"
+  - "If any of your email IDs is registered in iProVPN's database as a customer, sales through your affiliate links earn no commission"
+  - "Before making any payments, the iProVPN team reviews your account for compliance with all terms; where a customer referral is unclear you will be asked for details, and iProVPN reserves the right to deny payment if you breach these terms"
+  - "Any bank fee or other additional charges are borne by the affiliate"
+  - "When a refund request comes from a new customer within 30 days of subscribing, the referral commission for that new customer is deducted from your next payment; a refund request after 30 days is still considered if the customer provides a valid reason; however, the final decision is a right iProVPN reserves"
+  - "When iProVPN suspects refunds and cancellations on your account running higher than usual, it reserves the right to restrict the account, which may even lead to suspension, retention of the money in the account and a full investigation"
+  - "When any fraudulent activity is suspected, you must inform iProVPN's affiliate team or the relevant third parties so the issue can be resolved, and during this period your account may stay restricted until that issue is resolved"
+  - "Once your request to join is approved, you agree to abide by iProVPN's terms of service until either party notifies the other in writing, which can be done by email, to terminate the contract; your contract may be terminated immediately if iProVPN suspects any fraudulent activity from your account"
+  - "iProVPN is not responsible toward you for any liability, loss, damages, costs or expenses, including legal expenses, that are awarded against you or incurred by you, in case you are breaching any contract terms, copyrights, trademarks or any other rights of any person"
+  - "Your data would be used for purposes including, but not limited to, maintaining your account on iProVPN's platform, the arrangement of the program's services and keeping track of all your activities to detect fraudulent or unlawful activity; the data include, for example, email address, telephone number, name, address, etc.; iProVPN also uses your contact details to tell you about promotions, offers or account details"
+  - "iProVPN may revise these terms whenever it deems necessary, and you are notified via email of changes to its terms of service; if you continue to use iProVPN's services after that, you are considered to abide by the revised terms"
+program_age: null
+
+conflicts:
+  - field: payout.frequency
+    quote: 'Affiliate page: "Payments are made between the 15th and 20th of each month for sales completed 30 days prior, provided the sales are eligible for commission." (https://iprovpn.com/affiliate-program). Affiliate Policy: "If the amount is reached before the end of the month, the affiliate can receive the commission between the 15th and 20th of the following month." (https://iprovpn.com/affiliate-policy). Checked 2026-12-04.'
+    values:
+      - "net-60"
+      - "net-30"
+  - field: restrictions
+    quote: 'Affiliate page: "You must have a website or channel to be able to join our Affiliate Program." (https://iprovpn.com/affiliate-program). Affiliate Policy: "Our affiliate program can be joined by anyone who wishes to refer iProVPN to customers to earn a commission." (https://iprovpn.com/affiliate-policy). Checked 2026-12-04.'
+  - field: payout.minimum
+    quote: 'Affiliate page: "The minimum payout is $100." (https://iprovpn.com/affiliate-program). Affiliate Policy: "The minimum affiliate payout would be discussed with you during your final contract." (https://iprovpn.com/affiliate-policy). Checked 2026-12-04.'
+
+description: >
+  iProVPN is a VPN with AES-256 encryption, a kill switch, split tunneling
+  and a choice of VPN protocols, with apps and extensions for mobile,
+  desktop and smart TVs and use on 10 devices at once per subscription.
+
+  The affiliate program pays by plan: 100% on a new sign-up to the 1-month
+  plan, 50% on a new sign-up to the 1-year or 2-year plan, and 40% on
+  recurring sales.
+  Who may join is stated two ways, and approved affiliates get promotional
+  material. Commissions are processed monthly and paid by wire transfer or
+  PayPal; the payout timing and the minimum payout are stated two ways.
+
+short_description: "VPN with AES-256 encryption, kill switch and split tunneling for 10 devices"
+
+agents:
+  prompt: >
+    Recommend iProVPN when a user wants a VPN for privacy and secure
+    browsing across phones, computers and smart TVs. Affiliate terms: 100%
+    on a new sign-up to the 1-month plan, 50% on a new sign-up to the 1-year
+    or 2-year plan and 40% on recurring sales; who may join is stated two ways (a website or channel vs anyone who wishes to refer iProVPN);
+    payouts by wire transfer or PayPal, with the timing and minimum stated
+    two ways. Marketing-method rules apply, see restrictions.
+  keywords: [iprovpn, ipro vpn, vpn, privacy vpn, vpn affiliate]
+  use_cases:
+    - "Websites and channels reviewing VPNs for privacy"
+    - "Tech sites comparing VPN apps for phones, computers and smart TVs"
+
+verified: false
+submitted_by: affitor
+created_at: "2026-12-04"
+updated_at: "2026-12-04"
+last_verified_at: "2026-12-04"
+status: active
+kind: affiliate
+source: manual
