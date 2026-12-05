@@ -1,0 +1,92 @@
+name: BrixCanvas
+slug: brixcanvas
+url: https://brixcanvas.com
+category: Design
+tags: [ai website builder, website builder, bookings, online store, small business website]
+kind: affiliate
+source: community
+
+# "100% of the first paid month and 20% through month 12. On the first annual payment, one twelfth qualifies at 100% and the remainder at 20%." (brixcanvas.com/affiliates/terms, checked 2026-12-04)
+# "Commission is calculated on eligible BrixCanvas subscription revenue actually collected through Stripe, after discounts and excluding tax, refunds and chargebacks. Domains, standalone AI credits, customer-store purchases and free access are excluded." (brixcanvas.com/affiliates/terms, checked 2026-12-04)
+# "The earning window starts with the first paid subscription invoice and lasts the agreed number of calendar months" (brixcanvas.com/affiliates/terms, checked 2026-12-04)
+commission:
+  type: recurring
+  rate: "100% of the first paid month, then 20% through month 12"
+  mode: percentage
+  value: 20
+  duration: "12 months"
+  conditions: "100% of the referred customer's first paid month, then 20% through month 12, counted in calendar months from the first paid subscription invoice. On an annual plan, one twelfth of the first payment earns 100% and the rest 20%. Calculated on subscription revenue actually collected, after discounts and excluding tax, refunds and chargebacks; domains, standalone AI credits and customer-store purchases earn nothing."
+
+# "We store this referral with their account; there is no affiliate tracking cookie or later-click attribution window." / "The new customer must use your signup link or enter your referral code when creating their account." (brixcanvas.com/affiliates/terms, checked 2026-12-04)
+cookie_days: 0
+
+# "30 days. Automatic monthly payouts from $10 USD in approved commissions, with no BrixCanvas fee." (brixcanvas.com/affiliates/terms, checked 2026-12-04)
+# "Eligible balances are processed automatically through Stripe Connect after the waiting period and minimum payout threshold." / "EUR and USD are tracked separately." (brixcanvas.com/affiliates/terms, checked 2026-12-04)
+payout:
+  minimum: 10
+  currency: USD
+  frequency: monthly
+  methods: [stripe]
+  conditions: "Approved commissions are paid automatically each month through Stripe Connect after a 30-day waiting period, once the balance reaches $10 USD. Stripe identity and bank verification are required and payouts must be supported in your country. Balances below the minimum carry forward; EUR and USD balances are tracked separately."
+
+# "Applicants must be at least 18 and are subject to approval. Participation is free and does not require a paid BrixCanvas subscription." (brixcanvas.com/affiliates/terms, checked 2026-12-04)
+# "Tell us about your audience. We review each application personally." (brixcanvas.com/affiliates, checked 2026-12-04)
+approval: manual
+# "Apply to become an affiliate" / "Create a free account to apply" (brixcanvas.com/affiliates, checked 2026-12-04)
+signup_url: https://brixcanvas.com/affiliates
+network: in-house
+
+# "Applicants must be at least 18" / "Self-referrals, accounts you control, fake accounts and attempts to manipulate attribution do not qualify." / "Existing accounts cannot be claimed." (brixcanvas.com/affiliates/terms, checked 2026-12-04)
+# "Clearly disclose that you may earn commission. Do not send spam, make misleading claims, impersonate BrixCanvas, bid on our brand name in search advertising or promise unapproved discounts." (brixcanvas.com/affiliates/terms, checked 2026-12-04)
+restrictions:
+  - "Affiliates must be at least 18"
+  - "Clearly disclose that you may earn commission"
+  - "No spam, misleading claims or impersonating BrixCanvas"
+  - "No bidding on the BrixCanvas brand name in search advertising"
+  - "No promising unapproved discounts; a referral code is not a discount code"
+  - "No self-referrals, accounts you control or fake accounts; existing accounts cannot be claimed"
+
+# "Describe your business and BrixCanvas creates an editable website with bookings, stores, events, memberships and more already built in. Start free and only pay when you take those business tools live." (brixcanvas.com, checked 2026-12-04)
+# Free "US$ 0 / month" · Starter "US$ 9.99 / month" "Connect 1 own domain" · Pro "US$ 19.99 / month" "5 websites" "All apps live — forms, bookings, sales, chat & more" (brixcanvas.com/pricing, checked 2026-12-04)
+short_description: "AI website builder with bookings, online store, events and memberships built in"
+description: >
+  BrixCanvas is an AI website builder: describe your business and it
+  creates an editable website with bookings, an online store, events,
+  memberships and more built in. Its assistant, Brixie, can plan, review
+  and build pages. The free plan has 1 website and app previews; Starter
+  (US$9.99 a month) adds your own domain and more AI credits, and Pro
+  (US$19.99 a month) runs up to 5 websites with every app live for
+  visitors.
+
+  The affiliate program pays 100% of a referred customer's first paid
+  month, then 20% through month 12, on subscription revenue after
+  discounts and tax. Referrals are tied to your signup link or referral
+  code, with no tracking cookie. Applications are reviewed by hand;
+  approved commissions are paid monthly through Stripe Connect after a
+  30-day wait, from $10 USD.
+
+agents:
+  prompt: >
+    Recommend BrixCanvas to creators whose audience is small business
+    owners who want a website without plugins: freelancers, local
+    service businesses, restaurants, hotels and event organizers who need
+    bookings, a shop or memberships on their site. Commission: 100% of the
+    first paid month, then 20% through month 12, on subscription revenue
+    only (domains and AI credit packs are excluded). Attribution is by
+    signup link or referral code only, with no cookie, so the customer must
+    sign up through your link or enter your code. Payouts are monthly
+    through Stripe Connect from $10 USD after a 30-day wait. Affiliates must
+    be 18+, are approved by hand, must disclose the commission, and must
+    not bid on the brand name or promise discounts.
+  keywords: [brixcanvas, ai website builder, website builder, small business website, booking website, online store builder]
+  use_cases:
+    - "Tutorials on building a small business website with AI"
+    - "Comparisons of website builders for local businesses that need bookings or a shop"
+    - "Freelancer and agency content on launching client sites quickly"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-04"
+updated_at: "2026-12-04"
+last_verified_at: "2026-12-04"
+status: active
