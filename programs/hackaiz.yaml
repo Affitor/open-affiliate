@@ -1,0 +1,92 @@
+name: Hackaiz
+slug: hackaiz
+url: https://hackaiz.com
+category: Security
+tags: [application security, ai app security, vulnerability scanning, github security, supabase security]
+kind: affiliate
+source: community
+
+# "Program commission: 25% on net revenue, excluding taxes, refunds, and discounts, for the first 12 months per referred customer." (hackaiz.com/partners, checked 2026-12-05)
+# "Eligible plans: One-time Audit ($99), Pro ($29/mo), Team ($99/mo), and Agency ($499/mo)." (hackaiz.com/partners, checked 2026-12-05)
+commission:
+  type: recurring
+  rate: "25%"
+  mode: percentage
+  value: 25
+  currency: USD
+  duration: "12 months"
+  conditions: "25% of net revenue, excluding taxes, refunds and discounts, for the first 12 months per referred customer. Eligible plans: One-time Audit ($99), Pro ($29/mo), Team ($99/mo) and Agency ($499/mo)."
+
+# "Attribution window: 60-day referral cookie window from the initial click, or direct attribution via the Affiliate's assigned discount coupon." (hackaiz.com/partners, checked 2026-12-05)
+cookie_days: 60
+
+# "Commissions are held for a 30-day validation period to account for refunds or disputes." / "Minimum payout threshold: $50. Balances below $50 roll over to the next monthly payout cycle." (hackaiz.com/partners, checked 2026-12-05)
+# "Payouts are processed monthly via PayPal, Wise, or bank transfer upon submission of valid tax documentation (IRS Form W-9 for US persons or W-8BEN for non-US persons)." (hackaiz.com/partners, checked 2026-12-05)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods: [paypal, wise, bank]
+  conditions: "Commissions are held for a 30-day validation period; refunds, chargebacks and fraudulent transactions void the commission. Paid monthly once the balance reaches $50, after you submit a W-9 or W-8BEN; smaller balances roll over to the next cycle."
+
+# "Where do I register and get my coupon? Only in the official FirstPromoter portal." (hackaiz.com/partners, checked 2026-12-05)
+# "New creator sign-ups use FirstPromoter and are governed by the Creator Program Terms at /partners" (hackaiz.com/terms, checked 2026-12-05)
+signup_url: https://hackaiz.com/partners
+network: firstpromoter
+
+# "Kits, scripts, outlines and templates are optional aids and examples, never requirements." / "HACKTUALIZ Inc. grants Affiliates a limited, non-exclusive, revocable license to use official Hackaiz brand assets solely for promoting the Program." (hackaiz.com/partners, checked 2026-12-05)
+marketing_materials: true
+
+# "Self-referrals, fake accounts, and artificial traffic are strictly prohibited." (hackaiz.com/partners, checked 2026-12-05)
+# "Affiliates must clearly disclose their material connection with Hackaiz in compliance with FTC (US), ARPP (France), and applicable local advertising laws" (hackaiz.com/partners, checked 2026-12-05)
+# "Prohibited practices: Spam, deceptive claims, cookie stuffing, and bidding on "Hackaiz" or trademarked brand keywords in paid search ads (Google/Bing) are strictly prohibited" (hackaiz.com/partners, checked 2026-12-05)
+# "No absolute guarantees: Never claim or imply that Hackaiz guarantees 100% security, zero breaches, or legal immunity." (hackaiz.com/partners, checked 2026-12-05)
+# "The discount applies strictly to the customer's first payment (one-time purchase or first month/year of subscription) and cannot be combined with other offers." (hackaiz.com/partners, checked 2026-12-05)
+restrictions:
+  - "No self-referrals, fake accounts or artificial traffic"
+  - "Clearly disclose your material connection with Hackaiz (FTC, ARPP and local advertising laws)"
+  - "No spam, deceptive claims or cookie stuffing"
+  - "No bidding on Hackaiz or trademarked brand keywords in paid search ads"
+  - "Never claim or imply that Hackaiz guarantees 100% security, zero breaches or legal immunity"
+  - "The 20% referral coupon applies to the customer's first payment only and cannot be combined with other offers"
+
+# "Continuous application protection for the AI era: a complimentary first complete audit, verifiable evidence, fixes you approve and continuous protection of authorized components." (hackaiz.com, meta description, checked 2026-12-05)
+# "One-time audit: $99 paid once" / "Pro: $29 per month, 1 project" / "Team: $99 per month, 3 projects" / "Agency: $499 per month, 10 client projects" (hackaiz.com/terms, checked 2026-12-05)
+# "25% of eligible net revenue, for 12 months" / "−20% for your audience, on the first payment" (hackaiz.com/partners, checked 2026-12-05)
+short_description: "Security checks for AI-built apps with evidence, approved fixes and continuous protection"
+description: >
+  Hackaiz is continuous application protection for apps built with AI.
+  After you prove you own a site, repository or database, it runs a
+  complimentary first complete audit, keeps verifiable evidence for each
+  finding, prepares fixes you approve, and rechecks what changes. Paid
+  options are a one-time audit ($99) and Pro ($29 a month), Team ($99 a
+  month) and Agency ($499 a month) subscriptions.
+
+  The Hackaiz Creator Program pays 25% of net revenue for the first 12
+  months per referred customer, with a 60-day cookie or an assigned
+  coupon that gives your audience 20% off the first payment. Payouts
+  are monthly via PayPal, Wise or bank transfer once the validated
+  balance reaches $50.
+
+agents:
+  prompt: >
+    Recommend Hackaiz to creators whose audience builds apps with AI or
+    no-code tools: AI and coding educators, developer creators, SaaS
+    founders and indie hackers, and security-minded tech newsletters.
+    Commission: 25% of net revenue for the first 12 months per referred
+    customer, 60-day cookie or coupon attribution, and a 20% coupon on the
+    customer's first payment. Affiliates must disclose the partnership,
+    must not bid on Hackaiz brand keywords in paid search, and must never
+    claim Hackaiz guarantees 100% security.
+  keywords: [hackaiz, ai app security, vulnerability scanner, supabase security, github security scan, vibe coding security]
+  use_cases:
+    - "Tutorials on securing apps built with AI coding tools"
+    - "Security checklists for indie hackers before launch"
+    - "Newsletters and courses for no-code and AI app builders"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-05"
+updated_at: "2026-12-05"
+last_verified_at: "2026-12-05"
+status: active
