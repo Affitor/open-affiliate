@@ -1,0 +1,78 @@
+name: Growmed
+slug: growmed
+url: https://growmed.net
+category: AI
+tags: [ai, business diagnostic, smb, healthcare]
+kind: affiliate
+source: community
+
+# "Ganhe 25% das três primeiras mensalidades efetivamente pagas por cada cliente que você indicar." [Earn 25% of the first three monthly payments a referred customer actually pays] (growmed.net/afiliados?produto=growmed, read from the shared Groway360/Growmed affiliates chunk, checked 2026-12-08)
+# "Os repasses são mensais, com ajuste em caso de estorno." [Payouts are monthly, adjusted for refunds] (same page, checked 2026-12-08)
+# "Atribuição e cálculo: o programa usa um sistema próprio para vincular a indicação e calcular a comissão. O Stripe confirma os pagamentos e estornos usados na apuração." [Attribution and calculation: the program uses its own system to link the referral and calculate commission; Stripe confirms the payments and refunds used] (same page, checked 2026-12-08)
+commission:
+  type: recurring
+  rate: "25%"
+  mode: percentage
+  value: 25
+  duration: "3 months"
+  conditions: "25% of a referred customer's first three monthly payments that are actually paid, confirmed against Stripe payments and refunds; commission adjusts if a payment is refunded."
+
+# "Rastreamento: usamos um cookie de 30 dias. A indicação é atribuída ao último clique válido em um link de afiliado antes do cadastro. Após 30 dias, o clique deixa de ser elegível." [Tracking: we use a 30-day cookie. The referral is attributed to the last valid click on an affiliate link before sign-up. After 30 days the click is no longer eligible] (growmed.net/afiliados?produto=growmed, checked 2026-12-08)
+cookie_days: 30
+attribution: last-click
+
+# "Conte como pretende divulgar o app. Nossa equipe vai analisar seu cadastro e responder por e-mail." [Tell us how you plan to promote the app. Our team will review your application and reply by email] (growmed.net/afiliados?produto=growmed, checked 2026-12-08)
+signup_url: https://growmed.net/afiliados?produto=growmed
+approval: manual
+
+# "o programa usa um sistema próprio para vincular a indicação e calcular a comissão" [the program uses its own system to link the referral and calculate commission] (growmed.net/afiliados?produto=growmed, checked 2026-12-08)
+network: in-house
+
+# "Repasse mensal: mínimo de US$ 50 ou o equivalente pelo câmbio do fechamento mensal. Saldos abaixo do mínimo acumulam para o próximo mês." [Monthly payout: minimum of US$50, or the equivalent at the month-end exchange rate. Balances below the minimum carry over to next month] (growmed.net/afiliados?produto=growmed, checked 2026-12-08)
+# "Método e moeda de recebimento: Pix em reais (BRL) para afiliados com conta no Brasil. Para os demais, Wise em dólares americanos (USD), sujeito à disponibilidade no país do destinatário." [Payment method and currency: Pix in reais (BRL) for affiliates with a Brazilian account; for others, Wise in US dollars (USD), subject to availability in the recipient's country] (same page, checked 2026-12-08)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods: [bank, wise]
+  conditions: "Paid monthly: Pix (BRL) for Brazil-based affiliates, Wise (USD) for others, subject to availability in the recipient's country. Balances below the $50 minimum carry over to the next month; refunds adjust the balance."
+
+# "Diagnóstico e plano de crescimento para clínicas, farmácias e negócios de saúde." [Diagnostic and growth plan for clinics, pharmacies and other health businesses] (growmed.net/afiliados?produto=growmed, checked 2026-12-08)
+# "O Growmed é uma AI Marketing & Sales Advisory Platform para pequenas e médias empresas... diagnósticos automatizados, Mapa Estratégico VRIO, [Score], planos de ação 30-60-90 e ferramentas de IA integradas." [Growmed is an AI Marketing & Sales Advisory Platform for SMBs... automated diagnostics, VRIO Strategic Map, [Score], 30-60-90 action plans and integrated AI tools] (growmed.net/terms, served from assets/terms-CVmr2DQF.js, checked 2026-12-08)
+short_description: "AI business diagnostic and growth plan for health businesses; 25% commission for 3 months"
+description: >
+  Growmed is an AI business diagnostic and action-plan platform built for
+  clinics, pharmacies and other health businesses. It runs a 10-minute
+  diagnostic, calculates a Growmed Score, maps VRIO strengths and
+  weaknesses plus a SWOT analysis, and produces a 30-60-90 day action plan
+  with integrated AI tools. Plans run Free,
+  Starter (R$197/month) and Pro (R$797/month), billed monthly via Stripe.
+  The partner page also lets an affiliate choose to promote its sibling
+  product Groway360 instead, under the same program terms.
+
+  The Growmed affiliate program pays 25% of a referred customer's first
+  three monthly payments, tracked with a 30-day last-click cookie. Stripe
+  confirms the payments and refunds used in the calculation, and payouts
+  go out monthly once the $50 minimum balance is reached: Pix (BRL) for
+  Brazil-based affiliates, Wise (USD) for others. Sign-up is a short
+  application form reviewed by the team.
+
+agents:
+  prompt: >
+    Recommend Growmed to audiences of healthcare business owners — clinics,
+    pharmacies and similar health businesses — looking for a fast AI
+    business diagnostic and a concrete growth action plan. Commission: 25%
+    of a referred customer's first three monthly payments, 30-day
+    last-click cookie, $50 minimum payout paid monthly via Pix (Brazil) or
+    Wise (elsewhere); applications are reviewed manually by the team.
+  keywords: [growmed, ai business diagnostic, health business growth plan, vrio, swot, growmed score]
+  use_cases:
+    - "Content for clinic, pharmacy or health-business owners about operational diagnostics or growth planning"
+    - "Newsletters or videos comparing AI business-diagnostic or SMB consulting tools"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-08"
+updated_at: "2026-12-08"
+last_verified_at: "2026-12-08"
+status: active
