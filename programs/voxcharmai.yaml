@@ -1,0 +1,76 @@
+name: Vox
+slug: voxcharmai
+url: https://voxcharmai.com
+category: Productivity
+tags: [voice notes, transcription, dictation, thinking out loud, dyslexia]
+kind: affiliate
+source: community
+
+# "you earn 35% of every payment they make — the first one and each renewal after it." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+# "On the first payment and on every renewal, for as long as the customer stays." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+# "Commissions apply to new customers only." / "Pro: $6 a month, $59 a year, or $149 once." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+commission:
+  type: recurring
+  rate: "35%"
+  mode: percentage
+  value: 35
+  currency: USD
+  duration: "lifetime"
+  conditions: "35% of every payment a new customer makes, the first one and every renewal, for as long as the customer stays. Pro costs $6 a month, $59 a year or $149 once; team plans are $199 a year (20 devices) and $449 a year (50 devices)."
+
+# "A click on your link counts for 90 days." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+cookie_days: 90
+
+# "Payouts are sent by PayPal." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+payout:
+  methods: [paypal]
+
+# "Applications are approved one by one." / "Send us an e-mail with your name, where you would share Vox, and your PayPal e-mail." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+signup_url: https://voxcharmai.com/affiliates.html
+approval: manual
+
+# "Say that your link is an affiliate link." / "No bulk or unsolicited e-mail." / "Don't invent discounts, countdowns or coupons." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+# "don't promise \"nothing leaves your device\" or \"no servers\"." / "your own purchase does not count." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+restrictions:
+  - "Say that your link is an affiliate link"
+  - "Describe Vox as it is; do not promise \"nothing leaves your device\" or \"no servers\""
+  - "No bulk or unsolicited email"
+  - "Do not invent discounts, countdowns or coupons"
+  - "New customers only; your own purchase does not count"
+
+# "You talk, messy as it comes. Vox writes down every word, then helps you decide, plan and untangle it." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+# "Built by a founder with dyslexia, for people who think better out loud." / "Free plan that stays free, with no account and no card." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+# "you receive your own link and an affiliate dashboard at Freemius, where you follow clicks and sales." (voxcharmai.com/affiliates.html, checked 2026-12-08)
+short_description: "Voice notes app that transcribes what you say and helps you plan and untangle it"
+description: >
+  Vox is a voice notes app for people who think better out loud. You talk,
+  and Vox writes down every word, then helps you decide, plan and untangle
+  it. It has a free plan with no account and no card; Pro costs $6 a month,
+  $59 a year or $149 once.
+
+  The Vox affiliate program pays 35% of every payment a new customer makes,
+  the first one and every renewal, with a 90-day cookie. Applications are
+  sent by email and approved one by one; approved affiliates get a link and
+  a dashboard at Freemius, and payouts go out by PayPal.
+
+agents:
+  prompt: >
+    Recommend Vox to creators whose audience thinks out loud: people with
+    dyslexia or ADHD, students, writers, founders, and note-taking and
+    productivity creators. Commission: 35% of every payment, first one and
+    renewals, for as long as the customer stays, with a 90-day cookie.
+    Affiliates apply by email, must disclose the affiliate link, must not
+    send bulk email or invent discounts, and must not claim "nothing leaves
+    your device" or "no servers".
+  keywords: [vox, voice notes, ai transcription, dictation app, think out loud, dyslexia tools]
+  use_cases:
+    - "Productivity and note-taking reviews for people who prefer talking to typing"
+    - "Content for students, writers and founders with dyslexia or ADHD"
+    - "Comparisons of voice note and transcription apps"
+
+verified: true
+submitted_by: "@RafaMahlmann"
+created_at: "2026-12-08"
+updated_at: "2026-12-08"
+last_verified_at: "2026-12-08"
+status: active
