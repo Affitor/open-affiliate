@@ -33,7 +33,7 @@ description: >
   plugin, a Shopify app, a Node SDK and edge integrations, with a free plan and paid plans from $20 a month.
 
   The affiliate program pays 30% for the first 12 months of a referred customer's payments, plus a $50 bonus
-  on the first paid referral. An invite-only agency group earns 20% for 24 months and can resell the Agency plan.
+  on the first paid referral. An invite-only agency group earns 20% for 24 months and can resell on the Agency plan.
 
 short_description: "Bot and AI crawler detection with verified crawler identity"
 
@@ -46,8 +46,8 @@ agents:
   keywords: [bot detection, ai crawler detection, gptbot, verify googlebot, scraper protection, wordpress bot protection, shopify bot protection]
   use_cases:
     - "Seeing which AI crawlers read a site and whether each one is genuine"
-    - "Detecting scrapers and fake crawlers on a WordPress or Shopify site"
-    - "Agencies adding bot protection to client care plans"
+    - "Seeing the bots behind suspicious activity on a WordPress or Shopify site"
+    - "Agencies protecting a portfolio of client sites"
 
 verified: false
 submitted_by: "@cport1"
