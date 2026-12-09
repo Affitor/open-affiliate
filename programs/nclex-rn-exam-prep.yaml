@@ -6,9 +6,9 @@ verified: false
 
 commission:
   type: "one-time"
-  rate: "30%"
+  rate: "25%"
   mode: "percentage"
-  value: 30
+  value: 25
   currency: "USD"
 cookie_days: 90
 payout:
