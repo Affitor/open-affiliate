@@ -16,7 +16,7 @@ commission:
   value: 50
   currency: USD
   duration: "24 months"
-  conditions: "50% of every monthly or yearly payment, including upgrades, for 24 months from the customer's first payment. Commission starts with the first real payment after the 7-day trial; free accounts and trials cancelled before the first payment earn nothing."
+  conditions: "Commissions are held 30 days after the sale for refunds and chargebacks. For commissions approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have paid the covering invoice; earlier approved commissions became withdrawable on approval. At least $20 must be available before a withdrawal request. Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may apply and is shown before confirmation."
 
 # "60 days for them to sign up after the click" / "Someone who opens your link, signs up within 60 days and pays for any plan." (droply.so/affiliates, checked 2026-12-03)
 cookie_days: 60
@@ -27,6 +27,9 @@ payout:
   minimum: 20
   currency: USD
   conditions: "Affitor holds each commission for 30 days in case of refunds and pays out once you reach $20, combined across all your Affitor programs."
+  methods:
+    - wise
+    - bank
 
 # "Apply to the droply program. It's free and you get your own link." / "Once you're approved, your personal link is in your Affitor dashboard." (droply.so/affiliates, checked 2026-12-03)
 approval: manual
@@ -34,14 +37,19 @@ approval: manual
 signup_url: https://affitor.com/marketplace/droply
 network: affitor
 # "Get the partner kit" / "Ready-made posts Copy, change anything you like, and swap in your link." / "Logos and screenshots Use them as they are." (droply.so/affiliates, checked 2026-12-03)
-marketing_materials: true
 
 # "Say it's an affiliate link where the law or the platform asks you to." "Don't bid on "droply" or misspellings of it in search ads." "No spam, fake reviews or made-up discounts." "No referring yourself or your own accounts." "Please don't promise discounts or coupons that don't exist." (droply.so/affiliates, checked 2026-12-03)
 restrictions:
-  - "Disclose that it is an affiliate link where the law or the platform requires it"
-  - "No bidding on \"droply\" or misspellings of it in search ads"
-  - "No spam, fake reviews or made-up discounts; no discount codes are offered"
-  - "No referring yourself or your own accounts"
+  - Disclose that it is an affiliate link where the law or the platform requires it
+  - No bidding on "droply" or misspellings of it in search ads
+  - No spam, fake reviews or made-up discounts; no discount codes are offered
+  - No referring yourself or your own accounts
+  - "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing"
+  - "No self-referrals: do not refer yourself or your own accounts"
+  - No bidding on the brand's keywords in paid search without its written permission
+  - No misrepresenting your relationship with the brand or making false claims about its products
+  - No attempts to manipulate or circumvent attribution
+  - Disclose the affiliate relationship as the law requires, such as FTC guidelines
 
 # "droply turns a file into a link. Drop in an HTML page, PDF, slides, images or a zip, pick a name, and share." / "Free plan: 1 project, files up to 10 MB, no card needed, no expiry." / "Paid plans from $5 a month (billed yearly), with a 7-day free trial and a 7-day money-back guarantee." (droply.so/affiliates, checked 2026-12-03)
 short_description: "Turns HTML pages, PDFs, slides and zips into shareable links; built for pages made with AI"
@@ -82,6 +90,7 @@ agents:
 verified: true
 submitted_by: community
 created_at: "2026-12-03"
-updated_at: "2026-12-03"
-last_verified_at: "2026-12-03"
+updated_at: "2026-12-11"
+last_verified_at: "2026-12-11"
 status: active
+tracking_method: cookie
