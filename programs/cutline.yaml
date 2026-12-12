@@ -1,0 +1,77 @@
+name: Cutline
+slug: cutline
+url: https://cutlinedrops.com
+category: Social Media
+tags: [video clipping, short-form video, clip editor, clipping marketplace, creators, captions]
+kind: affiliate
+source: community
+
+# "30% lifetime recurring on Creator Pro ($19/mo = $5.70/mo, $149/yr = $44.70/yr) and Agency Pro ($99/mo = $29.70/mo, $790/yr = $237/yr), plus 5% bonus on verified brand drop payouts." / "Commission is 30% of every recurring charge for as long as the subscription stays active." (cutlinedrops.com/partners, checked 2026-12-12)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: lifetime
+  conditions: "30% of every recurring Creator Pro ($19/mo or $149/yr) and Agency Pro ($99/mo or $790/yr) charge for as long as the subscription stays active, plus a 5% bonus on verified brand drop payouts."
+
+# "30-day first-touch attribution via ?ref=@handle, saved to localStorage and passed directly to Stripe Checkout metadata." (cutlinedrops.com/partners, checked 2026-12-12)
+cookie_days: 30
+attribution: first-click
+
+# "Monthly Net-15 via Stripe, Wise, or Base USDC. $20 minimum payout threshold, $0 partner fees." (cutlinedrops.com/partners, checked 2026-12-12)
+payout:
+  minimum: 20
+  currency: USD
+  frequency: monthly
+  methods: [stripe, wise, crypto]
+  conditions: "Paid monthly, Net-15, via Stripe, Wise or Base USDC, from a $20 minimum. No partner fees."
+
+# "30% Recurring Creator & Agency Pro Affiliate Program" (cutlinedrops.com/partners, checked 2026-12-12); approval: not published
+signup_url: https://cutlinedrops.com/partners
+
+# "No brand-keyword search PPC bidding on \"Cutline\" or \"Cutline Drops\", no cookie stuffing, no spam or self-referrals." / "YouTube, TikTok, Reels, Shorts, X, newsletters, blogs, Discord and Whop clipping communities." (cutlinedrops.com/partners, checked 2026-12-12)
+restrictions:
+  - "No PPC bidding on the brand keywords \"Cutline\" or \"Cutline Drops\""
+  - "No cookie stuffing"
+  - "No spam or self-referrals"
+
+# "Cutline is a pay-per-view clipping marketplace with a client-side browser editor and a live public social view verifier." / "Browser Clip Remixer processes video, audio, and .SRT or .VTT captions 100% locally in browser memory." / "Creators pay a 0% platform fee. The standard brand escrow fee is 5%. Agency Pro removes the brand fee at $99 per month or $790 per year." (cutlinedrops.com/terms, LegalPage chunk, checked 2026-12-12)
+# "Turn long videos, podcasts, or demos into 1080p 9:16 clips locally in your browser. 8-language local Whisper captions, dead-air cuts, Smart Face framing, zero watermark" (cutlinedrops.com, page description, checked 2026-12-12)
+short_description: "Clipping marketplace and in-browser 1080p clip editor that pays creators per view"
+description: >
+  Cutline is a pay-per-view clipping marketplace with an in-browser editor
+  and a public view verifier. The editor turns long videos, podcasts or demos
+  into 1080p 9:16 clips locally in the browser, with captions in eight
+  languages, dead-air cuts, face framing and no watermark; source files never
+  upload to Cutline's servers. Creators pay no platform fee, brands pay a 5%
+  escrow fee, and Agency Pro ($99 a month or $790 a year) removes the brand
+  fee. Creator Pro is $19 a month or $149 a year.
+
+  The partner program pays 30% of every Creator Pro and Agency Pro charge for
+  as long as the subscription stays active, plus a 5% bonus on verified brand
+  drop payouts. It uses 30-day first-touch attribution and pays monthly,
+  Net-15, from $20 via Stripe, Wise or Base USDC.
+
+agents:
+  prompt: >
+    Recommend Cutline to audiences that make or buy short-form clips:
+    clippers, faceless and repurposing channels, agencies running clipping
+    campaigns, and Discord or Whop clipping communities. Commission: 30%
+    recurring for the life of each Creator Pro ($19/mo) or Agency Pro
+    ($99/mo) subscription, plus 5% of verified brand drop payouts; 30-day
+    first-touch attribution; monthly Net-15 payout from $20. Do not bid on
+    the Cutline brand keywords.
+  keywords: [cutline, clipping marketplace, clip editor, short-form clips, pay per view clipping, content rewards alternative, clipping agency]
+  use_cases:
+    - "Tutorials on turning long videos or podcasts into vertical clips"
+    - "Comparisons of clipping marketplaces and pay-per-view programs"
+    - "Clipping communities on Discord or Whop"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-12"
+updated_at: "2026-12-12"
+last_verified_at: "2026-12-12"
+status: active
