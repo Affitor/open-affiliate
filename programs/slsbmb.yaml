@@ -8,7 +8,7 @@ source: community
 
 # "You earn 10% on eligible Playbooks. From the second paid month, you earn 5% on eligible Sending Engine revenue, with higher tiers on the first $10,000 per month across all your referrals." (affiliate.slsbmb.com, checked 2026-12-12)
 # "It is 5% for 0–1 customers, 10% for 2–5, 15% for 6–19 and 20% for 20 or more. The rest earns 5%." / "Both products share a single 12-month window from the first qualifying payment." (affiliate.slsbmb.com, checked 2026-12-12)
-# "Threshold / account currency USD 25 / USD" (affiliate.slsbmb.com/affiliate/terms, section 4, checked 2026-12-12)
+# "Threshold / account currency USD 25 / USD, subject to the selected method's actual minimum" (affiliate.slsbmb.com/affiliate/terms, section 4, checked 2026-12-12)
 commission:
   type: tiered
   rate: "10% on Playbooks; 5%-20% on Sending Engine"
@@ -26,9 +26,9 @@ cookie_days: 30
 payout:
   minimum: 25
   currency: USD
-  frequency: monthly
+  frequency: net-60
   methods: [bank, crypto]
-  conditions: "Paid once a month from the 15th, from $25; smaller balances roll over. Identity, tax and payout details must be verified first. Commissions mature after 120 days until your first successful payout, then normally after 45 days; if positive card-funded commissions exceed $1,000 in a month, that month's card-funded part uses 120 days."
+  conditions: "Paid once a month from the 15th on mature balances, from $25 (or the payout method's own minimum); smaller balances roll over. Identity, tax and payout details must be verified first. Commissions mature after 120 days until your first successful payout, then normally after 45 days; if positive card-funded commissions exceed $1,000 in a month, that month's card-funded part uses 120 days."
 
 # "Join free or sign in" links to /affiliate/login (affiliate.slsbmb.com, checked 2026-12-12)
 # "Your participation begins automatically when your registration is complete and your partner code is issued; no manual approval is required." (affiliate.slsbmb.com/affiliate/terms, section 1, checked 2026-12-12)
@@ -58,7 +58,8 @@ description: >
   $10,000 a month once you have 2, 6 or 20 qualifying active customers. Both
   products share a 12-month window from the first qualifying payment, and
   referred buyers get 10% off their first Playbook and first Sending Engine
-  payment. Payouts are monthly from $25 by USD bank transfer or USDT/USDC.
+  payment. Commissions mature after 45 days (120 days before your first
+  payout), then pay out monthly from $25 by USD bank transfer or USDT/USDC.
 
 agents:
   prompt: >
@@ -67,7 +68,7 @@ agents:
     creators. Commission: 10% on Playbooks and 5% to 20% on Sending Engine
     revenue from the customer's second paid month, within a 12-month window;
     buyers get 10% off. Auto-approved signup, 30-day code memory, monthly
-    payout from $25. No paid ads without written approval, no brand bidding,
+    payout from $25 after a 45-day hold (120 days before the first payout). No paid ads without written approval, no brand bidding,
     no coupon or deal sites, and always disclose the commission.
   keywords: [slsbmb, cold email, b2b outreach, ai outreach, outbound sales, lead generation, cold email software]
   use_cases:
