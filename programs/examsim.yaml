@@ -32,8 +32,6 @@ signup_url: https://examsim.org/en/affiliates
 approval: manual
 # "Track eligible invoices, refunds, holds, and payouts from your partner dashboard." (examsim.org/en/affiliates, checked 2026-12-01)
 network: in-house
-# "Partners may use their own genuine experience, approved ExamSim materials, and accurate descriptions of current features and prices." (examsim.org/en/affiliate-terms, checked 2026-12-01)
-marketing_materials: true
 # "Posts, videos, reviews, and links must clearly say when they are advertising or contain an affiliate relationship. False claims, spam, self-referrals, and unauthorized brand-keyword bidding are prohibited." (examsim.org/en/affiliates, checked 2026-12-01)
 # "False or unsubstantiated claims about JLPT results, visas, employment, salaries, official endorsement, or guaranteed outcomes" (examsim.org/en/affiliate-terms §6, checked 2026-12-01)
 restrictions:
