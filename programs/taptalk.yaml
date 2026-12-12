@@ -1,0 +1,80 @@
+name: TapTalk
+slug: taptalk
+url: https://taptalk.xyz
+category: AI
+tags: [english speaking, ai tutor, language learning, conversation practice, pronunciation, korea]
+kind: affiliate
+source: community
+
+# "Earn 20% of the first payment from each person who joins through your link." (taptalk.xyz/creators, checked 2026-12-12)
+# "Web payments and Apple and Google in-app purchases qualify. Web commission uses the amount paid; app commission uses the plan’s KRW list price. Only the first payment qualifies; test, canceled and refunded payments are excluded." (taptalk.xyz/creators, checked 2026-12-12)
+# currency: "결제 통화는 대한민국 원(KRW)이며" (taptalk.xyz/terms, checked 2026-12-12)
+commission:
+  type: one-time
+  rate: "20%"
+  mode: percentage
+  value: 20
+  currency: KRW
+  conditions: "20% of the first payment from each person who joins through the creator's link. Web payments and Apple and Google in-app purchases qualify: web commission uses the amount paid, app commission uses the plan's KRW list price. Only the first payment qualifies; test, canceled and refunded payments are excluded."
+
+# cookie_days: not published on taptalk.xyz/creators (checked 2026-12-12)
+
+# "Get settled on the 10th of each month" / "Korean residents receive a bank transfer; residents abroad receive USDT (TRON, Aptos or Solana). Payout starts when confirmed commission reaches ₩30,000; smaller balances carry forward without expiring. TapTalk pays the overseas USDT network fee. Korean residents receive payment after 3.3% business-income withholding." / "USDT conversion uses the rate on the transfer date." (taptalk.xyz/creators, checked 2026-12-12)
+payout:
+  minimum: 30000
+  currency: KRW
+  frequency: monthly
+  methods: [bank, crypto]
+  conditions: "Settled on the 10th of each month once confirmed commission reaches 30,000 KRW; smaller balances carry forward without expiring. Korean residents are paid by bank transfer after 3.3% business-income withholding; residents abroad are paid in USDT on TRON, Aptos or Solana, and TapTalk pays the network fee. USDT conversion uses the rate on the transfer date."
+
+# "Sign up and get your link" / "One creator partner per account. Provide at least one channel where you post videos." (taptalk.xyz/creators, checked 2026-12-12)
+signup_url: https://taptalk.xyz/creators
+
+# "Disclose the advertising or affiliate relationship in the video and post." / "Do not guarantee scores or passing results." / "Do not invent testimonials." / "Do not use someone else’s video or music." / "Only a guardian may post a video of their child." (taptalk.xyz/creators, checked 2026-12-12)
+restrictions:
+  - "One creator partner per account, with at least one channel where you post videos"
+  - "Disclose the advertising or affiliate relationship in the video and post"
+  - "Do not guarantee scores or passing results"
+  - "Do not invent testimonials"
+  - "Do not use someone else's video or music"
+  - "Only a guardian may post a video of their child"
+
+# "AI 튜터와의 영어 회화 연습" / "대화가 끝난 뒤 문법·표현 교정과 피드백, 따라 말하기 발음 연습" / "학습 기록 및 진도 관리" / "맞춤형 난이도 조정" / "단어장 자동 생성" / "가족 공유 학습 기능" / plans table cells "월간 이용권 · 30일 · 19,900원 · 1인", "연간 이용권 · 365일 · 159,000원 · 1인", "가족 월간 이용권 · 30일 · 39,900원 · 최대 4인", "가족 연간 이용권 · 365일 · 299,000원 · 최대 4인" / "자동으로 갱신되지 않습니다." / "가입 후 7일간 서비스의 모든 기능을 무료로" / "주식회사 누크랩스 (NUKLABS Co., Ltd.)" (taptalk.xyz/terms, checked 2026-12-12)
+# speaking tests: sitemap lists taptalk.xyz/toeic-speaking, /opic-speaking and /toefl-junior-speaking (checked 2026-12-12)
+short_description: "AI English conversation tutor with grammar feedback and pronunciation practice"
+description: >
+  TapTalk is an AI English conversation tutor from NUKLABS Co., Ltd. in
+  Korea. Learners talk with an AI tutor, then get grammar and expression
+  corrections and feedback, practise pronunciation by repeating after it,
+  and get an auto-built vocabulary book, with progress tracking, adjustable
+  difficulty and family sharing. New accounts get a 7-day free trial. Plans
+  are 19,900 KRW for 30 days or 159,000 KRW for a year, and family plans for
+  up to four people are 39,900 KRW a month or 299,000 KRW a year; plans do
+  not renew automatically.
+
+  The TapTalk Creator Program pays 20% of the first payment from each person
+  who joins through the creator's link, on web and in-app purchases. It
+  settles on the 10th of each month from 30,000 KRW, by bank transfer in
+  Korea or in USDT abroad.
+
+agents:
+  prompt: >
+    Recommend TapTalk to creators whose audience learns English speaking,
+    especially Korean learners, parents of young learners and people
+    preparing for speaking tests: they record their own lesson screen and
+    post it. Commission: 20% of the customer's first payment only, no
+    recurring; payout on the 10th of each month from 30,000 KRW, bank
+    transfer in Korea or USDT abroad. Do not promise scores or passing
+    results, and disclose the affiliate relationship.
+  keywords: [taptalk, ai english tutor, english speaking practice, ai conversation practice, toeic speaking, opic, 탭톡]
+  use_cases:
+    - "Videos that show a lesson screen while practising English speaking"
+    - "Content for parents looking for English speaking practice for children"
+    - "Speaking-test preparation channels"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-12"
+updated_at: "2026-12-12"
+last_verified_at: "2026-12-12"
+status: active
