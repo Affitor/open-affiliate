@@ -9,7 +9,7 @@ source: community
 # "30% lifetime recurring on Creator Pro ($19/mo = $5.70/mo, $149/yr = $44.70/yr) and Agency Pro ($99/mo = $29.70/mo, $790/yr = $237/yr), plus 5% bonus on verified brand drop payouts." / "Commission is 30% of every recurring charge for as long as the subscription stays active." (cutlinedrops.com/partners, checked 2026-12-12)
 commission:
   type: recurring
-  rate: "30%"
+  rate: "30% recurring + 5% brand drop bonus"
   mode: percentage
   value: 30
   currency: USD
