@@ -1,7 +1,7 @@
 name: DayDrill
 slug: daydrill
 url: https://daydrill.app
-category: Business Operations
+category: Productivity
 tags: [appointment booking, scheduling, salon software, client management, booking page]
 kind: affiliate
 source: community
@@ -14,6 +14,9 @@ commission:
   value: 50
   currency: USD
   conditions: "50% of a new business's first eligible Core payment, after the $10 customer discount and before tax, up to $100 per business. Existing customers, businesses already set up before using the code, self-referrals, later payments and the optional DayDrill Assistant are excluded. Full refunds and disputes reverse commission."
+
+# "Your customer must enter your code at checkout. A link alone won’t count." / "The code entered at payment determines the referral. We can’t add a code after checkout." (daydrill.app/partners, checked 2026-12-12)
+cookie_days: 0
 
 # "Each commission has a 45-day hold. We pay by the 15th of the following month. Balances below $50 carry over." (daydrill.app/partners, checked 2026-12-12); payout methods: not published
 payout:
