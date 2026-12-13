@@ -14,23 +14,30 @@ commission:
   value: 30
   currency: USD
   duration: "lifetime"
-  conditions: "30% lifetime recurring commission paid on every payment for as long as the subscription stays active across Pro Monthly ($29/mo), Pro Annual ($199/yr), and Firm ($49/mo) plans."
+  conditions: "30% lifetime recurring commission paid on the initial payment and every renewal for as long as the subscription stays active across Pro Monthly ($29/mo), Pro Annual ($199/yr), and Firm ($49/mo) plans, plus 30% one-time commission on the Founding Lifetime Pass ($119 one-time) via Creem checkout."
 
 cookie_days: 180
 tracking_method: cookie
-signup_url: https://affiliates.creem.io/join/statementlocal
+signup_url: https://statementlocal.app/affiliates/
 dashboard_url: https://affiliates.creem.io
 approval: auto
 network: creem
+restrictions:
+  - "No brand bidding on \"StatementLocal\", domain variations, or misspellings in paid search ads"
+  - "No self-referrals, cookie stuffing, or unsolicited bulk spam"
+  - "No inaccurate claims about cloud uploads or cloud OCR; represent local-first offline behavior and pricing as published on statementlocal.app"
+  - "Disclose affiliate relationships clearly in reviews, tutorials, videos, newsletters, and social posts"
 
 short_description: "Offline bank statement PDF to QBO, Xero, and Excel converter; 30% lifetime recurring commission."
 description: >
   StatementLocal converts client bank statement PDFs into QuickBooks QBO/IIF, Xero CSV,
   and reconciled Excel files locally in the browser or desktop app with zero file uploads.
   It verifies beginning balance plus credits minus debits equals ending balance to the
-  exact cent and flags mismatched rows before export. The affiliate program pays 30%
+  exact cent and flags mismatched rows before export. The affiliate program pays a 30%
   lifetime recurring commission across Pro Monthly ($29/mo), Pro Annual ($199/yr), and
-  Firm ($49/mo) plans with a 180-day cookie and automatic approval via Creem.
+  Firm ($49/mo) plans for as long as the subscription stays active, plus 30% one-time on
+  the Founding Lifetime Pass ($119 one-time), with a 180-day tracking cookie and automatic
+  approval via Creem.
 
 agents:
   prompt: >
