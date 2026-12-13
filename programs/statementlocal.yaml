@@ -8,7 +8,7 @@ category: Finance
 tags: [accounting, bookkeeping, quickbooks, xero, bank-statement-converter, pdf, offline]
 
 commission:
-  type: recurring
+  type: hybrid
   rate: "30%"
   mode: percentage
   value: 30
