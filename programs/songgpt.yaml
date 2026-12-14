@@ -11,17 +11,25 @@ tags:
   - stem-separation
 
 commission:
-  type: recurring
+  type: hybrid
   rate: "25%"
   mode: percentage
   value: 25
   currency: USD
   duration: lifetime
-  conditions: "Permanent 25% lifetime revenue share paid in cash or 2x Studio Credits on referred subscriptions. Zero waitlist and zero follower minimum."
+  conditions: "Permanent 25% lifetime revenue share paid in cash or 2x Studio Credits on valid referred subscriptions, recurring renewals, and one-time credit top-up purchases. Zero waitlist and zero follower minimum."
 
 signup_url: https://songgpt.com/affiliate
 approval: auto
 network: in-house
+
+payout:
+  methods:
+    - bank
+  conditions: "Cash commissions are held for 30 days from purchase. Payouts use bank transfer or other supported methods."
+
+restrictions:
+  - "No self-referrals, fake accounts, bots, scripts, or incentivized traffic."
 
 short_description: "AI music generator with instant 25% permanent lifetime creator and affiliate share"
 description: >
