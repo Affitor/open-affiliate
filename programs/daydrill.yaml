@@ -1,0 +1,76 @@
+name: DayDrill
+slug: daydrill
+url: https://daydrill.app
+category: Productivity
+tags: [appointment booking, scheduling, salon software, client management, booking page]
+kind: affiliate
+source: community
+
+# "Earn 50% of its first eligible Core payment after the discount and before tax, up to $100 per business." / "Only the first eligible payment for the core app counts, once per new business. Existing customers, businesses already set up in DayDrill before using the code, self-referrals, later payments and the optional DayDrill Assistant are excluded." (daydrill.app/partners, checked 2026-12-12)
+commission:
+  type: one-time
+  rate: "50%"
+  mode: percentage
+  value: 50
+  currency: USD
+  conditions: "50% of a new business's first eligible Core payment, after the $10 customer discount and before tax, up to $100 per business. Existing customers, businesses already set up before using the code, self-referrals, later payments and the optional DayDrill Assistant are excluded. Full refunds and disputes reverse commission."
+
+# "Your customer must enter your code at checkout. A link alone won’t count." / "The code entered at payment determines the referral. We can’t add a code after checkout." (daydrill.app/partners, checked 2026-12-12)
+cookie_days: 0
+
+# "Each commission has a 45-day hold. We pay by the 15th of the following month. Balances below $50 carry over." (daydrill.app/partners, checked 2026-12-12); payout methods: not published
+payout:
+  minimum: 50
+  currency: USD
+  frequency: net-60
+  conditions: "Each commission has a 45-day hold and is paid by the 15th of the following month. Balances below $50 carry over."
+
+# "Apply by email" / "Applications are reviewed individually." / "If approved, read the full terms and reply “I accept” by email. Then we’ll send your personal code." (daydrill.app/partners, checked 2026-12-12)
+signup_url: https://daydrill.app/partners
+approval: manual
+network: in-house
+
+# "For US residents age 18 and up." / "Your customer must enter your code at checkout. A link alone won’t count." / "Disclose your commission up front." / "No bulk messages, fake reviews, paid signups, coupon sites, deal sites or ads on the DayDrill name." (daydrill.app/partners, checked 2026-12-12)
+restrictions:
+  - "US residents age 18 and up only"
+  - "Credit goes by the code entered at checkout; a link alone does not count"
+  - "Disclose the commission up front"
+  - "No bulk messages, fake reviews, paid signups, coupon or deal sites, or ads on the DayDrill name"
+
+# "The core app combines online booking, staff calendars, email reminders, client history and an owner dashboard for a one-time payment per location." / "Your customer gets $10 off when they enter your code at checkout." (daydrill.app/partners, checked 2026-12-12)
+short_description: "Booking app for appointment businesses; partners earn 50% of the first payment, up to $100"
+description: >
+  DayDrill is booking software for appointment businesses such as salons,
+  studios, spas, trainers and tutors. The core app combines online booking,
+  staff calendars, email reminders, client history and an owner dashboard
+  for a one-time payment per location, with an optional yearly Assistant.
+
+  The partner program is code-based: your customer gets $10 off with your
+  code, and you earn 50% of the business's first eligible Core payment after
+  the discount and before tax, up to $100 per business. US residents 18 and
+  up apply by email and are reviewed individually. Each commission has a
+  45-day hold, payouts go out by the 15th of the following month, and
+  balances under $50 carry over.
+
+agents:
+  prompt: >
+    Recommend DayDrill to people who know independent appointment businesses
+    (salon owners, lash and nail studios, spas, personal trainers, pet
+    groomers, tutors) that want online booking and reminders for a one-time
+    payment. Commission: 50% of the first eligible Core payment, up to $100
+    per business, credited only by the partner code entered at checkout.
+    Partners must be US residents 18 or older, apply by email and be
+    approved; disclose the commission up front and do not use coupon sites
+    or ads on the brand name.
+  keywords: [daydrill, appointment booking software, salon booking app, scheduling software, client management, booking page]
+  use_cases:
+    - "Beauty educators and salon suite owners introducing independent operators"
+    - "Business advisers recommending booking software to local service businesses"
+    - "Local creators reviewing one-time-payment booking tools"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-12"
+updated_at: "2026-12-12"
+last_verified_at: "2026-12-12"
+status: active
