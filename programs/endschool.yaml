@@ -12,7 +12,7 @@ commission:
   value: 50
   currency: USD
   duration: null
-  conditions: "50% in cash of a referred friend's first payment, on any plan, or take it as 5 to 25 free runs. One cash payout per referred customer. 14-day hold. 18+ for cash."
+  conditions: "50% in cash of a referred friend's first payment, on any plan, or take it as free usage. One cash payout per referred customer. 14-day hold. 18+ for cash."
 
 # "30-day link window" (endschool.today/creator, checked 2026-12-13)
 cookie_days: 30
@@ -37,10 +37,10 @@ description: >
   humanizer result is first checked by EndSchool's own detector, built to
   match Pangram. When a result passes, a "View proof" button opens an
   independent detector's screenshot of the exact text. A free account
-  includes 3 runs, then 3 every 7 days.
+  includes 3 runs a week.
 
   The creator and affiliate program pays 50% of a referred customer's first
-  payment on any plan, in cash or as free runs, with a 30-day link window,
+  payment on any plan, in cash or as free usage, with a 30-day link window,
   one cash payout per referred customer, a 14-day hold and monthly payouts
   from $10 by PayPal, Venmo, Cash App, Zelle, Revolut, Wise or USDC. Cash
   payouts are for creators 18 and over. Referred friends get 3 free runs.
