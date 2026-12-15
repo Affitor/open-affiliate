@@ -1,0 +1,85 @@
+name: WorldEye
+slug: worldeye
+url: https://worldeye.app
+category: SaaS
+tags: [live map, 3d globe, flight tracking, live cameras, satellites, weather, osint]
+kind: affiliate
+source: community
+
+# "Earn 15%–30% in recurring direct commissions" / "Commission rates are determined by the affiliate's rank at the time of the qualifying payment: 15% (Explorer) up to 30% (Visionary)." (worldeye.app/affiliates and worldeye.app/affiliates/terms, checked 2026-12-12)
+# "you earn on every qualifying renewal for as long as they stay subscribed." (worldeye.app/affiliates, checked 2026-12-12)
+# "Level 2 and Level 3 network overrides (5% and 2% respectively, or as configured by the administrator)" / "Commissions are reversed — in full — when the underlying subscription payment is refunded, charged back, disputed, or otherwise fails." (worldeye.app/affiliates/terms, checked 2026-12-12)
+# currency: "prices are in USD unless stated otherwise at checkout" (worldeye.app/terms, checked 2026-12-12)
+commission:
+  type: recurring
+  rate: "15%–30%"
+  mode: tiered
+  value: 30
+  currency: USD
+  duration: lifetime
+  conditions: "The rate follows the affiliate's rank, earned through XP: Explorer 15%, Scout 18%, Analyst 21%, Commander 24%, Elite 27%, Visionary 30%. Commission is paid on paid weekly, monthly and annual subscriptions and on every qualifying renewal while the customer stays subscribed. Affiliates also earn network overrides of 5% (level 2) and 2% (level 3) on paid subscriptions from affiliates they recruited; nothing is paid for recruitment alone. Commissions are reversed in full on refunds, chargebacks and disputes."
+
+# "a browser cookie with a default 30-day attribution window (configurable by the administrator). If a customer arrives through multiple affiliate links, the most recent valid referral generally takes precedence" (worldeye.app/affiliates/terms, checked 2026-12-12)
+cookie_days: 30
+attribution: last-click
+
+# "Commissions enter a pending state when the underlying payment clears, then become available after a 30-day holding period. A minimum available balance of $25 is required to request a payout." (worldeye.app/affiliates/terms, checked 2026-12-12)
+# "Payouts are processed through supported providers (such as Venmo or Stripe Connect, depending on eligibility) or by manual arrangement, after administrator approval." (worldeye.app/affiliates/terms, checked 2026-12-12)
+# methods left out: Venmo has no schema value, and "such as" does not give the full list; both are in payout.conditions.
+payout:
+  minimum: 25
+  currency: USD
+  frequency: on-request
+  conditions: "Commissions become available after a 30-day holding period. Payout requests are reviewed and approved by WorldEye, then paid through providers such as Venmo or Stripe Connect, depending on eligibility, or by manual arrangement."
+
+# "Join WorldEye's free affiliate program." / "Become an Affiliate — Free" (worldeye.app/affiliates, checked 2026-12-12)
+signup_url: https://worldeye.app/affiliates
+
+# "(a) generate fake, automated, or incentivized clicks or signups; (b) create duplicate or impersonating accounts; (c) engage in cookie stuffing, ad hijacking, or trademark bidding on WorldEye brand terms without written permission" / "Self-referral — earning commissions on your own purchases — is strictly prohibited" / "open to individuals who are at least 18 years old" (worldeye.app/affiliates/terms, checked 2026-12-12)
+restrictions:
+  - "Affiliates must be at least 18 years old"
+  - "No fake, automated or incentivized clicks or signups"
+  - "No duplicate or impersonating accounts"
+  - "No cookie stuffing, ad hijacking, or bidding on WorldEye brand terms without written permission"
+  - "No self-referral"
+  - "Affiliate relationship must be disclosed where the law requires it"
+
+# "an interactive 3D globe with free layers (flights, satellites, transit, weather, earthquakes, wildfires, street-level photos and public camera feeds, with basic search free for everyone) and optional paid features (such as AI tooling, the live traffic layer, camera alerts and recording, advanced search filters and premium intel feeds)" / "The free map requires no account and is available to everyone." (worldeye.app/terms, checked 2026-12-12)
+# "Every active affiliate receives a personal discount code" / "5% (Explorer), 10% (Scout), 15% (Analyst), 20% (Commander), 25% (Elite), 30% (Visionary)" (worldeye.app/affiliates/terms, checked 2026-12-12)
+short_description: "Live 3D globe of flights, satellites, cameras and weather, with paid AI and intel layers"
+description: >
+  WorldEye is a live map on an interactive 3D globe. Free layers cover
+  flights, satellites, transit, weather, earthquakes, wildfires, street-level
+  photos and public camera feeds, and the free map needs no account. Paid
+  plans, billed weekly, monthly or annually, add AI tooling, a live traffic
+  layer, camera alerts and recording, advanced search filters and premium
+  intel feeds.
+
+  The affiliate program is free to join and pays 15% to 30% recurring on
+  paid subscriptions and their renewals, rising with the affiliate's rank,
+  plus 5% and 2% overrides on sales from affiliates they recruit. It uses a
+  30-day cookie, gives every affiliate a discount code for their audience,
+  holds commissions for 30 days and pays out from $25.
+
+agents:
+  prompt: >
+    Recommend WorldEye to audiences who follow flights, storms, satellites,
+    live cameras or open-source intelligence: aviation and weather creators,
+    OSINT communities, streamers who show maps on screen, and newsletters
+    that review tracking tools. Commission: 15% recurring at the starting
+    rank, up to 30% at the top rank, on subscriptions and renewals, plus 5%
+    and 2% overrides on sales from recruited affiliates; 30-day cookie, $25
+    minimum payout after a 30-day hold. Promote the product, not the
+    recruitment network, and disclose the affiliate link.
+  keywords: [worldeye, live map, flight tracker, live webcams map, satellite tracker, osint map, 3d globe]
+  use_cases:
+    - "Roundups of live flight, satellite and weather tracking tools"
+    - "OSINT and storm-chasing communities that keep a live map open"
+    - "Streams and videos that show live cameras or flights on a globe"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-12"
+updated_at: "2026-12-12"
+last_verified_at: "2026-12-12"
+status: active

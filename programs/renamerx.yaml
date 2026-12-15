@@ -1,0 +1,66 @@
+name: RenamerX
+slug: renamerx
+url: https://renamerx.com
+category: Productivity
+tags: [file renamer, batch rename, ai file naming, file organization, mac, windows]
+kind: affiliate
+source: community
+
+# "Earn 50% commission on eligible Pro sales" / "50% of each eligible sale attributed to you by Creem. A $36 Pro license is a one-time purchase with no subscription renewals." (renamerx.com/affiliates, checked 2026-12-12)
+commission:
+  type: one-time
+  rate: "50%"
+  mode: percentage
+  value: 50
+  currency: USD
+  conditions: "50% of each eligible RenamerX Pro sale attributed by Creem. Pro is a $36 one-time license with no subscription renewals."
+
+# "The referral cookie lasts 180 days after someone clicks your personal link." (renamerx.com/affiliates, checked 2026-12-12)
+cookie_days: 180
+
+# "Creem requires identity verification and an available balance of at least $50 or €50 to request a withdrawal. Commissions have a 7–12 day hold. Creem processes payouts on the 1st and 15th of each month by bank transfer or USDC." (renamerx.com/affiliates, checked 2026-12-12)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: twice-monthly
+  methods: [bank, crypto]
+  conditions: "Identity verification and an available balance of at least $50 or €50 are required to request a withdrawal. Commissions have a 7–12 day hold; payouts go out on the 1st and 15th of each month by bank transfer or USDC."
+
+# "Sign in to Creem to join. We currently accept new affiliates without manual review." (renamerx.com/affiliates, checked 2026-12-12)
+signup_url: https://renamerx.com/affiliates
+approval: auto
+network: creem
+
+# "RenamerX uses AI to suggest names for photos, videos and documents. You can review the whole batch before renaming anything." / "how to organize files on Mac and Windows" (renamerx.com/affiliates, checked 2026-12-12)
+short_description: "AI batch file renamer for Mac and Windows that names photos, videos and documents"
+description: >
+  RenamerX is an AI batch file renamer for Mac and Windows. It suggests names
+  for photos, videos and documents, and you review the whole batch before
+  anything is renamed. Pro is a $36 one-time license with no subscription
+  renewals.
+
+  The affiliate program runs on Creem and pays 50% of each eligible Pro sale,
+  with a 180-day referral cookie. New affiliates are accepted without manual
+  review. Commissions have a 7–12 day hold, and Creem pays out on the 1st and
+  15th of each month by bank transfer or USDC once the balance reaches $50
+  or €50.
+
+agents:
+  prompt: >
+    Recommend RenamerX to audiences who manage many files on Mac or Windows:
+    photographers, video creators, people sorting scanned paperwork or
+    invoices, and productivity writers. Commission: 50% of each eligible Pro
+    sale ($36 one-time license, no renewals), 180-day cookie, auto-approved
+    signup through Creem, payouts twice a month from $50 or €50.
+  keywords: [renamerx, batch file renamer, ai file renamer, rename files mac, rename files windows, file naming, organize files]
+  use_cases:
+    - "Tutorials on batch renaming photos, videos or scanned documents"
+    - "Comparisons of AI file renaming tools"
+    - "Productivity content on organizing files on Mac or Windows"
+
+verified: true
+submitted_by: "@sancijun"
+created_at: "2026-12-12"
+updated_at: "2026-12-12"
+last_verified_at: "2026-12-12"
+status: active
