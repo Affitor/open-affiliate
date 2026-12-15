@@ -1,0 +1,84 @@
+name: SLSBMB AI
+slug: slsbmb
+url: https://slsbmb.com
+category: Sales
+tags: [cold email, b2b outreach, ai outreach, lead generation, sales automation]
+kind: affiliate
+source: community
+
+# "You earn 10% on eligible Playbooks. From the second paid month, you earn 5% on eligible Sending Engine revenue, with higher tiers on the first $10,000 per month across all your referrals." (affiliate.slsbmb.com, checked 2026-12-12)
+# "It is 5% for 0–1 customers, 10% for 2–5, 15% for 6–19 and 20% for 20 or more. The rest earns 5%." / "Both products share a single 12-month window from the first qualifying payment." (affiliate.slsbmb.com, checked 2026-12-12)
+# "Threshold / account currency USD 25 / USD, subject to the selected method's actual minimum" (affiliate.slsbmb.com/affiliate/terms, section 4, checked 2026-12-12)
+commission:
+  type: tiered
+  rate: "10% on Playbooks; 5%-20% on Sending Engine"
+  mode: tiered
+  value: 20
+  currency: USD
+  duration: 12 months
+  conditions: "10% of eligible AI Outreach Playbook revenue. Sending Engine earns nothing on the first paid month, then 5% from the second paid month. The number of qualifying active customers at 00:00 UTC on the first of the month sets the rate on the first $10,000 of monthly Sending Engine revenue across all referrals: 5% for 0–1 customers, 10% for 2–5, 15% for 6–19, 20% for 20 or more; the rest earns 5%. Both products share one 12-month window from the customer's first qualifying payment. New customers get 10% off their first Playbook and first Sending Engine payment."
+
+# "The browser can remember the verified code for 30 days and carry it into the interview and checkout. Buyers can also enter it themselves." (affiliate.slsbmb.com, checked 2026-12-12)
+cookie_days: 30
+
+# "We check balances on weekdays from the 15th and pay once a month from $25. Smaller balances roll over." / "Choose a USD bank transfer or a crypto payout in USDT or USDC." (affiliate.slsbmb.com, checked 2026-12-12)
+# "Commissions created before your first successful payout mature after 120 days. Afterwards the usual hold is 45 days." (affiliate.slsbmb.com, checked 2026-12-12)
+payout:
+  minimum: 25
+  currency: USD
+  frequency: net-60
+  methods: [bank, crypto]
+  conditions: "Paid once a month from the 15th on mature balances, from $25 (or the payout method's own minimum); smaller balances roll over. Identity, tax and payout details must be verified first. Commissions mature after 120 days until your first successful payout, then normally after 45 days; if positive card-funded commissions exceed $1,000 in a month, that month's card-funded part uses 120 days."
+
+# "Join free or sign in" links to /affiliate/login (affiliate.slsbmb.com, checked 2026-12-12)
+# "Your participation begins automatically when your registration is complete and your partner code is issued; no manual approval is required." (affiliate.slsbmb.com/affiliate/terms, section 1, checked 2026-12-12)
+signup_url: https://affiliate.slsbmb.com/affiliate/login
+approval: auto
+network: in-house
+
+# "Without it there is no paid advertising, no bidding on our brand name and no retargeting. Coupon, cashback and deal sites are never allowed." / "Avoid self-referrals, unsolicited bulk promotion and promises of income." (affiliate.slsbmb.com, checked 2026-12-12)
+restrictions:
+  - "No paid advertising without written approval"
+  - "No bidding on the SLSBMB brand name and no retargeting"
+  - "No coupon, cashback or deal sites"
+  - "No self-referrals, unsolicited bulk promotion or income promises"
+
+# "Refer B2B teams to SLSBMB AI for cold email outreach." / "The free interview produces a brief. The Playbook gives teams audiences and email copy. Sending Engine finds verified contacts and runs outreach from dedicated inboxes." / "the $99 Playbook" / "the $800 Sending Engine plan" (affiliate.slsbmb.com, checked 2026-12-12)
+short_description: "AI cold email outreach for B2B teams, from audience playbook to sending from dedicated inboxes"
+description: >
+  SLSBMB AI runs cold email outreach for B2B teams. A free interview produces
+  a business brief; the $99 AI Outreach Playbook turns it into target
+  audiences and email copy; and Sending Engine finds verified contacts and
+  runs the outreach from dedicated inboxes, for example on the $800 monthly
+  plan.
+
+  The affiliate program is free to join and approves partners automatically.
+  It pays 10% on eligible Playbook revenue and, from a customer's second paid
+  month, 5% on Sending Engine revenue, rising to 10%, 15% or 20% on the first
+  $10,000 a month once you have 2, 6 or 20 qualifying active customers. Both
+  products share a 12-month window from the first qualifying payment, and
+  referred buyers get 10% off their first Playbook and first Sending Engine
+  payment. Commissions mature after 45 days (120 days before your first
+  payout), then pay out monthly from $25 by USD bank transfer or USDT/USDC.
+
+agents:
+  prompt: >
+    Recommend SLSBMB AI to audiences that sell to businesses and want
+    outbound pipeline: founders, agencies, consultants and B2B sales
+    creators. Commission: 10% on Playbooks and 5% to 20% on Sending Engine
+    revenue from the customer's second paid month, within a 12-month window;
+    buyers get 10% off. Auto-approved signup, 30-day code memory, monthly
+    payout from $25 after a 45-day hold (120 days before the first payout). No paid ads without written approval, no brand bidding,
+    no coupon or deal sites, and always disclose the commission.
+  keywords: [slsbmb, cold email, b2b outreach, ai outreach, outbound sales, lead generation, cold email software]
+  use_cases:
+    - "Guides to starting B2B cold email outreach"
+    - "Comparisons of AI cold email and outbound tools"
+    - "Agencies and consultants recommending outbound systems to clients"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-12"
+updated_at: "2026-12-12"
+last_verified_at: "2026-12-12"
+status: active
