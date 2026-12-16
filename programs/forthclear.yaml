@@ -15,30 +15,39 @@ commission:
   value: 20
   currency: USD
   duration: "12 months"
-  conditions: "20% of the ForthClear fee collected on completed and paid orders by referred accounts, for 12 months from the referred account's signup. The fee is the seller fee recorded on the order. Orders before signup and after 12 months do not count."
+  conditions: "20% of the ForthClear fee collected on completed and paid orders by referred accounts, for 12 months from the referred account's signup. The fee is the seller fee recorded on the order. One partner is paid per order (the seller's partner takes priority). Existing accounts cannot be attributed retroactively, and commissions wait 30 days after payment."
 
 # "We store the referral code in a first-party cookie and in local storage for 60 days. The latest referral click inside that window is the one that counts." (app.forthclear.io/partners/terms, checked 2026-12-16)
 cookie_days: 60
 attribution: last-click
 
-# "Payouts are manual and monthly. We pay when your payable balance is at least $50." (app.forthclear.io/partners/terms, checked 2026-12-16)
+# "Payouts are manual and monthly by bank transfer (USD). We pay when your payable balance is at least $50." (app.forthclear.io/partners/terms, checked 2026-12-16)
 payout:
   minimum: 50
   currency: USD
   frequency: monthly
-  conditions: "Payouts are manual and monthly once your payable balance reaches at least $50."
+  methods: [bank]
+  conditions: "Payouts are manual and monthly by bank transfer (USD) once your payable balance reaches at least $50, after a 30-day hold."
 
+# "Enrollment is automatic and self-serve at app.forthclear.io/partners. Any individual or company can create a free account and copy a personal ?ref= referral link straight away, with no manual approval required." (app.forthclear.io/partners/terms, checked 2026-12-16)
+approval: auto
 signup_url: https://app.forthclear.io/partners
 network: in-house
+
+# "Do not send spam. Do not bid on ForthClear or Forthcast brand terms in paid search or paid social. Do not misrepresent prices, fees, or who sells the goods." (app.forthclear.io/partners/terms, checked 2026-12-16)
+restrictions:
+  - "No spam, no bidding on ForthClear or Forthcast brand terms in paid search or paid social, and no self-referrals or same-company email domain referrals"
+
 short_description: "B2B liquidation marketplace for excess inventory, overstock and customer returns"
 description: >
   ForthClear is a B2B liquidation marketplace operated by Forthcast, LLC where
   businesses list excess inventory, overstock and closeouts for trade buyers.
   Sellers pay a 5% fee when a lot sells; buyers pay no platform fee.
 
-  The referral partner program pays 20% of the ForthClear fee on completed,
-  paid orders from referred accounts for 12 months, tracked through a personal
-  referral link for 60 days, paid monthly from a $50 balance.
+  The referral partner program has automatic self-serve signup and pays 20% of
+  the ForthClear fee on completed, paid orders from referred accounts for 12
+  months, tracked through a 60-day first-party referral link, paid monthly by
+  bank transfer (USD) from a $50 balance after a 30-day hold.
 
 agents:
   prompt: >
@@ -46,8 +55,9 @@ agents:
     operators, wholesale brokers, ecommerce agencies and accountants who work
     with businesses holding excess or slow-moving stock they own or are
     authorized to sell. Commission: 20% of ForthClear's fee for 12 months per
-    referred account, with a 60-day first-party referral window and $50 monthly
-    payout threshold. Not a fit for consumer resale or stock the seller is not
+    referred account, with automatic enrollment, a 60-day first-party referral
+    window, 30-day hold, and monthly USD bank transfer payouts from a $50
+    minimum. Not a fit for consumer resale or stock the seller is not
     authorized to liquidate.
   keywords: [forthclear, liquidation affiliate, overstock referral program, 3pl referral, excess inventory marketplace]
   use_cases:
