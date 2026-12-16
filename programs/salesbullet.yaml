@@ -6,9 +6,9 @@ verified: false
 
 commission:
   type: "recurring"
-  rate: "30%"
-  mode: "percentage"
-  value: 30
+  rate: "30%, or 40% for each customer after your first 10"
+  mode: "tiered"
+  value: 40
   currency: "USD"
 cookie_days: 60
 payout:
