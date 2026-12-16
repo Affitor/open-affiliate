@@ -13,7 +13,6 @@ commission:
   conditions: "30% of the amount actually paid after the affiliate discount, while the attributed subscription remains active and paid. Refunds and disputes reverse the related commission."
 
 cookie_days: 365
-tracking_method: cookie
 
 payout:
   minimum: 60
