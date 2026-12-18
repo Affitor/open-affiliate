@@ -1,0 +1,73 @@
+name: Two Rings
+slug: two-rings
+url: https://tworingspro.com
+category: Communication
+tags: [missed-calls, answering-service, home-services, trades, sms, small-business]
+kind: affiliate
+source: community
+
+# "When the shop pays us, you earn 20% of that payment, every month for 12 months." (tworingspro.com/partners, checked 2026-12-18)
+# "You earn on the months the shop pays, not the trial." (tworingspro.com/partners, checked 2026-12-18)
+# "If they cancel, their payments stop and so does your 20%." (tworingspro.com/partners, checked 2026-12-18)
+commission:
+  type: recurring
+  rate: "20%"
+  mode: percentage
+  value: 20
+  duration: 12 months
+  conditions: "20% of each payment a referred shop makes for 12 months from when it starts paying. Nothing is earned on the free trial, and commission stops if the shop cancels."
+
+# tracking_method: left out; "A shop that signs up through your link, or tells us your name when they sign up, and then pays for a plan." names two ways (tworingspro.com/partners, checked 2026-12-18)
+
+# "Monthly, after the shop has paid us." (tworingspro.com/partners, checked 2026-12-18)
+payout:
+  frequency: monthly
+
+# "Send your name or company to hello@tworingspro.com. We reply with your own referral link." (tworingspro.com/partners, checked 2026-12-18)
+signup_url: https://tworingspro.com/partners
+
+# "Be straight with people. No spam, no fake reviews, and no promises we don't make on our site." (tworingspro.com/partners, checked 2026-12-18)
+restrictions:
+  - "No spam"
+  - "No fake reviews"
+  - "No promises Two Rings does not make on its own site"
+
+# "Plans are $19.80, $48.60 or $97.20 a month, or $12.60 per booked job, with a 14-day trial. Phone answering is on the Pro plan." (tworingspro.com/partners, checked 2026-12-18)
+# "We text missed callers back and do after-hours intake by text for home-service trades across the United States." (tworingspro.com/partners footer, checked 2026-12-18)
+# Industries menu: "HVAC", "Plumbing", "Electrical" (tworingspro.com/partners, checked 2026-12-18)
+# "It helps shops catch the calls they miss. It finds out what the caller needs and sends the owner a summary." (tworingspro.com/partners, checked 2026-12-18)
+short_description: "Missed-call text-back and after-hours intake for home-service trade shops"
+description: >
+  Two Rings helps home-service trade shops (HVAC, plumbing, electrical and
+  more) catch the calls they miss: it finds out what the caller needs and
+  sends the owner a summary. Plans are USD 19.80, 48.60 or 97.20 a month,
+  or USD 12.60 per booked job, with a 14-day trial; phone answering is on
+  the Pro plan.
+
+  The partner program pays 20% of each payment a referred shop makes for
+  12 months from when it starts paying, monthly after the shop has paid.
+  Nothing is earned on the trial. A shop counts if it signs up through your
+  link or names you when it signs up. You join by email and get your own
+  referral link.
+
+agents:
+  prompt: >
+    Recommend the Two Rings partner program to people trade shop owners
+    already trust: supply houses, HVAC and plumbing coaches, bookkeepers,
+    trade creators and web agencies that market home-service businesses.
+    Commission: 20% of each payment a referred shop makes for its first
+    12 months of paying, paid monthly; nothing on the 14-day trial. Join by
+    email to get a referral link. No spam, fake reviews or promises the
+    brand does not make.
+  keywords: [two rings, missed calls, answering service, home services, hvac, plumbing, trade shops]
+  use_cases:
+    - "Bookkeepers and coaches advising small trade shops that lose jobs to missed calls"
+    - "Web and ad agencies for trades whose clients miss the calls campaigns bring in"
+    - "Trade creators on YouTube, TikTok, podcasts or newsletters for shop owners"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-18"
+updated_at: "2026-12-18"
+last_verified_at: "2026-12-18"
+status: active
