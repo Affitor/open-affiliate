@@ -7,13 +7,13 @@ kind: affiliate
 source: community
 
 # "Earn 5% of the traveler’s total on eligible completed scheduled bookings, with no extra affiliate surcharge for your audience." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
-# "If the traveler cancels less than 48 hours before pickup, the retained upfront payment is split 50% to the driver, 25% to the affiliate and 25% to Tour-drivers.com." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
+# "Your dashboard tracks your earnings; they become available once the trip is completed and the fee is collected." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
 commission:
   type: one-time
   rate: "5%"
   mode: percentage
   value: 5
-  conditions: "5% of the traveler's total on eligible completed scheduled bookings; earnings become available once the trip is completed and the fee is collected. On a cancellation less than 48 hours before pickup, the affiliate gets 25% of the retained upfront payment."
+  conditions: "5% of the traveler's total on eligible completed scheduled bookings; earnings become available once the trip is completed and the fee is collected."
 
 # "You have a 30-day referral window after a valid click, so travelers can return and book later in the same browser." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
 # "The latest valid referral before request creation receives credit; cookies must remain available." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
