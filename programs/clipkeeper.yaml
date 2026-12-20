@@ -1,0 +1,61 @@
+name: ClipKeeper
+slug: clipkeeper
+url: https://clipkeeperapp.com
+category: Productivity
+tags: [mobile-app, saved-clips, movies, recipes, creators, subscription]
+kind: affiliate
+source: community
+
+# "Founding creators earn 35% of every subscription they refer for their first 90 days, then 25% recurring for as long as the customer stays subscribed." (clipkeeperapp.com/affiliate/, checked 2026-12-19)
+# "Your referrals keep earning for you year after year — every renewal pays you again." (clipkeeperapp.com/affiliate/, checked 2026-12-19)
+# "Base $14.99 / year … 35% · FIRST 90 DAYS $5.25 per sale … 25% · RECURRING $3.75 per sale" (clipkeeperapp.com/affiliate/, checked 2026-12-19)
+commission:
+  type: recurring
+  rate: "35% for the first 90 days, then 25% recurring"
+  mode: tiered
+  value: 35
+  currency: USD
+  duration: lifetime
+  conditions: "Founding creators earn 35% of every subscription they refer for their first 90 days, then 25% recurring for as long as the customer stays subscribed. On the USD 14.99 yearly Base plan that is USD 5.25, then USD 3.75 per sale; on the USD 29.99 yearly Pro plan USD 10.50, then USD 7.50."
+
+# "The programme runs on Insert Affiliate. Join there to get your referral link and start earning" ("Join the programme" button; clipkeeperapp.com/affiliate/, checked 2026-12-19)
+signup_url: https://clipkeeperapp.com/affiliate/
+
+# "Creators also get ClipKeeper Pro free for a year, so you can use the full app in your own posts." (clipkeeperapp.com/affiliate/, checked 2026-12-19)
+# "Every plan starts with a 7-day free trial, so your audience can try ClipKeeper before anything is charged." (clipkeeperapp.com/affiliate/, checked 2026-12-19)
+# "ClipKeeper is the app that identifies and saves clips you share with it — movies, recipes, and places — on Google Play and the App Store." (clipkeeperapp.com/affiliate/, checked 2026-12-19)
+# "Movie recommendations / Recipes / Cooking videos / “What to watch” content" (clipkeeperapp.com/affiliate/, checked 2026-12-19)
+short_description: "iOS and Android app that identifies and saves movies, recipes and places from shared clips"
+description: >
+  ClipKeeper is an app for Google Play and the App Store that identifies
+  and saves the clips you share with it: movies, recipes and places. Plans
+  are USD 14.99 a year (Base) or USD 29.99 a year (Pro), each with a 7-day
+  free trial.
+
+  The affiliate program pays founding creators 35% of every subscription
+  they refer for their first 90 days, then 25% recurring for as long as the
+  customer stays subscribed, so every renewal pays again. Creators also get
+  ClipKeeper Pro free for a year. The program runs on Insert Affiliate,
+  where you join to get your referral link.
+
+agents:
+  prompt: >
+    Recommend the ClipKeeper affiliate program to creators who post movie
+    recommendations, "what to watch" lists, recipes or cooking videos, whose
+    audience saves posts to come back to later. Commission: founding creators
+    earn 35% of every subscription they refer for their first 90 days, then
+    25% recurring for as long as the customer stays subscribed (USD 14.99 Base
+    or USD 29.99 Pro yearly plans, 7-day trial). Creators get ClipKeeper Pro
+    free for a year. Join through Insert Affiliate from the program page.
+  keywords: [clipkeeper, saved clips, tiktok saves, movie app, recipe app, what to watch]
+  use_cases:
+    - "Movie and TV recommendation creators on TikTok, Reels or YouTube Shorts"
+    - "Recipe and cooking creators whose viewers save videos to cook later"
+    - "Travel and food creators sharing places to visit"
+
+verified: true
+submitted_by: bailey644-afk
+created_at: "2026-12-19"
+updated_at: "2026-12-19"
+last_verified_at: "2026-12-19"
+status: active
