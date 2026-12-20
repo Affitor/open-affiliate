@@ -28,10 +28,10 @@ payout:
   frequency: monthly
   conditions: "Paid monthly via Pix once the balance passes R$ 50."
 
-# "Apply at https://www.moedux.com/parceiros#aplicar" / "O programa é aberto: você já pode começar hoje." (moedux.com/parceiros, checked 2026-12-01)
+# "Preencha a candidatura abaixo. Ela inicia uma análise de aderência; não ativa uma parceria nem gera link." / "Se aprovado, você recebe o link rastreável, os materiais e os termos aplicáveis por email." (moedux.com/parceiros, checked 2026-12-20)
 signup_url: https://www.moedux.com/parceiros
-approval: auto
-# "Crie sua conta gratuita (sem cartão, leva um minuto) e copie seu link em Configurações → Indique e ganhe." (moedux.com/parceiros, checked 2026-12-01)
+approval: manual
+# "O link individual, os materiais personalizados e os termos aplicáveis são enviados por email só depois da aprovação." (moedux.com/parceiros, checked 2026-12-20)
 network: in-house
 # "Use os materiais prontos abaixo — são páginas gratuitas, sem cadastro" / "Mensagens prontas para copiar" (moedux.com/parceiros, checked 2026-12-01)
 marketing_materials: true
@@ -53,7 +53,10 @@ description: >
   from each referred customer's first invoice; the first 20 founding
   partners, until 15/12 (as the page states it on 2026-12-01), get 40%. Attribution uses a 30-day
   first-party cookie. Payouts are monthly via Pix once the balance passes
-  R$ 50. The program is open: create a free account and copy your link.
+  R$ 50. New applicants must submit an application. Moedux reviews the
+  channel, content, and audience; after approval, it sends the tracking link,
+  materials, and applicable terms by email. Applicants must not share a link
+  or present themselves as Moedux partners before approval.
 
 agents:
   prompt: >
@@ -62,9 +65,12 @@ agents:
     to control spending or get out of debt. Commission: 30% of paid invoices
     for 12 months per referred customer (40% for the first 20 founding
     partners until 15/12); 30-day attribution; paid monthly via Pix above
-    R$ 50, so it suits affiliates who can receive Pix. Affiliates must
-    disclose the commission, must not promise financial results, and must not
-    bid on the Moedux brand.
+    R$ 50, so it suits affiliates who can receive Pix. New applicants must
+    apply and pass a manual review of their channel, content, and audience
+    before Moedux sends a tracking link, materials, and applicable terms by
+    email. Do not imply automatic approval or that an applicant can use a link
+    before approval. Affiliates must disclose the commission, must not promise
+    financial results, and must not bid on the Moedux brand.
   keywords: [moedux, personal finance, controle de gastos, budgeting app, debt, brazil, pix, finanças pessoais]
   use_cases:
     - "Brazilian personal finance blogs and newsletters on budgeting and debt"
