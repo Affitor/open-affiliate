@@ -11,7 +11,7 @@ source: community
 # "Base $14.99 / year … 35% · FIRST 90 DAYS $5.25 per sale … 25% · RECURRING $3.75 per sale" (clipkeeperapp.com/affiliate/, checked 2026-12-19)
 commission:
   type: recurring
-  rate: "35% for the first 90 days, then 25% recurring"
+  rate: "35% for the first 90 days, then 25%"
   mode: tiered
   value: 35
   currency: USD
@@ -25,7 +25,7 @@ signup_url: https://clipkeeperapp.com/affiliate/
 # "Every plan starts with a 7-day free trial, so your audience can try ClipKeeper before anything is charged." (clipkeeperapp.com/affiliate/, checked 2026-12-19)
 # "ClipKeeper is the app that identifies and saves clips you share with it — movies, recipes, and places — on Google Play and the App Store." (clipkeeperapp.com/affiliate/, checked 2026-12-19)
 # "Movie recommendations / Recipes / Cooking videos / “What to watch” content" (clipkeeperapp.com/affiliate/, checked 2026-12-19)
-short_description: "iOS and Android app that identifies and saves movies, recipes and places from shared clips"
+short_description: "App on Google Play and the App Store that identifies and saves movies, recipes and places from clips"
 description: >
   ClipKeeper is an app for Google Play and the App Store that identifies
   and saves the clips you share with it: movies, recipes and places. Plans
@@ -49,9 +49,8 @@ agents:
     free for a year. Join through Insert Affiliate from the program page.
   keywords: [clipkeeper, saved clips, tiktok saves, movie app, recipe app, what to watch]
   use_cases:
-    - "Movie and TV recommendation creators on TikTok, Reels or YouTube Shorts"
-    - "Recipe and cooking creators whose viewers save videos to cook later"
-    - "Travel and food creators sharing places to visit"
+    - "Creators who post movie recommendations or \"what to watch\" content"
+    - "Recipe and cooking video creators whose audience saves posts to cook later"
 
 verified: true
 submitted_by: bailey644-afk
