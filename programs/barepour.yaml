@@ -12,7 +12,7 @@ commission:
   rate: "30%"
   mode: percentage
   value: 30
-  duration: while the customer stays subscribed
+  duration: lifetime
   conditions: "30% of every order placed through your link, plus 30% of every cartridge renewal from that customer for as long as they stay subscribed."
 
 # "Attribution uses a 30-day first-click cookie window" (barepour.com/lp/creator-30, checked 2026-12-19)
