@@ -13,9 +13,9 @@ source: community
 # "No. Self-referrals are blocked automatically, including email aliases belonging to the same inbox." (moventa.sicena.com/affiliates, checked 2026-12-21)
 commission:
   type: one-time
-  rate: "15% (up to 20% for B2B partners)"
-  mode: percentage
-  value: 15
+  rate: "15-20%"
+  mode: tiered
+  value: 20
   currency: USD
   conditions: "15% cash on net sales excluding VAT on DIY, gift and made-for-you orders; approved B2B or high-volume partners can be upgraded manually to up to 20%. No sales cap. Commissions stay pending for 15 days after payment to cover the legal withdrawal window and are adjusted on refunds. Self-referrals are blocked."
 
