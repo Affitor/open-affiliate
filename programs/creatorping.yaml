@@ -16,7 +16,7 @@ commission:
   type: recurring
   rate: "30-50%"
   mode: tiered
-  value: 30
+  value: 50
   currency: USD
   duration: lifetime
   conditions: "Lifetime recurring commission on every paid plan, monthly or yearly: 30% for 1 to 9 referrals, 40% once you refer 10 paying creators, 50% from 25 referrals. Commissions are tracked automatically on Creem.io renewals and held 30 days for refunds."
