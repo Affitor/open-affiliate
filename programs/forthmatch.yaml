@@ -22,7 +22,6 @@ cookie_days: 90
 # "We pay referral commissions monthly by bank transfer (USD or EUR), with no minimum payout ($0 minimum)." (forthmatch.io/for-3pls, checked 2026-12-16)
 payout:
   minimum: 0
-  currency: USD
   frequency: monthly
   methods: [bank]
   conditions: "Paid monthly by bank transfer in USD or EUR with no minimum payout ($0 minimum)."
