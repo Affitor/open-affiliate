@@ -20,10 +20,9 @@ commission:
 # "Share your personal partner link. Any brand that signs up through it within 90 days counts as your client." (touchdrop.com.au/partners, checked 2026-12-16)
 cookie_days: 90
 
-# "Monthly, on the 15th of each month, by bank transfer in USD, GBP, EUR, or AUD for the prior month's active subscriptions, with no minimum payout ($0 minimum)." (touchdrop.com.au/partners & touchdrop.co/partners, checked 2026-12-20)
+# "Monthly, on the 15th of each month, by bank transfer in USD, GBP, EUR, or AUD for the prior month's active subscriptions, with no minimum payout ($0 minimum)." (touchdrop.com.au/partners, checked 2026-12-20)
 payout:
   minimum: 0
-  currency: USD
   frequency: monthly
   methods: [bank]
   conditions: "Commission is paid monthly on the 15th of each month by bank transfer in USD, GBP, EUR, or AUD for the prior month's active subscriptions, with no minimum payout ($0 minimum) and no clawbacks outside of refunded months or chargebacks."
