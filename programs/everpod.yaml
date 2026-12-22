@@ -27,10 +27,9 @@ payout:
   methods: [bank]
 
 restrictions:
-  - "Say clearly, next to your link or your mention, that you earn a commission if someone buys."
   - "Describe Everpod as our site does, and offer no price, discount or feature we don't."
-  - "Don't bid on \"Everpod\" in search ads, or use it in a domain, an account name or an app name."
-  - "No unsolicited messages, and nothing posted where the rules of the place forbid it."
+  - "Don't use our name or our web address in a domain, an account name or an app name."
+  - "Your link counts when someone chooses to open it. Don't have a page, an app or a browser extension open it for them."
   - "Your own account, or one you control, earns no commission."
   - "You need to be at least 18, and the program is not open in countries or regions under comprehensive US sanctions."
 
