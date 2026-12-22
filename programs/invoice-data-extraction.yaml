@@ -6,6 +6,9 @@ source: manual
 category: Finance
 tags: [invoices, invoice-data-extraction, accounting, bookkeeping, accounts-payable, receipts, bank-statements, spreadsheets, ai, api, mcp]
 
+# "20% of every purchase a customer you refer makes in their first 12 months, excluding tax, up to $100 on any one purchase." (invoicedataextraction.com/affiliates, checked 2026-12-22)
+# "The commission is worked out on what the customer paid, excluding tax and after any discount, and on no more than $500 of any one purchase." (invoicedataextraction.com/affiliates, checked 2026-12-22)
+# "A purchase that is refunded or disputed earns nothing" / "Prices are in US dollars and exclude tax, as your commission does." (invoicedataextraction.com/affiliates, checked 2026-12-22)
 commission:
   type: recurring
   rate: "20%"
@@ -15,18 +18,23 @@ commission:
   duration: "12 months"
   conditions: "Every purchase of credits a new customer makes in the 12 months from their first, up to $100 on any one purchase. Someone who has bought credits before, or whose team has, is not a new customer. There is no subscription: customers buy packs of credits, and a customer who buys again within 12 months of their first purchase earns you commission each time. The commission is worked out on what the customer paid, excluding tax and after any discount, and on no more than $500 of any one purchase. A team is one customer: while your referral is on the team, a purchase by any member earns your commission. A purchase that is refunded or disputed earns nothing."
 
+# "90 days from the last time someone opens your link." / "the most recent one counts." (invoicedataextraction.com/affiliates, checked 2026-12-22)
+# "Joining: free. We review every application, and your link works once you are approved." (invoicedataextraction.com/affiliates, checked 2026-12-22)
 cookie_days: 90
 attribution: last-click
 signup_url: https://invoicedataextraction.com/affiliates
 approval: manual
 
+# "Payouts go out once a month, in US dollars, whenever your cleared balance is $25 or more, to a bank account in your own name, in most countries." (invoicedataextraction.com/affiliates, checked 2026-12-22)
+# "A commission clears 30 days after the purchase it was earned on." (invoicedataextraction.com/affiliates, checked 2026-12-22)
 payout:
   minimum: 25
   currency: USD
-  frequency: net-60
+  frequency: monthly
   methods: [bank]
   conditions: "Payouts go out once a month, in US dollars, whenever your cleared balance is $25 or more. A commission clears 30 days after the purchase it was earned on."
 
+# "How you promote is up to you. We ask three things." / "Your own account, or an account or team you control, earns no commission." / "You need to be at least 18" (invoicedataextraction.com/affiliates, checked 2026-12-22)
 restrictions:
   - "Describe the product as our site does, and offer no price, discount or feature we don't."
   - "Don't use our name or our web address in a domain, an account name or an app name."
@@ -50,9 +58,10 @@ agents:
   use_cases:
     - "A month's invoices, receipts or bank statements to get into a spreadsheet."
     - "A backlog that goes in as one job: a single PDF up to 5,000 pages, a batch up to 6,000 files."
-    - "The same extraction every month, with the same columns and formats every time."
     - "Building it into your own software through the API, or connecting your own AI agent through the MCP server to run it for you."
 
-verified: false
+verified: true
+last_verified_at: "2026-12-22"
+updated_at: "2026-12-22"
 submitted_by: "@dh-js"
 created_at: "2026-12-22"
