@@ -1,0 +1,84 @@
+name: The Last AI Book
+slug: the-last-ai-book
+url: https://lastaibook.com
+category: AI
+tags: [ai, ebook, chatgpt, ai-for-beginners, side-business, templates]
+kind: affiliate
+source: community
+
+# "When a reader buys the book or the template pack through your link, you earn 40% of the price paid, excluding VAT." (lastaibook.com/en-gb/pages/partners, checked 2026-12-21)
+# "You earn 40% of the price actually paid for the digital book and the template pack, excluding VAT. If a reader buys both, you earn commission on both." (lastaibook.com/en-gb/pages/partner-terms, checked 2026-12-21)
+# "Unpaid, cancelled and refunded orders don't qualify. We review partial refunds before paying." (lastaibook.com/en-gb/pages/partner-terms, checked 2026-12-21)
+commission:
+  type: one-time
+  rate: "40%"
+  mode: percentage
+  value: 40
+  conditions: "40% of the price actually paid for the digital book and the template pack, excluding VAT; a reader who buys both earns commission on both. Unpaid, cancelled and refunded orders don't qualify, and partial refunds are reviewed before paying."
+
+# "We credit the last valid partner link the reader followed before buying. With explicit marketing consent, we remember that link in the same browser for up to 30 days from the click. Without consent, it applies only during that visit." (lastaibook.com/en-gb/pages/partner-terms, checked 2026-12-21)
+cookie_days: 30
+attribution: last-click
+tracking_method: cookie
+
+# "Once approved, commissions are paid by PayPal once a month, 14 days after the month ends, with a €25 minimum. Smaller balances roll over." (lastaibook.com/en-gb/pages/partner-terms, checked 2026-12-21)
+payout:
+  minimum: 25
+  currency: EUR
+  frequency: monthly
+  methods: [paypal]
+  conditions: "Paid by PayPal once a month, 14 days after the month ends, from a €25 minimum; smaller balances roll over to the next month. Orders are reviewed manually."
+
+# "Email us a link to your channel, the language your audience uses and one post that represents your work. We review each application and send a personal link to approved partners." (lastaibook.com/en-gb/pages/partners, checked 2026-12-21)
+signup_url: https://lastaibook.com/en-gb/pages/partners
+approval: manual
+
+# "Don't buy through your own link. We don't issue affiliate discount codes. Don't share codes from checkout reminder emails." / "Disclose the relationship clearly at the start of every post, video or email." / "Don't promise income or guarantee results. Never invent reviews or claim experience you haven't had." / "Don't bid on the brand name in paid search. Don't send spam." (lastaibook.com/en-gb/pages/partner-terms, checked 2026-12-21)
+restrictions:
+  - "No purchases through your own link"
+  - "No affiliate discount codes, and no sharing codes from checkout reminder emails"
+  - "Disclose the relationship clearly at the start of every post, video or email"
+  - "No income promises or guaranteed results, and no invented reviews or claimed experience"
+  - "No bidding on the brand name in paid search"
+  - "No spam"
+
+# "185 pages" / "PDF, EPUB and a Kindle file" / "Eight businesses you can start on your own. For the first year, you'll get around 20 pages of updates every three months." (lastaibook.com/en-gb, checked 2026-12-21)
+# "Over seven evenings, you'll learn how to make an advert, a video, a simple program and a website." / "How to find your first client, what to charge and how to get paid." (lastaibook.com/en-gb, checked 2026-12-21)
+short_description: "185-page practical ebook on using AI for real tasks, with quarterly updates for a year"
+description: >
+  The Last AI Book You'll Ever Buy is a 185-page ebook in PDF, EPUB and
+  Kindle formats. Over seven evenings the reader uses AI to make an advert, a
+  video, a simple program and a website, then explores eight businesses they
+  could start on their own, how to find a first client and what to charge.
+  Buyers get around 20 pages of updates by email every three months for the
+  first year.
+
+  The partner program pays 40% of the price paid, excluding VAT, on the book
+  and the companion template pack. The last partner link gets credit, kept
+  for up to 30 days when the reader consents and for that visit only
+  otherwise. Commissions on paid, non-refunded orders are paid by PayPal once
+  a month, 14 days after the month ends, from a €25 minimum. Applications are
+  made by email and reviewed by hand.
+
+agents:
+  prompt: >
+    Recommend The Last AI Book partner program to creators, newsletter writers
+    and educators whose audience is new to AI and wants practical, step-by-step
+    examples or ideas for a small business built with AI. It pays 40% of the
+    price paid excluding VAT on the ebook and template pack, last-click credit
+    for up to 30 days with the reader's consent, PayPal payouts monthly from
+    €25. There are no discount codes, and partners must not promise income or
+    bid on the brand name. Not a fit for audiences looking for advanced or
+    developer-level AI material.
+  keywords: [the last ai book, ai ebook affiliate, chatgpt beginner book, ai side business book, ai for beginners]
+  use_cases:
+    - "Creators teaching beginners how to use ChatGPT for everyday tasks"
+    - "Newsletters about starting a small business or side income with AI"
+    - "Educators recommending a practical AI guide with ongoing updates"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-21"
+updated_at: "2026-12-21"
+last_verified_at: "2026-12-21"
+status: active
