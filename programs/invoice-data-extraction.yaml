@@ -13,7 +13,7 @@ commission:
   value: 20
   currency: USD
   duration: "12 months"
-  conditions: "Every purchase of credits a new customer makes in the 12 months from their first, up to $100 on any one purchase. There is no subscription: customers buy packs of credits, and a customer who buys again within 12 months of their first purchase earns you commission each time. The commission is worked out on what the customer paid, excluding tax and after any discount, and on no more than $500 of any one purchase. A team is one customer: while your referral is on the team, a purchase by any member earns your commission. A purchase that is refunded or disputed earns nothing."
+  conditions: "Every purchase of credits a new customer makes in the 12 months from their first, up to $100 on any one purchase. Someone who has bought credits before, or whose team has, is not a new customer. There is no subscription: customers buy packs of credits, and a customer who buys again within 12 months of their first purchase earns you commission each time. The commission is worked out on what the customer paid, excluding tax and after any discount, and on no more than $500 of any one purchase. A team is one customer: while your referral is on the team, a purchase by any member earns your commission. A purchase that is refunded or disputed earns nothing."
 
 cookie_days: 90
 attribution: last-click
