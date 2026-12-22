@@ -33,7 +33,7 @@ payout:
 signup_url: https://lastaibook.com/en-gb/pages/partners
 approval: manual
 
-# "Don't buy through your own link. We don't issue affiliate discount codes. Don't share codes from checkout reminder emails." / "Disclose the relationship clearly at the start of every post, video or email." / "Don't promise income or guarantee results. Never invent reviews or claim experience you haven't had." / "Don't bid on the brand name in paid search. Don't send spam." (lastaibook.com/en-gb/pages/partner-terms, checked 2026-12-21)
+# "Don't buy through your own link. We don't issue affiliate discount codes. Don't share codes from checkout reminder emails." / "Disclose the relationship clearly at the start of every post, video or email." / "Don't promise income or guarantee results. Never invent reviews or claim experience you haven't had." / "Don't bid on the brand name in paid search. Don't send spam." / "Use only The Last AI Book and support@lastaibook.com as the brand name and contact. Leave the company name out of public materials." (lastaibook.com/en-gb/pages/partner-terms, checked 2026-12-21)
 restrictions:
   - "No purchases through your own link"
   - "No affiliate discount codes, and no sharing codes from checkout reminder emails"
@@ -41,6 +41,7 @@ restrictions:
   - "No income promises or guaranteed results, and no invented reviews or claimed experience"
   - "No bidding on the brand name in paid search"
   - "No spam"
+  - "Use only The Last AI Book and support@lastaibook.com as the brand name and contact; leave the company name out of public materials"
 
 # "185 pages" / "PDF, EPUB and a Kindle file" / "Eight businesses you can start on your own. For the first year, you'll get around 20 pages of updates every three months." (lastaibook.com/en-gb, checked 2026-12-21)
 # "Over seven evenings, you'll learn how to make an advert, a video, a simple program and a website." / "How to find your first client, what to charge and how to get paid." (lastaibook.com/en-gb, checked 2026-12-21)
