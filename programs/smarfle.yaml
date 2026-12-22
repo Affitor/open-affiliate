@@ -10,7 +10,7 @@ commission:
   type: tiered
   rate: "15-25%"
   mode: percentage
-  value: 15
+  value: 25
   currency: USD
   duration: "12 months"
   conditions: "15% (Growth) by default, 20% (Pro) once 5 referred businesses are on active paid plans, 25% (Elite) from 15. The tier is recomputed nightly from currently paying referred businesses. Paid on subscription payments only, not on texts, calls or other usage. Marketing and web agencies registered on Smarfle earn 20% for as long as each referred client pays."
@@ -19,8 +19,11 @@ commission:
 cookie_days: 90
 
 # "Automatic transfers deposit earnings to your Stripe Connect Express account on a regular schedule." / "paid to your bank through Stripe after a 30-day hold" (smarfle.com/affiliate-program, checked 2026-12-21)
+# "Available commissions are paid monthly via Stripe Connect. Affiliates must complete Stripe onboarding to receive payouts. Minimum payout is $1.00." (smarfle.com/terms, checked 2026-12-22)
 payout:
+  minimum: 1
   currency: USD
+  frequency: monthly
   methods: [stripe]
 
 signup_url: https://www.smarfle.com/affiliate-program
