@@ -30,7 +30,7 @@ approval: manual
 payout:
   minimum: 25
   currency: USD
-  frequency: net-60
+  frequency: monthly
   methods: [bank]
   conditions: "Payouts go out once a month, in US dollars, whenever your cleared balance is $25 or more. A commission clears 30 days after the purchase it was earned on."
 
