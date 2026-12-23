@@ -19,7 +19,6 @@ commission:
 
 # "When someone visits SMTasker through your link, a tracking cookie is placed in their browser for 30 days." (smtasker.com/affiliate-portal, checked 2026-12-23)
 # "Sales are tracked using session cookies (the default browser option for most users)." (smtasker.com/affiliate-portal, checked 2026-12-23)
-cookie_days: 30
 tracking_method: cookie
 
 # "You must have an active PayPal account in order to receive payment." (smtasker.com/affiliate-portal, checked 2026-12-23)
