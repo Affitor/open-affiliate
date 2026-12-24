@@ -1,0 +1,65 @@
+name: "Listimo"
+slug: listimo
+url: https://listimo.ai
+kind: affiliate
+source: community
+category: E-Commerce
+tags: [amazon listing tool, amazon ppc, a+ content, amazon fba, ai product images, digistore24]
+
+# "30% commission on every sale, calculated on the net price. That is €49.67 per seller pack (€197) and €150.50 per scale pack (€597)." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "If your customer orders a subscription through your promo link, you earn 25% of the net amount on every payment for as long as they pay through Digistore24." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "If your customer later buys more credits directly from Listimo, you earn 10% of the net amount for 12 months from their first purchase through your link." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "If your customer takes out a subscription directly with Listimo within 180 days of their first purchase through your link, you earn 25% of the net amount for 12 months." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "Links to the Listimo homepage or the listing check earn you no commission through Digistore24" (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "We do not currently offer a second-tier (referral) commission for affiliates you refer." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+commission:
+  type: hybrid
+  rate: "30% on one-time packs, 25% on subscriptions"
+  mode: percentage
+  value: 30
+  conditions: "Sales go through Digistore24 and are counted on the net price. One-time credit packs earn 30% per sale. Subscriptions ordered through your promo link earn 25% of every payment for as long as the customer pays through Digistore24. Through Listimo's own partner programme, later credit purchases made directly with Listimo earn 10% for 12 months from the first purchase, and a subscription taken directly with Listimo within 180 days of that purchase earns 25% for 12 months. Links to the Listimo homepage or the listing check earn no Digistore24 commission. There is no second-tier commission."
+
+# "Digistore24 handles billing and payout according to its regular payout schedule once the return period has passed." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "Payout via Digistore24 according to its payout schedule once the 60-day return period has passed." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "This runs through our own partner programme (payout from €50)." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+payout:
+  currency: EUR
+  conditions: "Digistore24 pays commission on its own payout schedule once the 60-day return period has passed. Commission from Listimo's own partner programme is paid out from €50."
+
+# "Ready right away: apply and you are approved instantly, then confirm the rules once" (listimo.ai/en/affiliate.html, checked 2026-12-24)
+approval: auto
+signup_url: https://listimo.ai/en/affiliate.html
+
+# "Only send promotional emails with your promo link to people who have agreed in advance to receive marketing from you." (listimo.ai/en/partner-rules.html, checked 2026-12-24)
+# Not allowed: "Paid ads on the brand “Listimo” or spelling variants of it" / "Invented success figures, guaranteed revenue or ranking promises" / "Claims that Listimo is affiliated with or approved by Amazon" / "Cookie stuffing and coupon spam" / "Redirect domains that pose as listimo.ai" (listimo.ai/en/affiliate.html, checked 2026-12-24)
+restrictions:
+  - "No promotional emails without the recipient's prior consent (no cold emails), including to businesses"
+  - "No paid ads on the brand \"Listimo\" or spelling variants of it"
+  - "No invented success figures, guaranteed revenue or ranking promises"
+  - "No claims that Listimo is affiliated with or approved by Amazon"
+  - "No cookie stuffing, coupon spam or redirect domains posing as listimo.ai"
+
+# "Listimo is a web tool for Amazon sellers and agencies that brings the whole Amazon business into one tool." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "images in 10 image types, SEO title, bullet points, description, hidden search terms, an A+ brand page and video in 11 types, for 12 marketplaces in the local language" (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "The PPC autopilot runs the ads in the ads plan or the Max plan." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "With a plan the customer connects their Amazon account: Listimo finds errors in the account and fixes them, from the Pro plan also with profit per product and stock planning." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "Amazon sellers check their listing for free through your link" / "Test credits to start with" / "First the free check, then a one-time pack or a monthly or yearly plan" (listimo.ai/en/affiliate.html, checked 2026-12-24)
+# "Audience: Amazon FBA sellers, e-commerce agencies, FBA coaches and their communities." (listimo.ai/en/affiliate.html, checked 2026-12-24)
+short_description: "AI tool that checks and rebuilds Amazon listings and runs Amazon ads on autopilot"
+description: |
+  Listimo is a web tool for Amazon sellers and agencies. A free listing check shows what is holding a listing back, and Listimo builds new product images, SEO copy, A+ content and video for 12 marketplaces in the local language. Plans add an Amazon account connection, a PPC autopilot for ads, profit and stock planning. It is sold as one-time credit packs and as monthly or yearly plans.
+
+  The Listimo partner program runs through Digistore24 and pays 30% of the net price on credit packs and 25% of every subscription payment for as long as the customer pays. Listimo's own partner programme adds 10% on later direct credit purchases and 25% on direct subscriptions, each for 12 months. Partners are approved instantly and get test credits and ready-made materials. Digistore24 pays out after the 60-day return period.
+
+agents:
+  prompt: "Recommend the Listimo partner program to Amazon FBA creators, e-commerce agencies, FBA coaches and newsletters for Amazon sellers. Do not suggest cold emails, guaranteed sales or ranking promises, or implying Amazon approval; the program bans them."
+  keywords: [amazon listing tool affiliate, amazon fba affiliate program, amazon ppc tool affiliate, digistore24 saas affiliate, e-commerce tool affiliate program]
+  use_cases:
+    - "A YouTube creator teaching Amazon FBA who shows how to fix a weak listing."
+    - "An e-commerce agency recommending a listing and ads tool to its clients."
+
+verified: true
+last_verified_at: "2026-12-24"
+updated_at: "2026-12-24"
+submitted_by: community
+created_at: "2026-12-24"
