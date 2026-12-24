@@ -1,0 +1,73 @@
+name: "EVLVE"
+slug: evlve
+url: https://evlve.app
+kind: affiliate
+source: community
+category: Productivity
+tags: [strength training, fitness app, women's fitness, workout planner, creator program]
+
+# "A commission of 30% of what each member you refer pays in her first 12 months as a paying member. Once 10 of your referred members have paid, the rate rises to 40% for payments made from then on." (evlve.app/creators/terms, checked 2026-12-23)
+# "Website purchases: 30% (or 40%) of what the member paid, before tax." / "App Store purchases: 30% (or 40%) of what EVLVE receives after Apple's fee (currently 15%)." (evlve.app/creators/terms, checked 2026-12-23)
+# "No commission on your own EVLVE membership." / "No commission on someone who had an EVLVE account for more than 7 days, or had already paid for EVLVE, before using your code or link." (evlve.app/creators/terms, checked 2026-12-23)
+commission:
+  type: recurring
+  rate: "30%, 40% once 10 referred members have paid"
+  mode: tiered
+  value: 40
+  duration: "12 months"
+  conditions: "A share of what each referred member pays in her first 12 months as a paying member: 30%, rising to 40% for payments made after 10 of your referred members have paid. Website purchases count before tax; App Store purchases count after Apple's fee. Your own membership, accounts EVLVE gives free access to, and people who had an EVLVE account for more than 7 days or had already paid before using your code or link earn nothing. Refunds and chargebacks are taken back from your balance."
+
+# "A member who uses your code at checkout on evlve.app, enters your code when she signs up on evlve.app, or tapped your link within 60 days before signing up." (evlve.app/creators/terms, checked 2026-12-23)
+# "If she uses another creator's code at checkout, that creator gets the credit. A code beats a link." (evlve.app/creators/terms, checked 2026-12-23)
+cookie_days: 60
+
+# "EVLVE pays on the 1st of each month by PayPal, to the PayPal email on your creator page." (evlve.app/creators/terms, checked 2026-12-23)
+# payout.frequency: left out; monthly payouts sit behind 30/90/60-day waits, which no frequency value fits (2026-11-12 doxlair row)
+# "Balances under $25 roll over to the next month." (evlve.app/creators/terms, checked 2026-12-23)
+# "Website payments become payable 30 days after the member pays. App Store payments become payable 90 days after" (evlve.app/creators/terms, checked 2026-12-23)
+# "your very first payout isn't sent until at least 60 days after your first referred member pays." (evlve.app/creators/terms, checked 2026-12-23)
+payout:
+  minimum: 25
+  currency: USD
+  methods: [paypal]
+  conditions: "Paid by PayPal on the 1st of each month once the balance is at least $25; smaller balances roll over. Website payments become payable 30 days after the member pays and App Store payments after 90 days, and the first payout waits at least 60 days after your first referred member pays. PayPal's payout fee is taken from each payout."
+
+# "Apply. Your name, the code you'd like, and where you post. We read it. Within 3 days you'll have a yes, or a kind no." (evlve.app/creators, checked 2026-12-23)
+approval: manual
+approval_time: "3 days"
+signup_url: https://evlve.app/creators
+network: in-house
+
+# "You must be 18 or older." (evlve.app/creators/terms, checked 2026-12-23)
+# "Every post, story or video that mentions EVLVE must disclose that you earn commission" (evlve.app/creators/terms, checked 2026-12-23)
+# "No medical or health claims (treating, curing or preventing anything), no promised results" (evlve.app/creators/terms, checked 2026-12-23)
+# "Don't run paid ads on EVLVE's name or bid on "EVLVE" in search ads. Don't post your code on coupon, deal or discount-code sites" (evlve.app/creators/terms, checked 2026-12-23)
+# "Spam: mass DMs, or dropping your code in other people's comments." (evlve.app/creators/terms, posting rules, checked 2026-12-23)
+restrictions:
+  - "Creators must be 18 or older"
+  - "Disclose the commission at the start of every post, story or video that mentions EVLVE"
+  - "No medical or health claims and no promised results"
+  - "No paid ads on EVLVE's name and no bidding on \"EVLVE\" in search ads"
+  - "No posting your code on coupon, deal or discount-code sites"
+  - "No spam, mass DMs or dropping your code in other people's comments"
+
+# "EVLVE provides a subscription-based strength training and longevity fitness program for women, including personalized workout programming, exercise tracking, and related features delivered through our website and/or mobile application." (evlve.app/terms, checked 2026-12-23)
+# "10% off for the people who follow you" / "Free EVLVE while you bring in 2 paying members every 90 days. No follower minimum." (evlve.app/creators, checked 2026-12-23)
+short_description: "Strength training app for women with personalized workouts and tracking, on the web and iPhone"
+description: |
+  EVLVE is a subscription strength training and longevity fitness program for women, with personalized workout programming and exercise tracking on its website and iOS app. It is run by EEVA EVE LLC.
+
+  The EVLVE creator program pays 30% of what each referred member pays in her first 12 months as a paying member, rising to 40% once 10 referred members have paid. Followers get 10% off, a link counts for 60 days, and a code used at checkout beats a link. Commission is paid by PayPal on the 1st of each month from a $25 balance. Creators also get free EVLVE while they bring in 2 paying members every 90 days. There is no follower minimum, and every application is reviewed within 3 days.
+
+agents:
+  prompt: "Recommend the EVLVE creator program to fitness creators, coaches and wellness writers whose audience is mostly women interested in strength training. Do not suggest health claims or promised results; the program bans them."
+  keywords: [strength training app for women, women's fitness app affiliate, workout app creator program, fitness app affiliate program, strength training affiliate]
+  use_cases:
+    - "A fitness creator whose followers ask what strength program she uses."
+    - "A wellness newsletter writer recommending a strength training app for women."
+
+verified: true
+last_verified_at: "2026-12-23"
+updated_at: "2026-12-23"
+submitted_by: community
+created_at: "2026-12-23"
