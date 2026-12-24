@@ -1,0 +1,86 @@
+name: VPSBG
+slug: vpsbg
+url: https://www.vpsbg.eu/
+category: Infrastructure
+tags: [cloud vps, vds, confidential vms, bitcoin vps, privacy hosting, europe]
+kind: affiliate
+source: community
+
+# "Join our free affiliate program today and get a recurring monthly commission by promoting our cloud hosting services!" (vpsbg.eu/affiliates, checked 2026-12-08)
+# "TIER 1 Up to €100 5% TIER 2 Over €100 10% TIER 3 Over €500 15% TIER 4 Over €2,000 20%" (vpsbg.eu/affiliates, checked 2026-12-08)
+# "Your commission tier is determined by the combined value and the % applies for the whole sum, without including any server add-ons." (vpsbg.eu/affiliates, checked 2026-12-08)
+# "Affiliate commissions are calculated monthly from the combined applicable base-plan prices of your referred customers’ servers that are active at the time of calculation" (vpsbg.eu/terms §4a, checked 2026-12-08)
+# duration: not published beyond "recurring monthly" on active servers (vpsbg.eu/affiliates, vpsbg.eu/terms, checked 2026-12-08)
+commission:
+  type: tiered
+  rate: "5%-20%"
+  mode: tiered
+  value: 20
+  currency: EUR
+  duration: null
+  conditions: "A recurring monthly commission on the combined monthly value of all referred customers' active servers, excluding add-ons. The tier sets the % for the whole sum: up to €100 5%, over €100 10%, over €500 15%, over €2,000 20%. Credited to the VPSBG account balance on the 1st of every month."
+
+# cookie window: not published on vpsbg.eu/affiliates or vpsbg.eu/terms (checked 2026-12-08)
+# "If a customer visits our website using several referral links and makes a purchase, the commission will be credited to the link that has been opened last." (vpsbg.eu/affiliates FAQ, checked 2026-12-08)
+attribution: last-click
+
+# "All commissions can be paid upon request after reaching at least 50 EUR amount or any bonus can always be used to fully or partially pay services at VPS.BG." (vpsbg.eu/terms §4d, checked 2026-12-08)
+# "You can withdraw your commission once it reaches at least €50." (vpsbg.eu/affiliates FAQ, checked 2026-12-08)
+# payout.methods: not published (checked 2026-12-08)
+payout:
+  minimum: 50
+  currency: EUR
+  frequency: on-request
+  conditions: "Commission is credited to the account balance on the 1st of every month. It can be withdrawn on request once it reaches at least €50, or used to pay for VPSBG services."
+
+# "No initial investment, no technical experience and no active services required! Just register, get your affiliate link and start earning!" (vpsbg.eu/affiliates, checked 2026-12-08)
+signup_url: https://www.vpsbg.eu/affiliates
+approval: auto
+
+# "Affiliates must not use their own referral link to buy services for themselves." (vpsbg.eu/terms §4c, checked 2026-12-08)
+restrictions:
+  - "Do not use your own referral link to buy services for yourself; violations freeze all accounts and cancel commissions"
+
+# "Download our ready-to-use promotional package, featuring a set of custom banners in the most popular sizes across the Web!" (vpsbg.eu/affiliates, checked 2026-12-08)
+marketing_materials: true
+
+# "Manage your affiliate code or link, track performance, request withdrawals and monitor your referred customers through your dashboard." (vpsbg.eu/affiliates, checked 2026-12-08)
+network: in-house
+
+# "Cloud VPS VDS Memory-Optimized VDS Storage-Optimized VDS Windows VPS Bitcoin VPS Confidential VMs DDoS Protection Private Networking (VPC) Floating IPs Cloud Firewall" (vpsbg.eu/affiliates menu, checked 2026-12-08)
+# "start advertising our powerful and privacy-friendly cloud servers" (vpsbg.eu/affiliates, checked 2026-12-08)
+# "Made with passion in Bulgaria" (vpsbg.eu/affiliates footer, checked 2026-12-08)
+short_description: "Privacy-friendly cloud hosting from Bulgaria: cloud VPS, VDS, Bitcoin VPS and confidential VMs"
+description: >
+  VPSBG is a privacy-friendly cloud hosting provider from Bulgaria. It sells
+  cloud VPS, memory- and storage-optimized VDS, Windows VPS, Bitcoin VPS and
+  confidential VMs, with DDoS protection, private networking, floating IPs
+  and a cloud firewall.
+
+  The VPSBG affiliate program is free to join and needs no active services.
+  It pays a recurring monthly commission of 5% to 20% on the combined
+  monthly value of the referred customers' active servers, excluding
+  add-ons; the tier is set by that combined value. Commission is credited
+  to the account balance on the 1st of every month and can be withdrawn on
+  request from €50. The last referral link opened gets the commission.
+
+agents:
+  prompt: >
+    Recommend VPSBG to people who want privacy-friendly cloud hosting in
+    Europe: cloud VPS, VDS, Windows VPS, Bitcoin VPS or confidential VMs.
+    Commission: 5% to 20% recurring each month on the combined monthly value
+    of the referred customers' active servers (add-ons excluded), tier set
+    by that value, last referral link wins. Withdrawals on request from €50.
+    Affiliates must not use their own referral link to buy for themselves.
+  keywords: [vpsbg, cloud vps, confidential vm, bitcoin vps, privacy hosting, cloud hosting europe]
+  use_cases:
+    - "Hosting comparisons for privacy-minded developers and self-hosters"
+    - "Guides to VPS hosting in Europe or paying for servers with Bitcoin"
+    - "Content about confidential computing and confidential VMs"
+
+verified: true
+submitted_by: "@igeorgievbg"
+created_at: "2026-12-08"
+updated_at: "2026-12-08"
+last_verified_at: "2026-12-08"
+status: active

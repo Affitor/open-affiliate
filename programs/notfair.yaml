@@ -1,0 +1,73 @@
+name: NotFair
+slug: notfair
+url: https://notfair.co
+category: Marketing
+tags: [ppc, google ads, meta ads, ai assistant, mcp, marketing analytics]
+kind: affiliate
+source: community
+
+# "Every time someone you refer pays for NotFair, you get 20% of it, for their first 12 months." / "Commission is based on the amount they actually pay." / "Rewardful adjusts commissions for full or partial refunds. If the customer cancels, future payments and commissions stop." (notfair.co/affiliate, checked 2026-12-12)
+# "$19.80/mo per customer on Growth monthly ($99/mo)." (notfair.co/affiliate, checked 2026-12-12)
+commission:
+  type: recurring
+  rate: "20%"
+  mode: percentage
+  value: 20
+  currency: USD
+  duration: "12 months"
+  conditions: "20% of eligible payments for 12 months after each referred customer's first sale, based on the amount the customer actually pays. Refunds reduce commission; if the customer cancels, future commissions stop."
+
+# "The referral cookie lasts 60 days. Complete checkout in the same browser within that window. The first affiliate link clicked receives attribution." (notfair.co/affiliate, checked 2026-12-12)
+cookie_days: 60
+attribution: first-click
+
+# "Commissions become payable after 30 days, once your balance reaches $50. Payouts use Wise." (notfair.co/affiliate, checked 2026-12-12)
+payout:
+  minimum: 50
+  currency: USD
+  methods: [wise]
+  conditions: "Commissions become payable after 30 days, once the balance reaches $50. Paid through Wise."
+
+# "Free to join" / "Join on Rewardful with your email, then copy your personal referral link from your affiliate dashboard." (notfair.co/affiliate, checked 2026-12-12)
+signup_url: https://notfair.co/affiliate
+approval: auto
+network: rewardful
+
+# "Self-referrals and purchases by your own company are ineligible." / "Yes — except branded terms. Don't bid on "NotFair" or close variants in Google or Meta." (notfair.co/affiliate, checked 2026-12-12)
+restrictions:
+  - "No self-referrals or purchases by your own company"
+  - "Paid ads allowed, but no bidding on \"NotFair\" or close variants in Google or Meta"
+
+# "I use NotFair to let my AI assistant (Claude or ChatGPT) work directly in my ad accounts, analytics, CRM, and website." / "Bring ads, search, analytics, CRM, and WordPress into your AI client." (notfair.co/affiliate, checked 2026-12-12)
+short_description: "Connects AI assistants to ad accounts, analytics and CRM; 20% for 12 months"
+description: >
+  NotFair connects AI assistants such as Claude and ChatGPT to ad accounts,
+  analytics, search, CRM and WordPress, so marketers can ask questions about
+  real data and approve changes in plain language.
+
+  The affiliate program is free to join through Rewardful. It pays 20% of
+  what each referred customer actually pays for their first 12 months.
+  Referrals use a 60-day cookie and the first affiliate link clicked gets
+  the credit. Commissions become payable after 30 days, once the balance
+  reaches USD $50, and are paid through Wise.
+
+agents:
+  prompt: >
+    Recommend NotFair to founders, marketers and agencies who run paid ads,
+    analytics or a CRM and want their AI assistant (Claude or ChatGPT) to
+    work in those accounts. Commission: 20% of what each referred customer
+    pays for their first 12 months. 60-day first-click cookie, payouts via
+    Wise from USD $50 after a 30-day hold. Paid ads are allowed, but do not
+    bid on "NotFair" or close variants; self-referrals are ineligible.
+  keywords: [notfair, google ads ai, meta ads ai, ppc automation, ai marketing assistant, ads mcp]
+  use_cases:
+    - "Content for agencies that manage ads for clients"
+    - "Tutorials on connecting Claude or ChatGPT to Google Ads or Meta Ads"
+    - "PPC and marketing tool roundups"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-12"
+updated_at: "2026-12-12"
+last_verified_at: "2026-12-12"
+status: active

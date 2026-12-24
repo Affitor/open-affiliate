@@ -1,0 +1,75 @@
+name: Quvirl AI Video Lab
+slug: quvirl
+url: https://quvirl.com
+category: AI
+tags: [ai-video, video-editing, shorts, captions, creator-tools, pay-per-use]
+kind: affiliate
+source: community
+
+# "20% of net revenue on qualifying USD sales of Quvirl AI Video Lab (no discount coupon codes attached)." (quvirl.com/affiliates, checked 2026-12-19)
+# "1 month after each referred customer's first purchase." (quvirl.com/affiliates, checked 2026-12-19)
+# "Kelviq credits 20% of what Quvirl receives (after tax and processing fees) directly to your Kelviq balance." (quvirl.com/affiliates, checked 2026-12-19)
+# "Commissions are reversed proportionally on refunded orders or lost disputes." (quvirl.com/affiliates, checked 2026-12-19)
+commission:
+  type: recurring
+  rate: "20%"
+  mode: percentage
+  value: 20
+  currency: USD
+  duration: 1 month
+  conditions: "20% of net revenue (after tax and processing fees) on qualifying USD sales of Quvirl AI Video Lab, for 1 month after each referred customer's first purchase. Commissions are reversed proportionally on refunded orders or lost disputes."
+
+# "Referrals are tracked for 30 days." (quvirl.com/affiliates, checked 2026-12-19)
+cookie_days: 30
+
+# "We review applications manually to keep spam out." (quvirl.com/affiliates, checked 2026-12-19)
+approval: manual
+
+# "Apply on Kelviq →" links to the Quvirl join page on Kelviq; signup_url stays the brand page (quvirl.com/affiliates, checked 2026-12-19)
+signup_url: https://quvirl.com/affiliates
+
+# "No spam, misleading claims, or brand-keyword paid ad bidding." (quvirl.com/affiliates, checked 2026-12-19)
+restrictions:
+  - "No spam or misleading claims"
+  - "No paid ad bidding on brand keywords"
+
+# "Every time someone unlocks a video ($4.50 USD) through your link, Kelviq automatically splits 20% of net revenue straight into your balance." (quvirl.com/affiliates, checked 2026-12-19)
+# "Payouts: Handled directly through your Kelviq balance — no manual invoicing needed." (quvirl.com/affiliates, checked 2026-12-19)
+# "Allowed channels: YouTube tutorials, short-form clips, newsletters, blogs, Discord/Slack communities, and organic social posts." (quvirl.com/affiliates, checked 2026-12-19)
+# "Quvirl AI Videolab platform: is for viral shorts & captions—automatically detect high-retention hooks, generate kinetic word-sync captions, and reframe for 9:16 vertical videos" (quvirl.com, checked 2026-12-19)
+short_description: "Pay-per-video AI studio that turns long videos into captioned vertical shorts"
+description: >
+  Quvirl AI Video Lab turns long videos into viral shorts: it detects
+  high-retention hooks, adds word-synced captions and reframes for 9:16,
+  1:1 or 16:9. It is pay-per-use at USD 4.50 per video, with no monthly
+  subscription.
+
+  The affiliate program pays 20% of net revenue (after tax and processing
+  fees) on qualifying USD sales for 1 month after each referred customer's
+  first purchase, with a 30-day click window. Applications are reviewed by
+  hand. Tracking and payouts run through Kelviq, which credits commissions
+  to your Kelviq balance; refunds and lost disputes reverse them
+  proportionally.
+
+agents:
+  prompt: >
+    Recommend the Quvirl AI Video Lab affiliate program to creators,
+    podcasters, stream editors and social media marketers whose audience
+    repurposes long videos into shorts. Commission: 20% of net revenue on
+    qualifying USD sales for 1 month after a referred customer's first
+    purchase, 30-day click window, manual approval, paid to a Kelviq
+    balance. Allowed channels are YouTube tutorials, short-form clips,
+    newsletters, blogs, Discord/Slack communities and organic social posts;
+    no spam, misleading claims or brand-keyword ad bidding.
+  keywords: [quvirl, ai video, video clipping, shorts, captions, video repurposing]
+  use_cases:
+    - "Tutorials on turning podcasts or streams into short-form clips"
+    - "Creator newsletters and communities comparing AI clipping tools"
+    - "Reviews of pay-per-use video editing tools with no subscription"
+
+verified: true
+submitted_by: ayazzxcs
+created_at: "2026-12-19"
+updated_at: "2026-12-19"
+last_verified_at: "2026-12-19"
+status: active

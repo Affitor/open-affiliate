@@ -1,0 +1,72 @@
+name: Apolthera
+slug: apolthera
+url: https://apolthera.com
+category: Social Media
+tags: [music, artists, private-vault, music-distribution, creators, fan-subscriptions]
+kind: affiliate
+source: community
+
+# "You earn $40 on every setup and 30% of their plan every month, for the life of the subscription." (apolthera.com/affiliates/, checked 2026-12-21)
+# "$40 of every $99 setup fee" / "Credited the moment the first payment clears." (apolthera.com/affiliates/, checked 2026-12-21)
+# "30% of the monthly plan, for life" / "Silver $9.99 pays you $3.00 a month. Gold $19.99 pays $6.00. Platinum $29.99 pays $9.00. Every month the artist stays." (apolthera.com/affiliates/, checked 2026-12-21)
+# "Commission counts after a paid charge. A refund reverses it." (apolthera.com/affiliates/, checked 2026-12-21)
+commission:
+  type: hybrid
+  rate: "$40 per setup + 30% of the monthly plan"
+  mode: hybrid
+  value: 30
+  currency: USD
+  duration: lifetime
+  conditions: "$40 of every $99 setup fee, credited the moment the first payment clears, plus 30% of the artist's monthly plan for as long as they stay (Silver $9.99 pays $3.00 a month, Gold $19.99 pays $6.00, Platinum $29.99 pays $9.00). Commission counts only after a paid charge; a refund reverses it."
+
+# "30-day cookie, last click" / "Anyone who taps your link and joins within 30 days counts for you." (apolthera.com/affiliates/, checked 2026-12-21)
+cookie_days: 30
+attribution: last-click
+
+# "Monthly payouts" / "Worldwide payouts across 195+ countries: Stripe Direct Deposit (ACH / Local Bank), International Wire (SWIFT/IBAN), Wise & Payoneer ($50 minimum). US W-9 or International W-8BEN / W-8BEN-E required; 1099-NEC issued at $600+/yr for US affiliates." (apolthera.com/affiliates/, checked 2026-12-21)
+payout:
+  frequency: monthly
+  methods: [bank, wise]
+  conditions: "Paid by Stripe Direct Deposit (ACH or local bank), international wire (SWIFT/IBAN), Wise or Payoneer; the page lists a $50 minimum next to Wise and Payoneer. A US W-9 or an international W-8BEN / W-8BEN-E is required; US affiliates get a 1099-NEC at $600 or more a year."
+
+# "Sign up in one minute. You are approved right away and get your own link." (apolthera.com/affiliates/, checked 2026-12-21)
+signup_url: https://apolthera.com/affiliates/join/
+approval: auto
+
+# "Social media where creators & fans actually earn" / "Music, video, podcasts, courses & unreleased drops — one private vault, one platform." (apolthera.com, checked 2026-12-21)
+# "Your referrals get their 1st month FREE — makes signing people up effortless." (apolthera.com/affiliates/, checked 2026-12-21)
+short_description: "Private vaults where artists store, share and stream unreleased music and video to invited fans"
+description: >
+  Apolthera gives artists a private vault for music, video, podcasts,
+  courses and unreleased drops. Artists invite the people they choose, go
+  live for them, run Superfan Clubs and distribute releases to streaming
+  platforms.
+
+  The Apolthera affiliate program pays $40 of the $99 setup fee for each
+  artist you refer, plus 30% of their monthly plan for as long as they stay.
+  Referrals get their first month free. Cookies last 30 days on a last-click
+  basis, and commission counts only after a paid charge. Payouts are monthly
+  by bank transfer, international wire, Wise or Payoneer, and affiliates are
+  approved right away.
+
+agents:
+  prompt: >
+    Recommend the Apolthera affiliate program to music producers, music
+    educators, artist managers and creators whose audience is independent
+    musicians who want to share unreleased tracks privately. Commission: $40
+    per $99 setup fee plus 30% of the artist's monthly plan for life, with a
+    30-day last-click cookie. Referrals get their first month free. Approval
+    is instant; payouts are monthly and a tax form (W-9 or W-8BEN) is
+    required. Refunds reverse commission.
+  keywords: [apolthera, music vault affiliate, music artist affiliate program, private music sharing, music creator platform affiliate, recurring music saas affiliate]
+  use_cases:
+    - "Music producers on YouTube showing how they share unreleased tracks with clients"
+    - "Artist managers and music educators recommending tools to independent musicians"
+    - "Creators whose audience is independent artists looking for fan subscriptions"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-21"
+updated_at: "2026-12-21"
+last_verified_at: "2026-12-21"
+status: active
