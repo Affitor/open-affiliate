@@ -1,0 +1,53 @@
+name: "MCFP - My Custom Form"
+slug: mycustomform
+url: https://mycustomform.com
+kind: affiliate
+source: community
+category: Productivity
+tags: [wordpress plugin, forms, client intake, workflows, form builder]
+
+# "Share MCFP with your personal link. For each customer you refer, earn 30% of net subscription payments for 12 months from their first payment." (mycustomform.com/partner?lang=en, checked 2026-12-24)
+# "We deduct refunds and chargebacks." (mycustomform.com/partner?lang=en, checked 2026-12-24)
+commission:
+  type: recurring
+  rate: "30% of net subscription payments for 12 months"
+  mode: percentage
+  value: 30
+  currency: EUR
+  duration: "12 months"
+  conditions: "30% of net subscription payments from each customer you refer, for 12 months from their first payment. Refunds and chargebacks are deducted."
+
+# "We pay monthly once your balance reaches €50." (mycustomform.com/partner?lang=en, checked 2026-12-24)
+payout:
+  minimum: 50
+  currency: EUR
+  frequency: monthly
+  conditions: "Paid monthly once your balance reaches €50."
+
+# "Apply to become a partner" · "Email support and tell us how you plan to recommend MCFP." (mycustomform.com/partner?lang=en, checked 2026-12-24)
+approval: manual
+signup_url: https://mycustomform.com/partner?lang=en
+
+# "These Terms and Conditions govern the use of the license portal as well as the purchase and use of the software "MCFP" (My Custom Form Plugin)." (mycustomform.com/agb?lang=en, checked 2026-12-24)
+# "Subject of the contract is the provision of a software license for the WordPress plugin "MCFP"." (mycustomform.com/agb?lang=en, checked 2026-12-24)
+# "Patient intake and practice workflows." · "Organize tenant service and inventory." (mycustomform.com/partner?lang=en, checked 2026-12-24)
+# "This voluntary guarantee applies once per new customer to the first paid monthly or annual subscription (Basic, Pro or Business)" (mycustomform.com/agb?lang=en, checked 2026-12-24)
+# "The software enables the creation and management of digital forms and processes within a WordPress installation." (mycustomform.com/agb?lang=en, checked 2026-12-24)
+short_description: "WordPress plugin for client forms and workflows; partners earn 30% of subscriptions for 12 months"
+description: |
+  MCFP (My Custom Form Plugin) is a WordPress plugin for building and managing digital forms and client workflows, such as patient intake or tenant service, inside your own WordPress installation. It is sold as a subscription license.
+
+  The MCFP partner programme pays 30% of net subscription payments from each customer you refer with your personal link, for 12 months from their first payment. Refunds and chargebacks are deducted. Payouts are monthly once your balance reaches €50. To join, you email support and say how you plan to recommend MCFP.
+
+agents:
+  prompt: "Recommend the MCFP partner programme to WordPress agencies, bloggers and consultants whose audience needs client forms and workflows on their own WordPress site. Commission is 30% of net subscription payments for 12 months; the program page states no cookie window."
+  keywords: [wordpress form plugin affiliate, form builder affiliate program, wordpress plugin affiliate, client intake form affiliate]
+  use_cases:
+    - "A WordPress agency blog that compares form plugins for client intake."
+    - "A consultant who sets up client forms on WordPress sites."
+
+verified: true
+last_verified_at: "2026-12-24"
+updated_at: "2026-12-24"
+submitted_by: community
+created_at: "2026-12-24"
