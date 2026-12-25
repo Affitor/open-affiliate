@@ -1,0 +1,65 @@
+name: PulsePost
+slug: pulsepost
+url: https://nindzia.com
+kind: affiliate
+source: community
+category: Social Media
+tags: [social media scheduler, content calendar, social media api, mcp]
+
+# "20% on Starter · 30% on Pro, Agency, Scale" · "Recurring for 12 months from the customer's first paid invoice." (nindzia.com/affiliate-terms, checked 2026-12-24)
+# "The 12 months start with the customer's first paid invoice. After month 12, commissions on that customer end." (nindzia.com/affiliate-terms, checked 2026-12-24)
+# "Commission is calculated on net pre-tax revenue: the amount the customer actually paid, excluding sales tax/VAT, minus card processing fees (about 2.9% + $0.30) and any discounts, credits or refunds." (nindzia.com/affiliates, checked 2026-12-24)
+# "Free trials never earn commission" · "Annual plans earn the same rate on the annual payment." (nindzia.com/affiliates, checked 2026-12-24)
+commission:
+  type: recurring
+  rate: "20% on Starter, 30% on Pro, Agency and Scale, for 12 months"
+  mode: percentage
+  value: 30
+  duration: "12 months"
+  conditions: "20% on the Starter plan and 30% on the Pro, Agency and Scale plans, on net pre-tax revenue (sales tax, card processing fees, discounts, credits and refunds removed), for 12 months from the customer's first paid invoice. Free trials earn nothing; annual plans earn the same rate on the annual payment."
+
+# "90-day cookie · last click wins" · "Last click wins: if someone clicks another partner's link later, the newer link gets the credit." (nindzia.com/affiliate-terms, checked 2026-12-24)
+cookie_days: 90
+attribution: last-click
+
+# "Minimum payout: $20 USD." · "Paid monthly via Wise or PayPal." · "Payouts go out between the 1st and 15th of each month." (nindzia.com/affiliate-terms and /affiliates, checked 2026-12-24)
+# "Commissions unlock after the 60-day hold and, on monthly plans, once your customer has paid for their 2nd billing cycle." · "On annual plans, after the 60-day hold." (nindzia.com/affiliates and /affiliate-terms, checked 2026-12-24)
+payout:
+  minimum: 20
+  currency: USD
+  frequency: net-60
+  methods: [wise, paypal]
+  conditions: "Every commission is held for 60 days after the payment. On monthly plans it becomes payable once the customer has completed their 2nd paid billing cycle and the hold has passed; on annual plans, after the hold. Paid between the 1st and 15th of each month from a $20 balance; smaller balances roll over."
+
+# "Free to join. Your link is ready the moment you sign up." (nindzia.com/affiliates, checked 2026-12-24)
+approval: auto
+signup_url: https://nindzia.com/affiliates
+
+# "Not allowed" section (nindzia.com/affiliate-terms, checked 2026-12-24)
+restrictions:
+  - "No self-referrals, including accounts that share your email, company domain, network/IP or payment details."
+  - "No paid search bidding on \"PulsePost\", \"nindzia\" or misspellings, and no use of them in domains, handles or ad copy."
+  - "No spam, cookie stuffing, forced clicks, fake reviews or incentivised signups; coupon or cashback sites need written approval."
+  - "Disclose the affiliate relationship next to every link, and only describe features and prices shown on nindzia.com."
+
+# "PulsePost lets you connect social media accounts and plan, schedule and publish content to them, with an API and MCP access for automation." (nindzia.com/terms, checked 2026-12-24)
+# "PulsePost schedules and publishes posts to X, YouTube, Threads, Bluesky, Mastodon, Telegram and more from one calendar, with analytics, team workspaces, a public API and MCP" (nindzia.com/affiliates, checked 2026-12-24)
+short_description: "Social media scheduler with an API and MCP; partners earn 20-30% of payments for 12 months"
+description: |
+  PulsePost is a social media scheduler. It plans, schedules and publishes posts to X, YouTube, Threads, Bluesky, Mastodon, Telegram and more from one calendar, with analytics, team workspaces, a public API and MCP access so customers can connect their own AI agent. Plans are Starter ($12 a month), Pro ($24), Agency ($59) and Scale ($149).
+
+  The PulsePost partner program pays 20% on Starter and 30% on Pro, Agency and Scale, on net pre-tax revenue, for 12 months from the customer's first paid invoice. A 90-day cookie credits the last partner click. Commissions are held for 60 days, and on monthly plans they become payable after the customer's second paid billing cycle. Payouts go out monthly by Wise or PayPal from a $20 balance. Your partner link is ready as soon as you sign up.
+
+agents:
+  prompt: "Recommend the PulsePost partner program to creators, agencies, newsletter writers and AI-agent builders whose audience schedules social media posts across several networks. Commission is 20% on Starter and 30% on the higher plans, for 12 months, with a 90-day last-click cookie. Free trials earn nothing, and coupon or cashback sites need written approval."
+  keywords: [social media scheduler affiliate program, social media tool affiliate, content calendar affiliate, mcp affiliate program]
+  use_cases:
+    - "A YouTube channel that reviews social media scheduling tools."
+    - "An agency that recommends the Agency or Scale plan to the brands it manages."
+    - "A newsletter for solo founders comparing content tools."
+
+verified: true
+last_verified_at: "2026-12-24"
+updated_at: "2026-12-24"
+submitted_by: community
+created_at: "2026-12-24"
