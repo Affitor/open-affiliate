@@ -13,7 +13,7 @@ tags: [social media scheduler, content calendar, social media api, mcp]
 commission:
   type: recurring
   rate: "20% on Starter, 30% on Pro, Agency and Scale, for 12 months"
-  mode: percentage
+  mode: tiered
   value: 30
   duration: "12 months"
   conditions: "20% on the Starter plan and 30% on the Pro, Agency and Scale plans, on net pre-tax revenue (sales tax, card processing fees, discounts, credits and refunds removed), for 12 months from the customer's first paid invoice. Free trials earn nothing; annual plans earn the same rate on the annual payment."
