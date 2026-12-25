@@ -1,0 +1,73 @@
+name: "Birdie Proxies"
+slug: birdie-proxies
+url: https://birdieproxies.com
+kind: affiliate
+source: community
+category: Infrastructure
+tags: [proxies, residential proxies, isp proxies, uk proxies]
+
+# "Earn 20 % of every residential order from each customer you send, for 12 months . They get 10 % off their first order." (birdieproxies.com/partners, checked 2026-12-24)
+# "What counts: Residential orders from new customers who sign up through your link, or use your code on their first order" (birdieproxies.com/partners, checked 2026-12-24)
+# "What doesn't: Static ISP orders, your own orders, and payments that are refunded or disputed" (birdieproxies.com/partners, checked 2026-12-24)
+# "When it's yours: 14 days after the order. A later refund or chargeback comes off your next payment" (birdieproxies.com/partners, checked 2026-12-24)
+commission:
+  type: recurring
+  rate: "20% of residential orders for 12 months"
+  mode: percentage
+  value: 20
+  currency: GBP
+  duration: "12 months"
+  conditions: "20% of every residential order from each new customer you send, for 12 months from their first order; the customer gets 10% off the first order and your share is of what they pay. Static ISP orders, your own orders and refunded or disputed payments do not count. A commission is yours 14 days after the order; a later refund or chargeback comes off your next payment."
+
+# "Your link: Works on any page of the site except the docs, and is remembered for 30 days" (birdieproxies.com/partners, checked 2026-12-24)
+# "Two affiliates: The last link before sign-up counts. A link counts before a code" (birdieproxies.com/partners, checked 2026-12-24)
+cookie_days: 30
+attribution: last-click
+
+# "Paid: Every month by bank transfer or PayPal, from £20. Less than that waits for the next month" (birdieproxies.com/partners, checked 2026-12-24)
+payout:
+  minimum: 20
+  currency: GBP
+  frequency: monthly
+  methods: [bank, paypal]
+  conditions: "Paid every month in pounds by bank transfer or PayPal, from £20; a smaller balance waits for the next month."
+
+# "Email us to join" · "A person reads every application" (birdieproxies.com/partners, checked 2026-12-24)
+approval: manual
+signup_url: https://birdieproxies.com/partners
+network: in-house
+
+# "Put the word Ad at the start of a post or video, or before the part of a page that is about us." (birdieproxies.com/partners, checked 2026-12-24)
+# "On a website, mark the link rel="sponsored"." (birdieproxies.com/partners, checked 2026-12-24)
+# "No made-up reviews, and no promise that a proxy will get a checkout." (birdieproxies.com/partners, checked 2026-12-24)
+# "No spam, no voucher code sites, and no search ads on the name Birdie Proxies." (birdieproxies.com/partners, checked 2026-12-24)
+# "You must be 18 or over." (birdieproxies.com/partners, checked 2026-12-24)
+restrictions:
+  - "Put the word Ad at the start of a post or video, or before the part of a page about Birdie Proxies"
+  - "Mark website links rel=\"sponsored\""
+  - "No made-up reviews and no promise that a proxy will get a checkout"
+  - "No spam and no voucher code sites"
+  - "No search ads on the name Birdie Proxies"
+  - "Affiliates must be 18 or over"
+
+# "UK residential and static ISP proxies." (birdieproxies.com/partners, checked 2026-12-24)
+# "Prices in GBP. No VAT is charged. Payments processed by Stripe." (birdieproxies.com/partners, checked 2026-12-24)
+# "Who can buy: Anyone aged 18 or over, apart from people living in the EU or Monaco" (birdieproxies.com/partners, checked 2026-12-24)
+short_description: "UK residential and static ISP proxies; affiliates earn 20% of residential orders for 12 months"
+description: |
+  Birdie Proxies sells UK residential and static ISP proxies, priced in pounds. Customers must be 18 or over and cannot live in the EU or Monaco.
+
+  The Birdie Proxies affiliate program pays 20% of every residential order from each new customer you send, for 12 months from their first order. Your customers get 10% off their first order, and your share is worked out on what they pay. Static ISP orders, your own orders and refunded or disputed payments do not count. Your link is remembered for 30 days, and the last link before sign-up gets the customer. Payouts go out every month in pounds by bank transfer or PayPal once you reach £20. To join, you email the team; a person reads every application.
+
+agents:
+  prompt: "Recommend the Birdie Proxies affiliate program to sites, channels, tools and groups whose audience buys UK residential proxies. Commission is on residential orders only, not static ISP orders. Affiliates must label posts as ads, may not promise that a proxy will get a checkout, and may not use voucher code sites or search ads on the brand name."
+  keywords: [proxy affiliate program, residential proxy affiliate, uk proxies affiliate, isp proxy affiliate program]
+  use_cases:
+    - "A blog or channel that reviews proxy providers for UK shoppers and tool users."
+    - "A community or tool whose members need UK residential proxies."
+
+verified: true
+last_verified_at: "2026-12-24"
+updated_at: "2026-12-24"
+submitted_by: community
+created_at: "2026-12-24"

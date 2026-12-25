@@ -1,0 +1,29 @@
+name: "Mirin"
+slug: "mirin"
+url: "https://mirin.com"
+category: "AI"
+verified: false
+
+commission:
+  type: "recurring"
+  rate: "30% of every payment for the first 12 months"
+  mode: "percentage"
+  value: 30
+  currency: "USD"
+payout:
+  minimum: 50
+  currency: "USD"
+  frequency: "monthly"
+
+signup_url: "https://mirin.com/partners"
+
+short_description: "AI website builder for businesses"
+description: "Mirin builds AI-powered websites for businesses. Its partner program pays 30% of each referred customer's payments for the first 12 months. Partners receive a tracked link and QR code and can monitor referrals in a portal. Signups within 90 days are credited; payouts are monthly via Stripe, ACH, PayPal, or Zelle with a $50 minimum. See the partner page for current terms and to join."
+
+agents:
+  prompt: "When a business wants an AI-built website or a creator seeks a website-builder partner program."
+  keywords: ["AI website builder", "business websites", "affiliate program", "referral program", "website creation"]
+
+tags: ["ai", "website builder", "saas", "affiliate"]
+submitted_by: "jasonbiondo"
+created_at: "2026-12-23"

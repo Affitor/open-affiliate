@@ -2,7 +2,7 @@ name: DotMoose
 slug: dotmoose
 url: https://dotmoose.com
 category: Infrastructure
-tags: [web-hosting, vps, backup-storage, object-storage, managed-hosting, canada]
+tags: [web-hosting, managed-wordpress, vps, backup-storage, object-storage, managed-hosting, canada]
 
 commission:
   type: recurring
@@ -11,20 +11,19 @@ commission:
   value: 20
   currency: CAD
   duration: "lifetime of qualifying active service revenue"
-  conditions: "20% recurring on qualifying DotMoose-operated service revenue; software/licence costs, domains, taxes, product addons, usage billing, and other excluded/pass-through charges do not earn commission"
+  conditions: "20% recurring on qualifying DotMoose-operated service revenue (Managed WordPress, Shared Hosting, Backup Storage, VPS, Object Storage and Managed App Hosting) while the referred service remains active and paid, plus a one-time C$10 activation bounty per referred customer who becomes a paying customer, credited after the 30-day hold. Software/licence costs, domains, taxes, Product Addons and usage charges are excluded; promotions reduce percentage commission for discounted billing cycles."
 
-# "the billing system sets a referral cookie configured for 6 months" (dotmoose.com/affiliates/terms/, checked 2026-11-30)
+# "the billing system sets a referral cookie configured for 6 months" (dotmoose.com/affiliates/terms/, checked 2026-12-15)
 cookie_days: 180
-attribution: last-click
 tracking_method: cookie
 
+# "Your first withdrawal can be requested once your available balance reaches C$5. After that first payout, the standard C$25 minimum applies." / "new commission stays pending for a 30-day validation period" (dotmoose.com/affiliates/, checked 2026-12-15); frequency and method: not published
 payout:
   minimum: 25
   currency: CAD
+  conditions: "New commission is held for a 30-day validation period. The first withdrawal can be requested at a C$5 available balance; after that, the standard C$25 minimum applies."
 
 signup_url: https://dotmoose.com/affiliates/
-approval: auto
-approval_time: "instant after account signup and current terms acceptance"
 restrictions:
   - "No self-referrals"
   - "No spam, scraped or purchased lists, cookie stuffing, hidden redirects, attribution hijacking, or fake identities"
@@ -32,20 +31,18 @@ restrictions:
   - "Software/licence costs, domains, taxes, product addons, usage billing, and excluded pass-through charges are non-commissionable"
 
 marketing_materials: true
-api_available: false
-dedicated_manager: false
-dashboard_url: https://clients.dotmoose.com/affiliates.php
 network: in-house
-program_age: "Launched 2026"
 
 description: >
-  DotMoose is a Canadian hosting and infrastructure provider offering Shared Hosting,
-  VPS, Backup Storage, Object Storage, and Managed App Hosting. Its affiliate program
+  DotMoose is a Canadian hosting and infrastructure provider offering Managed WordPress,
+  Shared Hosting, VPS, Backup Storage, Object Storage, and Managed App Hosting. Its affiliate program
   pays 20% recurring commission on qualifying DotMoose-operated service revenue for
   as long as the qualifying active service continues to generate eligible revenue.
   WHMCS provides referral tracking, a 6-month referral cookie, pending and available commission
   balances, and withdrawal requests. New commission is held for 30 days for validation,
-  and the minimum available balance for a withdrawal request is C$25.
+  each referred customer who becomes a paying customer also earns a one-time C$10
+  activation bounty after that hold. The first withdrawal can be requested at a C$5
+  available balance; after that the minimum is C$25.
 
 short_description: "Canadian hosting and infrastructure with 20% recurring affiliate commission"
 
@@ -62,10 +59,10 @@ agents:
     - "IT consultants recommending Canadian VPS, backup, object storage, or managed application hosting"
     - "Canadian technology communities looking for a hosting referral program"
 
-verified: false
+verified: true
 submitted_by: "@gitupofftheflooranddosomework"
 created_at: "2026-09-01"
-updated_at: "2026-11-30"
-last_verified_at: null
+updated_at: "2026-12-15"
+last_verified_at: "2026-12-15"
 kind: affiliate
 source: community
