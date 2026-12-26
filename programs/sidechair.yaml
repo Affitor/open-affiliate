@@ -11,7 +11,7 @@ commission:
   value: 30
   currency: USD
   duration: "lifetime"
-  conditions: "30% of what the partner's customers pay, on every payment, while they stay subscribed; tax, refunds and lost card disputes come off first"
+  conditions: "30% of what the partner's customers pay, on every payment, while they stay subscribed; tax and reversed payments come off first"
 
 cookie_days: 90
 signup_url: https://sidechair.trading/partners
