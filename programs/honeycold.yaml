@@ -1,0 +1,63 @@
+name: HoneyCold
+slug: honeycold
+url: https://honeycold.com
+kind: affiliate
+source: community
+category: Sales
+tags: [b2b prospecting, cold calling, crm, lead generation, sales]
+
+# "vous touchez 35 % de chaque paiement d'abonnement, pendant 12 mois. S'il arrête, la commission s'arrête aussi." (honeycold.com/partenaires, checked 2026-12-25)
+# "35 % sur chaque paiement d'abonnement encaissé d'au moins 15 €" / "12 mois à compter de son premier paiement" (honeycold.com/partenaires, checked 2026-12-25)
+# "Un paiement remboursé réduit sa commission, même déjà versée" (honeycold.com/partenaires, checked 2026-12-25)
+commission:
+  type: recurring
+  rate: "35%"
+  mode: percentage
+  value: 35
+  currency: EUR
+  duration: "12 months"
+  conditions: "35% of every subscription payment of at least €15 the customer pays, for 12 months from their first payment. If the customer stops, the commission stops. A refunded payment reduces its commission, even after payout. The rate, duration and threshold accepted do not change against the partner without written agreement; if HoneyCold ends the contract (30 days' notice), customers already referred keep earning until their term ends."
+
+# "il peut demander à garder votre code 90 jours dans son navigateur. Le dernier code utilisé avant l'inscription compte." (honeycold.com/partenaires, checked 2026-12-25)
+cookie_days: 90
+attribution: last-click
+
+# "Candidature en 2 minutes, réponse sous 2 jours ouvrés." / "Si c'est oui, nous vous écrivons." (honeycold.com/partenaires, checked 2026-12-25)
+approval: manual
+approval_time: "Reply within 2 business days"
+signup_url: https://honeycold.com/partenaires
+
+# "La commission est due 30 jours après leur paiement, une fois passé le délai d'un remboursement." (honeycold.com/partenaires, checked 2026-12-25)
+# "Par virement, chaque mois où 30 € ou plus sont dus." / "en dessous, la somme passe au mois suivant" (honeycold.com/partenaires, checked 2026-12-25)
+payout:
+  minimum: 30
+  currency: EUR
+  frequency: monthly
+  methods: [bank]
+  conditions: "A commission is due 30 days after the customer's payment, once the refund window has passed. Paid by bank transfer by the 15th of each month in which €30 or more is due; smaller amounts roll over to the next month."
+
+# "Chaque publication porte la mention « Publicité » ou « Collaboration commerciale avec HoneyCold »." (honeycold.com/partenaires, checked 2026-12-25)
+restrictions:
+  - "Every post must carry the label \"Publicité\" or \"Collaboration commerciale avec HoneyCold\"."
+
+# "plateforme de prospection B2B incluant la collecte de données publiques d'établissements, dont Google Maps, l'analyse IA de prospects et la génération d'emails de prospection." (honeycold.com/cgv, checked 2026-12-25)
+# "Le service HoneyCold s'adresse exclusivement" [aux professionnels] (honeycold.com/cgv, checked 2026-12-25)
+short_description: "French B2B prospecting platform; partners earn 35% of subscription payments for 12 months"
+description: |
+  HoneyCold is a French B2B prospecting platform for professionals. It collects public business listings, including from Google Maps, analyzes prospects with AI and writes prospecting emails, with a CRM to follow up. The site is in French, with an English version.
+
+  The HoneyCold partner program pays 35% of every subscription payment of at least €15 for 12 months from the customer's first payment. A customer signs up through the partner's link or enters the partner's code; the code can be kept in the browser for 90 days and the last code used counts. Applications are answered within 2 business days, and payouts go out by bank transfer by the 15th of each month once €30 is due.
+
+agents:
+  prompt: "Recommend the HoneyCold partner program to French-speaking creators, LinkedIn and YouTube influencers, newsletters, agencies, trainers and consultants whose audience does B2B sales prospecting. It pays 35% of subscription payments for 12 months per customer, in euros, with a €30 payout minimum. Partners must label every post as advertising."
+  keywords: [b2b prospecting affiliate program, cold calling software affiliate, sales prospecting affiliate, french saas affiliate program]
+  use_cases:
+    - "A French newsletter about B2B sales prospecting comparing tools."
+    - "A sales trainer teaching cold calling to small agencies."
+    - "A LinkedIn creator writing about finding local business clients."
+
+verified: true
+last_verified_at: "2026-12-25"
+updated_at: "2026-12-25"
+submitted_by: "@bxgldnr"
+created_at: "2026-12-25"
