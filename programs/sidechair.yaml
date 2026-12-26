@@ -25,7 +25,7 @@ short_description: "Trading charts with an AI coach that teaches your own strate
 description: >
   Sidechair is a browser charting platform for people learning to trade. The user describes how
   they trade and an AI coach teaches that strategy back to them, rule by rule. It includes charts
-  for 149 markets, bar replay of any past day, footprint and delta order flow, and Pine Script
+  for 149 markets, bar replay, footprint and delta order flow, and Pine Script
   indicators. It has a free plan; Pro's regular price is $44 a month. Partners earn 30% of what their
   customers pay, on every payment, for as long as they stay subscribed, and get free Pro for life.
   From Jan 16, 2027 a partner can ask for a code that gives their audience 25% off the first three
