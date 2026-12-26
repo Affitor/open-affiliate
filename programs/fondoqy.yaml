@@ -18,7 +18,7 @@ commission:
   mode: percentage
   value: 20
   duration: "lifetime"
-  conditions: "External marketers (a marketer account with no hotel) earn 20% of the amount actually paid on every annual subscription through their link, and again on every annual renewal by the same subscriber. A hotel owner or customer referring others earns 10%. The rate is locked when the hotel registers. One commission per subscriber per annual cycle; self-referral earns nothing; refunded payments are reversed."
+  conditions: "External marketers (a marketer account with no hotel) earn 20% of the amount actually paid on every annual subscription through their link, and again on every annual renewal by the same subscriber. The rate is locked when the hotel registers. One commission per subscriber per annual cycle; self-referral earns nothing; refunded payments are reversed."
 
 signup_url: https://fondoqy.app/en/referral-program
 
