@@ -14,7 +14,7 @@ commission:
   value: 20
   currency: USD
   duration: "12 months"
-  conditions: "20% of every subscription payment, before tax, for 12 months from each customer's first commissioned payment. A customer who cancels and comes back does not start a new 12 months. Subscriptions bought in the iPhone or Android app do not count. A refund or chargeback takes back the same share of the commission as it does of the payment."
+  conditions: "20% of every subscription payment, before tax, for 12 months from each customer's first commissioned payment. If that subscription ends, you earn nothing more from them, even if they subscribe again within the 12 months. Subscriptions bought in the iPhone or Android app do not count. A refund or chargeback takes back the same share of the commission as it does of the payment."
 
 # "A reader who arrives through your link is credited to you for 60 days." (firebirdsystems.net/partners)
 cookie_days: 60
