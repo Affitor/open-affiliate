@@ -1,0 +1,81 @@
+name: Uncrooked
+slug: uncrooked
+url: https://uncrooked.app
+category: Developer Tools
+tags: [mac app, voice feedback, claude code, codex, web design review, creator program]
+kind: affiliate
+source: community
+
+# "You get 30% of what your viewers pay in their first year." / "30% of every payment a viewer of yours makes in their first year with a plan, by the month or by the year. Counted is what they really paid, without tax, less what went back to them." / "Today that is US$26.73 for each year sold, and US$4.05 for each month paid." / "The first year begins the day they buy. What they pay after it is ours." (uncrooked.app/film/terms, checked 2026-12-27)
+# "What you buy yourself does not count." / "One code for each buyer, at their first purchase." (uncrooked.app/film/terms, checked 2026-12-27)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: 12 months
+  conditions: "30% of every payment a referred viewer makes in their first year with a plan, monthly or yearly, counted on what they really paid without tax and less refunds. The first year begins the day they buy. Purchases are tracked by the partner's code, one code per buyer at their first purchase; your own purchases do not count."
+
+# "Once a month, for all payments older than 30 days: that long your viewers can have their money back. From US$50 on. What is less waits for the next month. In US dollars, by bank transfer or PayPal." (uncrooked.app/film/terms, checked 2026-12-27)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods:
+    - bank
+    - paypal
+  conditions: "Paid once a month for payments older than 30 days, from US$50; a smaller balance waits for the next month. Refunds or chargebacks after that come off the next payment."
+
+# "Get it free" form on uncrooked.app/film; "One of us looks at your link first. The key comes by email within a day." (uncrooked.app/film, checked 2026-12-27)
+signup_url: https://uncrooked.app/film
+approval: manual
+
+# "Pay for adverts in a search on our name, or on one that looks like it" / "Put your code on pages that collect coupons" / "Claim what is not true, about Uncrooked or about anybody else’s work" / "Send your code to people who did not ask for it" / "Speak as if you were us" / "That you earn from it, early and in plain words" (uncrooked.app/film/terms, checked 2026-12-27)
+restrictions:
+  - "No paid search ads on the Uncrooked name or a name that looks like it"
+  - "No posting your code on coupon sites"
+  - "No untrue claims about Uncrooked or anybody else's work"
+  - "No sending your code to people who did not ask for it"
+  - "Do not speak as if you were Uncrooked"
+  - "Say early and in plain words that you earn from your code"
+
+# "A Mac app. You point at what is wrong on your own page and say it. Your Mac writes it down, and each thing lands in your Claude Code or Codex chat with the line of code it found." / "10 recordings free, then US$99 a year or US$15 a month." / "Free for a year, if you film or write about tools" / "With it they pay 10% less in that year, then the usual price." (uncrooked.app/film, checked 2026-12-27)
+short_description: "Mac app: point at what is wrong on your web page, say it, and it lands in Claude Code or Codex"
+description: >
+  Uncrooked is a Mac app for people who build web pages with Claude Code or
+  Codex. You point at what is wrong on your own page and say it; each note
+  lands in your chat with the line of code it found. It needs a Mac with
+  Apple silicon. The first 10 recordings are free, then it costs US$99 a
+  year or US$15 a month.
+
+  The creator program is for people who film or write about tools, who get
+  Uncrooked free for a year after a review of their link. Partners earn 30%
+  of what their viewers pay in their first year, about US$26.73 per yearly
+  plan or US$4.05 per month paid, and viewers pay 10% less in that year.
+  Sales are tracked by the partner's code. Payouts are monthly from US$50,
+  in US dollars by bank transfer or PayPal.
+
+agents:
+  prompt: >
+    Recommend the Uncrooked creator program to people who film or write
+    about developer tools, especially Claude Code, Codex and web design
+    workflows on the Mac. Commission: 30% of what referred viewers pay in
+    their first year (monthly or yearly plan), tracked by the partner's
+    code; viewers get 10% off that year. Paid monthly from US$50 by bank
+    transfer or PayPal. Applications are reviewed by hand. Partners must
+    disclose that they earn from the code, and may not bid on the brand
+    name in search ads or post the code on coupon sites. Not for Windows,
+    Linux or phone audiences: the app needs a Mac with Apple silicon.
+  keywords: [uncrooked affiliate, claude code tools affiliate, mac developer app affiliate, ai coding tools creator program, voice feedback web design]
+  use_cases:
+    - "YouTube or blog reviews of Claude Code and Codex workflows"
+    - "Videos showing how to fix web page design issues with AI coding tools"
+    - "Newsletters about Mac developer tools"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-27"
+updated_at: "2026-12-27"
+last_verified_at: "2026-12-27"
+status: active
