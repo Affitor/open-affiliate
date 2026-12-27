@@ -22,7 +22,7 @@ payout:
   currency: USD
   frequency: on-request
   methods: [paypal, bank]
-  conditions: "A commission can be taken 30 days after the purchase. Money is paid within 14 days after the request, from $50. Taken as API credits, it is worth 15% more, comes at once and has no minimum."
+  conditions: "A commission can be taken 30 days after the purchase. Money is paid within 14 days after the request, from $50. Taken as API credits instead, it is worth 15% more and comes at once."
 
 signup_url: https://xdataapi.io/partners
 approval: auto
