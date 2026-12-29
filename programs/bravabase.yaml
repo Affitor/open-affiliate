@@ -11,6 +11,8 @@ tags:
   - linkedin
   - email
 
+# "Earn 30% of every payment your referrals make for their first 12 months." (bravabase.ai/affiliate, checked 2026-12-27)
+# "Commission applies to subscription payments only, not one-off purchases like credit top-ups." (bravabase.ai/affiliate, checked 2026-12-27)
 commission:
   type: recurring
   rate: "30%"
@@ -20,9 +22,12 @@ commission:
   duration: "12 months"
   conditions: "30% of every subscription payment for a referred customer's first 12 months, including base plans and extra LinkedIn sender seats ($69/month monthly or $59/month billed yearly). Yearly plans pay 30% once the refund window passes. One-off credit top-ups are excluded."
 
+# "A new account that signs up within 45 days of clicking your link and starts a paid plan. Free trials count once they convert." (bravabase.ai/affiliate, checked 2026-12-27)
 cookie_days: 45
 tracking_method: cookie
 
+# "Commission is confirmed 30 days after each payment and paid out the following month. There is no minimum payout." (bravabase.ai/affiliate, checked 2026-12-27)
+# payout methods: not published on bravabase.ai/affiliate (checked 2026-12-27)
 payout:
   minimum: 0
   currency: USD
@@ -30,6 +35,7 @@ payout:
   conditions: "Commission is confirmed 30 days after each payment and paid out the following month. There is no minimum payout."
 
 signup_url: https://bravabase.ai/affiliate/
+# "We review applications every week." (bravabase.ai/affiliate, checked 2026-12-27)
 approval: manual
 restrictions:
   - "No self-referrals (cannot refer yourself or your own company)"
@@ -73,8 +79,10 @@ agents:
     - "B2B agency owners onboarding clients onto buying-signal lead generation"
     - "YouTube, LinkedIn, and newsletter creators covering B2B outbound and AI sales tools"
 
-verified: false
+verified: true
+last_verified_at: "2026-12-27"
 submitted_by: "@authorityfigures"
 created_at: "2026-12-27"
+updated_at: "2026-12-29"
 kind: affiliate
 source: community

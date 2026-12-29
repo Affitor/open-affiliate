@@ -4,6 +4,7 @@ url: https://interviewwhisperer.app
 category: AI
 tags: [interview, careers, job-search, ai-assistant]
 
+# "You get 30% of what the customer pays the first time they buy. Renewals don't earn, and neither does a refunded sale." (interviewwhisperer.app/partners, checked 2026-12-29)
 commission:
   type: one-time
   rate: "30%"
@@ -12,14 +13,21 @@ commission:
   currency: USD
   conditions: "30% of the first payment of each referred customer. Renewals and refunded sales do not earn."
 
+# "If they buy from it within 60 days, the sale is yours." (interviewwhisperer.app/partners, checked 2026-12-29)
+# "the sale goes to the most recent link" (interviewwhisperer.app/partners, checked 2026-12-29)
 cookie_days: 60
+attribution: last-click
 signup_url: https://interviewwhisperer.app/partners
+# "It takes a minute, and you get your link right away." (interviewwhisperer.app/partners, checked 2026-12-29)
 approval: auto
 
+# "We pay monthly, by PayPal or bank transfer, once the customer's 7-day refund window has passed." (interviewwhisperer.app/partners, checked 2026-12-29)
+# payout minimum: not published on interviewwhisperer.app/partners (checked 2026-12-29)
 payout:
   currency: USD
   frequency: monthly
   methods: [paypal, bank]
+  conditions: "Paid monthly, once the customer's 7-day refund window has passed."
 
 short_description: "AI interview assistant for live calls: suggested answers from the candidate's own resume"
 description: >
@@ -45,6 +53,8 @@ agents:
     - "When a career creator needs an interview tool to recommend"
     - "When a job seeker wants suggested answers in a live video interview"
 
-verified: false
+verified: true
+last_verified_at: "2026-12-29"
 submitted_by: "@QuietIntelligenceLLC"
 created_at: "2026-12-27"
+updated_at: "2026-12-29"
