@@ -73,14 +73,8 @@ export const post: BestPost = {
     {
       slug: "ocoya",
       bestFor: "Best for social media managers",
-      verdict: "A lifetime share for social media managers, with a discount for your referrals.",
-      why: "Ocoya is an AI-powered social media management tool that plans and schedules posts across the major networks from one calendar, with a design studio, a social inbox, link-in-bio pages, workflows and an API. Its {affiliate program} pays a share of each referred subscription every billing cycle for as long as the customer stays, and referred customers get a discount.",
-    },
-    {
-      slug: "mindstamp",
-      bestFor: "Best for training and video marketing content",
-      verdict: "A year of payments on each paid referral; referral links cannot be used in paid ads.",
-      why: "Mindstamp is interactive video software for training, marketing, sales and support: teams add questions, branching, buttons and lead capture to videos and see what each viewer did. Its {affiliate program} pays a share of each paid referral for the first year of the account, once the customer stays paid for a minimum period.",
+      verdict: "A year of payments on each referral, with a discount for the people you refer.",
+      why: "Ocoya is an AI-powered social media management tool that plans and schedules posts across the major networks from one calendar, with a design studio, a social inbox, link-in-bio pages, workflows and an API. Its {affiliate program} pays a share of each referred subscription every billing cycle for the customer's first year, and referred customers get a discount.",
     },
     {
       slug: "podia",

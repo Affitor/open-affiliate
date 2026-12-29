@@ -5,9 +5,8 @@ url: https://xtiles.app/en/
 category: Productivity
 tags: [visual-workspace, notes, task-management, project-planning, adhd-planner, templates]
 
-# "Earn 30% of the first payment from every customer you refer." (xtiles.app/en/affiliate, checked 2026-10-17)
-# "Standard commission: 30% of Subscription Fee Revenue on the customer’s first payment." and "Renewals, upgrades, and subsequent payments: $0" (xtiles.app/en/affiliate/terms, checked 2026-10-17)
-# the PartnerStack listing matches both: "30% of every referred customer's first payment, monthly and annual plans" (market.partnerstack.com/page/xtiles, checked 2026-10-17)
+# "Earn 30% of the first payment from every customer you refer." (xtiles.app/en/affiliate, checked 2026-12-29)
+# "Standard commission: 30% of Subscription Fee Revenue on the customer’s first payment." and "Renewals, upgrades, and subsequent payments: $0" (xtiles.app/en/affiliate/terms, checked 2026-12-29)
 commission:
   type: one-time
   rate: "30%"
@@ -17,17 +16,17 @@ commission:
   duration: null
   conditions: "30% of the referred customer's first payment on a monthly or annual plan, counted on the amount paid less taxes and refunds. Renewals, upgrades and later payments earn nothing. A first payment refunded within the standard refund window can be clawed back, and users who were paying xTiles customers in the 12 months before the referral do not qualify."
 
-# cookie_days: not published on xtiles.app/en/affiliate or xtiles.app/en/affiliate/terms (checked 2026-10-17); the page only refers to "your attribution window" without a length
+# cookie_days: not published on xtiles.app/en/affiliate or xtiles.app/en/affiliate/terms (checked 2026-12-29); the page only refers to "your attribution window" without a length
 
-# "The minimum payout is $5." (xtiles.app/en/affiliate, checked 2026-10-17)
-# frequency: not stated as a payout schedule; the terms name a "quarterly payment cycle" only in the termination clause (xtiles.app/en/affiliate/terms, checked 2026-10-17); methods: not published; payouts go through PartnerStack after the reconciliation period shown on the partner dashboard
+# "The minimum payout is $5." (xtiles.app/en/affiliate, checked 2026-12-29)
+# frequency: not stated as a payout schedule; the terms name a "quarterly payment cycle" only in the termination clause (xtiles.app/en/affiliate/terms, checked 2026-12-29); methods: not published; payouts go through PartnerStack after the reconciliation period shown on the partner dashboard
 payout:
   minimum: 5
   currency: USD
   conditions: "Commissions become withdrawable after the reconciliation period shown in the partner dashboard, subject to the $5 minimum. Payouts require any required KYC/KYB verification to be completed and maintained. xTiles may withhold amounts already paid for orders later refunded or cancelled. Termination for convenience takes effect at the end of the current quarterly payment cycle; this clause does not establish a general quarterly withdrawal schedule. Eligible commissions accrued before effective termination remain payable under the payment clause, while referrals not yet eligible at termination are not payable."
 
 signup_url: https://xtiles.app/en/affiliate/
-# "registration is quick and your account is set up automatically" (xtiles.app/en/affiliate, checked 2026-10-17)
+# "registration is quick and your account is set up automatically" (xtiles.app/en/affiliate, checked 2026-12-29)
 approval: auto
 restrictions:
   - "No paid search or social ads bidding on xTiles or similar terms and misspellings"
@@ -36,10 +35,10 @@ restrictions:
   - "No unsolicited bulk email referencing xTiles or your link"
   - "No self-referrals, and no buying or upgrading your own subscription through your link"
 
-# "xTiles logos and promotional materials for your posts." (xtiles.app/en/affiliate, checked 2026-10-17)
+# "xTiles logos and promotional materials for your posts." (xtiles.app/en/affiliate, checked 2026-12-29)
 marketing_materials: true
 dashboard_url: null
-# "Paid through PartnerStack" (xtiles.app/en/affiliate, checked 2026-10-17); the page's "Become an Affiliate" button links to dash.partnerstack.com/application?company=xtiles
+# "Payments are processed and issued through PartnerStack" (xtiles.app/en/affiliate, checked 2026-12-29); the page's "Become an Affiliate" button links to dash.partnerstack.com/application?company=xtiles
 network: partnerstack
 program_age: null
 
@@ -75,12 +74,12 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-17"
-updated_at: "2026-10-19"
-last_verified_at: "2026-10-17"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: partnerstack-api
 
 not_published:
-  cookie_days: "2026-10-19"
-  payout.methods: "2026-10-19"
+  cookie_days: "2026-12-29"
+  payout.methods: "2026-12-29"

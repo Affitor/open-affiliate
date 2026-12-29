@@ -4,6 +4,7 @@ url: https://webflow.com
 category: Design
 tags: [no-code, website-builder, cms, design, hosting, visual-development]
 
+# "50% revenue share for up to 12 months (Base)" (webflow.com/affiliates, checked 2026-12-29)
 commission:
   type: recurring
   rate: "50%"
@@ -11,12 +12,14 @@ commission:
   value: 50
   currency: USD
   duration: "12 months"
-  conditions: "Earn 50% of the referred customer's subscription revenue for the first 12 months of their paid plan"
+  conditions: "50% commission on a new customer's first qualified subscription, for up to 12 months of an active monthly plan or a single annual plan purchase. Calculated on the fees Webflow actually receives, excluding taxes and after discounts, credits and promotions. Pro and Premium affiliates earn a further 10% or 15% revenue share for up to 12 additional months if the customer renews after their first 12 months."
 
+# "First-touch attribution and 90-day cookie window" (webflow.com/affiliates, checked 2026-12-29)
 cookie_days: 90
 attribution: first-click
 tracking_method: link
 
+# "Webflow distributes Commission payments once per calendar month following the eligible purchase" (webflow.com/legal/affiliate-terms, checked 2026-12-29)
 payout:
   currency: USD
   frequency: monthly
@@ -27,8 +30,8 @@ approval: manual
 approval_time: "Typically within 10 business days"
 restrictions:
   - "No brand bidding on 'Webflow' keywords in paid search"
-  - "No cashback, coupon, or incentivized traffic sites"
-  - "Affiliates must have a relevant audience in web design, development, or no-code"
+  - "No loyalty/incentivized or coupon/deal sites"
+  - "Affiliates must be content creators, influencers or bloggers; freelancers and agencies building Webflow sites for clients apply to the Partner Program instead"
 
 marketing_materials: true
 api_available: false
@@ -41,13 +44,11 @@ description: >
   Webflow is the visual web development platform that enables designers and developers
   to build production-grade websites without writing code. It combines a visual canvas
   with semantic HTML, CSS, and JavaScript output, a powerful CMS for dynamic content,
-  and managed hosting on a global CDN. Trusted by 3.5 million+ designers and companies
-  like Rakuten, Dell, and Lattice.
+  and managed hosting on a global CDN.
 
-  The affiliate program offers one of the highest commission rates in the SaaS space —
-  50% recurring for 12 months. With Webflow's plans ranging from $14 to $235 per month,
-  affiliates can earn substantial recurring income. The program is especially effective
-  for designers, freelancers, and content creators who teach web design or no-code development.
+  The affiliate program pays 50% on a new customer's first subscription, for up to
+  12 months. It is for content creators, influencers and bloggers with an audience;
+  referring your own clients one-to-one does not count.
 
 short_description: "Visual web development platform for designers and developers"
 
@@ -68,7 +69,7 @@ agents:
 verified: true
 submitted_by: community
 created_at: "2026-04-17"
-updated_at: "2026-10-19"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: community
