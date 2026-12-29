@@ -60,11 +60,6 @@ export const guide: GuidePost = {
     "These programs approve new affiliates automatically, on terms we verified, so you can get a link without a manual review. Approval without review does not mean a website is optional; read each one's rules on where you may promote.",
   programs: [
     {
-      slug: "submagic",
-      bestFor: "Best for short-form video creators",
-      why: "Submagic adds animated captions, B-roll and sound effects to short videos for TikTok, Reels and Shorts. Its {affiliate program} pays a share of every payment for as long as a new customer stays, and a sale made with your promo code counts even without the link.",
-    },
-    {
       slug: "linktwin",
       bestFor: "Best for creators who share links",
       why: "LinkTwin turns a shared link into a smart link that opens in the matching app instead of a social network's built-in browser. Its {affiliate program} approves you automatically and pays a share of each payment for as long as the customer keeps the subscription.",
@@ -80,6 +75,11 @@ export const guide: GuidePost = {
       why: "PulsePost is a scheduler that publishes to X, YouTube, Threads, Bluesky and more from one calendar. Its {partner program} approves you automatically and pays a share of a customer's payments for a year, after a holding period.",
     },
     {
+      slug: "provide-support",
+      bestFor: "Best for web and support communities",
+      why: "Provide Support is live chat software that lets a team answer website visitors from desktop, mobile or browser apps. Its {affiliate program} approves you automatically, has no payout minimum and pays on every active subscription that comes in through your link, renewals included.",
+    },
+    {
       slug: "strikingly",
       bestFor: "Best for people who want a site later",
       why: "Strikingly is a website builder for launching simple, mobile-ready websites without code, and its yearly plans include a free domain. Its {affiliate program} pays a share of a referred user's first payment, reviewed after the trial and a holding period, and approval is automatic.",
@@ -87,9 +87,9 @@ export const guide: GuidePost = {
   ],
   rulesIntro: "Real rules from the programs above, in their own terms:",
   rules: [
-    { slug: "submagic", text: "Submagic: no paid ads; commissions from paid advertising are not paid." },
     { slug: "jrney", text: "JRNEY: disclose the partner link or code in every post, and promise no job, interview or score." },
     { slug: "linktwin", text: "LinkTwin: no bot, fake or spam traffic, and paid campaigns only with approval first." },
+    { slug: "pulsepost", text: "PulsePost: no spam, fake reviews or incentivised signups, and a disclosure next to every link." },
     { slug: "strikingly", text: "Strikingly: no brand terms in your site URL, redirect pages or domain forwarding, and no cookie stuffing." },
   ],
   mistakes: [

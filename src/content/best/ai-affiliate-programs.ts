@@ -58,12 +58,6 @@ export const post: BestPost = {
       why: "HeyGen turns text into videos with realistic AI avatars, an easy recommendation for marketers and sales teams scaling video. Its {Social Creator program} pays a share of each subscription for its first months, and it is open to creators who publish original video.",
     },
     {
-      slug: "submagic",
-      bestFor: "Best for short-form video",
-      verdict: "A lifetime share credited to your promo code too; paid ads earn nothing.",
-      why: "Submagic adds animated captions, B-roll, transitions and sound effects to short videos, and turns long videos into clips for TikTok, Reels and Shorts. Its {affiliate program} pays a share of every payment for as long as a new customer stays subscribed.",
-    },
-    {
       slug: "adcreative",
       bestFor: "Best for performance marketers",
       verdict: "A fit for agencies and advertisers, with a rate that climbs with the revenue you bring.",
@@ -119,10 +113,10 @@ export const post: BestPost = {
     },
   ],
   picks: [
-    { label: "Best for short videos", slug: "submagic" },
     { label: "Best for productivity", slug: "typeless" },
     { label: "Best for call automation", slug: "retell-ai" },
     { label: "Best for data teams", slug: "apify" },
+    { label: "Best for podcasters", slug: "stockmusicgpt" },
     { label: "Best for developers", slug: "kyma-api" },
   ],
   howWeChose:
