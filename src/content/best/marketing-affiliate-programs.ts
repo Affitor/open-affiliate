@@ -91,8 +91,8 @@ export const post: BestPost = {
     {
       slug: "databox",
       bestFor: "Best for agency and reporting content",
-      verdict: "A fit for agency and reporting content, with automatic approval and a cap per customer.",
-      why: "Databox is an AI-powered analytics platform for teams and agencies, with data prep, visualization, automated reporting, goal-setting and AI analytics. Its {affiliate program} pays a share of each referred customer's subscription every month for their first year, up to a cap per customer.",
+      verdict: "A fit for agency and reporting content, with automatic approval.",
+      why: "Databox is an AI-powered analytics platform for teams and agencies, with data prep, visualization, automated reporting, goal-setting and AI analytics. Its {affiliate program} pays a share of each referred customer's subscription every month for their first year.",
     },
     {
       slug: "foreplay",

@@ -103,7 +103,7 @@ export const post: BestPost = {
       slug: "fullenrich",
       bestFor: "Best for data and RevOps audiences",
       verdict: "A tiered rate with no payout minimum; paid ads cannot be used.",
-      why: "FullEnrich is a B2B waterfall enrichment platform that finds work emails and mobile numbers by cascading through many data vendors from one account. Its {affiliate program} pays a share that rises by tier as your referred sales grow. Its affiliate page and its PartnerStack listing describe the commission length differently.",
+      why: "FullEnrich is a B2B waterfall enrichment platform that finds work emails and mobile numbers by cascading through many data vendors from one account. Its {affiliate program} pays a share of each customer's first year that rises by tier as your referred sales grow.",
     },
   ],
   picks: [

@@ -68,7 +68,7 @@ export const post: BestPost = {
       slug: "uptimerobot",
       bestFor: "Best for developer and web agency audiences",
       verdict: "No approval step at all, a fit for developer and web agency audiences.",
-      why: "UptimeRobot monitors websites, ports, cron jobs and SSL certificates and alerts you when something goes down. You switch its {affiliate program} on in a free UptimeRobot account and start sharing your link, and it pays on every monthly or annual payment for as long as the user stays subscribed.",
+      why: "UptimeRobot monitors websites, ports, cron jobs and SSL certificates and alerts you when something goes down. You join its {affiliate program} with a short form and start sharing your link right away, and it pays on every monthly or annual payment for as long as the user stays subscribed.",
     },
     {
       slug: "simplybook-me",

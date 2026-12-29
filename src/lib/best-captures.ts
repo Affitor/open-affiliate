@@ -34,7 +34,6 @@ const program = (slug: string, url: string, captured = "2026-10-21") => shot(slu
 export const CAPTURES: Record<string, Capture> = {
   nestify: shot("nestify", "https://nestify.io/affiliates/"),
   "hosting-com": shot("hosting-com", "https://hosting.com/about/affiliate-program/"),
-  "bunny-net": shot("bunny-net", "https://bunny.net/affiliate/"),
   contabo: shot("contabo", "https://contabo.com/en-us/affiliate-program/"),
   greengeeks: shot("greengeeks", "https://www.greengeeks.com/affiliates"),
   hostpapa: shot("hostpapa", "https://www.hostpapa.com/about-hostpapa/affiliates/"),
@@ -123,13 +122,14 @@ export const CAPTURES: Record<string, Capture> = {
   bannerbear: program("bannerbear", "https://www.bannerbear.com/affiliate/"),
   nuelink: program("nuelink", "https://nuelink.com/affiliate"),
   ocoya: program("ocoya", "https://www.ocoya.com/affiliates"),
-  mindstamp: program("mindstamp", "https://mindstamp.com/affiliates"),
   podia: program("podia", "https://www.podia.com/affiliates"),
   transistor: program("transistor", "https://transistor.fm/affiliates/"),
 }
 
 /** Why a program on a standard post has no capture (a record; the page shows the logo card). */
 export const CAPTURE_SKIPPED: Record<string, string> = {
+  // Read again 2026-12-29: the old capture shows a flat reward that no longer applies.
+  "bunny-net": "the page changed since our capture, so we show the logo until a new one is taken",
   // 2026-10-21: robots.txt and the affiliate page both answered 403 to an automated client.
   siteground: "the page did not load for our automated browser, so we show the logo instead",
   // 2026-10-21: the page answered 403 with a bot challenge ("Just a moment..."); not bypassed.

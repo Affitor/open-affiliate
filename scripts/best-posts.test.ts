@@ -258,14 +258,18 @@ test("every guide names only programs the registry has, links only lists that ex
       assert.doesNotMatch(text, NUMBER_WORDS, `${g.slug}: a spelled-out number in copy: ${JSON.stringify(text)}`)
     }
     assert.ok(g.description.length >= 120 && g.description.length <= 155, `${g.slug}: description is ${g.description.length} characters`)
-    const title = guideTitle(g, new Date(g.checked))
-    assert.ok(title.includes(String(new Date(g.checked).getUTCFullYear())) && title.length <= 44, `${g.slug}: title "${title}"`)
+    const title = guideTitle(g, guideAsOf(g))
+    assert.ok(title.includes(String(guideAsOf(g).getUTCFullYear())) && title.length <= 44, `${g.slug}: title "${title}"`)
   }
 })
 
+/** The later of the guide's check date and its programs' newest terms check: re-checking a program must not force a new date on an unchanged guide. */
+const guideAsOf = (g: (typeof GUIDES)[number]) =>
+  new Date(Math.min(Date.now(), Math.max(Date.parse(g.checked), ...g.programs.map((p) => Date.parse(getProgram(p.slug)?.lastVerifiedAt ?? "") || 0))))
+
 test("as of its check date, a guide shows every program it names, live, verified and fresh", () => {
   for (const g of GUIDES) {
-    const asOf = new Date(g.checked)
+    const asOf = guideAsOf(g)
     const selection = guideSelection(g, asOf)
     assert.deepEqual(selection.dropped, [], `${g.slug}: dropped ${JSON.stringify(selection.dropped)}`)
     assert.ok(selection.shown.length >= 3, `${g.slug}: ${selection.shown.length} programs`)
@@ -278,7 +282,7 @@ test("as of its check date, a guide shows every program it names, live, verified
 
 test("a guide page: takeaways at the top, compact programs with one tracked link each, the Affitor line, Read more and the FAQ at the end", () => {
   for (const g of GUIDES) {
-    const selection = guideSelection(g, new Date(g.checked))
+    const selection = guideSelection(g, guideAsOf(g))
     const html = renderToStaticMarkup(createElement(GuideView, { guide: g, selection, path: guidePath(g) }))
     assert.ok(g.takeaways.length >= 3 && g.takeaways.length <= 5, `${g.slug}: ${g.takeaways.length} takeaways`)
     assert.ok(g.mistakes.length >= 3 && g.mistakes.length <= 5, `${g.slug}: ${g.mistakes.length} common mistakes`)
