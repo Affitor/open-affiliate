@@ -5,6 +5,7 @@ url: https://hosting.com
 category: Infrastructure
 tags: [web-hosting, wordpress-hosting, vps-hosting, reseller-hosting, domains, a2-hosting]
 
+# "The more new customers you bring to hosting.com each month, the more you earn per sale, starting at 50% per sale" (hosting.com/about/affiliate-program/, checked 2026-12-29). The same page says "No tiers to climb" and "Everyone earns the same rate from their first sale", so the flat 50% is recorded
 # "Earn 50% on every hosting sale you refer, up to $400 per sale." (hosting.com/about/affiliate-program/, checked 2026-12-29)
 commission:
   type: one-time

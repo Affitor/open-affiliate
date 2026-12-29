@@ -15,7 +15,7 @@ commission:
   mode: percentage
   value: 20
   currency: null
-  duration: Lifetime
+  duration: lifetime
   conditions: "20% of every payment for as long as the referral stays subscribed, including upgrades to a higher plan. Free signups earn nothing until the referral upgrades and pays. There is no earnings cap."
   recurring_period: null
 # "Our cookie window is 90 days." (www.browse.ai/affiliate-program, checked 2026-12-29)
