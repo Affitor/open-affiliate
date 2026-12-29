@@ -101,23 +101,23 @@ export default function APIPage() {
           </p>
           <CodeBlock
             label="curl"
-            code={`curl "https://openaffiliate.dev/api/programs?q=database&type=recurring&verified=true"
+            code={`curl "https://openaffiliate.dev/api/programs?q=hubspot&type=recurring&verified=true"
 
 # Response (abbreviated)
 {
   "programs": [
   {
-    "slug": "supabase",
-    "name": "Supabase",
-    "commission": { "type": "recurring", "rate": "10%" },
-    "cookieDays": 60,
-    "category": "Database",
+    "slug": "hubspot",
+    "name": "HubSpot",
+    "commission": { "type": "recurring", "rate": "30%" },
+    "cookieDays": 180,
+    "category": "CRM",
     "verified": true,
     ...
   }
   ],
-  "total": 1,
-  "filters": { "q": "database", "category": null, "type": "recurring", "sort": "relevance" }
+  "total": 5,
+  "filters": { "q": "hubspot", "category": null, "type": "recurring", "sort": "relevance" }
 }`}
           />
         </section>

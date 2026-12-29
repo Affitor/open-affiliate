@@ -92,6 +92,8 @@ test("badge: OAS and grade, or OAS in progress", async () => {
   const card = await get("waalaxy", "?style=card")
   assert.match(card, /waalaxy|Waalaxy/)
   assert.match(card, /OAS 80 out of 100, grade B-\./)
+  // An SVG in an <img> loads nothing from outside: a remote logo is a broken icon.
+  assert.doesNotMatch(card, /<image/)
   const none = clientPrograms.find((p) => pageOas(p.slug) == null && !p.status)!
   assert.match(await get(none.slug), /<title>OAS: in progress — openaffiliate\.dev<\/title>/)
   assert.match(await get(none.slug, "?style=card"), /OAS in progress\./)
