@@ -36,7 +36,7 @@ const CORS = {
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
   // mcp-protocol-version: the SDK client sends it on every request after
   // initialize, so a browser client's preflight fails without it. mcp-method and
-  // mcp-name: sent on every request by clients of the 2026-07-28 protocol.
+  // mcp-name: clients of the 2026-07-28 protocol send them.
   "Access-Control-Allow-Headers":
     "Content-Type, Authorization, Accept, mcp-protocol-version, mcp-method, mcp-name",
   // So browser code can read when to retry a 429.
@@ -47,8 +47,9 @@ const CORS = {
 /**
  * Flood guard. Not a quota, and deliberately not a security boundary.
  *
- * The tools read an in-process import of registry.json — no database, no
- * upstream API — so the only cost of abuse is function invocations, and the
+ * The registry tools read an in-process import of registry.json — no database,
+ * no upstream API; the submission tools do use one, behind limits of their own
+ * (submissions/service) — so the only cost of abuse is function invocations, and the
  * only thing worth stopping is a single source hammering the endpoint. Three
  * things follow from that, and they are limits of this design rather than
  * oversights:
@@ -357,7 +358,7 @@ function categoryCounts() {
   return categories.map((name) => ({ name, count: counts[name] ?? 0 }));
 }
 
-function registerTools(server: Parameters<Parameters<typeof createMcpHandler>[0]>[0], submissions: () => SubmissionDeps | null) {
+export function registerTools(server: Parameters<Parameters<typeof createMcpHandler>[0]>[0], submissions: () => SubmissionDeps | null) {
   server.registerTool(
     "search_programs",
     {
@@ -601,36 +602,48 @@ function registerTools(server: Parameters<Parameters<typeof createMcpHandler>[0]
 
 /**
  * Largest request body, in bytes. The largest real call is a submit_program of
- * a few KB. The SDK has a 4 MB limit of its own, but mcp-handler 2.6 parses the
- * body first and hands the SDK the result, so that limit never runs here.
+ * a few KB. The SDK has a 4 MB limit of its own, but mcp-handler 2.6 parses a
+ * JSON body first and hands the SDK the result, so for those it never runs.
  */
 const MAX_BODY_BYTES = 256 * 1024;
 
-/** The request with its body read into memory, or null when it is over the limit. */
-async function withBoundedBody(req: Request): Promise<Request | null> {
+const refuse = (status: number, message: string) =>
+  new Response(message + "\n", { status, headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8" } });
+
+/**
+ * The request with its body read into memory, or the answer that refuses it.
+ * A client that disconnects before its body is complete is refused here: the
+ * SDK's 2025 path would run the call, and a submission would still be written.
+ */
+async function withBoundedBody(req: Request): Promise<Request | Response> {
   if (!req.body) return req;
-  if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) return null;
-  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  const tooLarge = () => refuse(413, `Request body over ${MAX_BODY_BYTES / 1024} KB.`);
+  if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) return tooLarge();
+  // One fixed buffer, so a body sent in tiny chunks costs no more than its bytes.
+  const body = new Uint8Array(MAX_BODY_BYTES);
   let size = 0;
   const reader = req.body.getReader();
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > MAX_BODY_BYTES) {
-      await reader.cancel();
-      return null;
+  // Not awaited: a stream that fails to cancel must not delay or replace the answer.
+  const stop = () => void reader.cancel().catch(() => {});
+  req.signal.addEventListener("abort", stop);
+  try {
+    while (!req.signal.aborted) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (size + value.byteLength > MAX_BODY_BYTES) {
+        stop();
+        return tooLarge();
+      }
+      body.set(value, size);
+      size += value.byteLength;
     }
-    chunks.push(value);
+  } catch {
+    return refuse(400, "The request body could not be read.");
+  } finally {
+    req.signal.removeEventListener("abort", stop);
   }
-  return new Request(req.url, { method: req.method, headers: req.headers, body: new Blob(chunks), signal: req.signal });
-}
-
-function tooLarge(): Response {
-  return new Response(`Request body over ${MAX_BODY_BYTES / 1024} KB.\n`, {
-    status: 413,
-    headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8" },
-  });
+  if (req.signal.aborted) return refuse(499, "The client closed the request.");
+  return new Request(req.url, { method: req.method, headers: req.headers, body: body.subarray(0, size), signal: req.signal });
 }
 
 /** Build the route handlers. /mcp and /api/mcp each mount one. */
@@ -645,7 +658,7 @@ export function createMcpRoute(submissions: () => SubmissionDeps | null = liveSu
   const guarded = async (req: Request) => {
     if (!withinLimit(req)) return tooManyRequests();
     const bounded = await withBoundedBody(req);
-    if (!bounded) return tooLarge();
+    if (bounded instanceof Response) return bounded;
 
     const response = await handler(bounded);
     const headers = new Headers(response.headers);

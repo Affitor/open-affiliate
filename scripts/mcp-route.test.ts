@@ -28,7 +28,7 @@ import {
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js"
 import { AjvJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/ajv"
-import { clientAddress, createMcpRoute, withinLimit } from "../src/lib/mcp-route"
+import { clientAddress, createMcpRoute, registerTools, withinLimit } from "../src/lib/mcp-route"
 import { categories, livePrograms, programs, termsConfirmed } from "../src/lib/programs"
 import { apiProgram } from "../src/lib/no-program"
 import { programMd } from "./generate-md"
@@ -560,16 +560,86 @@ test("a body over 256 KB is refused with 413, declared or streamed, and a batch 
   assert.equal((await send(JSON.stringify(Array.from({ length: 101 }, () => call())))).status, 400)
 })
 
-test("the 2026-07-28 protocol serves the same tools, and submit_program keeps its Origin check and per-address hash there", async () => {
+/** The envelope a 2026-07-28 client puts on every request. */
+const META = {
+  "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+  "io.modelcontextprotocol/clientInfo": { name: "mcp-route-test", version: "1.0.0" },
+  "io.modelcontextprotocol/clientCapabilities": {},
+}
+
+/** Submissions into memory, with everything a real submit needs. */
+function memoryDeps(): { store: ReturnType<typeof memoryStore>; secret: string; deps: SubmissionDeps } {
   const store = memoryStore()
   const secret = "k".repeat(40)
-  const deps: SubmissionDeps = {
+  return {
     store,
     secret,
-    programsOnDomain: () => [],
-    reportUrl: () => null,
-    verifyTurnstile: async () => ({ success: true, hostname: "openaffiliate.dev", action: "submit-program" }),
+    deps: {
+      store,
+      secret,
+      programsOnDomain: () => [],
+      reportUrl: () => null,
+      verifyTurnstile: async () => ({ success: true, hostname: "openaffiliate.dev", action: "submit-program" }),
+    },
   }
+}
+
+test("a body that fails, or a client that leaves before it is complete, gets a CORS answer and writes nothing", async () => {
+  const { store, deps } = memoryDeps()
+  const { POST } = createMcpRoute(() => deps)
+  const send = (body: ReadableStream<Uint8Array>, signal?: AbortSignal) =>
+    POST(new Request("https://openaffiliate.dev/mcp", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+      body,
+      signal,
+      duplex: "half",
+    } as RequestInit))
+  const submit = new TextEncoder().encode(JSON.stringify({
+    jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "submit_program", arguments: { programUrl: "https://gone.com/partners" } },
+  }))
+  const answered = (res: Response, status: number) => {
+    assert.equal(res.status, status)
+    assert.equal(res.headers.get("access-control-allow-origin"), "*")
+  }
+
+  answered(await send(new ReadableStream({ start: (c) => c.error(new Error("socket closed")) })), 400)
+
+  // Over the limit, from a stream whose cancel fails or never settles: still a 413.
+  for (const cancel of [() => Promise.reject(new Error("no")), () => new Promise<void>(() => {})]) {
+    answered(await send(new ReadableStream({ pull: (c) => c.enqueue(new Uint8Array(300 * 1024)), cancel })), 413)
+  }
+
+  // The whole call has arrived but the body has not ended when the client leaves.
+  const leaving = new AbortController()
+  const pending = send(new ReadableStream({ start: (c) => c.enqueue(submit) }), leaving.signal)
+  setTimeout(() => leaving.abort(), 20)
+  answered(await pending, 499)
+  answered(await send(new ReadableStream({ start: (c) => { c.enqueue(submit); c.close() } }), AbortSignal.abort()), 499)
+  assert.equal(store.rows.length, 0)
+
+  // Control: the same call, completed, is written.
+  answered(await send(new ReadableStream({ start: (c) => { c.enqueue(submit); c.close() } })), 200)
+  assert.equal(store.rows.length, 1)
+})
+
+test("submit_program without an HTTP request is refused: it has no Origin or address to check", async () => {
+  const { store, deps } = memoryDeps()
+  const callbacks = new Map<string, (args: unknown, ctx: unknown) => Promise<CallToolResult>>()
+  registerTools({
+    registerTool: (name: string, _config: unknown, callback: never) => callbacks.set(name, callback),
+    registerResource: () => {},
+  } as never, () => deps)
+  for (const ctx of [{}, { http: {} }]) {
+    const refused = await callbacks.get("submit_program")!({ programUrl: "https://brand.com/partners" }, ctx)
+    assert.equal(refused.isError, true)
+    assert.match(JSON.stringify(refused.content), /server_error/)
+  }
+  assert.equal(store.rows.length, 0)
+})
+
+test("the 2026-07-28 protocol serves the same tools, and submit_program keeps its Origin check and per-address hash there", async () => {
+  const { store, secret, deps } = memoryDeps()
   const { POST } = createMcpRoute(() => deps)
   const call = async (name: string, args: Record<string, unknown>, headers: Record<string, string> = {}) => {
     const res = await POST(new Request("https://openaffiliate.dev/mcp", {
@@ -589,11 +659,7 @@ test("the 2026-07-28 protocol serves the same tools, and submit_program keeps it
         params: {
           name,
           arguments: args,
-          _meta: {
-            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
-            "io.modelcontextprotocol/clientInfo": { name: "mcp-route-test", version: "1.0.0" },
-            "io.modelcontextprotocol/clientCapabilities": {},
-          },
+          _meta: META,
         },
       }),
     }))
@@ -611,6 +677,19 @@ test("the 2026-07-28 protocol serves the same tools, and submit_program keeps it
   const queued = await call("submit_program", { programUrl: "https://brand.com/partners" }, { "x-forwarded-for": "198.51.100.91, 10.0.0.1" })
   assert.notEqual(queued.isError, true, JSON.stringify(queued.content))
   assert.equal(store.rows[0].ip_hash, hashIp(secret, "198.51.100.91"))
+
+  // No listen streams: nothing here changes while a client waits.
+  const listen = await POST(new Request("https://openaffiliate.dev/mcp", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+      "mcp-protocol-version": "2026-07-28",
+      "mcp-method": "subscriptions/listen",
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "subscriptions/listen", params: { notifications: {}, _meta: META } }),
+  }))
+  assert.match(await listen.text(), /Subscription limit reached/)
 })
 
 test("every agent-facing doc tells agents they can submit, and none says MCP cannot", () => {
