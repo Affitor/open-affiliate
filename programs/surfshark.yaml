@@ -27,8 +27,9 @@ payout:
   minimum: 100
   currency: USD
   frequency: on-request
-  conditions: "Payouts are made on request above the $100 minimum; Surfshark remits payment within 30 days of the invoice it generates. If you generate steady revenue, Surfshark can send you an invoice at the beginning of each month without a request."
+  conditions: "Surfshark reimburses you within 30 days after a purchase has cleared, on request and above the $100 minimum. It remits payment within 30 days of the invoice it generates. If you generate steady revenue, Surfshark can send you an invoice at the beginning of each month without a request."
 
+# "We will reimburse you within 30 days after a purchase has been cleared." (surfshark.com/affiliate, checked 2026-12-29)
 signup_url: https://surfshark.com/affiliate-signup
 # "Surfshark may accept or reject Affiliate's application at Surfshark's sole discretion for any reason." (surfshark.com/affiliate-terms-and-conditions, checked 2026-12-29)
 approval: manual
