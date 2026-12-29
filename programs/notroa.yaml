@@ -16,6 +16,7 @@ commission:
 
 # "60-day attribution window." (affitor.com/marketplace/notroa, checked 2026-12-29)
 cookie_days: 60
+# attribution: Affitor programs use last-click, confirmed by the Affitor team on 2026-10-21
 attribution: last-click
 tracking_method: cookie
 
