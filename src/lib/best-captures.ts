@@ -106,7 +106,6 @@ export const CAPTURES: Record<string, Capture> = {
   ballast: program("ballast", "https://ballast.to/affiliates", "2026-12-29"),
   "browse-ai": program("browse-ai", "https://www.browse.ai/affiliate-program", "2026-12-29"),
   calilio: program("calilio", "https://www.calilio.com/partners", "2026-12-29"),
-  cartoonize: program("cartoonize", "https://www.cartoonize.net/affiliate/", "2026-12-29"),
   cookieyes: program("cookieyes", "https://www.cookieyes.com/partners/affiliates/", "2026-12-29"),
   donorbox: program("donorbox", "https://donorbox.org/explore/affiliate-partner-program", "2026-12-29"),
   guesty: program("guesty", "https://www.guesty.com/affiliate-program/", "2026-12-29"),
@@ -136,7 +135,6 @@ export const CAPTURES: Record<string, Capture> = {
   supademo: program("supademo", "https://supademo.com/affiliates", "2026-12-29"),
   surfshark: program("surfshark", "https://surfshark.com/affiliate", "2026-12-29"),
   trainual: program("trainual", "https://trainual.com/affiliate", "2026-12-29"),
-  tubebuddy: program("tubebuddy", "https://www.tubebuddy.com/affiliate-program-terms", "2026-12-29"),
   typeless: program("typeless", "https://www.typeless.com/affiliate", "2026-12-29"),
   usercentrics: program("usercentrics", "https://usercentrics.com/us/affiliates/", "2026-12-29"),
   wetracked: program("wetracked", "https://www.wetracked.io/affiliates", "2026-12-29"),
@@ -151,6 +149,10 @@ export const CAPTURE_SKIPPED: Record<string, string> = {
   siteground: "the page did not load for our automated browser, so we show the logo instead",
   // 2026-10-21: the page answered 403 with a bot challenge ("Just a moment..."); not bypassed.
   "ticket-tailor": "the page answered with a bot challenge, which we do not bypass",
+  // 2026-12-29: the page showed another company's ad when we captured it.
+  cartoonize: "the page showed a third-party ad when we captured it, so we show the logo instead",
+  // 2026-12-29: the only affiliate page the brand publishes is its terms document.
+  tubebuddy: "its only affiliate page is a terms document, so we show the logo instead",
   envato: "envato.com is on our blocked-hosts list (website terms restrict automated access)",
 }
 
