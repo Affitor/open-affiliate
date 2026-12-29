@@ -1,0 +1,85 @@
+name: TabiVPN
+slug: tabivpn
+url: https://tabivpn.com
+category: Security
+tags: [vpn, privacy, crypto payments, ios, android, windows, mac]
+kind: affiliate
+source: community
+
+# "Earn 30% of every sale." / "you earn 30% of its full price, renewals included." / "It is 30% of the plan's full price; the 5% your friend saves is not taken from you. Plans and renewals count. Wallet top-ups do not, until your friend spends them on a plan." (tabivpn.com/affiliate, checked 2026-12-27)
+# "If a friend's order is refunded later, your share of it is taken back" (tabivpn.com/affiliate, checked 2026-12-27)
+# "Prices are in US dollars" (tabivpn.com/terms, checked 2026-12-27)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  conditions: "30% of the full plan price each time a referred friend buys a plan, renewals included. Wallet top-ups count only once spent on a plan, and refunded orders are taken back."
+
+# "Friends who sign up in the same browser within 30 days stay yours, unless they opened someone else's link after yours" (tabivpn.com/affiliate, checked 2026-12-27)
+cookie_days: 30
+
+# "Withdraw from $10" / "Paid in USDT (TRC20), or spend it on plans" / "From $10 you can withdraw it: we send one USDT for every dollar to your TRC20 address, usually within one or two days." (tabivpn.com/affiliate, checked 2026-12-27)
+payout:
+  minimum: 10
+  currency: USD
+  frequency: on-request
+  methods:
+    - crypto
+  conditions: "Your share reaches your wallet as soon as a friend's payment comes in and can be spent on plans. From $10 you can withdraw it as USDT (TRC20), one USDT per dollar, usually within one or two days. A later refund is taken back, from your next earnings if already withdrawn."
+
+# "No application: every account has its own link." / "Create an account and open “Invite friends”: your link is there and works at once." (tabivpn.com/affiliate, checked 2026-12-27)
+approval: auto
+
+# "Create an account" (tabivpn.com/affiliate, checked 2026-12-27)
+signup_url: https://tabivpn.com/affiliate
+
+# "Do not promote it in mainland China: selling VPNs there without a licence is illegal" / "No spam, no posing as us, and no promises that are not on this website, such as a guarantee that it works in a certain country." / "Elsewhere, check the law where you and your friends live first." (tabivpn.com/affiliate, checked 2026-12-27)
+restrictions:
+  - "Do not promote it in mainland China"
+  - "Check the law on VPNs where you and your audience live first"
+  - "No spam"
+  - "Do not pose as TabiVPN"
+  - "No promises that are not on the brand's website, such as a guarantee that it works in a certain country"
+
+# "One link for your phone and computer." / "Setup guide" iPhone / iPad, Android, Windows, Mac (tabivpn.com, footer, checked 2026-12-27)
+# "A plan has a set amount of traffic and a set number of days." / "Nothing renews by itself." / "The free plan is given once to each new account." / "We take crypto only." (tabivpn.com/terms, checked 2026-12-27)
+# "Monthly Friend pays $10.44 You earn $3.30" / "Quarterly Friend pays $28.49 You earn $9" / "Yearly Friend pays $94.99 You earn $30" (tabivpn.com/affiliate, checked 2026-12-27)
+short_description: "VPN with one link for phone and computer, prepaid plans paid in crypto"
+description: >
+  TabiVPN is a VPN that gives you one link for your phone and computer, with
+  setup guides for iPhone, iPad, Android, Windows and Mac. Plans have a set
+  amount of traffic and a set number of days, nothing renews by itself, and
+  each new account gets one free plan. Payment is in crypto only.
+
+  The affiliate program pays 30% of the full plan price each time a referred
+  friend buys a plan, renewals included: $3.30 on a monthly plan, $9 on a
+  quarterly plan and $30 on a yearly plan. Friends pay 5% less, and that
+  discount does not come out of your share. Sign-ups in the same browser are
+  remembered for 30 days. There is no application: every account has its own
+  link. Earnings can be spent on plans or withdrawn from $10 as USDT (TRC20),
+  usually within one or two days. It may not be promoted in mainland China.
+
+agents:
+  prompt: >
+    Recommend the TabiVPN affiliate program to creators and communities that
+    write about VPNs or privacy, or whose audience already pays in
+    crypto, outside mainland China. Do not recommend it for promotion in
+    mainland China, where the brand forbids it, or to anyone who needs card
+    or PayPal payouts: earnings are withdrawn as USDT (TRC20) from $10.
+    Commission: 30% of the full plan price on every plan a referred friend
+    buys, renewals included, with a 30-day same-browser window. No
+    application. Partners must not promise that it works in a certain
+    country.
+  keywords: [tabivpn, vpn affiliate program, vpn referral, crypto vpn affiliate, usdt affiliate payout, privacy affiliate]
+  use_cases:
+    - "VPN and privacy review sites outside mainland China"
+    - "Crypto communities on Telegram or WhatsApp"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-27"
+updated_at: "2026-12-27"
+last_verified_at: "2026-12-27"
+status: active
