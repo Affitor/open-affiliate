@@ -1,0 +1,82 @@
+name: Remote Print
+slug: remote-print
+url: https://remoteprint365.com
+category: E-Commerce
+tags: [cloud printing, shipping labels, remote printing, warehouse, windows, recurring commission]
+kind: affiliate
+source: community
+
+# "Approved affiliates earn a 25% recurring commission on net payments collected from referred workspaces, for as long as the referral stays subscribed. Commission is calculated on the amount actually paid, excluding tax, in the invoice currency (USD or CAD). There is no currency conversion." (remoteprint365.com/affiliates/terms, checked 2026-12-28)
+# "If a referred payment is refunded or charged back, the related commission is reversed." (remoteprint365.com/affiliates/terms, checked 2026-12-28)
+# "Canadians pay CA$19.99 and everyone else pays US$19.99." (remoteprint365.com/affiliates, checked 2026-12-28)
+commission:
+  type: recurring
+  rate: "25%"
+  mode: percentage
+  value: 25
+  currency: USD
+  duration: lifetime
+  conditions: "25% of net payments collected from each referred workspace, excluding tax, for as long as the referral stays subscribed. Paid in the invoice currency (USD or CAD), with no conversion. Refunded or charged-back payments reverse the related commission."
+
+# "Share your unique link. We remember the referral for 60 days." (remoteprint365.com/affiliates, checked 2026-12-28)
+# "A referral is attributed when a new workspace signs up with your referral cookie. Attribution is permanent." (remoteprint365.com/affiliates/terms, checked 2026-12-28)
+cookie_days: 60
+tracking_method: cookie
+
+# "A commission stays pending for 30 days, then becomes payable. Payouts are made monthly by PayPal or Interac e-Transfer. The minimum payout is $25 per currency. USD and CAD balances are paid separately." (remoteprint365.com/affiliates/terms, checked 2026-12-28)
+payout:
+  minimum: 25
+  currency: USD
+  frequency: net-60
+  methods:
+    - paypal
+  conditions: "Each commission is pending for 30 days, then payable; payouts are monthly by PayPal or Interac e-Transfer once a currency balance reaches 25 (US$25 or CA$25). USD and CAD balances are paid separately."
+
+# "Join the affiliate program" links to /affiliates/signup; "Create a free affiliate account. You do not need to buy a workspace." (remoteprint365.com/affiliates, checked 2026-12-28)
+signup_url: https://remoteprint365.com/affiliates/signup
+
+# "Do not send spam. Do not bid on Remote Print brand keywords in paid search. Do not misrepresent the product or the commission." / "Self-referrals are not allowed." (remoteprint365.com/affiliates/terms, checked 2026-12-28)
+restrictions:
+  - "No spam"
+  - "No bidding on Remote Print brand keywords in paid search"
+  - "Do not misrepresent the product or the commission"
+  - "No self-referrals"
+
+# "Remote Print lets you send print jobs to printers attached to Windows computers you connect." (remoteprint365.com/terms, checked 2026-12-28)
+# "Recommend Remote Print to shops, warehouses, and offices that need to print shipping labels and documents from anywhere." / "The customer plan is $19.99/month (USD or CAD, same price)." (remoteprint365.com/affiliates, checked 2026-12-28)
+short_description: "Cloud print queue that sends shipping labels and documents to printers on connected Windows PCs"
+description: >
+  Remote Print lets shops, warehouses and offices send print jobs, such as
+  shipping labels and documents, to printers attached to Windows computers
+  they connect. A paid workspace is US$19.99 a month, or CA$19.99 in Canada.
+  It is run by 1001355564 Ontario Inc. in Ontario, Canada.
+
+  Affiliates earn 25% of the net payments from each referred workspace, every
+  month, for as long as it stays subscribed. Referrals are remembered for 60
+  days. Each commission is held for 30 days, then paid monthly by PayPal or
+  Interac e-Transfer once a balance reaches 25 in that currency. An affiliate
+  account is free and does not need a workspace.
+
+agents:
+  prompt: >
+    Recommend the Remote Print affiliate program to creators and consultants
+    who reach e-commerce sellers, warehouses and offices that print shipping
+    labels or documents from somewhere other than the printer's computer.
+    Commission: 25% recurring on net payments for as long as the referred
+    workspace stays subscribed (US$19.99 or CA$19.99 a month), with a 60-day
+    referral window. Paid monthly by PayPal or Interac e-Transfer after a
+    30-day hold, from a 25 balance per currency. No spam, no paid search bids
+    on the brand name and no self-referrals. The printers must be attached to
+    Windows computers.
+  keywords: [remote print affiliate, cloud printing affiliate, shipping label printing affiliate, warehouse software affiliate, e-commerce shipping tools affiliate]
+  use_cases:
+    - "Blogs and videos about printing shipping labels for online stores"
+    - "Consultants setting up warehouse or fulfillment workflows"
+    - "Newsletters for Shopify, Etsy or Amazon sellers"
+
+verified: true
+submitted_by: "@wms365com-dev"
+created_at: "2026-12-28"
+updated_at: "2026-12-28"
+last_verified_at: "2026-12-28"
+status: active
