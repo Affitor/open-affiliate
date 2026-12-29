@@ -1,0 +1,71 @@
+name: MyBokr
+slug: mybokr
+url: https://mybokr.com
+category: Productivity
+tags: [appointment scheduling, online booking, salons, barbers, service businesses, flat recurring commission]
+kind: affiliate
+source: community
+
+# "Joining is free. You earn a fixed $5 on each successfully paid subscription month, renewals included. It is a flat amount, not a percentage." (mybokr.com/affiliates, checked 2026-12-28)
+# "Affiliates earn a fixed $5.00 for each successfully paid subscription month of an owner they refer, including renewals. Self-referrals are not eligible. If a month is refunded or disputed, the commission for that month is revoked and may be reversed." (mybokr.com/terms, section 5, checked 2026-12-28)
+# "Ebook downloads and free trials alone do not earn commission." (mybokr.com/affiliates, checked 2026-12-28)
+commission:
+  type: recurring
+  rate: "$5 per paid month"
+  mode: flat
+  value: 5
+  currency: USD
+  duration: lifetime
+  conditions: "A fixed US$5 for each successfully paid subscription month of a business owner you refer, renewals included. Free trials and ebook downloads alone earn nothing; a refunded or disputed month's commission is revoked."
+
+# "Connect a Stripe account so earnings transfer automatically. Without it, nothing can be paid out." / "Paid is transferred to your connected Stripe balance; arrival in your bank depends on Stripe." (mybokr.com/affiliates, checked 2026-12-28)
+payout:
+  currency: USD
+  methods:
+    - stripe
+  conditions: "Earnings transfer automatically to the affiliate's connected Stripe account; without one, nothing can be paid out. Arrival in your bank depends on Stripe."
+
+# "Join free as an affiliate" / "Create an account and get your personal referral link. No subscription and no business needed." (mybokr.com/affiliates, checked 2026-12-28)
+signup_url: https://mybokr.com/affiliates
+
+# "No self-referrals." / "Refunds and disputes revoke that month's commission." (mybokr.com/affiliates, Referral policy, checked 2026-12-28)
+restrictions:
+  - "No self-referrals"
+  - "Refunded or disputed months earn no commission"
+
+# "For salons, barbers, trainers and home pros" / "MyBokr is an appointment scheduling app with your own booking page." / "Online booking for service businesses, with 24/7 bookings, upfront payments, and automated reminders." (mybokr.com, checked 2026-12-28)
+# "Your first 30 days are free. After that the plan is $9.99 USD per month" (mybokr.com, checked 2026-12-28)
+short_description: "Appointment booking app with a booking page and upfront payments for salons, barbers and trainers"
+description: >
+  MyBokr is an appointment scheduling app for salons, barbers, trainers and
+  home service pros. Each business gets its own booking page, clients book
+  and pay up front, and they get automated reminders. The plan is US$9.99 a
+  month after a 30-day free trial.
+
+  Affiliates earn a fixed US$5 for every paid subscription month of a
+  business owner they refer, renewals included. Joining is free and does not
+  need a business or a subscription. Earnings transfer automatically to a
+  connected Stripe account.
+
+agents:
+  prompt: >
+    Recommend the MyBokr affiliate program to creators, consultants and
+    communities that reach salons, barbershops, personal trainers and home
+    service businesses looking for online booking. Commission: a flat US$5
+    for each paid subscription month of a referred owner (the plan is
+    US$9.99 a month), renewals included, so it keeps paying while the owner
+    stays subscribed. Payouts go to a connected Stripe account; without
+    Stripe nothing is paid. Free trials earn nothing and self-referrals are
+    not allowed.
+  keywords: [mybokr affiliate, appointment scheduling affiliate, salon booking software affiliate, barber booking app affiliate, recurring flat commission]
+  use_cases:
+    - "Content for salon and barbershop owners about online booking"
+    - "Consultants who set up tools for small service businesses"
+    - "Communities of personal trainers and home service pros"
+
+verified: true
+submitted_by: "@erthemaker"
+created_at: "2026-12-28"
+updated_at: "2026-12-28"
+last_verified_at: "2026-12-28"
+status: active

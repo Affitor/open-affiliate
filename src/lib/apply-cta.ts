@@ -52,7 +52,7 @@ export function applyButton(program: Program, surface: OutboundSurface): { label
   }
   return {
     label: isUnverified(program) ? checkTermsLabel(program.name) : applyEarnLabel(program.commission),
-    href: outboundUrl(program.signupUrl ?? program.url, surface, program.slug),
+    href: outboundUrl(brandHref(program), surface, program.slug),
   }
 }
 
@@ -67,7 +67,13 @@ export function blogApplyHref(program: Program, post: string): string {
     href.searchParams.set("utm_content", program.slug)
     return href.toString()
   }
-  return outboundUrl(program.signupUrl ?? program.url, "blog", post, program.slug)
+  return outboundUrl(brandHref(program), "blog", post, program.slug)
+}
+
+/** The signup page, or the brand's site once an Affitor listing is no longer live: its marketplace page is a 404 then. */
+function brandHref(program: Program): string {
+  if (program.network === "affitor" && !isLive(program)) return program.url
+  return program.signupUrl ?? program.url
 }
 
 /** An Affitor marketplace link with the apply UTM, which the YAML never stores. */
