@@ -9,7 +9,7 @@ import type { BestPost } from "@/lib/best-posts"
  */
 export const post: BestPost = {
   slug: "lifetime-affiliate-programs",
-  checked: "2026-10-18",
+  checked: "2026-12-29",
   layout: "standard",
   title: (n, year) => `${n} Lifetime Affiliate Programs in ${year}`,
   description:
@@ -46,6 +46,12 @@ export const post: BestPost = {
   guides: ["affiliate-marketing-for-bloggers", "how-to-start-affiliate-marketing"],
   programs: [
     {
+      slug: "keywords-everywhere",
+      bestFor: "Best for SEO content",
+      verdict: "A high lifetime rate on subscriptions, but one-off credit purchases earn nothing.",
+      why: "Keywords Everywhere is a browser extension that shows search volume, competition and traffic data on the pages you already visit. Its {affiliate program} pays a share of every subscription payment and renewal for as long as the customer keeps the plan.",
+    },
+    {
       slug: "blogify",
       bestFor: "Best for bloggers and YouTubers",
       verdict: "A natural fit for bloggers and YouTubers who already repurpose their own content.",
@@ -68,6 +74,18 @@ export const post: BestPost = {
       bestFor: "Best for media buyers and affiliate marketers",
       verdict: "Built for media buyers, and it pays daily, but it bars promotion through PPC ads and coupon sites.",
       why: "ClickMagick is ad tracking and attribution software for marketers running paid traffic, with click and conversion tracking, cross-device journeys, server-side tracking and click-fraud protection. Its {referral program} pays a share of whatever referred users pay for as long as they stay, paid daily by PayPal after a refund lag.",
+    },
+    {
+      slug: "sender",
+      bestFor: "Best for small business email content",
+      verdict: "A lifetime rate that rises with monthly sales, a fit for small business email content.",
+      why: "Sender is an email and SMS marketing platform with automation for small businesses. Its {affiliate program} pays a share for as long as each customer stays subscribed, and the rate climbs when your sales hold at the next level for consecutive months.",
+    },
+    {
+      slug: "submagic",
+      bestFor: "Best for short-form video creators",
+      verdict: "A lifetime share credited to your promo code too; paid ads earn nothing.",
+      why: "Submagic adds animated captions, B-roll and sound effects to short videos, and cuts long videos into clips. Its {affiliate program} pays a share of every payment for as long as a new customer stays, and sales with your promo code count even without the link.",
     },
     {
       slug: "fliki",
@@ -100,20 +118,44 @@ export const post: BestPost = {
       why: "Pabbly Connect automates workflows between apps without code and is part of the Pabbly suite, alongside subscription billing, email marketing, forms, webhooks and WhatsApp automation. Its {affiliate program} pays a recurring share on recurring plans for as long as the customer stays active, and a smaller flat share on one-time and lifetime plans.",
     },
     {
-      slug: "thinkific",
-      bestFor: "Best for course creators",
-      verdict: "A fit for course creators and educators, with a fixed monthly amount on Plus plans instead of a share.",
-      why: "Thinkific is an all-in-one learning platform for building a business around online courses, digital products and communities. Its {affiliate program}, run on PartnerStack, pays a share of recurring revenue for as long as the referral is a paying customer, with a fixed monthly amount on Plus plans instead.",
+      slug: "calilio",
+      bestFor: "Best for business phone content",
+      verdict: "A lifetime share credited to the first partner clicked, with a low payout minimum.",
+      why: "Calilio is a cloud phone system for growing businesses, with virtual numbers and AI call features. Its {affiliate program} pays a share of the subscription for as long as the customer stays on a paid plan. Top-ups, numbers and usage charges earn nothing.",
+    },
+    {
+      slug: "onestream-live",
+      bestFor: "Best for live streaming content",
+      verdict: "A lifetime share for streaming content; the payout opens after more than one paid customer.",
+      why: "OneStream Live sends a live or pre-recorded broadcast to many social platforms at once from a browser studio. Its {affiliate program} pays a share of monthly and yearly plans for as long as the customer stays on a paid plan, and stops if they move to the free one.",
+    },
+    {
+      slug: "browse-ai",
+      bestFor: "Best for no-code and data content",
+      verdict: "A lifetime share with no payout minimum and a long cookie, a fit for no-code content.",
+      why: "Browse AI lets people extract and monitor data from websites without code. Its {affiliate program} pays a share of every payment for as long as the referral stays subscribed, upgrades included, and bars paid ads that link straight to its site.",
+    },
+    {
+      slug: "trainual",
+      bestFor: "Best for operations and HR content",
+      verdict: "A lifetime share, as long as you keep referring someone new each year.",
+      why: "Trainual is training and knowledge management software for growing teams. Its {affiliate program} pays a share of what a referral pays for as long as they use it, on the condition that you refer someone new at least once a year.",
+    },
+    {
+      slug: "wetracked",
+      bestFor: "Best for store owners who run ads",
+      verdict: "A small share with no end date, plus a discount for the people you refer.",
+      why: "wetracked.io sends Shopify and WooCommerce sales data to ad platforms so store owners can measure their ads. Its {affiliate program} pays a share of every payment for as long as a referred customer keeps paying.",
     },
   ],
   picks: [
+    { label: "Best for SEO content", slug: "keywords-everywhere" },
+    { label: "Best for email marketing", slug: "sender" },
+    { label: "Best for video creators", slug: "submagic" },
+    { label: "Best for no-code content", slug: "browse-ai" },
     { label: "Best for sales content", slug: "snov-io" },
-    { label: "Best for email marketing", slug: "mailerlite" },
-    { label: "Best for publishers", slug: "ghost" },
-    { label: "Best for course creators", slug: "thinkific" },
-    { label: "Best for video creators", slug: "fliki" },
   ],
   howWeChose:
-    "We started from the programs in our registry whose commission is recurring for the customer's lifetime and whose terms we verified in the last few months, picked a mix across sales, email, publishing, video and automation tools, and ordered them by commission as the registry records it.",
+    "We started from the programs in our registry whose commission is recurring for the customer's lifetime and whose terms we verified in the last few months, picked a mix across SEO, email, video, phone, publishing and automation tools, and ordered them by commission as the registry records it.",
   related: ["recurring-affiliate-programs", "saas-recurring-affiliate-programs", "high-paying-affiliate-programs"],
 }

@@ -8,7 +8,7 @@ import { AFFITOR_BRAND_QUICKSTART } from "@/lib/affitor-link"
  */
 export const guide: GuidePost = {
   slug: "how-to-start-affiliate-marketing",
-  checked: "2026-10-21",
+  checked: "2026-12-29",
   title: (year) => `How to Start Affiliate Marketing in ${year}`,
   description:
     "Start affiliate marketing step by step: pick a topic, choose where to publish, join programs that approve beginners, and earn your first commission.",
@@ -65,32 +65,32 @@ export const guide: GuidePost = {
     "These programs approve new affiliates automatically, on terms we verified, so you can get a link the day you sign up. Each one lists how it pays, from its own terms.",
   programs: [
     {
-      slug: "vidiq",
+      slug: "tubebuddy",
       bestFor: "Best for YouTube creators",
-      why: "vidIQ is a YouTube growth tool with keyword research, an AI coach, daily video ideas, an AI thumbnail maker, video audits and a browser extension with video and channel stats. Its {affiliate program} pays a share of net receipts on the subscriptions referred users buy, at a higher rate as your sales grow.",
+      why: "TubeBuddy gives YouTube creators keyword, thumbnail and channel tools inside YouTube. Its {affiliate program} pays a share of the purchases a referral makes in the year after their first click, once each purchase clears a holding period.",
     },
     {
-      slug: "lunacal",
-      bestFor: "Best for small business and booking content",
-      why: "Lunacal provides calendar scheduling, appointment booking and customizable booking pages for businesses. Its {affiliate program} pays a recurring commission on eligible paid subscriptions from new customers you refer, with no expiry on the commission window.",
+      slug: "seobility",
+      bestFor: "Best for SEO and small business blogs",
+      why: "Seobility is an SEO suite with site audits, rank tracking, backlink monitoring and keyword research. Its {affiliate program} approves you automatically and pays a share of what referred users pay for as long as they stay customers.",
     },
     {
-      slug: "wordai",
-      bestFor: "Best for content writers and SEO blogs",
-      why: "WordAi is an AI text rewriter for content writers and SEO work that rewrites text the way a human would, fixes spelling and grammar, and adds related keywords. Its {affiliate program} pays a share of every subscription payment from each customer you refer, for life, and the link comes with your WordAi account.",
+      slug: "typeless",
+      bestFor: "Best for writing and productivity content",
+      why: "Typeless is an AI voice dictation app that turns speech into clean text in any app. Its {affiliate program} runs on Rewardful and pays a share for each new subscriber's first year, on purchases made through the desktop checkout.",
     },
     {
-      slug: "trueproxies",
-      bestFor: "Best for developer and data audiences",
-      why: "TrueProxies provides residential and datacenter proxies for web scraping, data collection, ad verification and automation. Its {affiliate program} pays a share of every eligible payment for as long as a referred customer stays, with no cap, after each commission clears a holding period.",
+      slug: "browse-ai",
+      bestFor: "Best for no-code and data audiences",
+      why: "Browse AI lets people extract and monitor data from websites without code. Its {affiliate program} runs on PartnerStack and pays a share of every payment for as long as a referral stays subscribed, upgrades included.",
     },
   ],
   rulesIntro:
     "Every program sets rules, and breaking one can cost you the commission. These come from the programs above, in their own terms:",
   rules: [
-    { slug: "lunacal", text: "Lunacal: adding your coupon code to coupon websites disqualifies your membership and commissions." },
-    { slug: "vidiq", text: "vidIQ: no bidding on vidIQ, its domain names or misspellings in pay-per-click campaigns, and no unsolicited commercial email." },
-    { slug: "trueproxies", text: "TrueProxies: no self-referrals, and no spam in email, messages, comments or forums." },
+    { slug: "tubebuddy", text: "TubeBuddy: no bidding on its trademarks or misspellings in pay-per-click ads, and no spam." },
+    { slug: "typeless", text: "Typeless: no self-referrals, and no paid ads or other paid media for your affiliate link." },
+    { slug: "browse-ai", text: "Browse AI: no affiliate links on coupon, deal or discount sites." },
   ],
   mistakes: [
     {

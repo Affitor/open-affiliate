@@ -9,11 +9,11 @@ import type { BestPost } from "@/lib/best-posts"
  */
 export const post: BestPost = {
   slug: "saas-affiliate-programs",
-  checked: "2026-10-18",
+  checked: "2026-12-29",
   layout: "standard",
   title: (n, year) => `${n} Best SaaS Affiliate Programs in ${year}`,
   description:
-    "The best SaaS and software affiliate programs for marketing, security, finance, sales and support tools, with terms checked on each brand's own page.",
+    "The best SaaS and software affiliate programs for marketing, email, sales, backup and operations tools, with terms checked on each brand's own page.",
   intro:
     "Your readers already pay for software, and a tool that works stays in their stack. SaaS programs pay in very different ways, so we read each one's own terms for how it pays.",
   lookFor: {
@@ -47,40 +47,22 @@ export const post: BestPost = {
   guides: ["how-to-start-affiliate-marketing", "what-is-affiliate-marketing"],
   programs: [
     {
-      slug: "similarweb",
+      slug: "omniseo",
       bestFor: "Best for marketing and SEO audiences",
-      verdict: "An easy fit for marketing and SEO content, paid on a customer's first year of a self-serve plan.",
-      why: "Similarweb gives website traffic data and competitive intelligence. Its {affiliate program} pays on all payments for the first year from each new customer who buys a self-serve plan on the website. The PartnerStack listing also mentions a commission cap without saying what it covers.",
+      verdict: "A large share of a customer's first year, a fit for marketing and SEO content.",
+      why: "OmniSEO tracks how often AI search engines such as ChatGPT and Perplexity recommend a brand, and what to change to improve it. Its {affiliate program} pays a share of every payment a referral makes in their first year, through PartnerStack.",
     },
     {
-      slug: "1password",
-      bestFor: "Best for security and privacy content",
-      verdict: "A fit for security and privacy content; only the first payment is shared, so there is no recurring income.",
-      why: "This password manager makes it simple to create and share unique, strong passwords, and companies use it to secure their business. Its {affiliate program}, run on CJ Affiliate, pays a fixed amount for each completed signup plus a share of the referral's first monthly or first yearly payment.",
-    },
-    {
-      slug: "brevo",
+      slug: "sender",
       bestFor: "Best for email marketing content",
-      verdict: "A natural pick for small business and marketing audiences, paid once per client.",
-      why: "Brevo is an all-in-one marketing platform with email, SMS, chat, CRM and marketing automation. Its {affiliate program} pays a flat amount for each new paying client and a smaller one for each new account created.",
+      verdict: "A lifetime share that rises with monthly sales, a fit for small business and email content.",
+      why: "Sender is an email and SMS marketing platform with automation, built for businesses that want to keep costs down. Its {affiliate program} pays a share of each customer's payments for as long as they stay, at a higher rate once your sales hold at the next level for consecutive months.",
     },
     {
-      slug: "streak-crm-for-gmail",
-      bestFor: "Best for Gmail users and small sales teams",
-      verdict: "A fit for small sales teams that live in Gmail.",
-      why: "Streak puts a CRM and email power tools inside Gmail, for tracking sales, partnerships, support, hiring and deal flow. Its {partner program} pays a flat amount for each new paid account, within the range its terms publish.",
-    },
-    {
-      slug: "freshbooks",
-      bestFor: "Best for freelancers and small business owners",
-      verdict: "A fit for freelancer and small business content, with a smaller payment for qualified free trials too.",
-      why: "FreshBooks runs billing, books and payroll in one platform for small teams and solo business owners. Its {affiliate program} pays a flat amount for each paid plan, based on the plan type, plus a smaller amount for every qualified free trial.",
-    },
-    {
-      slug: "tresorit",
-      bestFor: "Best for privacy-focused audiences",
-      verdict: "A fit for privacy-focused audiences, paid once per sale up to a cap.",
-      why: "Tresorit stores and shares files in the cloud with end-to-end encryption, for people and teams who need to protect confidential data. Its {affiliate program} pays a share of every successful sale, up to a cap.",
+      slug: "nutshell",
+      bestFor: "Best for small sales teams",
+      verdict: "A share of a customer's first year that grows with your referrals, without ads on its name.",
+      why: "Nutshell is a CRM with email marketing and engagement tools for sales and marketing teams at small businesses. Its {partner program} pays a revenue share on each new customer's first year, and the rate rises as you refer more.",
     },
     {
       slug: "idrive",
@@ -101,10 +83,22 @@ export const post: BestPost = {
       why: "CloudTalk is an AI-powered business calling system for customer service and sales teams. Its {affiliate program} pays a revenue share on the monthly recurring revenue of every customer you refer, for life.",
     },
     {
-      slug: "beautiful-ai",
-      bestFor: "Best for presentation and pitch content",
-      verdict: "A fit for presentation and pitch content, without bidding on its brand terms in paid media.",
-      why: "Beautiful.ai is an AI presentation maker for professionals building client pitches, investor decks and strategy presentations. Its {affiliate program} pays on the first year of annual plans and the first month of monthly plans, at a higher rate on Pro and Team monthly plans than on Team annual.",
+      slug: "smtp2go",
+      bestFor: "Best for developers who send email",
+      verdict: "A year of payments for developer audiences, off coupon sites and public forums.",
+      why: "This is an email delivery service for apps and websites, with an API and detailed reporting. Its {affiliate program} pays a share of all payments from referred accounts in their first year, monthly through PartnerStack.",
+    },
+    {
+      slug: "trainual",
+      bestFor: "Best for operations and HR content",
+      verdict: "A lifetime share, as long as you refer someone new at least once a year.",
+      why: "Trainual is training and knowledge management software that turns company processes into role-based courses. Its {affiliate program} pays a share of what a referral pays for as long as they use Trainual, but it stops if you go a year without a new referral.",
+    },
+    {
+      slug: "guesty",
+      bestFor: "Best for vacation rental hosts",
+      verdict: "A flat reward per rental listing, for audiences who manage several properties.",
+      why: "Guesty runs bookings, messages and operations for short-term rental businesses. Its {referral program} pays a flat amount per qualifying listing, up to a cap per customer, after a qualification period in which each listing takes paid bookings.",
     },
     {
       slug: "housecall-pro",
@@ -120,13 +114,13 @@ export const post: BestPost = {
     },
   ],
   picks: [
-    { label: "Best for marketers", slug: "similarweb" },
-    { label: "Best for security content", slug: "1password" },
-    { label: "Best for email marketing", slug: "brevo" },
-    { label: "Best for small businesses", slug: "freshbooks" },
-    { label: "Best for sales teams", slug: "cloudtalk" },
+    { label: "Best for marketers", slug: "omniseo" },
+    { label: "Best for email marketing", slug: "sender" },
+    { label: "Best for small sales teams", slug: "nutshell" },
+    { label: "Best for operations content", slug: "trainual" },
+    { label: "Best for support teams", slug: "cloudtalk" },
   ],
   howWeChose:
-    "We started from the programs tagged SaaS in our registry whose terms we verified on the brand's own page, picked a mix across marketing, security, finance, sales and support tools, starting with the programs readers find us for in search, and left out the ones our AI and recurring lists already cover.",
+    "We started from the programs tagged SaaS in our registry whose terms we verified on the brand's own page, and picked a mix across marketing, email, sales, backup, support and operations tools. A flat reward and a share of every payment sit side by side here, so check how each one pays.",
   related: ["saas-recurring-affiliate-programs", "recurring-affiliate-programs", "rewardful-affiliate-programs"],
 }
