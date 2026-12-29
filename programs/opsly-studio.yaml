@@ -1,0 +1,87 @@
+name: Opsly Studio
+slug: opsly-studio
+url: https://opslystudio.com
+category: Business Operations
+tags: [short-term rental software, vacation rental management, property management, hosts, digistore24, one-time license]
+kind: affiliate
+source: community
+
+# "55% on the initial licence sale (about US$241 on Core US$477; amounts approximate), 45% on in-app upgrades, calculated on the upgrade amount charged only." (opslystudio.com/affiliates, checked 2026-12-28)
+# "Commission is a percentage of Digistore24's" / "net commission base" / ": the amount charged, minus the channel's fees and any taxes collected at checkout." (opslystudio.com/affiliates, checked 2026-12-28)
+# "one-time payment, 24-month licence, no monthly fee during the licence term. Renewal commission is not promised." (opslystudio.com/affiliates, checked 2026-12-28)
+# "How commissions apply to direct Pro Scale or Premium purchases, and to upgrade products, follows the product settings in Digistore24" (opslystudio.com/affiliates, checked 2026-12-28)
+# "Digistore24 (international, USD) and Kiwify (Brazil, BRL) are separate affiliate tracks. Values do not sum or convert between them." (opslystudio.com/affiliates, checked 2026-12-28)
+# "In Brazil, Kiwify attribution currently uses a 180-day, last-click cookie on the approved product" (opslystudio.com/affiliates, checked 2026-12-28)
+# "If a customer you referred is refunded, the commission on that sale is reversed by the channel (" (opslystudio.com/affiliates, checked 2026-12-28)
+commission:
+  type: one-time
+  rate: "55% on the first sale, 45% on upgrades"
+  mode: percentage
+  value: 55
+  conditions: "55% on the initial 24-month licence sale (about US$241 on the US$477 Core plan) and 45% on in-app upgrades, counted only on the upgrade amount charged. Commission is a percentage of Digistore24's net commission base: the amount charged minus channel fees and taxes collected at checkout. How commission applies to direct Pro Scale or Premium purchases follows the product settings in Digistore24. No renewal commission is promised. Refunded sales are reversed. Digistore24 (international, USD) and Kiwify (Brazil, BRL) are separate tracks; in Brazil, Kiwify attribution uses a 180-day, last-click cookie."
+
+# "attribution and payout follow Digistore24's published rules — check your Digistore24 account for the current cookie window, payout dates and minimums." (opslystudio.com/affiliates, checked 2026-12-28)
+# "commission in USD on the international track" (opslystudio.com/affiliates, checked 2026-12-28)
+# "Payout follows Kiwify's rules (Pix/TED)." (opslystudio.com/affiliates, checked 2026-12-28)
+# "Digistore24 may hold a reserve against refunds and chargebacks before releasing commission." (opslystudio.com/affiliates, checked 2026-12-28)
+payout:
+  currency: USD
+  conditions: "On the international track, Digistore24 pays commission in USD under its own payout schedule, minimums and methods, and may hold a reserve against refunds and chargebacks first. On the Brazil track, Kiwify pays in BRL by Pix or TED."
+
+signup_url: https://opslystudio.com/affiliates
+
+# "ready-to-use copy, banners and artwork, a marketing class and growth playbook, and a click-by-click tracking and pixel guide" (opslystudio.com/affiliates, checked 2026-12-28)
+marketing_materials: true
+
+# "Disclose, before the link, every time:" / "No purchased or scraped lists, no unsolicited bulk email or DMs." / "never register domains or handles containing" / "and never bid on our brand terms in paid search." / "Never promise guaranteed income, bookings or profit, for customers or affiliates. Never claim features the app does not have" / "including cookie stuffing and self-purchase through your own link" (opslystudio.com/affiliates, checked 2026-12-28)
+restrictions:
+  - "Disclose the affiliate link before the link, every time"
+  - "No purchased or scraped lists, no unsolicited bulk email or DMs"
+  - "Do not present yourself as Opsly Studio or register domains or handles containing \"Opsly\""
+  - "No bidding on Opsly Studio brand terms in paid search"
+  - "No promises of guaranteed income, bookings or profit, and no claims of features the app does not have"
+  - "No cookie stuffing or self-purchase through your own link"
+
+# "Core $477 (3 properties, 5 users), Pro Scale $697 (7, 12), Premium $997 (12, 20), each for 24 months." (opslystudio.com/affiliates, checked 2026-12-28)
+# "financial and operational management for rental businesses — rentals, bookings, costs and real results in one place, with an intuitive dashboard." (opslystudio.com/affiliates, checked 2026-12-28)
+# "The app is in 15 languages, works offline and syncs across team devices when online" (opslystudio.com/affiliates, checked 2026-12-28)
+# "iCal calendar sync (dates only)" / "60-day guarantee as shown at checkout" (opslystudio.com/affiliates, checked 2026-12-28)
+# "automatic Airbnb or Booking.com sync, smart-lock control, a guest portal, automatic guest messages" (features it does not have; opslystudio.com/affiliates, checked 2026-12-28)
+short_description: "Operations and profit app for short-term rental hosts, sold as a one-payment 24-month license"
+description: >
+  Opsly Studio is financial and operational management software for rental
+  businesses with 1 to 12 properties: vacation rental hosts, small hotels,
+  hostels and property managers. It tracks rentals, bookings, costs and
+  results in one dashboard, works offline and syncs when online, and comes
+  in 15 languages. Calendar sync is iCal only, for dates. It is sold as one
+  payment for a 24-month license: Core US$477, Pro Scale US$697, Premium
+  US$997, with a 60-day money-back guarantee.
+
+  The affiliate program runs through Digistore24 and pays 55% on the first
+  license sale (about US$241 on Core) and 45% on in-app upgrades, counted on
+  the upgrade amount only and on Digistore24's net commission base. No
+  renewal commission is promised. Digistore24 sets the cookie window and
+  pays in USD; a separate Kiwify track serves Brazil in BRL. Affiliates get
+  ready-made copy, banners and a tracking guide.
+
+agents:
+  prompt: >
+    Recommend the Opsly Studio affiliate program to creators, newsletters
+    and communities for short-term rental hosts, Airbnb and Booking.com
+    operators, small hotels and property managers. Commission: 55% on the
+    first 24-month license sale (about US$241 on Core) and 45% on upgrades,
+    through Digistore24 (USD) or, in Brazil, Kiwify (BRL). One-time sale, no
+    renewal commission promised. Affiliates must disclose the link every
+    time, may not bid on the brand in paid search, and must not promise
+    income or claim features the app lacks (it has no automatic Airbnb or
+    Booking.com sync, no smart-lock control, no guest portal).
+  keywords: [opsly studio affiliate, short-term rental software affiliate, airbnb host tools affiliate, vacation rental management affiliate, digistore24 software affiliate]
+  use_cases:
+    - "A YouTube channel teaching Airbnb hosting that reviews tools for tracking costs and profit"
+    - "A newsletter for small hotel and hostel operators comparing management software"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-28"
+updated_at: "2026-12-28"
+last_verified_at: "2026-12-28"
