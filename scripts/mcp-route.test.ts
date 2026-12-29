@@ -545,7 +545,11 @@ test("a body over 256 KB is refused with 413, declared or streamed, and a batch 
 
   // No content-length: the count of bytes read decides, and reading stops there.
   let pulled = 0
+  let cancelled = false
   const endless = new ReadableStream<Uint8Array>({
+    cancel() {
+      cancelled = true
+    },
     pull(c) {
       pulled++
       c.enqueue(new Uint8Array(64 * 1024).fill(32))
@@ -553,10 +557,17 @@ test("a body over 256 KB is refused with 413, declared or streamed, and a batch 
   })
   assert.equal((await send(endless)).status, 413)
   assert.ok(pulled < 10, `read ${pulled} chunks of an endless body`)
+  assert.ok(cancelled, "the rest of the body is cancelled, not left open")
   assert.equal((await send(big)).status, 413)
 
-  // Just under the limit still works.
-  assert.equal((await send(JSON.stringify(call("x".repeat(255 * 1024))))).status, 200)
+  // Exactly at the limit still works, one byte more does not.
+  const room = 256 * 1024 - JSON.stringify(call()).length
+  assert.equal((await send(JSON.stringify(call("x".repeat(room))))).status, 200)
+  assert.equal((await send(JSON.stringify(call("x".repeat(room + 1))))).status, 413)
+
+  // A method that is not supported is answered without waiting for its body.
+  const waiting = new Request("https://openaffiliate.dev/mcp", { method: "DELETE", body: new ReadableStream(), duplex: "half" } as RequestInit)
+  assert.equal((await createMcpRoute().DELETE(waiting)).status, 405)
   assert.equal((await send(JSON.stringify(Array.from({ length: 101 }, () => call())))).status, 400)
 })
 

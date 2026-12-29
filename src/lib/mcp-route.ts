@@ -48,8 +48,8 @@ const CORS = {
  * Flood guard. Not a quota, and deliberately not a security boundary.
  *
  * The registry tools read an in-process import of registry.json — no database,
- * no upstream API; the submission tools do use one, behind limits of their own
- * (submissions/service) — so the only cost of abuse is function invocations, and the
+ * no upstream API; the submission tools do use one, and submit_program has
+ * limits of its own (submissions/service) — so the only cost of abuse is function invocations, and the
  * only thing worth stopping is a single source hammering the endpoint. Three
  * things follow from that, and they are limits of this design rather than
  * oversights:
@@ -616,7 +616,10 @@ const refuse = (status: number, message: string) =>
  * SDK's 2025 path would run the call, and a submission would still be written.
  */
 async function withBoundedBody(req: Request): Promise<Request | Response> {
-  if (!req.body) return req;
+  const gone = () => refuse(499, "The client closed the request.");
+  if (req.signal.aborted) return gone();
+  // Only a POST carries a call; the SDK answers every other method with a 405.
+  if (req.method !== "POST" || !req.body) return req;
   const tooLarge = () => refuse(413, `Request body over ${MAX_BODY_BYTES / 1024} KB.`);
   if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) return tooLarge();
   // One fixed buffer, so a body sent in tiny chunks costs no more than its bytes.
@@ -641,8 +644,9 @@ async function withBoundedBody(req: Request): Promise<Request | Response> {
     return refuse(400, "The request body could not be read.");
   } finally {
     req.signal.removeEventListener("abort", stop);
+    reader.releaseLock();
   }
-  if (req.signal.aborted) return refuse(499, "The client closed the request.");
+  if (req.signal.aborted) return gone();
   return new Request(req.url, { method: req.method, headers: req.headers, body: body.subarray(0, size), signal: req.signal });
 }
 
