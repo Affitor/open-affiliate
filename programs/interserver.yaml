@@ -4,7 +4,7 @@ url: https://www.interserver.net
 category: Infrastructure
 tags: [web-hosting, vps, cloud-hosting, dedicated-servers, reseller-hosting]
 
-# "Earn Up to $300 Per Sale." / "a one-time commission for each qualifying new customer" (interserver.net/affiliate.html, checked 2026-10-13)
+# "$300 max per sale" / "a one-time commission for each qualifying new customer" (interserver.net/affiliate.html, checked 2026-12-29)
 commission:
   type: one-time
   rate: "up to $300"
@@ -14,10 +14,10 @@ commission:
   duration: null
   conditions: "One-time payout for each qualifying new customer referred to InterServer, up to $300 per sale. Affiliates with larger traffic can contact InterServer to discuss a higher commission."
 
-# "90-day referral cookie" (interserver.net/affiliate.html, checked 2026-10-13)
+# "90-day referral cookie" (interserver.net/affiliate.html, checked 2026-12-29)
 cookie_days: 90
 
-# "PayPal payments" (interserver.net/affiliate.html, checked 2026-10-13); minimum and frequency not published
+# "PayPal payments" (interserver.net/affiliate.html, checked 2026-12-29); minimum and frequency not published
 payout:
   currency: USD
   methods: [paypal]
@@ -57,15 +57,15 @@ agents:
     - "Agencies reselling hosting to clients"
 
 not_published:
-  payout.minimum: "2026-10-18"
-  payout.frequency: "2026-10-18"
-  approval: "2026-10-18"
-  restrictions: "2026-10-18"
+  payout.minimum: "2026-12-29"
+  payout.frequency: "2026-12-29"
+  approval: "2026-12-29"
+  restrictions: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

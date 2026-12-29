@@ -6,21 +6,21 @@ tags: [seo, rank-tracking, keyword-research, site-audit, ai-search-visibility]
 
 commission:
   type: recurring
-  # "get 30% commission on each subscription sale"; "Get paid for every transaction attributed to your link." (seranking.com/affiliate.html, checked 2026-10-13)
+  # "get 30% commission on each subscription sale" / "Get paid for every transaction attributed to your link." (seranking.com/affiliate.html, checked 2026-12-29)
   rate: "30%"
   mode: percentage
   value: 30
   currency: USD
   duration: null
-  # logged-in condition and payout cadence: seranking.com/legal/affiliate.html and seranking.com/affiliate.html (checked 2026-10-13)
+  # logged-in condition: "the user has to be registered and logged in to their SE Ranking account while making the payment" (seranking.com/legal/affiliate.html, checked 2026-12-29); payout cadence: seranking.com/affiliate.html (checked 2026-12-29)
   conditions: "30% of subscription orders placed through your referral link, with no cap; the referred user must be logged in to their SE Ranking account when paying. Once a referral signs up you stay credited for that user. Links may be shared anywhere except paid ads. Payouts every two weeks via PayPal."
 
-# "We store your referred users' cookies for 120 days." (seranking.com/affiliate.html, checked 2026-10-13)
+# "120 days of cookie life" (seranking.com/legal/affiliate.html, checked 2026-12-29)
 cookie_days: 120
 
-# attribution left out: the affiliate page says "First cookie, first claim" while the terms say "last-click attribution" (seranking.com/affiliate.html and seranking.com/legal/affiliate.html, checked 2026-10-13)
+# attribution left out: the affiliate page says "First cookie, first claim" while the terms say "offers last-click attribution" (seranking.com/affiliate.html and seranking.com/legal/affiliate.html, checked 2026-12-29)
 
-# "Receive commission payouts twice a month through PayPal once you reach the minimum threshold of $50." (seranking.com/affiliate.html, checked 2026-10-13)
+# "Receive commission payouts twice a month through PayPal once you reach the minimum threshold of $50." (seranking.com/affiliate.html, checked 2026-12-29)
 payout:
   minimum: 50
   currency: USD
@@ -29,6 +29,7 @@ payout:
 
 signup_url: https://seranking.com/affiliate.html
 approval: auto
+# "You can participate even with a free account." (seranking.com/affiliate.html, checked 2026-12-29); "Share your referral link anywhere (except for paid ads)" (same page)
 restrictions:
   - "No paid ads"
 
@@ -64,12 +65,12 @@ agents:
     - "Marketers tracking brand visibility in AI search answers"
 
 not_published:
-  commission.duration: "2026-10-18"
+  commission.duration: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual
