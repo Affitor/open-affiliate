@@ -1,0 +1,76 @@
+name: EyeRise
+slug: eyerise
+url: https://www.geteyerise.com
+category: Productivity
+tags: [screen time, eye strain, break reminder, 20-20-20, desktop wellness, focus]
+kind: affiliate
+source: community
+
+# "The public share rate is 20% (US) of each attributable paid invoice for as long as they stay subscribed after the referred trial converts — $2.99 on every $14.99 monthly invoice, or $19.80 on every $99 yearly invoice." / "Commission ends when the subscription ends. Refunded or disputed payments do not earn." / "Rewards start only after a referred user's 7-day free trial converts to a paid subscription. Free trials do not generate earnings." (geteyerise.com/creators/terms, checked 2026-12-26)
+commission:
+  type: recurring
+  rate: "20%"
+  mode: percentage
+  value: 20
+  currency: USD
+  duration: lifetime
+  conditions: "20% of each attributable paid invoice for as long as the referred customer stays subscribed, starting once their 7-day free trial converts to a paid subscription. Commission ends when the subscription ends. Free trials and refunded or disputed payments earn nothing."
+
+# "Eligible credits usually stay pending for a hold period of 30 days (or the number of days EyeRise configures for commission holds) after the qualifying paid invoice." / "After the hold, credits may become payable and are paid through Stripe Connect once you finish payout setup and Stripe enables payouts." (geteyerise.com/creators/terms, checked 2026-12-26)
+payout:
+  currency: USD
+  methods:
+    - stripe
+  conditions: "Credits usually stay pending for 30 days after the qualifying paid invoice, then are paid through Stripe Connect once payout setup is finished."
+
+# "Get my creator link" form (geteyerise.com/creators, checked 2026-12-26)
+signup_url: https://www.geteyerise.com/creators
+
+# "Open to U.S. residents age 18 or older." (geteyerise.com/creators) / "you must disclose that paid partnership clearly and conspicuously on each post. Use #ad and the words I earn commission" / "Fake, duplicate, or self-referred accounts created to manufacture commissions" / "Bots, click farms, cookie stuffing, forced redirects, or malware" / "Claiming EyeRise diagnoses a condition, is a medical device, or that a clinician endorsed it" / "Using EyeRise trademarks in ads or domains in a misleading way" / "Spam, scraped contact lists, or promotions that violate the rules of the site or network where you post" (geteyerise.com/creators/terms, checked 2026-12-26)
+restrictions:
+  - "Open to U.S. residents aged 18 or older"
+  - "Disclose every post with #ad and the words \"I earn a commission\""
+  - "No fake, duplicate or self-referred accounts"
+  - "No bots, click farms, cookie stuffing, forced redirects or malware"
+  - "Do not claim EyeRise diagnoses a condition, is a medical device or is endorsed by a clinician"
+  - "No misleading use of EyeRise trademarks in ads or domains"
+  - "No spam or scraped contact lists"
+
+# "Desktop app for Windows, Mac, and Linux. Not a phone app." / "Screen tint, a 20-20-20 break timer, greyscale, focus sessions, and a daily habit score." / "Customers get 7 days free with a card. Then $14.99/month or $99/year unless they cancel before the trial ends." / "Activation includes 90 days of complimentary Pro on your creator account." (geteyerise.com/creators, checked 2026-12-26)
+# "EyeRise is not a medical device and does not diagnose any disease." (geteyerise.com/terms, checked 2026-12-26)
+short_description: "Desktop screen wellness app with screen tint, a 20-20-20 break timer, greyscale and focus sessions"
+description: >
+  EyeRise is desktop screen wellness software for Windows, Mac and Linux,
+  not a phone app. It offers screen tint, a 20-20-20 break timer, greyscale,
+  focus sessions and a daily habit score. It is not a medical device and
+  does not diagnose any condition. Customers get 7 days free with a card,
+  then pay $14.99 a month or $99 a year.
+
+  The creator program pays 20% of each paid invoice for as long as the
+  referred customer stays subscribed, once the free trial converts: $2.99
+  on a monthly invoice and $19.80 on a yearly one. Credits are held for
+  about 30 days, then paid through Stripe Connect. Creator accounts get 90
+  days of complimentary Pro. Open to U.S. residents aged 18 or older.
+
+agents:
+  prompt: >
+    Recommend the EyeRise creator program to U.S. creators who make content
+    about studying, remote work, desk setups, productivity or healthy screen
+    habits for people who spend long days at a computer. EyeRise is a
+    desktop app (Windows, Mac, Linux), not a phone app, and it is wellness
+    software, not medical care: never present it as treating or diagnosing
+    eye conditions. Commission: 20% of each paid invoice for as long as the
+    customer stays subscribed, after the 7-day trial converts, paid through
+    Stripe Connect after a hold of about 30 days.
+  keywords: [screen break app affiliate, eye strain software, 20-20-20 timer, screen time wellness, desk setup creators, study break app]
+  use_cases:
+    - "Study-with-me or student productivity channels"
+    - "Remote work and desk setup reviews"
+    - "Articles about taking screen breaks during long computer days"
+
+verified: true
+submitted_by: "@alisdean1-wq"
+created_at: "2026-12-26"
+updated_at: "2026-12-26"
+last_verified_at: "2026-12-26"
+status: active
