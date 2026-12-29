@@ -27,7 +27,7 @@ OpenAffiliate is an open-source registry of affiliate programs. Every program is
 - **Compare** -- Side-by-side comparison of up to 4 programs. Compare commission, cookie, payout, approval, and more.
 - **Program detail** -- Full breakdown with commission card, program info, restrictions, agent instructions (AGENTS.md), and integration snippets.
 - **Connect tabs** -- Each program page has ready-to-copy code for CLI, AI SDK, and MCP Config integration.
-- **Badge embed** -- SVG badges for your README: `[![OpenAffiliate](https://openaffiliate.dev/badge/stripe.svg)](https://openaffiliate.dev/programs/stripe)`
+- **Badge embed** -- SVG badges for your README: `[![OpenAffiliate](https://openaffiliate.dev/badge/hubspot.svg)](https://openaffiliate.dev/programs/hubspot)`
 - **MCP server** -- Model Context Protocol server (HTTP + stdio) for AI agent integration.
 - **CLI** -- `npx openaffiliate` with `--json` output for scripting and agent consumption.
 - **REST API** -- Public JSON API, no auth required.
@@ -49,13 +49,13 @@ Visit [openaffiliate.dev](https://openaffiliate.dev) to browse and search progra
 npx openaffiliate search "email"
 
 # Filter by category and commission
-npx openaffiliate search --category Database --min-commission 10 --type recurring
+npx openaffiliate search --category CRM --min-commission 10 --type recurring
 
 # Get program details
-npx openaffiliate info stripe
+npx openaffiliate info hubspot
 
 # Add a program to your project
-npx openaffiliate add supabase
+npx openaffiliate add hubspot
 ```
 
 ### MCP (for AI agents)
@@ -136,7 +136,7 @@ npm install openaffiliate-sdk
 import { searchPrograms, getProgram } from "openaffiliate-sdk";
 
 const programs = await searchPrograms("email", { commission_type: "recurring" });
-const stripe = await getProgram("stripe");
+const hubspot = await getProgram("hubspot");
 ```
 
 ### API
@@ -238,7 +238,7 @@ Signup URLs are crawled by `scripts/verify-programs.ts`, which checks that each 
 npm run verify
 
 # Verify a single program
-npx tsx scripts/verify-programs.ts stripe
+npx tsx scripts/verify-programs.ts hubspot
 
 # Verify only changed files (used in CI)
 npm run verify:changed

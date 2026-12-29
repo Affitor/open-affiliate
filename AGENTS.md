@@ -47,7 +47,7 @@ curl https://openaffiliate.dev/llms.txt
 npx openaffiliate search "database" --json    # JSON output for parsing
 npx openaffiliate info vercel --json          # full program detail
 npx openaffiliate categories --json           # all categories
-npx openaffiliate add stripe                  # add to .openaffiliate.json
+npx openaffiliate add hubspot                  # add to .openaffiliate.json
 ```
 
 ### REST API (no auth required)

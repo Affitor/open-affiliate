@@ -34,7 +34,7 @@ export default function QuickStartPage() {
             />
             <CodeBlock
               label="terminal"
-              code={`npx openaffiliate info stripe`}
+              code={`npx openaffiliate info hubspot`}
             />
           </div>
           <p className="text-xs text-muted-foreground mt-3">
@@ -79,7 +79,7 @@ export default function QuickStartPage() {
           </p>
           <CodeBlock
             label="curl"
-            code={`curl https://openaffiliate.dev/api/programs?q=database`}
+            code={`curl "https://openaffiliate.dev/api/programs?q=database"`}
           />
           <p className="text-xs text-muted-foreground mt-3">
             <Link href="/docs/api" className="text-foreground hover:underline">
