@@ -2,22 +2,41 @@ name: "Neuro by SiteNeuro"
 slug: "neuro-by-siteneuro"
 url: "https://siteneuro.com/neuro"
 category: "AI"
-verified: false
+verified: true
+last_verified_at: "2026-12-29"
 
+# "30% of every monthly payment. 40% of every annual payment." (siteneuro.com/partners, checked 2026-12-29)
+# "35% / 45% from 10 clients, 40% / 50% from 25, on every client's payments. Tiers are permanent." (siteneuro.com/partners, checked 2026-12-29)
+# "The life of each client's subscription, renewals included." (siteneuro.com/partners, checked 2026-12-29)
 commission:
   type: "recurring"
-  rate: "30%"
-  mode: "percentage"
-  value: 30
+  rate: "30% on monthly plans, 40% on annual plans, up to 40% / 50%"
+  mode: "tiered"
+  value: 50
   currency: "USD"
+  duration: "lifetime"
+  conditions: "30% of monthly payments and 40% of annual payments, for the life of each client's subscription. The rates rise to 35% / 45% from 10 clients and 40% / 50% from 25, on every client's payments. Subscription payments only: one-time fees, credit packs and taxes do not count, and a refund reverses the commission."
+# "60-day link window. Once a client signs up through you, they stay yours." (siteneuro.com/partners, checked 2026-12-29)
 cookie_days: 60
+# "Monthly, on the 5th, by Wise or PayPal, from a $50 balance." (siteneuro.com/partners, checked 2026-12-29)
 payout:
   minimum: 50
   currency: "USD"
   frequency: "monthly"
+  methods: [wise, paypal]
+  conditions: "Paid on the 5th of each month from a $50 balance. Smaller balances roll over."
 
 signup_url: "https://siteneuro.com/partners"
+# "We review every application and reply within 24 hours." (siteneuro.com/partners, checked 2026-12-29)
 approval: "manual"
+approval_time: "24 hours"
+# "install Neuro on at least one website within 30 days; and refer a first paying client within 90 days" (siteneuro.com/legal/partner-terms, checked 2026-12-29)
+restrictions:
+  - "Partners are asked to install Neuro on one website within 30 days and refer a first paying client within 90 days"
+  - "Accounts with no activity for 60 days may be paused; earned commission is kept"
+  - "Disclose the partnership wherever you share the link"
+  - "No self-referrals, spam or cookie stuffing"
+  - "No paid search ads on SiteNeuro or Neuro"
 
 short_description: "AI chatbot for business websites that answers visitors and captures leads 24/7"
 description: "Neuro is an AI chatbot for business websites that works like a sales employee. It learns a site in about 60 seconds, answers from the business's own facts and captures leads day and night. It works on WordPress, Shopify, Wix, Squarespace or any custom site. Partners earn 30% recurring on monthly plans and 40% on annual plans, for the life of each client's subscription. Rates rise to 35%/45% from 10 clients and 40%/50% from 25. The same link also covers SiteNeuro, which starts with a new website for a small business. Payouts are monthly by Wise or PayPal."
@@ -29,3 +48,4 @@ agents:
 tags: ["saas", "ai", "chatbot", "recurring", "agencies"]
 submitted_by: "@sitesparkweb-debug"
 created_at: "2026-12-25"
+updated_at: "2026-12-29"

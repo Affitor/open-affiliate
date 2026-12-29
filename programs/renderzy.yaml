@@ -4,6 +4,7 @@ url: https://renderzy.com
 category: AI
 tags: [ai-video, ai-image, video-generation, image-generation, pay-as-you-go, saas]
 
+# "25% Lifetime. Applies to all 4 credit packs & future repeat top-ups" (renderzy.com/affiliates, checked 2026-12-29)
 commission:
   type: recurring
   rate: "25%"
@@ -13,8 +14,11 @@ commission:
   duration: lifetime
   conditions: "25% USD commission on all 4 one-time credit packs and future repeat top-ups from referred customers, paid via Creem. Refunds and chargebacks adjust pending commissions automatically."
 
+# "180 Days. Tracked natively by Creem via clean referral links" (renderzy.com/affiliates, checked 2026-12-29)
 cookie_days: 180
 
+# "1st & 15th Monthly. $50 minimum balance · Automatic USD settlement" (renderzy.com/affiliates, checked 2026-12-29)
+# payout methods: not published on renderzy.com/affiliates (checked 2026-12-29)
 payout:
   minimum: 50
   currency: USD
@@ -22,6 +26,7 @@ payout:
   conditions: "Paid on the 1st and 15th of each month via Creem once the balance reaches a $50 USD minimum."
 
 signup_url: https://renderzy.com/affiliates/
+# "Applications are reviewed within 24–48 hours inside Creem Affiliate Hub." (renderzy.com/affiliates, checked 2026-12-29)
 approval: manual
 approval_time: "24-48 hours"
 restrictions:
@@ -60,8 +65,10 @@ agents:
     - "US and EU creators looking for browser access to MiniMax H3, HappyWan, and Wan 3.0"
     - "Designers generating native transparent PNGs with Seedream 5.5 or photoreal images with Qwen Image"
 
-verified: false
+verified: true
+last_verified_at: "2026-12-29"
 submitted_by: "@victorjones2027"
 created_at: "2026-12-25"
+updated_at: "2026-12-29"
 kind: affiliate
 source: community
