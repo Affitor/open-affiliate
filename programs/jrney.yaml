@@ -33,7 +33,7 @@ payout:
 
 # "Fill in the form and confirm your email. You get a personal link, a discount code and a partner page right away. We look at every partner before the first payout." (jrney.ai/partners/terms, checked 2026-12-24)
 approval: auto
-signup_url: https://jrney.ai/partners/apply
+signup_url: https://jrney.ai/partners
 network: in-house
 
 # "Say clearly that your link or code is a partner link, in every post that has it, in a way your audience will notice." (jrney.ai/partners/terms, checked 2026-12-24)
