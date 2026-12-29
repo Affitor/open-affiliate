@@ -33,6 +33,8 @@
  * alone never identifies a brand.
  *   skip            nothing usable to list: no commission, a malformed number,
  *                   no website, no description, or Affitor's own program. Or
+ *                   product_rates is not "none" (productRatesProblem): the
+ *                   program pays by product, so a person writes its listing. Or
  *                   the brand is on data/affitor-sync-skip.json, which a person
  *                   keeps: checked first, and such a brand is never written,
  *                   taken over or paused.
@@ -123,6 +125,8 @@ export interface AffitorProgram {
   } | null
   /** Detail endpoint only. */
   payout_threshold?: number | null
+  /** Detail endpoint only: { state, items }, read by productRatesProblem. */
+  product_rates?: unknown
   /** Detail endpoint only: rich-text blocks keyed by id. */
   full_description?: Record<string, RichBlock> | null
 }
@@ -178,6 +182,30 @@ function termFields(p: AffitorProgram): Record<string, unknown> {
     default_hold_period_days: p.default_hold_period_days,
     payout_threshold: p.payout_threshold,
   }
+}
+
+/**
+ * Why the sync may not write this program's detail, or null when Affitor
+ * answers exactly { state: "none", items: [] }: no product has its own rate,
+ * so default_policy is what every sale pays. For any other answer a person
+ * writes the listing. The reason carries the rates Affitor states now, to
+ * compare with it. A label is the brand's text and the log is public: quoted,
+ * cut, and without characters that could break the line or read as markup.
+ * The merge lane refuses the same answers (paysOneRate).
+ */
+function productRatesProblem({ product_rates: rates }: AffitorProgram): string | null {
+  if (isRecord(rates) && Array.isArray(rates.items)) {
+    if (rates.state === "none" && !rates.items.length && Object.keys(rates).length === 2) return null
+    const stated = rates.items.map((i: unknown) =>
+      isRecord(i) && typeof i.label === "string" && typeof i.rate === "number" && typeof i.type === "string" && /^cps_[a-z_]+$/.test(i.type)
+        ? `${JSON.stringify(i.label.slice(0, 80).replace(/[\p{C}\p{Zl}\p{Zp}`<>@[\]]/gu, "?"))} ${i.rate}% ${i.type}`
+        : null,
+    )
+    if (rates.state === "ready" && stated.length && !stated.includes(null)) {
+      return `pays by product: edit by hand; Affitor states ${stated.join(", ")}`
+    }
+  }
+  return "product_rates missing or unreadable, so nothing is written"
 }
 
 /** Commission as Affitor states it on its marketplace page, or why there is none to list. */
@@ -988,7 +1016,7 @@ export async function run(o: RunOptions): Promise<{ entries: Entry[]; written: s
     if (program) details.set(program.slug, await fetchDetail(o.fetchJson, program.slug))
   }
   const chosen = plan(list.map((r) => details.get(r.slug) ?? r), listings, o.today, skip).filter(inScope)
-  for (const { entry, program } of chosen) {
+  for (const { entry, program, listing } of chosen) {
     if (!program) continue
     const detail = details.get(program.slug)
     if (!detail) throw new Error(`no detail was loaded for ${program.slug}`)
@@ -998,6 +1026,14 @@ export async function run(o: RunOptions): Promise<{ entries: Entry[]; written: s
       .filter((k) => k !== "payout_threshold" && (fromList[k] ?? null) !== (fromDetail[k] ?? null))
       .map((field) => ({ field, list: fromList[field] ?? null, detail: fromDetail[field] ?? null }))
     if (disagree.length) entry.list_vs_detail = disagree
+    // Only here, since the list never carries product_rates. A conflict or a slug collision writes nothing anyway.
+    const byProduct = productRatesProblem(detail)
+    if (byProduct && entry.action !== "conflict" && entry.action !== "slug-collision" && !detail.is_platform_program) {
+      entry.action = "skip"
+      entry.reason = byProduct
+      if (!listing) entry.file = null
+      delete entry.affitor_terms
+    }
   }
 
   // Missing from one list response proves nothing: a pause or an unlink needs
