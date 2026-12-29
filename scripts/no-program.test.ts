@@ -6,10 +6,7 @@
  * so run it after build-registry (CI runs it after `npm run build`, whose
  * prebuild does that).
  *
- * Run with `npx tsx --test --test-force-exit scripts/no-program.test.ts`:
- * mcp-handler starts a module-level setInterval it never unrefs
- * (node_modules/mcp-handler/dist/index.js, cleanupInterval), so the process
- * would otherwise stay alive after the last test.
+ * Run with `npx tsx --test scripts/no-program.test.ts`.
  */
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
