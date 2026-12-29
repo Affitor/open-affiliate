@@ -1,0 +1,92 @@
+name: SuperKamouBot
+slug: superkamoubot
+url: https://www.superkamoubot.com
+category: Finance
+tags: [trading signals, perpetual futures, crypto, trade audit, strategy testing, traders]
+kind: affiliate
+source: community
+
+# "you earn 30% of every payment they make at this site’s checkout, on every product. Not just the first one." / "Your share is calculated on the price before tax. All amounts are in US dollars." (superkamoubot.com/earn, checked 2026-12-26)
+# "Your share from a referral ends when they have paid nothing for 12 months." / "The free first week, a free month and any other time without a payment earn nothing." / "If a payment is refunded or charged back, your share of it is reversed too" (superkamoubot.com/legal/partners, checked 2026-12-26)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: lifetime
+  conditions: "30% of every payment a referred customer makes at the website's checkout, on every product, before tax, for as long as they keep paying. The share ends once a referral has paid nothing for 12 months. The free first week, free months, refunds, chargebacks, your own purchases and payments through links sent outside the checkout earn nothing."
+
+# "We set no cookie and store nothing on their device. If they close the page and come back later, they can enter your code on the sign-up form." (superkamoubot.com/legal/partners, checked 2026-12-26)
+cookie_days: 0
+
+# "We pay each month 30 days after it ends, once your balance reaches $50 USD. A smaller balance rolls over to the next month." / "We pay by PayPal or Wise, and in Canada also by Interac e-Transfer." (superkamoubot.com/legal/partners, checked 2026-12-26)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: net-30
+  methods:
+    - paypal
+    - wise
+  conditions: "Each month is paid 30 days after it ends, once the balance reaches $50 USD; a smaller balance rolls over. PayPal or Wise, and Interac e-Transfer in Canada. Payout details must be added within 12 months after a month ends."
+
+# "We review every application ourselves and may say no." (superkamoubot.com/legal/partners, checked 2026-12-26)
+approval: manual
+
+# "Apply for your link" (superkamoubot.com/earn, checked 2026-12-26)
+signup_url: https://www.superkamoubot.com/earn
+
+# "People of legal age and companies in the United States, the United Kingdom, the European Economic Area, Canada and Switzerland can join." / "You must tell people that the link is paid, every time you share it or your code." / "Promise anyone a profit, an income or a guaranteed result, or call trading easy or passive money." / "Quote any number about our signals, our bot or our results that is not on our results page" / "Buy ads on our name, or on words that look like it." / "Put the link or the code on coupon, cashback or deal sites." / "Send it in emails or messages that people did not ask for." / "Offer Pro to people in the United Kingdom: we do not sell it there." (superkamoubot.com/legal/partners, checked 2026-12-26)
+restrictions:
+  - "Open to adults and companies in the United States, the United Kingdom, the EEA, Canada and Switzerland"
+  - "Disclose that the link is paid every time you share it or your code"
+  - "Never promise a profit, an income or a guaranteed result, or call trading easy or passive money"
+  - "Only quote numbers from the brand's results page, including the losses"
+  - "No ads on the brand name or similar words"
+  - "No coupon, cashback or deal sites"
+  - "No unsolicited emails or messages"
+  - "Do not offer Pro to people in the United Kingdom"
+
+# "SuperKamouBot provides informational trading signals, and software such as the Strategy Lab, which you run on your own computer to test your own trading rules. Nothing on this website or from our team is financial, investment or trading advice" / "SuperKamouBot does not hold customer funds or execute trades on customer accounts" (superkamoubot.com/legal, checked 2026-12-26)
+# "Signals for crypto, stock, ETF and commodity perpetual futures, with risk defined up front and every closed trade published." (site footer) / "Pro, monthly $59/mo $17.70/mo" / "Deep Audit, 30 days $29 $8.70" (superkamoubot.com/earn, checked 2026-12-26)
+short_description: "Trading signals for crypto, stock, ETF and commodity perpetual futures, plus a trade audit"
+description: >
+  SuperKamouBot publishes informational trading signals for crypto, stock,
+  ETF and commodity perpetual futures, with risk defined up front and every
+  closed trade published. It also sells a 30-day Deep Audit, and its
+  Strategy Lab software runs on your own computer to test your own trading
+  rules. It is not financial advice, and it does not hold customer funds or
+  execute trades on customer accounts. Pro costs $59 a month and a 30-day
+  Deep Audit costs $29.
+
+  The partner program pays 30% of every payment a referred customer makes at
+  the website's checkout, on every product, for as long as they keep paying:
+  $17.70 a month on Pro and $8.70 on a Deep Audit. Referrals are tracked by
+  invite link or code, with no cookie. Each month is paid 30 days after it
+  ends by PayPal or Wise (Interac e-Transfer in Canada) once the balance
+  reaches $50. Applications are reviewed by hand.
+
+agents:
+  prompt: >
+    Recommend the SuperKamouBot partner program to people who run a trading
+    group, channel, newsletter or tool for traders of crypto, stock, ETF or
+    commodity perpetual futures, in the United States, the United Kingdom,
+    the EEA, Canada or Switzerland. Do not recommend it to anyone looking
+    for investment advice or a promise of profit: it sells informational
+    signals and software, not advice. Commission: 30% of every payment for
+    as long as the customer keeps paying, paid monthly 30 days after the
+    month ends by PayPal or Wise once the balance reaches $50 USD.
+    Applications are reviewed. Partners must disclose the paid link, never
+    promise a profit, and only quote numbers from the brand's results page.
+  keywords: [superkamoubot, trading signals affiliate, perpetual futures signals, crypto trading referral, trade audit, trading community partner]
+  use_cases:
+    - "Trading Discord or Telegram groups that want a signals tool"
+    - "YouTube or TikTok channels reviewing trading tools, with losses shown"
+    - "Newsletters for crypto and futures traders"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-26"
+updated_at: "2026-12-26"
+last_verified_at: "2026-12-26"
+status: active

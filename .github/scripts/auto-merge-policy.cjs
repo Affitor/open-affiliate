@@ -416,7 +416,7 @@ function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseC
     cps_lifetime: ["recurring", "lifetime"],
     cps_one_time: ["one-time", null],
   }
-  if (!Object.hasOwn(kinds, policy.commission_type)) {
+  if (typeof policy.commission_type !== "string" || !Object.hasOwn(kinds, policy.commission_type)) {
     return "unknown commission type"
   }
   const [type, duration] = kinds[policy.commission_type]
@@ -457,6 +457,18 @@ function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseC
     ),
   }
 }
+
+/**
+ * Whether default_policy is what every sale pays: product_rates is exactly
+ * { state: "none", items: [] }. Any other program is a person's to write.
+ * Mirrors productRatesProblem() in scripts/sync-affitor.ts.
+ */
+const paysOneRate = ({ product_rates: rates }) =>
+  isRecord(rates) &&
+  rates.state === "none" &&
+  Array.isArray(rates.items) &&
+  rates.items.length === 0 &&
+  Object.keys(rates).length === 2
 
 /**
  * What the sync owns on a brand's own listing linked under also_on.affitor:
@@ -753,6 +765,10 @@ async function evaluateAffitorSyncPolicy({
       }
       if (data.is_platform_program) {
         reasons.push(`${slug} is Affitor's own platform program: ${name}`)
+      }
+      if (!paysOneRate(data)) {
+        reasons.push(`${slug}'s product_rates is not none with no items, so a person edits this listing: ${name}`)
+        continue
       }
       const owned = affitorOwnedFields(
         data,

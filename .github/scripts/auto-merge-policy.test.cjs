@@ -330,6 +330,7 @@ function affitorProgram(slug, partial = {}) {
       duration_months: 12,
     },
     payout_threshold: 50,
+    product_rates: { state: "none", items: [] },
     ...partial,
   }
 }

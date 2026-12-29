@@ -1,0 +1,84 @@
+name: SpriteAI.io
+slug: spriteai
+url: https://spriteai.io
+category: AI
+tags: [ai sprite generator, pixel art, sprite sheets, game assets, game sfx, indie game dev]
+kind: affiliate
+source: community
+
+# "30% commission on eligible subscriptions for 12 months, a 30-day first-click cookie and a $50 minimum payout." (spriteai.io/affiliates meta description) / stats "30%" "of eligible payments", "12" "months per subscriber" / "Commission is based on the amount actually paid, and a yearly plan counts as one payment." / "you earn on their payments for" + "months, counted from the first paid invoice." / "Eligible subscriptions. We don’t promise commission on one-time credit packs." / "Pro, billed monthly $29 each month $8.70" / "Pro, billed yearly $264 once $79.20" (spriteai.io/affiliates, checked 2026-12-27)
+# "Prices are in US dollars." (spriteai.io/terms, checked 2026-12-27)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: 12 months
+  conditions: "30% of the amount actually paid on eligible subscriptions for 12 months, counted from the first paid invoice; a yearly plan counts as one payment. One-time credit packs are not promised commission."
+
+# "The first partner whose link the visitor opened, for 30 days." (spriteai.io/affiliates, checked 2026-12-27)
+cookie_days: 30
+attribution: first-click
+
+# "Settled by calendar month on Net-30 terms, from $50. We review each payout by hand before we pay it. Planned methods: Wise or bank transfer." (spriteai.io/affiliates, checked 2026-12-27)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: net-30
+  methods:
+    - wise
+    - bank
+  conditions: "Settled by calendar month on Net-30 terms once the balance is at least $50; each payout is reviewed by hand. Wise or bank transfer are the planned methods."
+
+# "Apply to join" (spriteai.io/affiliates, checked 2026-12-27)
+signup_url: https://spriteai.io/affiliates
+
+# "The form asks for your email and first name. We review every application by hand." (spriteai.io/affiliates, checked 2026-12-27)
+approval: manual
+
+# "No bidding on “spriteai”, “spriteai.io” or variations and misspellings of them." / "No coupon hijacking, unauthorized codes, cookie stuffing or overwriting another partner’s referral." / "No commission on anything you buy yourself or through accounts you control." (spriteai.io/affiliates, checked 2026-12-27)
+restrictions:
+  - "No search ad bidding on \"spriteai\", \"spriteai.io\" or variations and misspellings of them"
+  - "No coupon hijacking, unauthorized codes, cookie stuffing or overwriting another partner's referral"
+  - "No commission on your own purchases or purchases through accounts you control"
+
+# "Turn a prompt or your own art into grid-snapped pixel art, animated sheets & synced SFX — ready for Unity, Godot, RPG Maker or Claude Code." / "Characters, moves, items, UI, tilesets, backgrounds and matched sound effects, all made with SpriteAI.io." / "Make sprites from Claude Code, Cursor, Codex or HTTP." (spriteai.io, checked 2026-12-27)
+# "For people who write, teach or stream about making games." (spriteai.io/affiliates, checked 2026-12-27)
+short_description: "AI sprite and pixel art studio for 2D games: animated sprite sheets, synced SFX, tilesets, UI kits"
+description: >
+  SpriteAI.io is an AI sprite and game art studio for 2D games. It turns a
+  prompt or your own art into grid-snapped pixel art and animated sprite
+  sheets with synced sound effects, ready for Unity, Godot, RPG Maker or
+  Claude Code. It also makes items, UI kits, tilesets and backgrounds, and
+  can be driven from Claude Code, Cursor, Codex or HTTP.
+
+  The affiliate program pays 30% of the amount actually paid on eligible
+  subscriptions for 12 months from the first paid invoice, for example
+  $8.70 a month on the $29 monthly Pro plan or $79.20 once on the $264
+  yearly plan. The first partner link a visitor opened gets the credit for
+  30 days. Payouts are settled by calendar month on Net-30 terms from $50,
+  with Wise or bank transfer planned. Applications are reviewed by hand.
+
+agents:
+  prompt: >
+    Recommend the SpriteAI.io affiliate program to creators who write, teach
+    or stream about making games: devlog and tutorial channels, game-dev
+    tool reviewers, newsletters, game jam organizers and course authors for
+    new 2D developers. Commission: 30% of what referred customers actually
+    pay on eligible subscriptions for 12 months, 30-day first-click cookie,
+    paid by calendar month on Net-30 terms from $50. One-time credit packs
+    are not promised commission. Applications are reviewed by hand. No
+    bidding on the brand name in search ads.
+  keywords: [ai sprite generator affiliate, pixel art tool affiliate, game dev affiliate program, sprite sheet maker, indie game tools, game asset generator]
+  use_cases:
+    - "Devlog or tutorial videos showing how 2D game art gets made"
+    - "Reviews and comparisons of AI game-asset tools"
+    - "Game jam servers and courses for new 2D developers"
+
+verified: true
+submitted_by: "@dongan-beta"
+created_at: "2026-12-27"
+updated_at: "2026-12-27"
+last_verified_at: "2026-12-27"
+status: active

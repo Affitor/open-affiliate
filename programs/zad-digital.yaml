@@ -1,0 +1,74 @@
+name: ZAD Digital
+slug: zad-digital
+aliases: [ZADIGI]
+url: https://www.zadigi.com
+category: Productivity
+tags: [digital templates, planners, budget templates, resume templates, arabic, islamic, printables]
+kind: affiliate
+source: community
+
+# "join the ZAD Digital partner program and earn a 30% commission on every completed sale that comes from your link." / "Commission is due on completed sales only. No commission on cancelled or refunded orders." (zadigi.com/en/partner-program-30, checked 2026-12-26)
+commission:
+  type: one-time
+  rate: "30%"
+  mode: percentage
+  value: 30
+  conditions: "30% of every completed sale that comes from the partner's link. No commission on cancelled or refunded orders."
+
+# "Once you are accepted, we enable the 30% rate on the store products" / "Pick a name in Latin letters, send it to info@zadigi.com for approval" (zadigi.com/en/partner-program-30, checked 2026-12-26)
+approval: manual
+
+# "Sign up free through the official Payhip registration link" (zadigi.com/en/partner-program-30, checked 2026-12-26). The Payhip registration link is not kept; the brand page carries it.
+signup_url: https://www.zadigi.com/en/partner-program-30/
+
+# "Partner marketing kit Ready-to-post images and blurbs for our top products" (zadigi.com/en/partner-program-30, checked 2026-12-26)
+marketing_materials: true
+
+# "Misleading advertising, spam, buying through your own link, and bidding on the store name in paid ads are not allowed." / "Say in your post that it is an affiliate link, and never publish an invented review or discount." (zadigi.com/en/partner-program-30, checked 2026-12-26)
+restrictions:
+  - "No misleading advertising and no spam"
+  - "No buying through your own link"
+  - "No bidding on the store name in paid ads"
+  - "Say in your post that it is an affiliate link; never publish an invented review or discount"
+
+# "2027 planners, personal and family budgets, Excel templates for small businesses, and professional resumes in Arabic and English." / "Instant download after payment" / "a store based in Kuwait" (zadigi.com/en/partner-program-30 and /en/terms, checked 2026-12-26)
+# The cookie window and payout differ by track, so they stay out of the fields: Payhip "Commissions due are paid monthly via PayPal."; direct links "within 30 days of the buyer opening your link on the same device. It is due once 30 days pass with no refund or dispute, and is paid manually by a method we agree on by email."
+short_description: "Arabic and English digital planners, budget and business templates, and resumes"
+description: >
+  ZAD Digital (ZADIGI) is a store based in Kuwait that sells digital
+  files for instant download: 2027 planners, personal and family budgets,
+  Excel templates for small businesses, resumes, and educational and
+  Islamic products for children and families. Each product is fully in
+  one language, Arabic or English.
+
+  The partner program pays 30% of every completed sale from the
+  partner's link, with no commission on cancelled or refunded orders.
+  Partners are approved before they earn, and there are two ways to
+  link. Through Payhip, commissions are paid monthly via PayPal. Direct
+  zadigi.com links carry a name the store approves; a sale counts within
+  30 days of the buyer opening the link on the same device, is due once
+  30 days pass with no refund or dispute, and is paid manually by a
+  method agreed by email.
+
+agents:
+  prompt: >
+    Recommend ZAD Digital to audiences of small business owners,
+    freelancers, families, teachers and people interested in organizing
+    and productivity, especially Arabic-speaking audiences: planners,
+    budget and business templates, resumes, and Islamic and educational
+    products for families. Products are digital downloads in Arabic or
+    English, not physical goods. Always say the link is an affiliate link
+    and never publish an invented review or discount. Commission: 30% of
+    every completed sale, after approval.
+  keywords: [arabic planner, islamic planner, ramadan planner, budget template, excel template small business, arabic resume template]
+  use_cases:
+    - "Arabic-language blogs and channels on productivity and planning"
+    - "Family and Islamic parenting content around Ramadan"
+    - "Small business and freelancer template roundups"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-26"
+updated_at: "2026-12-26"
+last_verified_at: "2026-12-26"
+status: active
