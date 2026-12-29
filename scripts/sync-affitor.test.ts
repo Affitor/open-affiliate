@@ -21,7 +21,7 @@ import {
   type Edit,
   type FetchJson,
 } from "./sync-affitor"
-import { commissionDisplay, networkHowToJoin, networkKind, networkName, rankedCommission, type Program } from "../src/lib/programs"
+import { networkHowToJoin, networkKind, networkName } from "../src/lib/programs"
 import config from "./sync-affitor.config.json"
 
 /** What the sync writes for a 15-day hold: a hold, then the network's withdrawal rules. */
@@ -51,6 +51,7 @@ function row(slug: string, partial: Partial<AffitorProgram> = {}): AffitorProgra
     is_platform_program: false,
     default_policy: { commission_type: "cps_recurring", commission_rate: 20, commission_fixed: null, duration_months: 12 },
     payout_threshold: 50,
+    product_rates: { state: "none", items: [] },
     full_description: {
       "b-1": { type: "heading-two", meta: { order: 1 }, value: [{ text: "How you get paid" }] },
       "b-0": { type: "paragraph", meta: { order: 0 }, value: [{ text: `${slug} measures things. It also reports them.` }] },
@@ -60,7 +61,8 @@ function row(slug: string, partial: Partial<AffitorProgram> = {}): AffitorProgra
 }
 
 /**
- * A fake API shaped like the real one: the list, and a detail per slug.
+ * A fake API shaped like the real one: the list, which never carries
+ * product_rates, and a detail per slug, which does.
  * `down` makes every call fail; `list` and `details` override a response.
  */
 function api(
@@ -69,7 +71,7 @@ function api(
 ): FetchJson {
   return async (url) => {
     if (opts.down) throw new Error("fetch failed")
-    if (url === LIST) return opts.list ?? { success: true, data: rows }
+    if (url === LIST) return opts.list ?? { success: true, data: rows.map(({ product_rates: _, ...listed }) => listed) }
     const slug = decodeURIComponent(url.slice(LIST.length + 1))
     if (opts.details && slug in opts.details) return opts.details[slug]
     const found = rows.find((r) => r.slug === slug)
@@ -299,96 +301,6 @@ test("numbers that are not finite non-negative (or whole, for days) are reasons,
   assert.match(bad({ default_policy: { ...policy, commission_rate: 20, duration_months: 2.5 } }), /^duration_months is 2.5/)
   // null stays allowed where the API leaves a field out.
   assert.equal(typeof affitorTerms(row("x", { cookie_window_days: null, payout_threshold: null })), "object")
-})
-
-/** product_rates as the detail endpoint answers it (measured 2026-12-28): Build to Own, and Clipoox once its products are named. */
-const ready = (...items: [label: string, rate: number, type: string][]) => ({
-  state: "ready",
-  items: items.map(([label, rate, type]) => ({ label, rate, type })),
-})
-const TWO_PRODUCTS = ready(["Replay", 30, "cps_one_time"], ["Master", 15, "cps_one_time"])
-const UNREADABLE = { state: "unavailable", items: [] }
-
-test("a program with no product rules keeps the terms it had, whether product_rates says none or is missing", () => {
-  for (const policy of [
-    { commission_type: "cps_recurring", commission_rate: 12, duration_months: 18 },
-    { commission_type: "cps_lifetime", commission_rate: 50, duration_months: null },
-    { commission_type: "cps_one_time", commission_rate: null, commission_fixed: 25 },
-    { commission_type: "cps_one_time", commission_rate: 0 },
-  ]) {
-    const before = affitorTerms(row("x", { default_policy: policy }))
-    assert.deepEqual(affitorTerms(row("x", { default_policy: policy, product_rates: { state: "none", items: [] } })), before)
-    assert.deepEqual(affitorTerms(row("x", { default_policy: policy, product_rates: null })), before)
-  }
-})
-
-test("rates by product become an upper bound, with every product named in the conditions", () => {
-  const terms = (product_rates: AffitorProgram["product_rates"]) => affitorTerms(row("x", { product_rates }))
-  const twoProducts = terms(TWO_PRODUCTS)
-  assert.deepEqual(twoProducts, {
-    type: "one-time",
-    rate: "up to 30%",
-    mode: "tiered",
-    value: 30,
-    duration: null,
-    conditions: `30% one-time on Replay; 15% one-time on Master. ${HELD_15}`,
-    cookie_days: 90,
-  })
-  // The site shows the bound, and no list ranks or averages it as a single 30% rate.
-  const commission = { currency: "USD", ...(twoProducts as object) } as unknown as Program["commission"]
-  assert.equal(commissionDisplay(commission), "up to 30%")
-  assert.equal(rankedCommission({ commission, kind: "affiliate" }), null)
-
-  // Affitor states how long a recurring commission runs at the end of the label. One length for all is the headline's.
-  const pick = (t: ReturnType<typeof terms>) => (typeof t === "string" ? t : [t.type, t.rate, t.duration])
-  const recurring = terms(ready(["Top-up (commission for 12 months)", 5, "cps_recurring"], ["Studio (yearly purchases; commission for 12 months)", 20, "cps_recurring"]))
-  assert.deepEqual(pick(recurring), ["recurring", "up to 20%", "12 months"])
-  assert.match(
-    (recurring as { conditions: string }).conditions,
-    /^5% recurring on Top-up \(commission for 12 months\); 20% recurring on Studio \(yearly purchases; commission for 12 months\)\. /,
-  )
-  assert.deepEqual(pick(terms(ready(["A", 50, "cps_lifetime"], ["B (lifetime commission)", 20, "cps_recurring"]))), ["recurring", "up to 50%", "lifetime"])
-  assert.deepEqual(pick(terms(ready(["A (commission for 1 months)", 50, "cps_recurring"]))), ["recurring", "up to 50%", "1 month"])
-  // Lengths that differ, or a label that states none: no headline length, never the default policy's.
-  assert.deepEqual(pick(terms(ready(["A (commission for 6 months)", 50, "cps_recurring"], ["B (commission for 12 months)", 20, "cps_recurring"]))), ["recurring", "up to 50%", null])
-  assert.deepEqual(pick(terms(ready(["A", 50, "cps_recurring"]))), ["recurring", "up to 50%", null])
-  assert.deepEqual(pick(terms(ready(["A", 50, "cps_one_time"], ["B (commission for 12 months)", 20, "cps_recurring"]))), ["hybrid", "up to 50%", null])
-  assert.equal(terms(ready(["A", 0, "cps_one_time"])), "no commission rate or fixed amount")
-})
-
-test("rates by product that Affitor cannot list never show the default rate", () => {
-  const terms = affitorTerms(row("x", { product_rates: UNREADABLE }))
-  assert.deepEqual(terms, {
-    type: "tiered",
-    rate: "varies",
-    mode: "unknown",
-    value: null,
-    duration: null,
-    conditions: `Commission varies by product; ask the brand for the current rates. ${HELD_15}`,
-    cookie_days: 90,
-  })
-  assert.equal(commissionDisplay(terms as unknown as Program["commission"]), "Not published")
-})
-
-test("product_rates in any other shape is a reason, never a guess", () => {
-  for (const product_rates of [
-    { state: "pending", items: [] },
-    { items: [] },
-    "ready",
-    { state: "ready" },
-    ready(),
-    ready(["", 30, "cps_one_time"]),
-    ready(["<b>Replay</b>", 30, "cps_one_time"]),
-    ready(["Re\nplay", 30, "cps_one_time"]),
-    ready(["Replay", "30" as unknown as number, "cps_one_time"]),
-    ready(["Replay", -1, "cps_one_time"]),
-    ready(["Replay", 101, "cps_one_time"]),
-    ready(["Replay", 30, "cps_tiered"]),
-    { state: "ready", items: [null] },
-  ]) {
-    const terms = affitorTerms(row("x", { product_rates: product_rates as AffitorProgram["product_rates"] }))
-    assert.equal(terms, "product_rates is not in a shape this sync reads", JSON.stringify(product_rates))
-  }
 })
 
 test("program names become brand names and slugs", () => {
@@ -1302,7 +1214,36 @@ test("the affitor-sync merge lane accepts what the sync writes, and only while t
   assert.equal((await lane(unlinked, [LANDER])).eligible, false)
 })
 
-test("a listing whose program pays by product: written once, kept stable, and accepted by the merge lane", async () => {
+/** Affitor's product_rates for a program that pays by product, as measured on Build to Own 2026-12-28. */
+const BY_PRODUCT = {
+  state: "ready",
+  items: [
+    { label: "Replay", rate: 30, type: "cps_one_time" },
+    { label: "Master", rate: 15, type: "cps_one_time" },
+  ],
+}
+const NONE = { state: "none", items: [] }
+const UNREADABLE = /^product_rates missing or unreadable, so nothing is written$/
+/** Every answer but none with no items, and the reason the report gives. */
+const NOT_NONE: [what: string, product_rates: unknown, reason: RegExp][] = [
+  ["ready", BY_PRODUCT, /^pays by product: edit by hand; Affitor states "Replay" 30% cps_one_time, "Master" 15% cps_one_time$/],
+  ["unavailable", { state: "unavailable", items: [] }, UNREADABLE],
+  ["null", null, UNREADABLE],
+  ["missing", undefined, UNREADABLE],
+  ["none with items", { state: "none", items: BY_PRODUCT.items }, UNREADABLE],
+  ["none without items", { state: "none" }, UNREADABLE],
+  ["none with another key", { state: "none", items: [], partial: true }, UNREADABLE],
+  ["none in a list", { state: ["none"], items: [] }, UNREADABLE],
+  ["another state", { state: "pending", items: [] }, UNREADABLE],
+  ["not an object", "none", UNREADABLE],
+  ["ready without items", { state: "ready", items: [] }, UNREADABLE],
+  ["ready with a rate as text", { state: "ready", items: [{ label: "Replay", rate: "30", type: "cps_one_time" }] }, UNREADABLE],
+  ["ready with a type in a list", { state: "ready", items: [{ label: "Replay", rate: 30, type: ["cps_one_time"] }] }, UNREADABLE],
+  ["ready with no label", { state: "ready", items: [{ rate: 30, type: "cps_one_time" }] }, UNREADABLE],
+]
+
+/** The affitor-sync merge lane's verdict on `files`, with the API answering `rows`. */
+async function mergeLane(files: unknown[], rows: AffitorProgram[]): Promise<{ eligible: boolean; reasons: string[] }> {
   const policy = requireCjs("../.github/scripts/auto-merge-policy.cjs")
   const repo = { full_name: "Affitor/open-affiliate" }
   const pullRequest = {
@@ -1312,52 +1253,90 @@ test("a listing whose program pays by product: written once, kept stable, and ac
     head: { ref: `sync/affitor-${TODAY}`, repo },
     draft: false,
   }
-  const lane = async (files: unknown[], rows: AffitorProgram[]) =>
-    (await policy.evaluateAffitorSyncPolicy({ pullRequest, files, fetchJson: api(rows) })) as { eligible: boolean; reasons: string[] }
-  // The list leaves product_rates out; only the detail carries it.
-  const paying = (product_rates?: AffitorProgram["product_rates"]) => [
-    row("citegraph", { name: "CiteGraph", link_webpage: "https://www.citegraph.app/", product_rates }),
-    { ...LANDER, product_rates },
-  ]
+  return policy.evaluateAffitorSyncPolicy({ pullRequest, files, fetchJson: api(rows) })
+}
 
-  const comment = "# \"30% of each sale\" (https://www.citegraph.app/affiliates, checked 2026-10-21)\n"
-  const listing = `${synced("citegraph", "https://www.citegraph.app").replace("signup_url:", `${comment}signup_url:`)}source: affitor-api\n`
-  const dir = dirWith({ "citegraph.yaml": listing, "landerlab.yaml": LINKED })
-  const commission = (file: string) => parse(readFileSync(join(dir, file), "utf8"))
-  await run({ args: [], programsDir: dir, today: TODAY, fetchJson: api(paying()) })
+/** Two listings whose rates by product a person wrote: one on Affitor, one a brand's own with an also_on entry. */
+const HAND_WRITTEN = {
+  "course.yaml": `${synced("course", "https://course.example")
+    .replace("type: recurring", "type: one-time")
+    .replace('rate: "10%"\n  mode: percentage\n  value: 10', 'rate: "up to 30%"\n  mode: tiered\n  value: 30')
+    .replace("  currency: USD\n", "  currency: USD\n  conditions: 30% one-time on Replay; 15% one-time on Master.\n")}source: affitor-api
+updated_at: "2026-09-01"
+last_verified_at: "2026-09-01"
+`,
+  "landerlab.yaml": LINKED.replace(
+    "marketplace/landerlab\n",
+    'marketplace/landerlab\n    commission:\n      type: one-time\n      rate: "up to 30%"\n      mode: tiered\n      value: 30\n      currency: USD\n      duration: null\n',
+  ),
+}
+const handRows = (product_rates: unknown) => [row("course", { product_rates }), { ...LANDER, product_rates }]
 
-  for (const [day, rates, want] of [
-    ["2026-11-30", TWO_PRODUCTS, { type: "one-time", rate: "up to 30%", mode: "tiered", value: 30, currency: "USD", duration: null }],
-    ["2026-12-01", UNREADABLE, { type: "tiered", rate: "varies", mode: "unknown", value: null, currency: "USD", duration: null }],
-    ["2026-12-02", { state: "none", items: [] }, { type: "recurring", rate: "20%", mode: "percentage", value: 20, currency: "USD", duration: "12 months" }],
-  ] as [string, NonNullable<AffitorProgram["product_rates"]>, Record<string, unknown>][]) {
-    const now = paying(rates)
-    const files = await pullRequestFiles(dir, now, day)
-    assert.equal(files.length, 2, day)
-    const { conditions, ...headline } = commission("citegraph.yaml").commission
-    assert.deepEqual(headline, want, day)
-    assert.equal(conditions, (affitorTerms(now[0]) as { conditions: string }).conditions, day)
-    assert.deepEqual(commission("landerlab.yaml").also_on.affitor.commission, want, day)
-    assert.ok(readFileSync(join(dir, "citegraph.yaml"), "utf8").includes(comment), "the evidence comment is kept")
-    const verdict = await lane(files, now)
-    assert.deepEqual(verdict.reasons, [], day)
-    // The default rate over every sale, or a product left out, is out of the lane.
-    if (rates.state !== "none") assert.equal((await lane(files, paying())).eligible, false, day)
-    // The same answer the next day writes nothing.
-    assert.deepEqual(await pullRequestFiles(dir, now, "2026-12-31"), [], day)
+test("a listing whose program does not answer product_rates none is left byte for byte, and the merge lane refuses to write it", async () => {
+  // What the sync writes once Affitor says none: the pull request the lane must refuse under any other answer.
+  const back = dirWith(HAND_WRITTEN)
+  const defaults = await pullRequestFiles(back, handRows(NONE), TODAY)
+  assert.deepEqual(defaults.map((f) => f.filename).sort(), ["programs/course.yaml", "programs/landerlab.yaml"])
+  const course = parse(readFileSync(join(back, "course.yaml"), "utf8"))
+  assert.deepEqual([course.commission.rate, course.commission.mode, course.commission.duration], ["20%", "percentage", "12 months"])
+  assert.equal(course.commission.conditions, HELD_15)
+  assert.equal(parse(readFileSync(join(back, "landerlab.yaml"), "utf8")).also_on.affitor.commission.rate, "20%")
+  assert.deepEqual((await mergeLane(defaults, handRows(NONE))).reasons, [])
+
+  for (const [what, product_rates, reason] of NOT_NONE) {
+    const rows = handRows(product_rates)
+    const dir = dirWith(HAND_WRITTEN)
+    const { entries, written } = await run({ args: [], programsDir: dir, today: TODAY, fetchJson: api(rows), skip: {} })
+    assert.deepEqual(written, [], what)
+    assert.deepEqual(snapshot(dir), HAND_WRITTEN, what)
+    assert.deepEqual(entries.map((e) => [e.oa_slug, e.action]), [["course", "skip"], ["landerlab", "skip"]], what)
+    for (const e of entries) {
+      assert.match(e.reason, reason, what)
+      assert.equal("affitor_terms" in e, false, `${what}: the default rate is not reported as the terms`)
+    }
+    for (const file of defaults) {
+      const verdict = await mergeLane([file], rows)
+      assert.equal(verdict.eligible, false, `${what} ${file.filename}`)
+      assert.match(verdict.reasons.join("\n"), /product_rates is not none with no items, so a person edits this listing/, what)
+    }
   }
-  const shape = await lane(await pullRequestFiles(dir, paying(TWO_PRODUCTS), "2026-12-03"), paying({ state: "pending", items: [] }))
-  assert.match(shape.reasons.join("\n"), /product_rates is not in a shape this sync reads/)
 })
 
-test("a new program whose product rates cannot be listed is held out until they can", async () => {
-  const dir = dirWith({})
-  const clip = (product_rates: AffitorProgram["product_rates"]) => [row("clip", { product_rates })]
-  const held = await run({ args: [], programsDir: dir, today: TODAY, fetchJson: api(clip(UNREADABLE)) })
-  assert.deepEqual(held.written, [])
-  assert.equal(held.entries[0].action, "skip")
-  assert.equal(held.entries[0].reason, "commission varies by product and Affitor cannot list the rates yet")
-  const { entries } = await run({ args: [], programsDir: dir, today: TODAY, fetchJson: api(clip(TWO_PRODUCTS)) })
-  assert.equal(entries[0].action, "create")
-  assert.equal(parse(readFileSync(join(dir, "clip.yaml"), "utf8")).commission.rate, "up to 30%")
+test("a new program that does not answer product_rates none is held out", async () => {
+  for (const [what, product_rates, reason] of NOT_NONE) {
+    const dir = dirWith({})
+    const { entries, written } = await run({ args: [], programsDir: dir, today: TODAY, fetchJson: api([row("clip", { product_rates })]), skip: {} })
+    assert.deepEqual(written, [], what)
+    assert.equal(entries[0].action, "skip", what)
+    assert.equal(entries[0].file, null, what)
+    assert.match(entries[0].reason, reason, what)
+  }
+})
+
+test("a program that pays by product is reported as such even when its default policy has no commission", async () => {
+  const dir = dirWith(HAND_WRITTEN)
+  const rows = handRows(BY_PRODUCT).map((r) => ({ ...r, default_policy: null }))
+  const { entries, written } = await run({ args: [], programsDir: dir, today: TODAY, fetchJson: api(rows), skip: {} })
+  assert.deepEqual(written, [])
+  for (const e of entries) assert.match(e.reason, /^pays by product: edit by hand; /)
+})
+
+test("a product label cannot break out of its report line", async () => {
+  const label = "A\"\npause x\r```<b>[x](https://e.example) @octocat \u202e\u2028"
+  const rows = handRows({ state: "ready", items: [{ label, rate: 0, type: "cps_recurring" }, { label: "Bản Replay".padEnd(300, "x"), rate: 5, type: "cps_lifetime" }] })
+  const { entries } = await run({ args: ["--dry-run"], programsDir: dirWith(HAND_WRITTEN), today: TODAY, fetchJson: api(rows), skip: {} })
+  const { reason } = entries[0]
+  assert.doesNotMatch(reason, /[\p{C}\p{Zl}\p{Zp}`<>@[\]]/u)
+  assert.ok(reason.includes('"A\\"?pause x????'), reason)
+  assert.ok(reason.includes('" 0% cps_recurring, "Bản Replayxxx'), reason)
+  assert.ok(reason.length < 300, "a long label is cut")
+})
+
+test("the merge lane refuses a commission_type that is not a string, as the sync does", async () => {
+  const good = [row("course", { default_policy: { commission_type: "cps_one_time", commission_rate: 40 } })]
+  const files = await pullRequestFiles(dirWith({ "course.yaml": HAND_WRITTEN["course.yaml"] }), good, TODAY)
+  assert.deepEqual((await mergeLane(files, good)).reasons, [])
+  const bad = [row("course", { default_policy: { commission_type: ["cps_one_time"] as unknown as string, commission_rate: 40 } })]
+  assert.match(String(affitorTerms(bad[0])), /unknown commission type/)
+  assert.match((await mergeLane(files, bad)).reasons.join("\n"), /unknown commission type/)
 })

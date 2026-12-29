@@ -4,6 +4,9 @@ url: https://build2own.dev
 category: AI
 tags: [online-course, build-with-ai, ai-agents, non-developers]
 
+# Pays by product, so this listing is edited by hand: scripts/sync-affitor.ts leaves it alone and reports the rates Affitor states.
+# "Partners earn on both products, one-time: 30% of the Replay ($59.70 per sale) and 15% of Master ($298.50 per sale)." (https://affitor.com/marketplace/build-to-own-replay, checked 2026-12-28)
+# "30% số tiền khách trả cho mỗi đơn Replay" (https://build2own.dev/affiliates, checked 2026-12-28); that page covers Replay only and does not state Master's rate
 commission:
   type: one-time
   rate: "up to 30%"
@@ -11,20 +14,22 @@ commission:
   value: 30
   currency: USD
   duration: null
-  conditions: 30% one-time on Replay; 15% one-time on Master. Commissions are held 15 days after the sale for refunds and chargebacks. For commissions approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have paid the covering invoice; earlier approved commissions became withdrawable on approval. Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may apply and is shown before confirmation.
+  conditions: 30% one-time on Replay; 15% one-time on Master. Commissions are held 15 days after the sale for refunds and chargebacks. For commissions approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have paid the covering invoice; earlier approved commissions became withdrawable on approval. At least $20 must be available before a withdrawal request. Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may apply and is shown before confirmation.
 
 # "Người bấm link đó rồi mua trong 90 ngày kể từ lần bấm thì đơn đó là của bạn" (https://build2own.dev/affiliates, checked 2026-10-21); the Affitor page also says 90 days
 cookie_days: 90
 attribution: last-click
 tracking_method: cookie
 
-# payout minimum: stated two ways ($10 in the brand agreement, $20 on the Affitor page), see conflicts (checked 2026-10-21)
+# payout minimum and methods: "Rút khi tổng số dư trên Affitor đạt $20, cộng mọi chương trình bạn đang tham gia" and "Trả bằng chuyển khoản ngân hàng hoặc Wise, bất cứ lúc nào số dư đủ" (https://build2own.dev/affiliates, checked 2026-12-28; it said $10 on 2026-10-21); "Minimum payout: $20, combined across all your programs." (https://affitor.com/marketplace/build-to-own-replay, checked 2026-12-28)
 payout:
+  minimum: 20
   currency: USD
-  # "Commissions are held 15 days after the sale, then paid once you reach the $20 minimum." (https://affitor.com/marketplace/build-to-own-replay, checked 2026-10-18)
-  # "Hoa hồng được giữ 15 ngày kể từ ngày mua" (https://build2own.dev/affiliates, checked 2026-10-21), the same 15-day hold as the Affitor page
-  frequency: net-30
-  conditions: "Commissions are held 15 days after the sale before they are paid."
+  # "Choose Withdraw when at least $20 USD is ready." (https://affitor.com/docs/partners/payouts, checked 2026-12-28): the partner asks for each payout; no page states a payment schedule
+  # "Commissions are held 15 days after the sale." (https://affitor.com/marketplace/build-to-own-replay, checked 2026-12-28)
+  # "Hoa hồng được giữ 15 ngày kể từ ngày mua" (https://build2own.dev/affiliates, checked 2026-12-28), the same 15-day hold as the Affitor page
+  frequency: on-request
+  conditions: "Commissions are held 15 days after the sale. Withdrawals are on request, once $20 is available across all your Affitor programs."
   methods:
     - wise
     - bank
@@ -57,14 +62,6 @@ agents:
     - Business owners automating repetitive work with AI
     - People with a product idea who are not developers
 
-conflicts:
-  - field: payout.minimum
-    quote: "affitor.com/marketplace/build-to-own-replay: \"Minimum payout $20 combined across all your programs\". Brand agreement build2own.dev/affiliates §5: \"Rút từ $10\" (withdraw from USD 10). Checked 2026-10-21."
-    values: [10, 20]
-
-not_published:
-  payout.methods: "2026-10-18"
-  restrictions: "2026-10-18"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-12"
@@ -73,7 +70,9 @@ last_verified_at: "2026-12-28"
 kind: affiliate
 source: affitor-api
 status: active
+# "Spam: gửi hàng loạt tới người không đăng ký nhận, đăng link vào chỗ không được phép." (https://build2own.dev/affiliates, checked 2026-12-28); its other two rules, no ads on the brand's keywords and no buying through your own link, are in the network's list below
 restrictions:
+  - "No spam: no bulk messages to people who did not opt in, and no links where they are not allowed"
   - "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing"
   - "No self-referrals: do not refer yourself or your own accounts"
   - No bidding on the brand's keywords in paid search without its written permission
