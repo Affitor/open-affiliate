@@ -33,6 +33,7 @@ payout:
     of a first payment waits 30 days after the second payment.
 
 signup_url: https://pushary.com/creators
+approval: auto
 restrictions:
   - "Every post carries #ad and @usepushary in the post itself; articles say Sponsored at the top"
   - "AI videos are marked as AI"
