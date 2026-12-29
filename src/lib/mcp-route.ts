@@ -626,22 +626,24 @@ async function withBoundedBody(req: Request): Promise<Request | Response> {
   const body = new Uint8Array(MAX_BODY_BYTES);
   let size = 0;
   const reader = req.body.getReader();
-  // Not awaited: a stream that fails to cancel must not delay or replace the answer.
-  const stop = () => void reader.cancel().catch(() => {});
+  // Ends the pending read without cancelling the body: cancelling a Node stream
+  // that ends in the same tick throws outside any catch and takes the process down.
+  const stop = () => reader.releaseLock();
   req.signal.addEventListener("abort", stop);
   try {
     while (!req.signal.aborted) {
       const { done, value } = await reader.read();
       if (done) break;
       if (size + value.byteLength > MAX_BODY_BYTES) {
-        stop();
+        // Not awaited: a stream that fails to cancel must not delay or replace the answer.
+        void reader.cancel().catch(() => {});
         return tooLarge();
       }
       body.set(value, size);
       size += value.byteLength;
     }
   } catch {
-    return refuse(400, "The request body could not be read.");
+    return req.signal.aborted ? gone() : refuse(400, "The request body could not be read.");
   } finally {
     req.signal.removeEventListener("abort", stop);
     reader.releaseLock();

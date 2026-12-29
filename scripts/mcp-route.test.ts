@@ -13,6 +13,7 @@ import { mock, test } from "node:test"
 import { setFlagsFromString } from "node:v8"
 import { runInNewContext } from "node:vm"
 import { readFileSync, existsSync } from "node:fs"
+import { PassThrough } from "node:stream"
 import { resolve } from "node:path"
 import { z } from "zod"
 import ts from "typescript"
@@ -630,6 +631,34 @@ test("a body that fails, or a client that leaves before it is complete, gets a C
   setTimeout(() => { leaving.abort(); assert.ok(socket) }, 20)
   answered(await pending, 499)
   answered(await send(new ReadableStream({ start: (c) => { c.enqueue(submit); c.close() } }), AbortSignal.abort()), 499)
+  assert.equal(store.rows.length, 0)
+
+  // The client leaves in the tick a Node body ends: answered, and nothing thrown afterwards.
+  const uncaught: unknown[] = []
+  const caught = (e: unknown) => uncaught.push(e)
+  process.on("uncaughtException", caught)
+  try {
+    const node = new PassThrough()
+    const leavingAtEnd = new AbortController()
+    const req = new Request("https://openaffiliate.dev/mcp", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+      body: node,
+      signal: leavingAtEnd.signal,
+      duplex: "half",
+    } as unknown as RequestInit)
+    const res = POST(req)
+    node.write(submit)
+    await new Promise((done) => setTimeout(done, 20))
+    leavingAtEnd.abort()
+    node.end()
+    answered(await res, 499)
+    await new Promise((done) => setTimeout(done, 20))
+    assert.equal(req.body!.locked, false, "the body's reader is released")
+  } finally {
+    process.off("uncaughtException", caught)
+  }
+  assert.deepEqual(uncaught, [])
   assert.equal(store.rows.length, 0)
 
   // Control: the same call, completed, is written.
