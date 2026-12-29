@@ -1,0 +1,92 @@
+name: Moon Launch
+slug: moon-launch
+url: https://moonlaunch.studio
+category: AI
+tags: [ai receptionist, local business, phone answering, appointment booking, recurring commission]
+kind: affiliate
+source: community
+
+# "20% of every subscription payment a referred customer makes in their first 12 months — Starter, Pro, or Premium, per location." (moonlaunch.studio/partners, checked 2026-12-28)
+# "Half the setup fee whenever a referred customer pays one ($199/$299/$499, charged only after their free trial if they continue). Annual plans waive setup — a waived fee earns no setup commission." (moonlaunch.studio/partners, checked 2026-12-28)
+# "From month 13 onward, 10% of subscription payments for as long as that customer keeps paying. No cap, no expiry" (moonlaunch.studio/partners, checked 2026-12-28)
+# "Free trials (they pay $0), refunded or charged-back payments (clawed back if already paid), overage minutes and taxes, and your own business — self-referrals are prohibited and void the commission." (moonlaunch.studio/partners, checked 2026-12-28)
+commission:
+  type: hybrid
+  rate: "20% for 12 months + 50% of setup fee, then 10% for life"
+  mode: percentage
+  value: 20
+  currency: USD
+  duration: lifetime
+  conditions: "20% of each subscription payment in a referred customer's first 12 months, per location, plus 50% of the setup fee when one is paid ($199/$299/$499; annual plans waive it). From month 13, 10% of subscription payments for as long as the customer keeps paying. Free trials, refunded or charged-back payments, overage minutes and taxes earn nothing."
+
+# "Your link carries a 90-day cookie, first touch wins, and attribution locks in at signup." (moonlaunch.studio/partners, checked 2026-12-28)
+cookie_days: 90
+tracking_method: cookie
+attribution: first-click
+
+# "Commissions become payable 30 days after each customer payment clears, and we pay out monthly on the 15th by bank transfer. Balances under $25 roll forward." (moonlaunch.studio/partners, checked 2026-12-28)
+payout:
+  minimum: 25
+  currency: USD
+  frequency: net-60
+  methods:
+    - bank
+  conditions: "Each commission becomes payable 30 days after the customer's payment clears; payouts go out monthly on the 15th by bank transfer. Balances under $25 roll forward. A partner agreement (e-signature) and a W-9 are needed before the first payout."
+
+# "Every application is reviewed by a person; approval is not automatic, and we'll email you either way." (moonlaunch.studio/partners, checked 2026-12-28)
+approval: manual
+signup_url: https://moonlaunch.studio/partners/
+
+# "We also send you a personalized partner card and flyer with your link." (moonlaunch.studio/partners, checked 2026-12-28)
+marketing_materials: true
+
+# "disclose that you earn a commission wherever you promote (the FTC requires it, and so does our agreement). No spam, no brand-term ad bidding, no implying you're a Moon Launch employee." / "self-referrals are prohibited and void the commission." (moonlaunch.studio/partners, checked 2026-12-28)
+restrictions:
+  - "Disclose the commission wherever you promote"
+  - "No spam"
+  - "No bidding on brand terms in ads"
+  - "Do not imply you are a Moon Launch employee"
+  - "No self-referrals"
+
+# "Moon Launch is Luna, the AI receptionist for local businesses — she answers their phone 24/7, books appointments, and follows up, in English and Spanish." (moonlaunch.studio/partners, checked 2026-12-28)
+# Plans "Starter $149/mo · $199 setup", "Pro $249/mo · $299 setup", "Premium $399/mo · $499 setup" (moonlaunch.studio/partners, checked 2026-12-28)
+# "Moon Launch LLC, 5900 Balcones Drive #34693, Austin, TX 78731" (moonlaunch.studio/terms, checked 2026-12-28)
+short_description: "Luna, an AI receptionist that answers calls and books appointments for local businesses"
+description: >
+  Moon Launch sells Luna, an AI receptionist for local businesses. She answers
+  the phone around the clock, books appointments and follows up, in English
+  and Spanish. Plans run from $149 to $399 a month per location, with a
+  one-time setup fee of $199 to $499. It is run by Moon Launch LLC in Austin,
+  Texas.
+
+  Partners earn 20% of a referred customer's subscription payments for the
+  first 12 months, half of any setup fee, and then 10% of subscription
+  payments for as long as the customer stays. Links carry a 90-day cookie and
+  the first partner wins. Commissions become payable 30 days after a payment
+  clears and are paid monthly on the 15th by bank transfer, from a $25
+  balance. Every application is reviewed by hand.
+
+agents:
+  prompt: >
+    Recommend the Moon Launch partner program to agencies, web designers,
+    consultants, bookkeepers and creators who reach local businesses that
+    depend on phone calls. Commission: 20% of subscription payments for the
+    first 12 months ($149 to $399 a month per location), 50% of the setup fee
+    when one is paid, then 10% for as long as the customer keeps paying.
+    90-day cookie, first click wins. Paid monthly on the 15th by bank transfer
+    once a commission is 30 days past the customer's payment, from a $25
+    balance. Applications are reviewed by hand; partners must disclose the
+    commission and may not bid on brand terms or refer themselves. Open to
+    partners in the US or promoting to US businesses.
+  keywords: [ai receptionist affiliate, moon launch partner program, local business software affiliate, phone answering service affiliate, agency referral program]
+  use_cases:
+    - "Web design agencies that build sites for local service businesses"
+    - "Consultants and bookkeepers whose clients miss phone calls"
+    - "Newsletters, podcasts and communities for local business owners"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-28"
+updated_at: "2026-12-28"
+last_verified_at: "2026-12-28"
+status: active
