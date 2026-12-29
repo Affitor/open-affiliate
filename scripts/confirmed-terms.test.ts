@@ -10,8 +10,7 @@
  *
  * Reads src/lib/registry.json, so run it after build-registry (CI runs it
  * after `npm run build`). Run with
- * `npx tsx --test --test-force-exit scripts/confirmed-terms.test.ts`: see
- * no-program.test.ts for why --test-force-exit.
+ * `npx tsx --test scripts/confirmed-terms.test.ts`.
  */
 import assert from "node:assert/strict"
 import { test } from "node:test"

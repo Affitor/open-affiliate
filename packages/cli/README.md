@@ -24,13 +24,13 @@ openaffiliate search "email"
 openaffiliate search --category AI --type recurring
 
 # Get full program details
-openaffiliate info stripe
+openaffiliate info hubspot
 
 # List all categories
 openaffiliate categories
 
 # Add a program to your project (.openaffiliate.json)
-openaffiliate add supabase
+openaffiliate add hubspot
 ```
 
 ## JSON output (for agents and scripts)
