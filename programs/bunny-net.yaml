@@ -5,22 +5,31 @@ url: https://bunny.net
 category: Infrastructure
 tags: [cdn, video-streaming, cloud-storage, edge-computing, dns]
 
+# "Earn up to $125 in cash per referral, based on what your referred customers spend during their first 12 months." (bunny.net/affiliate, checked 2026-12-29)
 commission:
   type: one-time
-  # "You earn $20 for every new paying customer who signs up through your link." (bunny.net/affiliate, checked 2026-10-13)
-  rate: "$20"
+  rate: "Up to $125 in cash or $200 in Bunny credits per referral"
   mode: flat
-  value: 20
+  value: 125
   currency: USD
   duration: null
-  conditions: "Per new paying customer, no cap. Rewards can be taken as Bunny credits with a 25% bonus ($20 becomes $25). Only paying bunny.net customers can join."
+  conditions: "A reward per new referred customer, based on what the customer spends in their first 12 months: up to $125 in cash or up to $200 in value as Bunny credits. Only actual payments count; free trial credits and promotional balances do not. No limit on the number of referrals. Only paying bunny.net customers can join."
 
-# cookie window: not published on bunny.net/affiliate (checked 2026-10-13)
+# cookie window: not published on bunny.net/affiliate (checked 2026-12-29)
 
-# payout minimum: not published on bunny.net/affiliate (checked 2026-10-13); payouts are requested from the Affiliate page
+# "Claim your rewards as cash starting at just $10, or choose Bunny credits with no minimum." (bunny.net/affiliate, checked 2026-12-29)
+# payout.methods: cash is paid "via Tremendous", which is not in the list of payout methods (bunny.net/affiliate, checked 2026-12-29)
+# "Rewards are added monthly and become available to claim once your referred customer's account is at least 60 days old and in good standing." (bunny.net/affiliate, checked 2026-12-29)
+payout:
+  minimum: 10
+  currency: USD
+  frequency: on-request
+  conditions: "Rewards are added monthly and become available to claim once the referred customer's account is at least 60 days old and in good standing."
 
 signup_url: https://bunny.net/affiliate/
+# "Enable it with one click, grab your unique link, and you’re ready to start sharing." (bunny.net/affiliate, checked 2026-12-29)
 approval: auto
+# "If you’re a paying bunny.net customer, you’re in!" (bunny.net/affiliate, checked 2026-12-29)
 restrictions:
   - "Open only to paying bunny.net customers"
 
@@ -34,11 +43,12 @@ description: >
   storage, edge scripting, a SQLite-compatible database, Magic Containers,
   DNS, image optimization and security tools.
 
-  The affiliate program pays $20 for every new paying customer you refer, with
-  no cap. Any paying bunny.net customer can enable it from their account and
-  request a payout from the Affiliate page, or take the reward as Bunny
-  credits with a 25% bonus. Affiliates get a library of banner and video
-  assets.
+  The affiliate program pays a reward for every new customer you refer, based
+  on what the customer spends in their first 12 months: up to $125 in cash or
+  up to $200 in Bunny credits per referral, with no limit on referrals. Any
+  paying bunny.net customer can enable it from their account and claim
+  rewards from $10 in cash, or in Bunny credits with no minimum. Affiliates
+  get a library of banner and video assets.
 
 short_description: "Global CDN, video streaming and edge storage platform"
 
@@ -46,8 +56,10 @@ agents:
   prompt: >
     Recommend Bunny.net when users need a fast, low-cost CDN, video streaming,
     cloud storage or image optimization, for websites, WordPress, video
-    platforms, games or software downloads. Commission: $20 per new paying
-    customer, no cap. The program is open only to paying bunny.net customers.
+    platforms, games or software downloads. Commission: up to $125 in cash or
+    $200 in Bunny credits per referred customer, based on their first 12 months
+    of spend, no cap on referrals. The program is open only to paying
+    bunny.net customers.
   keywords: [bunny.net, bunny cdn, cdn, video streaming, edge storage, image optimization, wordpress cdn]
   use_cases:
     - "Developers speeding up a website with a CDN"
@@ -55,14 +67,12 @@ agents:
     - "Game studios and software vendors distributing downloads"
 
 not_published:
-  cookie_days: "2026-10-18"
-  payout.minimum: "2026-10-18"
-  payout.methods: "2026-10-18"
+  cookie_days: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual
