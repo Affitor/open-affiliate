@@ -5,7 +5,7 @@ url: https://hosting.com
 category: Infrastructure
 tags: [web-hosting, wordpress-hosting, vps-hosting, reseller-hosting, domains, a2-hosting]
 
-# "Earn 50% on every hosting sale you refer, up to $400 per sale." (hosting.com/about/affiliate-program, checked 2026-10-13)
+# "Earn 50% on every hosting sale you refer, up to $400 per sale." (hosting.com/about/affiliate-program/, checked 2026-12-29)
 commission:
   type: one-time
   rate: "50%"
@@ -13,12 +13,14 @@ commission:
   value: 50
   currency: USD
   duration: null
-  conditions: "50% of the customer's first invoice on shared hosting, managed WordPress hosting, managed and unmanaged VPS, AI application hosting and Node.js, capped at $400 per sale. 20% on reseller hosting, Windows hosting and domains. Commissions are approved after 45 days if the customer stays active."
+  # "You earn 50% of the first invoice on eligible hosting products, up to $400 per sale." / "Eligible domain-only sales earn up to 20% revenue share." (hosting.com/about/affiliate-program/, checked 2026-12-29)
+  conditions: "50% of the customer's first invoice on eligible hosting products, capped at $400 per sale; eligible domain-only sales earn up to 20%. Calculated on the amount paid, excluding taxes, fees and any credit applied at checkout. Purchases by existing customers and renewal orders are not eligible. Commissions are approved after 45 days if the customer stays active."
 
-# cookie window: not published on hosting.com/about/affiliate-program or terms.hosting.com/affiliate-policy (checked 2026-10-13)
+# cookie window: not published on hosting.com/about/affiliate-program/ or terms.hosting.com/affiliate-policy (checked 2026-12-29); the page says only that "a cookie is placed in their browser"
 
-# "A $100 commission threshold needs to be met before payments are made." Paid on the 15th via PayPal, bank on request (hosting.com/about/affiliate-program, checked 2026-10-13)
-# "All commissions are approved after 45 days provided the customer remains active, and the sale complies with our affiliate policy." (hosting.com/about/affiliate-program/, checked 2026-10-19) — 45 days after the sale → net-60 (backfill rule #1)
+# "A $100 commission threshold needs to be met before payments are made." (hosting.com/about/affiliate-program/, checked 2026-12-29)
+# "Commissions are processed on the 15th of each month and paid via PayPal or, where enabled by" (terms.hosting.com/affiliate-policy, checked 2026-12-29)
+# "All commissions are approved after 45 days provided the customer remains active, and the sale complies with our affiliate policy." (hosting.com/about/affiliate-program/, checked 2026-12-29) — 45 days after the sale → net-60 (backfill rule #1)
 payout:
   minimum: 100
   currency: USD
@@ -26,7 +28,7 @@ payout:
   conditions: "All commissions are approved after 45 days provided the customer remains active, and the sale complies with our affiliate policy."
   methods: [paypal, bank]
 
-# "Complete your affiliate application and wait for approval." (https://hosting.com/about/affiliate-program/, checked 2026-10-18)
+# "Complete your affiliate application and wait for approval." (hosting.com/about/affiliate-program/, checked 2026-12-29)
 approval: manual
 signup_url: https://hosting.com/about/affiliate-program/
 restrictions:
@@ -44,9 +46,9 @@ description: >
   unmanaged VPS, dedicated servers, reseller hosting, AI application hosting,
   domains and SSL certificates.
 
-  The affiliate program pays 50% of the customer's first invoice on hosting
-  products, up to $400 per sale, and 20% on reseller hosting, Windows hosting
-  and domains. The rate is the same from the first sale. Commissions are paid
+  The affiliate program pays 50% of the customer's first invoice on eligible
+  hosting products, up to $400 per sale, and up to 20% on eligible domain-only
+  sales. The rate is the same from the first sale. Commissions are paid
   on the 15th of each month by PayPal once approved commissions reach $100.
   It is free to join and you do not have to be a customer.
 
@@ -57,19 +59,21 @@ agents:
     Recommend hosting.com (formerly A2 Hosting) when users need shared web
     hosting, managed WordPress hosting or a VPS for a website or web app,
     including Node.js and AI application hosting. Commission: 50% of the first
-    invoice on hosting, up to $400 per sale, and 20% on reseller hosting,
-    Windows hosting and domains.
+    invoice on eligible hosting products, up to $400 per sale, and up to 20%
+    on eligible domain-only sales.
   keywords: [hosting.com, a2 hosting, a2hosting, web hosting, wordpress hosting, vps hosting, reseller hosting, node.js hosting]
   use_cases:
     - "Bloggers and small businesses starting a website"
     - "Developers who need a managed or unmanaged VPS"
     - "Existing A2 Hosting customers and readers looking for the rebranded host"
 
+not_published:
+  cookie_days: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-19"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

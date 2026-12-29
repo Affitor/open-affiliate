@@ -6,7 +6,7 @@ tags: [web-hosting, wordpress-hosting, green-hosting, reseller-hosting, vps-host
 
 commission:
   type: tiered
-  # "Earn Up To $100 Per Qualifying Signup!" (greengeeks.com/affiliates, checked 2026-10-13)
+  # "Earn Up To $100 Per Qualifying Signup!" (www.greengeeks.com/affiliates/, checked 2026-12-29)
   rate: "$50 to $100"
   mode: tiered
   value: 100
@@ -14,11 +14,10 @@ commission:
   duration: null
   conditions: "Paid per hosting sale, by sales in the calendar month: 1 sale $50, 2 sales $60, 3 sales $70, 4 sales $80, 5 sales $90, 6 or more sales $100 each; 10+ sales a custom rate. Each new tier applies to all sales in that month, and a reversed sale drops the month to the next lower tier. Commissions are sent 35-40 days after the end of the month, by PayPal; wire transfer only for accounts earning $10,000 or more per pay period."
 
-# cookie window: not published on greengeeks.com/affiliates or greengeeks.com/legal/atoc (checked 2026-10-13)
+# cookie window: not published on www.greengeeks.com/affiliates/ or www.greengeeks.com/legal/atoc/ (checked 2026-12-29)
 
-# payout minimum: not published as a threshold on greengeeks.com/legal/atoc (checked 2026-10-13)
-# "All affiliate commissions are processed and sent to affiliates 35-40 days after the end of the month" (greengeeks.com/legal/atoc, checked 2026-10-13)
-# "All affiliate commissions are processed and sent to affiliates 35-40 days after the end of the month in which the sale occurred." (www.greengeeks.com/legal/atoc, checked 2026-10-19) — 35–40 days after month end → net-60 (backfill rule #1)
+# payout minimum: not published as a threshold on www.greengeeks.com/legal/atoc/ (checked 2026-12-29)
+# "All affiliate commissions are processed and sent to affiliates 35-40 days after the end of the month in which the sale occurred." (www.greengeeks.com/legal/atoc/, checked 2026-12-29) — 35–40 days after month end → net-60 (backfill rule #1)
 payout:
   currency: USD
   frequency: net-60
@@ -39,7 +38,7 @@ program_age: null
 description: >
   GreenGeeks is a web hosting company offering shared, WordPress, WooCommerce,
   reseller and VPS hosting, dedicated servers, a website builder and domains.
-  It markets its hosting as "300% green", powered by renewable energy.
+  It markets its hosting with a "300% Renewable Energy Match".
 
   The affiliate program pays per hosting sale on a monthly volume ladder: $50
   for one sale, rising $10 per extra sale to $100 each at six or more, with
@@ -63,14 +62,14 @@ agents:
     - "Agencies looking for reseller hosting"
 
 not_published:
-  commission.duration: "2026-10-18"
-  cookie_days: "2026-10-18"
-  approval: "2026-10-18"
+  commission.duration: "2026-12-29"
+  cookie_days: "2026-12-29"
+  approval: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-19"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual
