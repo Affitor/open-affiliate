@@ -623,8 +623,11 @@ test("a body that fails, or a client that leaves before it is complete, gets a C
 
   // The whole call has arrived but the body has not ended when the client leaves.
   const leaving = new AbortController()
-  const pending = send(new ReadableStream({ start: (c) => c.enqueue(submit) }), leaving.signal)
-  setTimeout(() => leaving.abort(), 20)
+  let socket: ReadableStreamDefaultController<Uint8Array> | undefined
+  const pending = send(new ReadableStream({ start: (c) => { socket = c; c.enqueue(submit) } }), leaving.signal)
+  // As a real socket does, the timer keeps the open stream reachable: without
+  // that, garbage collection can take the request before the abort reaches it.
+  setTimeout(() => { leaving.abort(); assert.ok(socket) }, 20)
   answered(await pending, 499)
   answered(await send(new ReadableStream({ start: (c) => { c.enqueue(submit); c.close() } }), AbortSignal.abort()), 499)
   assert.equal(store.rows.length, 0)
