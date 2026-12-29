@@ -56,16 +56,16 @@ export const post: BestPost = {
       why: "Nestify provides managed WordPress hosting for website owners and businesses. Its {affiliate program} pays a flat amount per successful referral, a larger one above a monthly billing threshold and a smaller one for smaller plans, tracked in a portal.",
     },
     {
-      slug: "hosting-com",
-      bestFor: "Best for general hosting reviews",
-      verdict: "It pays a share of the customer's first invoice up to a cap, so it suits reviews that send readers to larger plans.",
-      why: "hosting.com sells shared hosting, managed WordPress and WooCommerce hosting, VPS, dedicated servers, reseller hosting and domains. The {hosting.com affiliate program} pays a share of the first invoice on eligible hosting products, and a smaller share on domain-only sales, once the customer stays active for a set period. You do not have to be a customer to join.",
-    },
-    {
       slug: "bunny-net",
       bestFor: "Best for developers and video sites",
       verdict: "Worth turning on if you already pay for Bunny.net: the reward follows what each customer spends in their first year.",
       why: "Bunny.net is an edge platform with a global CDN, video streaming, cloud storage, DNS, image optimization and security tools. Its {affiliate program} pays a reward for each new customer you refer, up to a set amount that depends on what the customer spends in their first year, as cash or as a larger value in Bunny credits.",
+    },
+    {
+      slug: "hosting-com",
+      bestFor: "Best for general hosting reviews",
+      verdict: "It pays a share of the customer's first invoice up to a cap, so it suits reviews that send readers to larger plans.",
+      why: "hosting.com sells shared hosting, managed WordPress and WooCommerce hosting, VPS, dedicated servers, reseller hosting and domains. The {hosting.com affiliate program} pays a share of the first invoice on eligible hosting products, and a smaller share on domain-only sales, once the customer stays active for a set period. You do not have to be a customer to join.",
     },
     {
       slug: "contabo",
