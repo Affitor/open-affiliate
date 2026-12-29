@@ -8,6 +8,7 @@ tags:
 - affiliate program
 - AI automation
 - SaaS
+# "you will receive 20% of every transaction while the referral is paying for Browse AI services." (www.browse.ai/legal/affiliate-program-terms, checked 2026-12-29)
 commission:
   type: recurring
   rate: "20%"
@@ -15,25 +16,32 @@ commission:
   value: 20
   currency: null
   duration: Lifetime
-  conditions: "20% of every payment for as long as the referral stays subscribed. Paid monthly via Wise with no minimum, or via PayPal on request with a $200 minimum. The zero minimum applies to the default Wise payout route; optional PayPal payouts require a request to support and have a $200 minimum."
+  conditions: "20% of every payment for as long as the referral stays subscribed, including upgrades to a higher plan. Free signups earn nothing until the referral upgrades and pays. There is no earnings cap."
   recurring_period: null
-cookie_days: 30
+# "Our cookie window is 90 days." (www.browse.ai/affiliate-program, checked 2026-12-29)
+cookie_days: 90
 attribution: last-click
 tracking_method: cookie
+# "No minimum threshold" (www.browse.ai/affiliate-program, checked 2026-12-29)
+# "you can cash them out via PayPal or Stripe." (www.browse.ai/affiliate-program, checked 2026-12-29)
+# "Commissions are paid the month after you earn them." (www.browse.ai/affiliate-program, checked 2026-12-29)
 payout:
   minimum: 0
   currency: USD
   frequency: monthly
   methods:
-    - wise
     - paypal
+    - stripe
+  conditions: "Commissions earned in a month are paid out the following month; for example, commissions earned in February are available on March 16. Other payout methods are offered in regions PayPal does not cover."
 signup_url: https://www.browse.ai/affiliate-program
+# "These Affiliate Terms will begin and become effective upon Our acceptance of Your Application." (www.browse.ai/legal/affiliate-program-terms, checked 2026-12-29)
 approval: manual
+# "You will not promote Browse AI through paid advertising or media buying that leads directly to the Browse AI website" (www.browse.ai/legal/affiliate-program-terms, checked 2026-12-29)
 restrictions:
   - No paid advertising or media buying linking directly to Browse AI, or paid campaigns directly competing with Browse AI
   - No brand names or variants in promotional domains or social pages; do not mimic Browse AI content or impersonate the company
   - No coupon, deal or discount aggregator placement of affiliate links
-  - No self-referrals, cookie stuffing, fake clicks, hidden tracking, malware, spyware or unauthorized software
+  - No self-referrals, cookie stuffing, fake clicks, malware, spyware or unauthorized software
   - No misleading, defamatory, obscene, illegal, discriminatory or offensive promotional content; disclose the affiliate relationship
 marketing_materials: true
 api_available: true
@@ -48,14 +56,13 @@ description: 'Browse AI is a no-code web scraping tool that lets you train AI ro
   The affiliate program pays 20% lifetime recurring via PartnerStack.
 
   '
-short_description: Browse AI affiliate program offering 20% lifetime commissions for every referred customer subscription,
-  with 30-day cookie attribution window.
+short_description: No-code web scraping affiliate program with 20% lifetime commission and a 90-day cookie.
 agents:
   prompt: You are a Browse AI affiliate partner promoting an AI-powered web scraping and data extraction platform. Help potential
     users understand how Browse AI solves common data extraction challenges (price monitoring, e-commerce scraping, real estate
     data, lead generation, etc.) with zero coding required. Share your unique referral link to earn 20% recurring commissions
-    on every referred customer who subscribes. Highlight the platform's 250+ prebuilt robots, 7,000+ integrations, and strong
-    customer support as key value propositions.
+    on every referred customer who subscribes. Highlight the platform's prebuilt robots, integrations, and customer support
+    as key value propositions.
   keywords:
   - web scraping
   - data extraction
@@ -66,12 +73,12 @@ agents:
   - Refer businesses needing web scraping solutions to Browse AI
   - Create content about data extraction use cases and ROI
   - Recommend Browse AI in forums and communities discussing data extraction
-  - Build affiliate revenue stream through referrals with 30-day cookie window
+  - Build affiliate revenue stream through referrals with a 90-day cookie window
 verified: true
 submitted_by: community
 created_at: 2026-04-17
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: community
 logo_url: https://cdn.brandfetch.io/idWWWP01Qa/w/141/h/42/theme/dark/logo.png?c=1bxtwjz48s37dxrwob1iv46t3nySzUcFgVs
