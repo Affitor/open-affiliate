@@ -4,6 +4,7 @@ url: https://app.seerist.xyz
 category: Business Operations
 tags: [agencies, proposals, freelance-bidding, ai-agents, saas]
 
+# "30% recurring commission for 12 months on every customer you refer." (affitor.com/marketplace/seerist, checked 2026-12-29)
 commission:
   type: recurring
   rate: "30%"
@@ -13,29 +14,32 @@ commission:
   duration: 12 months
   conditions: Commissions are held 30 days after the sale for refunds and chargebacks. For commissions approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have paid the covering invoice; earlier approved commissions became withdrawable on approval. At least $20 must be available before a withdrawal request. Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may apply and is shown before confirmation.
 
+# "90-day attribution window." (affitor.com/marketplace/seerist, checked 2026-12-29)
 cookie_days: 90
 attribution: last-click
 tracking_method: cookie
 
 payout:
+  # "Minimum payout: $20, combined across all your programs." (affitor.com/marketplace/seerist, checked 2026-12-29)
   minimum: 20
   currency: USD
-  # "Commissions are held 30 days after the sale, then paid once you reach the $20 minimum." (https://affitor.com/marketplace/seerist, checked 2026-10-18)
-  frequency: net-30
-  conditions: "Commissions are held 30 days after the sale, then paid once you reach the $20 minimum."
+  # "The partner sets up their own payout method and requests a withdrawal." (affitor.com/docs/brand/quickstart/payouts, checked 2026-12-29)
+  frequency: on-request
+  conditions: "Commissions are held 30 days after the sale. Minimum payout: $20, combined across all your programs."
+  # "Wise or bank transfer, tax forms collected" (affitor.com, checked 2026-12-29)
   methods:
     - wise
     - bank
 
-# "Once Seerist approves you, you get your referral link in your Affitor dashboard." (https://affitor.com/marketplace/seerist, checked 2026-10-18)
-approval: manual
+# "This program approves partners automatically, so you get your referral link right away in your Affitor dashboard." (affitor.com/marketplace/seerist, checked 2026-12-29)
+approval: auto
 signup_url: https://affitor.com/marketplace/seerist
 network: affitor
 
 description: >-
   Seerist is an all-in-one business operating system built for SaaS founders and agencies who need
-  to win client work, build and deliver projects, and grow their product without switching between a
-  dozen separate tools. It combines outreach, development, growth, and AI automation into a single
+  to win client work, build and deliver projects, and grow their product without switching between
+  separate tools. It combines outreach, development, growth, and AI automation into a single
   connected workspace.
 short_description: "The connected workspace for agencies and SaaS: win work, build and deliver, launch and grow"
 
@@ -56,16 +60,15 @@ agents:
     - SaaS founders running outreach, builds and launches in one place
     - Teams replacing a fragmented sales, delivery and growth stack
 
-not_published:
-  restrictions: "2026-10-18"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-12"
-updated_at: "2026-10-23"
-last_verified_at: "2026-10-23"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: affitor-api
 status: active
+# Affitor program rules: affitor.com/terms sections 7.1 and 8.3 (checked 2026-12-29); "Please tell people that you may earn a commission." (affitor.com/marketplace/seerist)
 restrictions:
   - "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing"
   - "No self-referrals: do not refer yourself or your own accounts"
