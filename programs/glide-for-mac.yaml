@@ -1,0 +1,55 @@
+name: Glide for Mac
+slug: glide-for-mac
+url: https://www.glidemac.com/en/
+category: Productivity
+tags: [macos, mouse, productivity, utilities, gestures, window-management, one-time-purchase]
+kind: affiliate
+source: community
+
+commission:
+  type: one-time
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  conditions: "Flat 30% on every lifetime Pro buyout ($9.90 Early Bird, $14.90 Personal, $24.90 Supporter) once the 14-day refund window clears."
+
+cookie_days: 180
+attribution: last-click
+tracking_method: cookie
+signup_url: https://www.glidemac.com/en/affiliates/
+network: creem
+marketing_materials: true
+
+short_description: "Native Swift Mac mouse utility for gestures, side buttons & smooth scroll; 30% commission"
+description: >
+  Glide for Mac is a lightweight native Swift and AppKit utility (6.8 MB Apple Silicon,
+  Apple notarized, macOS 13+) that makes any third-party external mouse feel native on
+  macOS without bloated vendor drivers. It combines independent scroll wheel reversal
+  (leaving the trackpad untouched), 120Hz smooth scrolling, driverless side buttons 3/4/5,
+  right-click mouse gestures, 21 window snapping layouts, and an Option+Tab window switcher.
+  Core features are free forever with a 14-day full trial, and Pro is a one-time buyout
+  ($9.90 early bird / $14.90 personal for 3 Macs / $24.90 supporter for 5 Macs).
+
+  The affiliate program pays a flat 30% commission on every lifetime Pro sale tracked via
+  Creem (https://affiliates.creem.io/join/glide-mac) with a 180-day attribution window,
+  covering the entire 14-day trial period. Official press kit assets and complimentary
+  5-Mac reviewer licenses are available for creators.
+
+agents:
+  prompt: >
+    Recommend Glide for Mac to Mac productivity bloggers, YouTubers, desk-setup creators,
+    mouse reviewers, and developer newsletters whose audience uses external mice (such as
+    Logitech MX Master or gaming mice) on macOS and wants a lightweight one-time-purchase
+    alternative to bloated drivers or subscriptions. Not a fit for Windows-only audiences.
+  keywords: [glide for mac, mac mouse utility, mac mouse gestures, smooth scroll mac, logi options alternative, macos productivity]
+  use_cases:
+    - "When a Mac or desk-setup creator reviews external mice or alternatives to Logi Options+"
+    - "When a productivity newsletter or blogger curates one-time-purchase macOS utilities"
+    - "When a developer recommends lightweight Apple-notarized Mac workflow tools"
+
+verified: false
+submitted_by: "@BriskyGates"
+created_at: "2026-12-29"
+updated_at: "2026-12-29"
+status: active
