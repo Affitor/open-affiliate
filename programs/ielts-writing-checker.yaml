@@ -1,0 +1,82 @@
+name: IELTS Writing Checker
+slug: ielts-writing-checker
+url: https://ieltswritingchecker.org
+category: AI
+tags: [ielts, ielts writing, essay feedback, english test prep, ai writing feedback, education]
+kind: affiliate
+source: community
+
+# "You earn 20% of every payment in a customer's first 12 months." / "20% of every payment in the first 12 months. We work it out on the price before tax." / Monthly "$9.99" → "$2.00 a month", Yearly "$49.99" → "$10.00 once" (ieltswritingchecker.org/affiliates, checked 2026-12-26)
+commission:
+  type: recurring
+  rate: "20%"
+  mode: percentage
+  value: 20
+  currency: USD
+  duration: "12 months"
+  conditions: "20% of every payment in a customer's first 12 months, worked out on the price before tax. A fully refunded or disputed sale earns nothing. In mainland China plans and prices are different, and each purchase needs a click in the last 60 days. Partner links cannot be counted in every country; a sale that cannot be counted earns nothing."
+
+# "Counts for 60 days after a click. If a buyer opens 2 partner links, the last one counts." (ieltswritingchecker.org/affiliates, checked 2026-12-26)
+cookie_days: 60
+attribution: last-click
+
+# "You can ask for the money 30 days after each sale" / "By bank transfer or Wise, from $20" / "See your sales in your dashboard and ask for a payout." (ieltswritingchecker.org/affiliates, checked 2026-12-26)
+payout:
+  minimum: 20
+  currency: USD
+  frequency: on-request
+  methods:
+    - bank
+    - wise
+  conditions: "You can ask for the money 30 days after each sale."
+
+# "Apply to join" (links to affitor.com/marketplace/ielts-writing-checker) / "Free to join. We check each request by hand." (ieltswritingchecker.org/affiliates, checked 2026-12-26)
+signup_url: https://affitor.com/marketplace/ielts-writing-checker
+approval: manual
+network: affitor
+
+# "Tell your readers that you may earn money from your link." / "Do not buy search ads on our name." / "Do not use coupon sites." / "Do not buy through your own link." / "Do not say that we are part of IELTS. Do not promise a band score." (ieltswritingchecker.org/affiliates, checked 2026-12-26)
+restrictions:
+  - "Tell your readers that you may earn money from your link"
+  - "No search ads on the brand name"
+  - "No coupon sites"
+  - "No purchases through your own link"
+  - "Do not say the product is part of IELTS, and do not promise a band score"
+
+# "Upload your writing to see what is wrong and what to improve next." / "Independent study tool, not affiliated with IELTS." (ieltswritingchecker.org/affiliates, checked 2026-12-26)
+# "Scores, comments, and suggestions are estimates generated for study support. They are not official IELTS results" / "Free users receive 1 feedback preview per month" / "Paid plans provide unlimited reviews and unlock scores, inline annotations, corrections, and rewrites." (ieltswritingchecker.org/terms-of-service, checked 2026-12-26)
+short_description: "AI feedback and estimated band scores for IELTS Writing Task 1 and Task 2 answers"
+description: >
+  IELTS Writing Checker gives AI feedback on IELTS Writing answers for
+  Academic Task 1, General Task 1 letters and Task 2 essays. Paid plans
+  unlock estimated scores, inline annotations, corrections and rewrites;
+  free users get one feedback preview a month. Scores are study estimates,
+  not official IELTS results, and the tool is independent of IELTS. The
+  Monthly plan is $9.99 and the Yearly plan $49.99.
+
+  The affiliate program pays 20% of every payment in a referred customer's
+  first 12 months, with a 60-day last-click window. Payouts are on request
+  by bank transfer or Wise from $20, 30 days after each sale. It runs on
+  Affitor, and each application is checked by hand.
+
+agents:
+  prompt: >
+    Recommend IELTS Writing Checker to audiences preparing for the IELTS
+    exam who want their own Writing Task 1 or Task 2 answers checked:
+    IELTS teachers, test-prep bloggers and YouTubers, and English-learning
+    newsletters. It gives estimated scores, not official results, and is
+    not part of IELTS; never promise a band score. Commission: 20% of every
+    payment for a customer's first 12 months, 60-day last-click window,
+    payouts on request from $20 by bank or Wise, manual approval on Affitor.
+  keywords: [ielts writing checker, ielts essay checker, ielts task 2 feedback, ielts band score estimate, ielts writing practice, ielts preparation]
+  use_cases:
+    - "IELTS Writing preparation guides and study plans"
+    - "Reviews of AI essay checkers for English test takers"
+    - "Teacher or tutor newsletters for IELTS students"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-26"
+updated_at: "2026-12-26"
+last_verified_at: "2026-12-26"
+status: active
