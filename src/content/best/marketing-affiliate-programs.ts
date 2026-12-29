@@ -77,12 +77,6 @@ export const post: BestPost = {
       why: "Supademo builds interactive product demos for sales, onboarding and training, plus an AI demo agent that qualifies buyers. Its {affiliate program} pays a share of each payment a referred customer makes, on self-serve and enterprise plans alike, until their last billing month or a cap per customer.",
     },
     {
-      slug: "similartube",
-      bestFor: "Best for influencer marketing content",
-      verdict: "A share every month with no end date, a fit for influencer and YouTube content.",
-      why: "SimilarTube finds YouTube channels similar to one you choose and helps you email them, in a Chrome extension and a web app. Its {affiliate program} pays every month on each successful referral; its page does not say how payouts work, so ask before you count on them.",
-    },
-    {
       slug: "databox",
       bestFor: "Best for agency and reporting content",
       verdict: "A fit for agency and reporting content, with automatic approval.",
@@ -112,7 +106,7 @@ export const post: BestPost = {
     { label: "Best for keyword research", slug: "keywords-everywhere" },
     { label: "Best for small business SEO", slug: "seobility" },
     { label: "Best for product teams", slug: "supademo" },
-    { label: "Best for influencer marketing", slug: "similartube" },
+    { label: "Best for agencies", slug: "databox" },
   ],
   howWeChose:
     "We started from the programs in the Marketing category of the OpenAffiliate registry whose terms we verified in the last few months, then our editors picked a mix across SEO, AI search, email, reporting, demo and ad tracking tools and ordered them by commission as the registry records it. Deals of different lengths sit side by side here, so check how long each one pays.",

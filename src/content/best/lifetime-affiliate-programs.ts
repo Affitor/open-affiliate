@@ -82,12 +82,6 @@ export const post: BestPost = {
       why: "Sender is an email and SMS marketing platform with automation for small businesses. Its {affiliate program} pays a share for as long as each customer stays subscribed, and the rate climbs when your sales hold at the next level for consecutive months.",
     },
     {
-      slug: "submagic",
-      bestFor: "Best for short-form video creators",
-      verdict: "A lifetime share credited to your promo code too; paid ads earn nothing.",
-      why: "Submagic adds animated captions, B-roll and sound effects to short videos, and cuts long videos into clips. Its {affiliate program} pays a share of every payment for as long as a new customer stays, and sales with your promo code count even without the link.",
-    },
-    {
       slug: "fliki",
       bestFor: "Best for video creators",
       verdict: "Approves applications automatically, a fit for video creators who can show the tool at work.",
@@ -151,7 +145,7 @@ export const post: BestPost = {
   picks: [
     { label: "Best for SEO content", slug: "keywords-everywhere" },
     { label: "Best for email marketing", slug: "sender" },
-    { label: "Best for video creators", slug: "submagic" },
+    { label: "Best for streamers", slug: "onestream-live" },
     { label: "Best for no-code content", slug: "browse-ai" },
     { label: "Best for sales content", slug: "snov-io" },
   ],
