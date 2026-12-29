@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { alsoOnAffitor, applyButton, applyEarnLabel, checkTermsLabel, ctaWordCount } from "../src/lib/apply-cta"
+import { alsoOnAffitor, applyButton, applyEarnLabel, blogApplyHref, checkTermsLabel, ctaWordCount } from "../src/lib/apply-cta"
 import { outboundUrl } from "../src/lib/outbound-link"
 import type { Program } from "../src/lib/programs"
 
@@ -94,9 +94,10 @@ test("the campaign is the OA slug, not the Affitor marketplace slug", () => {
   assert.equal(new URL(cta.href).searchParams.get("utm_campaign"), "jobholler")
 })
 
-test("a paused Affitor program keeps the plain link and the ordinary label", () => {
+test("a paused Affitor program links to the brand's site, since its marketplace page is gone", () => {
   const cta = applyButton(program({ status: "paused" }), "program_page")
-  assert.equal(cta.href, "https://affitor.com/marketplace/citegraph")
+  assert.equal(cta.href, "https://www.citegraph.app/?utm_source=openaffiliate&utm_medium=program_page&utm_campaign=citegraph")
+  assert.equal(new URL(blogApplyHref(program({ status: "paused" }), "best-ai")).hostname, "www.citegraph.app")
   assert.notEqual(cta.label, "Apply on Affitor")
 })
 
