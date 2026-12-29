@@ -63,7 +63,7 @@ export const post: BestPost = {
       slug: "tubebuddy",
       bestFor: "Best for YouTube creators",
       verdict: "A year of payments from the first click, a fit for creators who teach YouTube growth.",
-      why: "TubeBuddy gives YouTube creators keyword, thumbnail and channel tools inside YouTube. Its {affiliate program} pays a share of the purchases a referral makes in the year after their first click, once each purchase clears a holding period.",
+      why: "TubeBuddy gives YouTube creators SEO, keyword research and thumbnail tools. Its {affiliate program} pays a share of the purchases a referral makes in the year after their first click, once each purchase clears a holding period.",
     },
     {
       slug: "ticket-tailor",

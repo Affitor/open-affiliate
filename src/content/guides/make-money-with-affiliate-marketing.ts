@@ -64,12 +64,12 @@ export const guide: GuidePost = {
     },
   ],
   programsIntro:
-    "The programs used as examples above, with the terms we verified on each one's own page.",
+    "The programs used as examples above and others that pay in similar ways, with the terms we verified on each one's own page.",
   programs: [
     {
       slug: "surfshark",
       bestFor: "Best for privacy and security content",
-      why: "Surfshark is a security suite built around a VPN, with antivirus, breach alerts and personal data removal. Its {affiliate program} pays a share of each new sale and nothing on renewals, and you request the payout once you pass its minimum.",
+      why: "Surfshark is a security suite built around a VPN, with antivirus, breach alerts and personal data removal. Its {affiliate program} pays a share of each new sale, with nothing on renewals unless you agree otherwise, and you request the payout once you pass its minimum.",
     },
     {
       slug: "cookieyes",

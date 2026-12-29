@@ -88,11 +88,6 @@ export const guide: GuidePost = {
       why: "Browse AI lets people extract and monitor data from websites without code. Its {affiliate program} pays a share of every payment for as long as a referral stays subscribed, upgrades included.",
     },
     {
-      slug: "pikzels",
-      bestFor: "Example of a lifetime commission",
-      why: "Pikzels is an AI thumbnail maker for YouTube that turns a prompt into a thumbnail, recreates thumbnails that already work and scores them on viewer behavior. Its {affiliate program} on FirstPromoter pays a share of all payments from your referrals, for life.",
-    },
-    {
       slug: "greengeeks",
       bestFor: "Example of tiers that rise with volume",
       why: "GreenGeeks is a web hosting company with shared, WordPress, WooCommerce, reseller and VPS hosting, dedicated servers and domains. Its {affiliate program} pays a flat amount per hosting sale on a monthly ladder, where each new tier applies to every sale that month.",

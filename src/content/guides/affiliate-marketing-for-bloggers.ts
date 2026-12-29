@@ -81,7 +81,7 @@ export const guide: GuidePost = {
     {
       slug: "sender",
       bestFor: "Best for blogs about email marketing",
-      why: "Sender is an email and SMS marketing platform with automation for small businesses. Its {affiliate program} pays a share of each customer's payments for as long as they stay subscribed, at a higher rate as your monthly sales grow.",
+      why: "Sender is an email and SMS marketing platform with automation, built for businesses that want to keep costs down. Its {affiliate program} pays a share of each customer's payments for as long as they stay subscribed, at a higher rate as your monthly sales grow.",
     },
     {
       slug: "wp-engine",

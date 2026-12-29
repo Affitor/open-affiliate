@@ -15,18 +15,18 @@ export const post: BestPost = {
   description:
     "High paying affiliate programs, from big payouts per customer to recurring commission on every payment. See what each rate means and when you get paid.",
   intro:
-    "The highest paying affiliate programs pay in very different ways: a large flat amount per customer, milestones as a deal moves forward, or a share of every payment. We read each one's own terms for how and when it pays.",
+    "The highest paying affiliate programs pay in very different ways: a large flat amount per customer, a large share of a sale, or a share of every payment. We read each one's own terms for how and when it pays.",
   lookFor: {
     heading: "How to choose a high-paying affiliate program",
     intro: "A big headline figure is only part of the deal. Check these before you apply:",
     criteria: [
       {
         name: "What the figure is",
-        text: "A flat amount per customer, the top of a range, a milestone reward and a share of every payment read alike in a headline and pay very differently.",
+        text: "A flat amount per customer, the top of a range, a capped share and a share of every payment read alike in a headline and pay very differently.",
       },
       {
         name: "When it is paid",
-        text: "Large payouts often wait for a holding period, a qualified demo or a closed deal, and a cancelled or refunded customer can take the commission back.",
+        text: "Large payouts often wait for a holding or qualification period, and a cancelled or refunded customer can take the commission back.",
       },
       {
         name: "Who buys",
@@ -46,22 +46,10 @@ export const post: BestPost = {
   guides: ["make-money-with-affiliate-marketing", "how-to-start-affiliate-marketing"],
   programs: [
     {
-      slug: "shopify",
-      bestFor: "Best for e-commerce content",
-      verdict: "A large flat amount per new store, a fit for e-commerce sites with an established audience.",
-      why: "Shopify is an all-in-one commerce platform for online stores and in-person sales. Its {affiliate program}, run on Impact, pays a flat amount when a new merchant buys a full-price plan through your link. The amount depends on where the merchant is, and not every applicant is approved.",
-    },
-    {
       slug: "dreamhost",
       bestFor: "Best for web hosting content",
       verdict: "A wide range of flat payouts by product, but each commission waits through a long holding period.",
       why: "DreamHost is an independent, employee-owned web host with shared hosting, managed WordPress hosting, VPS, dedicated servers and an AI website builder. Its {affiliate program} pays a flat amount per approved referral, set by product and billing term, approved only if the referral does not cancel or miss a payment.",
-    },
-    {
-      slug: "guesty",
-      bestFor: "Best for short-term rental content",
-      verdict: "A reward that grows with each rental listing, paid only after the listings qualify.",
-      why: "Guesty is an operations platform for short-term rental and hospitality businesses. Its {referral program} pays a flat amount for a customer's first active listing and a smaller one for each listing after it, up to a cap per customer. Each listing has to stay active and take paid bookings through a qualification period.",
     },
     {
       slug: "interserver",
@@ -76,16 +64,16 @@ export const post: BestPost = {
       why: "WP Engine is managed WordPress hosting for small businesses, agencies and enterprises, with a WooCommerce solution and a headless platform. Its {affiliate program} pays once per new hosting plan: a fixed amount for the Lite plan and, for every other plan, a fixed amount or the first month's payment, whichever is higher.",
     },
     {
-      slug: "omniseo",
-      bestFor: "Best for AI search content",
-      verdict: "A large share of a customer's first year, a fit for SEO and AI search audiences.",
-      why: "OmniSEO shows brands where they appear in AI answers from ChatGPT, Google AI Overviews and Perplexity. Its {affiliate program}, run on PartnerStack, pays a share of every payment a referral makes in their first year, not only the first one.",
+      slug: "shopify",
+      bestFor: "Best for e-commerce content",
+      verdict: "A large flat amount per new store, a fit for e-commerce sites with an established audience.",
+      why: "Shopify is an all-in-one commerce platform for online stores and in-person sales. Its {affiliate program}, run on Impact, pays a flat amount when a new merchant buys a full-price plan through your link. The amount depends on where the merchant is, and not every applicant is approved.",
     },
     {
-      slug: "oxylabs",
-      bestFor: "Best for developer and data audiences",
-      verdict: "A large share of the first purchase, up to a cap per client, without pay-per-click ads.",
-      why: "Oxylabs sells proxies and web data tools, including scraping and search APIs and ready-made datasets, for teams that collect public web data. Its {affiliate program} pays a share of each referred customer's purchase up to a cap per client, and recurring deals can be arranged with an account manager.",
+      slug: "guesty",
+      bestFor: "Best for short-term rental content",
+      verdict: "A reward that grows with each rental listing, paid only after the listings qualify.",
+      why: "Guesty is an operations platform for short-term rental and hospitality businesses. Its {referral program} pays a flat amount for a customer's first active listing and a smaller one for each listing after it, up to a cap per customer. Each listing has to stay active and take paid bookings through a qualification period.",
     },
     {
       slug: "creative-fuel",
@@ -98,6 +86,18 @@ export const post: BestPost = {
       bestFor: "Best for content marketing agencies",
       verdict: "Built for agencies referring clients, not for affiliates without agency clients.",
       why: "StoryChief is a content marketing platform for teams and agencies, with strategy, an AI marketing agent, SEO articles, approvals, a calendar and multi-channel publishing. Its {agency partnership program} pays a large share of a referred client's first invoice and a smaller share of every invoice after it, for as long as the client stays, while StoryChief runs the demo and onboarding.",
+    },
+    {
+      slug: "omniseo",
+      bestFor: "Best for AI search content",
+      verdict: "A large share of a customer's first year, a fit for SEO and AI search audiences.",
+      why: "OmniSEO shows brands where they appear in AI answers from ChatGPT, Google AI Overviews and Perplexity. Its {affiliate program}, run on PartnerStack, pays a share of every payment a referral makes in their first year, not only the first one.",
+    },
+    {
+      slug: "oxylabs",
+      bestFor: "Best for developer and data audiences",
+      verdict: "A large share of a customer's purchase, up to a cap per client, without pay-per-click ads.",
+      why: "Oxylabs sells proxies and web data tools, including scraping and search APIs and ready-made datasets, for teams that collect public web data. Its {affiliate program} pays a share of each referred customer's purchase up to a cap per client, and recurring deals can be arranged with an account manager.",
     },
     {
       slug: "surfshark",

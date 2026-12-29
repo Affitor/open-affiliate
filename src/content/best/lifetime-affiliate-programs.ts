@@ -46,16 +46,16 @@ export const post: BestPost = {
   guides: ["affiliate-marketing-for-bloggers", "how-to-start-affiliate-marketing"],
   programs: [
     {
-      slug: "keywords-everywhere",
-      bestFor: "Best for SEO content",
-      verdict: "A high lifetime rate on subscriptions, but one-off credit purchases earn nothing.",
-      why: "Keywords Everywhere is a browser extension that shows search volume, competition and traffic data on the pages you already visit. Its {affiliate program} pays a share of every subscription payment and renewal for as long as the customer keeps the plan.",
-    },
-    {
       slug: "blogify",
       bestFor: "Best for bloggers and YouTubers",
       verdict: "A natural fit for bloggers and YouTubers who already repurpose their own content.",
       why: "Blogify is an AI blog writer that turns YouTube videos, podcasts, webpages, documents and product pages into SEO blog posts and publishes them to WordPress, Medium, LinkedIn and other platforms. Its {partner program} pays monthly on each referred customer's subscription for as long as they stay. Applications are reviewed by hand.",
+    },
+    {
+      slug: "keywords-everywhere",
+      bestFor: "Best for SEO content",
+      verdict: "A high lifetime rate on subscriptions, but one-off credit purchases earn nothing.",
+      why: "Keywords Everywhere is a browser extension that shows search volume, competition and traffic data on the pages you already visit. Its {affiliate program} pays a share of every subscription payment and renewal for as long as the customer keeps the plan.",
     },
     {
       slug: "snov-io",
@@ -76,10 +76,10 @@ export const post: BestPost = {
       why: "ClickMagick is ad tracking and attribution software for marketers running paid traffic, with click and conversion tracking, cross-device journeys, server-side tracking and click-fraud protection. Its {referral program} pays a share of whatever referred users pay for as long as they stay, paid daily by PayPal after a refund lag.",
     },
     {
-      slug: "sender",
-      bestFor: "Best for small business email content",
-      verdict: "A lifetime rate that rises with monthly sales, a fit for small business email content.",
-      why: "Sender is an email and SMS marketing platform with automation for small businesses. Its {affiliate program} pays a share for as long as each customer stays subscribed, and the rate climbs when your sales hold at the next level for consecutive months.",
+      slug: "calilio",
+      bestFor: "Best for business phone content",
+      verdict: "A lifetime share credited to the first partner clicked, with a low payout minimum.",
+      why: "Calilio is a cloud phone system for growing businesses, with virtual numbers and AI call features. Its {affiliate program} pays a share of the subscription for as long as the customer stays on a paid plan. Top-ups, numbers and usage charges earn nothing.",
     },
     {
       slug: "fliki",
@@ -112,12 +112,6 @@ export const post: BestPost = {
       why: "Pabbly Connect automates workflows between apps without code and is part of the Pabbly suite, alongside subscription billing, email marketing, forms, webhooks and WhatsApp automation. Its {affiliate program} pays a recurring share on recurring plans for as long as the customer stays active, and a smaller flat share on one-time and lifetime plans.",
     },
     {
-      slug: "calilio",
-      bestFor: "Best for business phone content",
-      verdict: "A lifetime share credited to the first partner clicked, with a low payout minimum.",
-      why: "Calilio is a cloud phone system for growing businesses, with virtual numbers and AI call features. Its {affiliate program} pays a share of the subscription for as long as the customer stays on a paid plan. Top-ups, numbers and usage charges earn nothing.",
-    },
-    {
       slug: "onestream-live",
       bestFor: "Best for live streaming content",
       verdict: "A lifetime share for streaming content; the payout opens after more than one paid customer.",
@@ -140,6 +134,12 @@ export const post: BestPost = {
       bestFor: "Best for store owners who run ads",
       verdict: "A small share with no end date, plus a discount for the people you refer.",
       why: "wetracked.io sends Shopify and WooCommerce sales data to ad platforms so store owners can measure their ads. Its {affiliate program} pays a share of every payment for as long as a referred customer keeps paying.",
+    },
+    {
+      slug: "sender",
+      bestFor: "Best for email marketing content",
+      verdict: "A lifetime rate that rises with monthly sales, a fit for email marketing content.",
+      why: "Sender is an email and SMS marketing platform with automation, built for businesses that want to keep costs down. Its {affiliate program} pays a share for as long as each customer stays subscribed, and the rate climbs when your sales hold at the next level for consecutive months.",
     },
   ],
   picks: [

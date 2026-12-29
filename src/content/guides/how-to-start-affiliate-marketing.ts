@@ -65,32 +65,32 @@ export const guide: GuidePost = {
     "These programs approve new affiliates automatically, on terms we verified, so you can get a link the day you sign up. Each one lists how it pays, from its own terms.",
   programs: [
     {
-      slug: "tubebuddy",
-      bestFor: "Best for YouTube creators",
-      why: "TubeBuddy gives YouTube creators keyword, thumbnail and channel tools inside YouTube. Its {affiliate program} pays a share of the purchases a referral makes in the year after their first click, once each purchase clears a holding period.",
-    },
-    {
       slug: "seobility",
       bestFor: "Best for SEO and small business blogs",
       why: "Seobility is an SEO suite with site audits, rank tracking, backlink monitoring and keyword research. Its {affiliate program} approves you automatically and pays a share of what referred users pay for as long as they stay customers.",
     },
     {
-      slug: "typeless",
-      bestFor: "Best for writing and productivity content",
-      why: "Typeless is an AI voice dictation app that turns speech into clean text in any app. Its {affiliate program} runs on Rewardful and pays a share for each new subscriber's first year, on purchases made through the desktop checkout.",
+      slug: "uptimerobot",
+      bestFor: "Best for developer and web content",
+      why: "UptimeRobot monitors websites, ports, cron jobs and SSL certificates and alerts you when something goes down. You join its {affiliate program} with a short form, and it pays a share of every monthly or annual payment for as long as the user stays subscribed.",
     },
     {
-      slug: "browse-ai",
-      bestFor: "Best for no-code and data audiences",
-      why: "Browse AI lets people extract and monitor data from websites without code. Its {affiliate program} runs on PartnerStack and pays a share of every payment for as long as a referral stays subscribed, upgrades included.",
+      slug: "databox",
+      bestFor: "Best for agency and reporting content",
+      why: "Databox is an analytics platform for teams and agencies, with automated reporting and goal-setting. Its {affiliate program} pays a share of each referred customer's subscription every month for their first year.",
+    },
+    {
+      slug: "xtiles",
+      bestFor: "Best for productivity and study content",
+      why: "xTiles is a visual workspace where notes, tasks, links and files live together on one board. Its {affiliate program} sets your account up automatically and pays a share of each customer's first payment, with nothing on renewals.",
     },
   ],
   rulesIntro:
     "Every program sets rules, and breaking one can cost you the commission. These come from the programs above, in their own terms:",
   rules: [
-    { slug: "tubebuddy", text: "TubeBuddy: no bidding on its trademarks or misspellings in pay-per-click ads, and no spam." },
-    { slug: "typeless", text: "Typeless: no self-referrals, and no paid ads or other paid media for your affiliate link." },
-    { slug: "browse-ai", text: "Browse AI: no affiliate links on coupon, deal or discount sites." },
+    { slug: "uptimerobot", text: "UptimeRobot: no coupon sites, and no pay-per-click ads that link straight to its website." },
+    { slug: "databox", text: "Databox: paid ads must lead to your own page, and no bidding on its brand name." },
+    { slug: "xtiles", text: "xTiles: no self-referrals, and no unsolicited bulk email with your link." },
   ],
   mistakes: [
     {
@@ -123,7 +123,7 @@ export const guide: GuidePost = {
     },
     {
       q: "How long until my first commission?",
-      a: "It depends on each program's terms. The cookie window decides how long a click counts, some programs hold a commission through a waiting period, as TrueProxies does, and a payout minimum can delay the first payment. Each program's details on this page show its cookie and payout terms.",
+      a: "It depends on each program's terms. The cookie window decides how long a click counts, some programs hold a commission through a waiting period, as xTiles does, and a payout minimum can delay the first payment. Each program's details on this page show its cookie and payout terms.",
     },
     {
       q: "Which commission type is better for a beginner?",

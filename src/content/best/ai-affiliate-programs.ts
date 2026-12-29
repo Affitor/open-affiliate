@@ -13,7 +13,7 @@ export const post: BestPost = {
   layout: "standard",
   title: (n, year) => `The ${n} Best AI Affiliate Programs in ${year}`,
   description:
-    "The best AI affiliate programs for video, voice, music and data tools, with commission, cookie and payout terms checked on each brand's own page.",
+    "The best AI affiliate programs for voice, writing, music and data tools, with commission, cookie and payout terms checked on each brand's own page.",
   intro:
     "AI tools are easy to recommend: people search for them by name, and most sell a monthly plan, so a good referral can keep paying. Their terms change fast, so we read each one on the brand's own page.",
   lookFor: {
@@ -109,7 +109,7 @@ export const post: BestPost = {
       slug: "hyperwrite",
       bestFor: "Best for writers and students",
       verdict: "A small flat amount per new subscriber, paid by PayPal.",
-      why: "HyperWrite is an AI assistant that writes, researches and completes tasks in the browser. Its {affiliate program} pays a flat amount for each new paid subscription made through your link.",
+      why: "HyperWrite is an AI assistant that writes content, navigates the web and completes tasks in the browser. Its {affiliate program} pays a flat amount for each new paid subscription made through your link.",
     },
   ],
   picks: [

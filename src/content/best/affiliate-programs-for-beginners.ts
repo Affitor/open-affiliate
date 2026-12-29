@@ -13,7 +13,7 @@ export const post: BestPost = {
   layout: "standard",
   title: (n, year) => `${n} Affiliate Programs for Beginners in ${year}`,
   description:
-    "Affiliate programs for beginners that approve you instantly, so you get your link the day you sign up. Low payout minimums, terms checked per brand.",
+    "Affiliate programs for beginners that approve you instantly, so you get your link the day you sign up. Cookie, payout and ad rules checked per brand.",
   intro:
     "The best affiliate programs for beginners approve you automatically, so you get your link the day you sign up instead of waiting on a manual review. Every program below approves new affiliates on its own terms.",
   lookFor: {
@@ -73,7 +73,7 @@ export const post: BestPost = {
     {
       slug: "lexicon-seo",
       bestFor: "Best for developers learning SEO",
-      verdict: "A free audit your readers can try first, with a year of payments on paid plans.",
+      verdict: "A free plan your readers can try first, with a year of payments on paid plans.",
       why: "Lexicon SEO reads public pages and reports technical SEO and AI-visibility findings, each with a plain-English fix, and works inside coding tools such as Claude Code and Cursor. Its {affiliate program} pays each month for a year on paid plans; the free plan earns nothing.",
     },
     {

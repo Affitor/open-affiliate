@@ -13,7 +13,7 @@ export const post: BestPost = {
   layout: "standard",
   title: (n, year) => `${n} Best Marketing Affiliate Programs in ${year}`,
   description:
-    "The best marketing affiliate programs for SEO, AI search, email, ads and product demo tools, with terms checked on each brand's own page this quarter.",
+    "The best marketing affiliate programs for SEO, AI search, email, ads and product demo tools, with terms checked on each brand's own page.",
   intro:
     "Marketing tools fit any site that writes about growth, SEO or running an online business: your readers already use them, and many pay every month. We picked across SEO, AI search, email, reporting, demo and ad tracking tools.",
   lookFor: {

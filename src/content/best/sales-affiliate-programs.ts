@@ -77,9 +77,9 @@ export const post: BestPost = {
     },
     {
       slug: "spiky-ai",
-      bestFor: "Best for sales coaching content",
+      bestFor: "Best for sales meeting content",
       verdict: "A year of revenue share on the larger plans, for partners who stay active.",
-      why: "Spiky is a conversation intelligence platform that turns sales and customer meetings into coaching insights. Its {referral program} pays a share of a referred client's revenue for the first year of service, and resellers who run the sale themselves earn a higher rate.",
+      why: "Spiky is a conversation intelligence platform that turns meetings into insights for sales, customer and people teams. Its {referral program} pays a share of a referred client's revenue for the first year of service, and resellers who run the sale themselves earn a higher rate.",
     },
     {
       slug: "dalilou",
@@ -98,7 +98,7 @@ export const post: BestPost = {
     { label: "Best for cold email", slug: "ballast" },
     { label: "Best for small business CRM", slug: "capsule-and-transpond" },
     { label: "Best for creators", slug: "pumpgtm" },
-    { label: "Best for sales coaching", slug: "spiky-ai" },
+    { label: "Best for sales meetings", slug: "spiky-ai" },
     { label: "Best for lead research", slug: "notroa" },
   ],
   howWeChose:

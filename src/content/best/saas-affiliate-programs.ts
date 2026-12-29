@@ -55,14 +55,14 @@ export const post: BestPost = {
     {
       slug: "sender",
       bestFor: "Best for email marketing content",
-      verdict: "A lifetime share that rises with monthly sales, a fit for small business and email content.",
+      verdict: "A lifetime share that rises with monthly sales, a fit for email marketing content.",
       why: "Sender is an email and SMS marketing platform with automation, built for businesses that want to keep costs down. Its {affiliate program} pays a share of each customer's payments for as long as they stay, at a higher rate once your sales hold at the next level for consecutive months.",
     },
     {
       slug: "nutshell",
       bestFor: "Best for small sales teams",
-      verdict: "A share of a customer's first year that grows with your referrals, without ads on its name.",
-      why: "Nutshell is a CRM with email marketing and engagement tools for sales and marketing teams at small businesses. Its {partner program} pays a revenue share on each new customer's first year, and the rate rises as you refer more.",
+      verdict: "A share of every sale in a customer's first year, without ads on its name.",
+      why: "Nutshell is a CRM with email marketing and engagement tools for sales and marketing teams at small businesses. Its {partner program} pays a revenue share, within a set range, on all of a new customer's sales in their first year.",
     },
     {
       slug: "idrive",
@@ -98,7 +98,7 @@ export const post: BestPost = {
       slug: "guesty",
       bestFor: "Best for vacation rental hosts",
       verdict: "A flat reward per rental listing, for audiences who manage several properties.",
-      why: "Guesty runs bookings, messages and operations for short-term rental businesses. Its {referral program} pays a flat amount per qualifying listing, up to a cap per customer, after a qualification period in which each listing takes paid bookings.",
+      why: "Guesty is an operations platform for short-term rental and hospitality businesses. Its {referral program} pays a flat amount per qualifying listing, up to a cap per customer, after a qualification period in which each listing takes paid bookings.",
     },
     {
       slug: "housecall-pro",

@@ -78,9 +78,9 @@ export const post: BestPost = {
     },
     {
       slug: "novlr",
-      bestFor: "Best for fiction writers",
+      bestFor: "Best for creative writers",
       verdict: "A year of payments on each writer you refer, with applications reviewed.",
-      why: "Novlr is a writing workspace for authors, owned by its writers, with goals, sprints and a focus mode. Its {partner program} pays a share of all payments a referred writer makes in their first year, monthly by PayPal.",
+      why: "Novlr is a writer-owned workspace for creative writing, with goals, sprints and a focus mode. Its {partner program} pays a share of all payments a referred writer makes in their first year, monthly by PayPal.",
     },
     {
       slug: "typeless",
