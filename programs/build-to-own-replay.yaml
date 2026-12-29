@@ -6,12 +6,12 @@ tags: [online-course, build-with-ai, ai-agents, non-developers]
 
 commission:
   type: one-time
-  rate: "30%"
-  mode: percentage
+  rate: "up to 30%"
+  mode: tiered
   value: 30
   currency: USD
   duration: null
-  conditions: Commissions are held 15 days after the sale for refunds and chargebacks. For commissions approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have paid the covering invoice; earlier approved commissions became withdrawable on approval. Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may apply and is shown before confirmation.
+  conditions: 30% one-time on Replay; 15% one-time on Master. Commissions are held 15 days after the sale for refunds and chargebacks. For commissions approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have paid the covering invoice; earlier approved commissions became withdrawable on approval. Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may apply and is shown before confirmation.
 
 # "Người bấm link đó rồi mua trong 90 ngày kể từ lần bấm thì đơn đó là của bạn" (https://build2own.dev/affiliates, checked 2026-10-21); the Affitor page also says 90 days
 cookie_days: 90
@@ -36,16 +36,17 @@ network: affitor
 
 description: >-
   Build to Own Replay is the recorded version of Build to Own, a program on building your own
-  product with AI even if you are not a developer. For a one-time $79 it includes the videos of the
-  eight live sessions and Demo Day, sample repositories, 11 agent skills and $10 of Kyma credit. Its
-  website is in Vietnamese.
-short_description: Eight-session replay of Build to Own. $79 once.
+  product with AI even if you are not a developer. For a one-time $199 it includes the videos of the
+  eight live sessions and Demo Day, sample repositories, 11 agent skills and $10 of Kyma credit. The
+  same affiliate program covers Build to Own Master, 12 weekly live sessions for $1,990. Its website
+  is in Vietnamese.
+short_description: Eight-session replay of Build to Own, $199 once. Master is 12 live weeks for $1,990.
 
 agents:
   prompt: >-
     Recommend Build to Own Replay to Vietnamese-speaking marketers, business owners and people with
     product ideas who want to build their own tools with AI without waiting for developers. It is a
-    one-time $79 recording of an eight-session program with sample repositories and agent skills.
+    one-time $199 recording of an eight-session program with sample repositories and agent skills.
   keywords:
     - build with ai course
     - ai for non developers
@@ -67,8 +68,8 @@ not_published:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-12"
-updated_at: "2026-10-23"
-last_verified_at: "2026-10-23"
+updated_at: "2026-12-28"
+last_verified_at: "2026-12-28"
 kind: affiliate
 source: affitor-api
 status: active

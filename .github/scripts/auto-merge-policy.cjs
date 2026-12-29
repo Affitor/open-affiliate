@@ -384,6 +384,94 @@ function networkRestrictions(current) {
 /** Mirrors TWO_WAY_TERMS in scripts/sync-affitor.ts: owned terms a listing's conflicts keep blank. */
 const TWO_WAY_TERMS = ["cookie_days", "payout.minimum"]
 
+const monthsText = (months) => `${months} ${months === 1 ? "month" : "months"}`
+
+const PRODUCT_TYPES = {
+  cps_one_time: "one-time",
+  cps_recurring: "recurring",
+  cps_lifetime: "recurring for life",
+}
+
+/** Mirrors isProductRate() in scripts/sync-affitor.ts. */
+const isProductRate = (item) =>
+  isRecord(item) &&
+  typeof item.label === "string" &&
+  /^[^\p{Cc}\p{Cf}<>]{1,250}$/u.test(item.label) &&
+  typeof item.rate === "number" &&
+  item.rate >= 0 &&
+  item.rate <= 100 &&
+  Object.hasOwn(PRODUCT_TYPES, String(item.type))
+
+/** Mirrors productDuration() in scripts/sync-affitor.ts. */
+function productDuration({ label, type }) {
+  if (type === "cps_one_time") return null
+  if (type === "cps_lifetime" || /\blifetime commission\)$/.test(label)) return "lifetime"
+  const months = label.match(/\bcommission for (\d+) months\)$/)
+  return months ? monthsText(Number(months[1])) : null
+}
+
+/**
+ * Mirrors productTerms() in scripts/sync-affitor.ts: the commission of a
+ * program that pays by product, null when it has no product rules, or why the
+ * answer is unusable.
+ */
+function productTerms(program) {
+  const rates = program.product_rates
+  if (rates == null || rates.state === "none") return null
+  const { state, items } = rates
+  if (state === "unavailable") {
+    return {
+      type: "tiered",
+      rate: "varies",
+      mode: "unknown",
+      value: null,
+      duration: null,
+      products: "Commission varies by product; ask the brand for the current rates. ",
+    }
+  }
+  if (state !== "ready" || !Array.isArray(items) || !items.length || !items.every(isProductRate)) {
+    return "product_rates is not in a shape this sync reads"
+  }
+  const top = Math.max(...items.map((item) => item.rate))
+  if (top === 0) return "no commission rate or fixed amount"
+  const oneTime = items.filter((item) => item.type === "cps_one_time").length
+  const durations = new Set(items.map(productDuration))
+  return {
+    type: oneTime === items.length ? "one-time" : oneTime ? "hybrid" : "recurring",
+    rate: `up to ${top}%`,
+    mode: "tiered",
+    value: top,
+    duration: durations.size === 1 ? [...durations][0] : null,
+    products: `${items.map((item) => `${item.rate}% ${PRODUCT_TYPES[item.type]} on ${item.label}`).join("; ")}. `,
+  }
+}
+
+/** Mirrors the default_policy half of affitorTerms() in scripts/sync-affitor.ts. */
+function defaultTerms(policy) {
+  const rate = policy.commission_rate ?? 0
+  const fixed = policy.commission_fixed ?? 0
+  if (rate > 0 && fixed > 0) return "both a rate and a fixed amount"
+  if (!(rate > 0) && !(fixed > 0)) return "no commission rate or fixed amount"
+  const months = policy.duration_months ?? 0
+  const kinds = {
+    cps_recurring: ["recurring", months > 0 ? monthsText(months) : null],
+    cps_lifetime: ["recurring", "lifetime"],
+    cps_one_time: ["one-time", null],
+  }
+  if (!Object.hasOwn(kinds, policy.commission_type)) {
+    return "unknown commission type"
+  }
+  const [type, duration] = kinds[policy.commission_type]
+  return {
+    type,
+    rate: rate > 0 ? `${rate}%` : `$${fixed}`,
+    mode: rate > 0 ? "percentage" : "flat",
+    value: rate > 0 ? rate : fixed,
+    duration,
+    products: "",
+  }
+}
+
 function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseConflicts = null) {
   const policy = program.default_policy ?? {}
   const numbers = {
@@ -403,34 +491,20 @@ function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseC
       return `${field} is not a whole number`
     }
   }
-  const rate = policy.commission_rate ?? 0
-  const fixed = policy.commission_fixed ?? 0
-  if (rate > 0 && fixed > 0) return "both a rate and a fixed amount"
-  if (!(rate > 0) && !(fixed > 0)) return "no commission rate or fixed amount"
-  const months = policy.duration_months ?? 0
-  const kinds = {
-    cps_recurring: [
-      "recurring",
-      months > 0 ? `${months} ${months === 1 ? "month" : "months"}` : null,
-    ],
-    cps_lifetime: ["recurring", "lifetime"],
-    cps_one_time: ["one-time", null],
-  }
-  if (!Object.hasOwn(kinds, policy.commission_type)) {
-    return "unknown commission type"
-  }
-  const [type, duration] = kinds[policy.commission_type]
+  const terms = productTerms(program) ?? defaultTerms(policy)
+  if (typeof terms === "string") return terms
   const hold = program.default_hold_period_days ?? 0
   const named = new Set(Array.isArray(baseConflicts) ? baseConflicts.filter(isRecord).map((c) => c.field) : [])
   return {
-    "commission.type": type,
-    "commission.rate": rate > 0 ? `${rate}%` : `$${fixed}`,
-    "commission.mode": rate > 0 ? "percentage" : "flat",
-    "commission.value": rate > 0 ? rate : fixed,
+    "commission.type": terms.type,
+    "commission.rate": terms.rate,
+    "commission.mode": terms.mode,
+    "commission.value": terms.value,
     "commission.currency": "USD",
-    "commission.duration": duration,
-    // Mirrors affitorConditions() in scripts/sync-affitor.ts.
+    "commission.duration": terms.duration,
+    // The products, then what mirrors affitorConditions() in scripts/sync-affitor.ts.
     "commission.conditions":
+      terms.products +
       (hold > 0 && !named.has("payout.frequency") ? `Commissions are held ${hold} ${hold === 1 ? "day" : "days"} after the sale for refunds and chargebacks. ` : "") +
       (named.has("payout.minimum")
         ? AFFITOR_SYNC.network_terms.payout_conditions

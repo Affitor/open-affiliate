@@ -33,6 +33,7 @@
  * alone never identifies a brand.
  *   skip            nothing usable to list: no commission, a malformed number,
  *                   no website, no description, or Affitor's own program. Or
+ *                   a new program whose rates by product Affitor cannot list. Or
  *                   the brand is on data/affitor-sync-skip.json, which a person
  *                   keeps: checked first, and such a brand is never written,
  *                   taken over or paused.
@@ -123,6 +124,12 @@ export interface AffitorProgram {
   } | null
   /** Detail endpoint only. */
   payout_threshold?: number | null
+  /**
+   * Detail endpoint only: what products pay when the program has a rule for
+   * them. "none": it has none. "unavailable": it has, but Affitor cannot list
+   * them. A label ends with the length of a cps_recurring commission.
+   */
+  product_rates?: { state: string; items: { label: string; rate: number; type: string }[] } | null
   /** Detail endpoint only: rich-text blocks keyed by id. */
   full_description?: Record<string, RichBlock> | null
 }
@@ -137,11 +144,12 @@ export interface Diff {
   to: unknown
 }
 
+/** Tiered, hybrid and unknown only for a program that pays by product. */
 export interface Terms {
-  type: "recurring" | "one-time"
+  type: "recurring" | "one-time" | "tiered" | "hybrid"
   rate: string
-  mode: "percentage" | "flat"
-  value: number
+  mode: "percentage" | "flat" | "tiered" | "unknown"
+  value: number | null
   duration: string | null
   conditions: string | null
   cookie_days: number | null
@@ -180,6 +188,69 @@ function termFields(p: AffitorProgram): Record<string, unknown> {
   }
 }
 
+const monthsText = (months: number) => `${months} ${months === 1 ? "month" : "months"}`
+
+const PRODUCT_TYPES: Record<string, string> = {
+  cps_one_time: "one-time",
+  cps_recurring: "recurring",
+  cps_lifetime: "recurring for life",
+}
+
+/** A product rate as Affitor's API contract states it: a plain-text label, a percentage and a known type. */
+const isProductRate = (i: unknown): boolean =>
+  isRecord(i) &&
+  typeof i.label === "string" &&
+  /^[^\p{Cc}\p{Cf}<>]{1,250}$/u.test(i.label) &&
+  typeof i.rate === "number" &&
+  i.rate >= 0 &&
+  i.rate <= 100 &&
+  Object.hasOwn(PRODUCT_TYPES, String(i.type))
+
+/** How long a product's commission runs, read from the end of its label; null when that says nothing. */
+function productDuration({ label, type }: { label: string; type: string }): string | null {
+  if (type === "cps_one_time") return null
+  if (type === "cps_lifetime" || /\blifetime commission\)$/.test(label)) return "lifetime"
+  const months = label.match(/\bcommission for (\d+) months\)$/)
+  return months ? monthsText(Number(months[1])) : null
+}
+
+/**
+ * The commission of a program that pays by product, where default_policy is
+ * not what every sale pays: the highest rate as an upper bound, and `products`
+ * naming each one for the conditions. When Affitor cannot list the rates, no
+ * figure at all. Null when the program has no product rules, a reason when the
+ * answer has another shape.
+ */
+function productTerms(p: AffitorProgram): (Pick<Terms, "type" | "rate" | "mode" | "value" | "duration"> & { products: string }) | string | null {
+  if (p.product_rates == null || p.product_rates.state === "none") return null
+  const { state, items } = p.product_rates
+  if (state === "unavailable") {
+    return {
+      type: "tiered",
+      rate: "varies",
+      mode: "unknown",
+      value: null,
+      duration: null,
+      products: "Commission varies by product; ask the brand for the current rates. ",
+    }
+  }
+  if (state !== "ready" || !Array.isArray(items) || !items.length || !items.every(isProductRate)) {
+    return "product_rates is not in a shape this sync reads"
+  }
+  const top = Math.max(...items.map((i) => i.rate))
+  if (top === 0) return NO_COMMISSION
+  const oneTime = items.filter((i) => i.type === "cps_one_time").length
+  const durations = new Set(items.map(productDuration))
+  return {
+    type: oneTime === items.length ? "one-time" : oneTime ? "hybrid" : "recurring",
+    rate: `up to ${top}%`,
+    mode: "tiered",
+    value: top,
+    duration: durations.size === 1 ? [...durations][0] : null,
+    products: `${items.map((i) => `${i.rate}% ${PRODUCT_TYPES[i.type]} on ${i.label}`).join("; ")}. `,
+  }
+}
+
 /** Commission as Affitor states it on its marketplace page, or why there is none to list. */
 export function affitorTerms(p: AffitorProgram): Terms | string {
   // Numbers must arrive as numbers. "20" or a negative is not coerced: a
@@ -191,6 +262,13 @@ export function affitorTerms(p: AffitorProgram): Terms | string {
       return `${field} is ${typeof v === "number" ? v : JSON.stringify(v)}, not a non-negative number`
     }
     if (WHOLE.has(field) && !Number.isInteger(v)) return `${field} is ${v}, not a whole number`
+  }
+  const hold = p.default_hold_period_days ?? 0
+  const byProduct = productTerms(p)
+  if (typeof byProduct === "string") return byProduct
+  if (byProduct) {
+    const { products, ...terms } = byProduct
+    return { ...terms, conditions: products + affitorConditions(hold), cookie_days: p.cookie_window_days ?? null }
   }
   const policy = p.default_policy ?? {}
   const rate = policy.commission_rate ?? 0
@@ -206,7 +284,7 @@ export function affitorTerms(p: AffitorProgram): Terms | string {
   switch (policy.commission_type) {
     case "cps_recurring":
       type = "recurring"
-      duration = months > 0 ? `${months} ${months === 1 ? "month" : "months"}` : null
+      duration = months > 0 ? monthsText(months) : null
       break
     case "cps_lifetime":
       type = "recurring"
@@ -220,7 +298,6 @@ export function affitorTerms(p: AffitorProgram): Terms | string {
       return `unknown commission type "${policy.commission_type}"`
   }
 
-  const hold = p.default_hold_period_days ?? 0
   return {
     type,
     ...(rate > 0
@@ -420,6 +497,8 @@ function conflictFields(conflicts: unknown): Set<unknown> {
  */
 function ownedFields(p: AffitorProgram, t: Terms, restrictions: unknown = null, conflicts: unknown = null): Edit[] {
   const twoWays = twoWayTerms(conflicts)
+  const byProduct = productTerms(p)
+  const products = typeof byProduct === "object" && byProduct ? byProduct.products : ""
   const blankIfTwoWays = (edit: Edit): Edit => (twoWays.has(edit[0].join(".")) ? [edit[0], DELETE] : edit)
   const fields: Edit[] = [
     [["commission", "type"], t.type],
@@ -428,7 +507,7 @@ function ownedFields(p: AffitorProgram, t: Terms, restrictions: unknown = null, 
     [["commission", "value"], t.value],
     [["commission", "currency"], "USD"],
     [["commission", "duration"], t.duration],
-    [["commission", "conditions"], affitorConditions(p.default_hold_period_days ?? 0, conflicts)],
+    [["commission", "conditions"], products + affitorConditions(p.default_hold_period_days ?? 0, conflicts)],
     [["cookie_days"], t.cookie_days ?? DELETE],
     [["tracking_method"], "cookie"],
     // The minimum every listing publishes ("Minimum payout $20 combined across all your programs"), not the
@@ -667,6 +746,7 @@ function newListing(
   slug: string,
   today: string,
 ): { text: string; notes: string[] } | string {
+  if (t.value === null) return "commission varies by product and Affitor cannot list the rates yet"
   const notes: string[] = []
   const description = firstParagraph(p.full_description) || (p.short_description ?? "").trim()
   if (!description) return "no description on Affitor to build a page from"
