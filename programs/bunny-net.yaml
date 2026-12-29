@@ -8,7 +8,7 @@ tags: [cdn, video-streaming, cloud-storage, edge-computing, dns]
 # "Earn up to $125 in cash per referral, based on what your referred customers spend during their first 12 months." (bunny.net/affiliate, checked 2026-12-29)
 commission:
   type: one-time
-  rate: "Up to $125 in cash or $200 in Bunny credits per referral"
+  rate: "Up to $125 per referral"
   mode: flat
   value: 125
   currency: USD
