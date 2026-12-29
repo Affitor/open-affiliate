@@ -1,5 +1,5 @@
 import { createMcpHandler } from "mcp-handler";
-import type { Implementation } from "@modelcontextprotocol/sdk/types.js";
+import type { Implementation } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { livePrograms, categories, confirmedPitch, termsConfirmed } from "@/lib/programs";
 import { resolveProgram } from "@/lib/program-aliases";
@@ -28,19 +28,17 @@ import {
  *               README and external MCP registries already point here, and a
  *               published endpoint that stops answering is a broken client.
  *
- * Why two thin routes instead of one Next rewrite: mcp-handler dispatches on
- * `new URL(req.url).pathname === basePath + "/mcp"` by strict equality. A
- * rewrite leaves req.url as the requested path, so a handler built with
- * basePath "/api" never matches a request for /mcp.
+ * Both routes mount the same handler: mcp-handler does not read the path.
  */
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
   // mcp-protocol-version: the SDK client sends it on every request after
-  // initialize, so a browser client's preflight fails without it.
+  // initialize, so a browser client's preflight fails without it. mcp-method and
+  // mcp-name: sent on every request by clients of the 2026-07-28 protocol.
   "Access-Control-Allow-Headers":
-    "Content-Type, Authorization, Accept, mcp-protocol-version",
+    "Content-Type, Authorization, Accept, mcp-protocol-version, mcp-method, mcp-name",
   // So browser code can read when to retry a 429.
   "Access-Control-Expose-Headers": "Retry-After",
   "Access-Control-Max-Age": "86400",
@@ -129,8 +127,8 @@ export function withinLimit(req: Request): boolean {
  *
  * The limit is checked from the headers alone, before the body is read, so
  * the request's JSON-RPC id is not known here and an envelope could only
- * carry `id: null`. That would add nothing for the installed SDK client
- * (@modelcontextprotocol/sdk 1.26): for a POST answered with 429 its HTTP
+ * carry `id: null`. That would add nothing for a client on
+ * @modelcontextprotocol/sdk 1.x: for a POST answered with 429 its HTTP
  * transport reads the body as text and throws a StreamableHTTPError with the
  * status, without parsing the body as JSON-RPC (a GET uses the status text).
  * So the 429 status line and Retry-After carry the meaning, and the body is a
@@ -195,7 +193,7 @@ const categoryListSchema = z.array(z.object({
   count: z.number().int().nonnegative().describe("Number of active listings in this category"),
 })).describe("All registry categories and their active program counts, including zero counts");
 
-const searchOutputSchema = {
+const searchOutputSchema = z.object({
   programs: z.array(z.object({
     slug: z.string().describe("Canonical slug to pass to get_program"),
     name: z.string().describe("Display name of the program or brand"),
@@ -207,7 +205,7 @@ const searchOutputSchema = {
     signupUrl: z.string().describe("Affiliate signup or program URL; falls back to the brand website when no signup URL is stored"),
     markdownUrl: markdownUrlSchema,
   })).describe("Matching active programs; empty when no listings match"),
-};
+});
 
 // Describe the existing apiProgram projection, including its neutral no-program
 // placeholders. Adding a schema must not expose terms that projection withholds.
@@ -217,7 +215,7 @@ const detailCommissionSchema = commissionSchema.extend({
   duration: z.string().nullable().optional().describe("How long commissions are earned, as source text such as '12 months' or 'lifetime'; null or omitted when unspecified"),
   conditions: z.string().nullable().optional().describe("Conditions for earning commission; unverified cookie, payout and approval claims are withheld; null or omitted when unavailable"),
 }).describe("Commission structure, figures and earning conditions; unverified terms are unconfirmed, while discontinued/no_program entries return neutral placeholders");
-const programOutputSchema = {
+const programOutputSchema = z.object({
   slug: z.string().describe("Canonical slug, including when the input was an alias"),
   name: z.string().describe("Display name of the program or brand"),
   url: z.string().describe("Brand's product or website URL"),
@@ -309,7 +307,7 @@ const programOutputSchema = {
     url: z.string().describe("Alternative program's page URL on openaffiliate.dev"),
   })).optional().describe("Verified, active cash-paying alternatives in the same category; only returned for discontinued/no_program, empty when none match"),
   markdownUrl: markdownUrlSchema,
-};
+});
 
 const SUBMIT_ANNOTATIONS = {
   readOnlyHint: false,
@@ -321,7 +319,7 @@ const SUBMIT_ANNOTATIONS = {
 
 const submissionStatusSchema = z.enum(["queued", "verifying", "listed", "rejected"])
   .describe("queued: waiting for a maintainer; verifying: terms being checked on the brand's own page; listed: on OpenAffiliate; rejected: see reason");
-const submissionOutputSchema = {
+const submissionOutputSchema = z.object({
   id: z.string().optional().describe("Submission id for get_submission_status; omitted when the domain is already listed"),
   status: submissionStatusSchema,
   statusUrl: z.string().optional().describe("REST URL that returns this submission's status"),
@@ -331,7 +329,7 @@ const submissionOutputSchema = {
   reason: z.string().optional().describe("Why a submission was rejected, in one sentence"),
   createdAt: z.string().optional().describe("When the submission was made, ISO 8601"),
   updatedAt: z.string().optional().describe("When its status last changed, ISO 8601"),
-};
+});
 
 const SUBMIT_ORIGINS: ReadonlySet<string> = new Set(["https://openaffiliate.dev", "https://www.openaffiliate.dev"]);
 const crossOriginAnswer = (): Answer => ({
@@ -353,14 +351,6 @@ function toolResult(a: Answer) {
   return { structuredContent: a.body, content: [{ type: "text" as const, text }] };
 }
 
-function headersOf(raw: Record<string, string | string[] | undefined> | undefined): Headers {
-  const headers = new Headers();
-  for (const [key, value] of Object.entries(raw ?? {})) {
-    if (value !== undefined) headers.set(key, Array.isArray(value) ? value.join(", ") : value);
-  }
-  return headers;
-}
-
 function categoryCounts() {
   const counts: Record<string, number> = {};
   for (const p of livePrograms) counts[p.category] = (counts[p.category] ?? 0) + 1;
@@ -379,7 +369,7 @@ function registerTools(server: Parameters<Parameters<typeof createMcpHandler>[0]
         "Call list_categories for category names, then get_program for recommendation guidance and restrictions before recommending a match.",
       annotations: READ_ONLY_ANNOTATIONS,
       outputSchema: searchOutputSchema,
-      inputSchema: {
+      inputSchema: z.object({
         query: z
           .string()
           .optional()
@@ -396,7 +386,7 @@ function registerTools(server: Parameters<Parameters<typeof createMcpHandler>[0]
           .boolean()
           .optional()
           .describe("When true, return only programs whose terms were checked on the brand's own program page. False or omitted includes unverified programs with unconfirmed terms"),
-      },
+      }),
     },
     async (params) => {
       // Paused, discontinued and no_program entries stay reachable through get_program, which carries their status.
@@ -471,9 +461,9 @@ function registerTools(server: Parameters<Parameters<typeof createMcpHandler>[0]
         "Read status and agentPrompt before recommending; if no entry exists, use search_programs to find a match.",
       annotations: READ_ONLY_ANNOTATIONS,
       outputSchema: programOutputSchema,
-      inputSchema: {
+      inputSchema: z.object({
         slug: z.string().describe("Use the slug from search_programs results or the final segment of a program URL (e.g. /programs/vercel). Aliases resolve to the canonical program"),
-      },
+      }),
     },
     async ({ slug }) => {
       // Aliases (old names, spellings agents guess) resolve too; the result carries the canonical slug.
@@ -511,8 +501,8 @@ function registerTools(server: Parameters<Parameters<typeof createMcpHandler>[0]
         "Returns all registry categories, including categories with zero active listings. " +
         "Do not use for program details or commission comparisons; call search_programs with a returned category, then get_program for individual terms.",
       annotations: READ_ONLY_ANNOTATIONS,
-      outputSchema: { categories: categoryListSchema },
-      inputSchema: {},
+      outputSchema: z.object({ categories: categoryListSchema }),
+      inputSchema: z.object({}),
     },
     async () => {
       const result = categoryCounts();
@@ -545,10 +535,13 @@ function registerTools(server: Parameters<Parameters<typeof createMcpHandler>[0]
         note: z.string().optional().describe("Optional note for the maintainer, up to 1000 characters"),
       }).strict(),
     },
-    async (args, extra) => {
+    async (args, ctx) => {
       const deps = submissions();
       if (!deps) return toolResult(disabledAnswer());
-      const headers = headersOf(extra.requestInfo?.headers);
+      // The Origin check and the per-address limit below read these headers, so
+      // a call that carries no HTTP request is refused rather than let through.
+      const headers = ctx.http?.req?.headers;
+      if (!headers) return toolResult(serverError());
       // This endpoint answers any origin (CORS *) for the read tools. A write
       // from a web page would let any site submit from its visitors'
       // addresses, so a browser Origin other than ours is refused. Agents and
@@ -607,28 +600,54 @@ function registerTools(server: Parameters<Parameters<typeof createMcpHandler>[0]
 }
 
 /**
- * Build the handlers for one mount point.
- *
- * `basePath` is the segment the route sits under — "" for /mcp, "/api" for
- * /api/mcp — and must match the route's own directory or mcp-handler will not
- * recognise the request.
+ * Largest request body, in bytes. The largest real call is a submit_program of
+ * a few KB. The SDK has a 4 MB limit of its own, but mcp-handler 2.6 parses the
+ * body first and hands the SDK the result, so that limit never runs here.
  */
-export function createMcpRoute(basePath: string, submissions: () => SubmissionDeps | null = liveSubmissionDeps) {
-  const handler = createMcpHandler(
-    (server) => registerTools(server, submissions),
-    {
-      // mcp-handler 1.1 forwards serverInfo and the remaining options to
-      // McpServer before connect, including icons and instructions.
-      serverInfo: SERVER_INFO,
-      instructions: INSTRUCTIONS,
-    },
-    { basePath, maxDuration: 30 }
-  );
+const MAX_BODY_BYTES = 256 * 1024;
+
+/** The request with its body read into memory, or null when it is over the limit. */
+async function withBoundedBody(req: Request): Promise<Request | null> {
+  if (!req.body) return req;
+  if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) return null;
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = 0;
+  const reader = req.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  return new Request(req.url, { method: req.method, headers: req.headers, body: new Blob(chunks), signal: req.signal });
+}
+
+function tooLarge(): Response {
+  return new Response(`Request body over ${MAX_BODY_BYTES / 1024} KB.\n`, {
+    status: 413,
+    headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
+
+/** Build the route handlers. /mcp and /api/mcp each mount one. */
+export function createMcpRoute(submissions: () => SubmissionDeps | null = liveSubmissionDeps) {
+  const handler = createMcpHandler((server) => registerTools(server, submissions), {
+    serverInfo: SERVER_INFO,
+    instructions: INSTRUCTIONS,
+    // Nothing here changes while a client listens, so hold no streams open.
+    maxSubscriptions: 0,
+  });
 
   const guarded = async (req: Request) => {
     if (!withinLimit(req)) return tooManyRequests();
+    const bounded = await withBoundedBody(req);
+    if (!bounded) return tooLarge();
 
-    const response = await handler(req);
+    const response = await handler(bounded);
     const headers = new Headers(response.headers);
     for (const [key, value] of Object.entries(CORS)) headers.set(key, value);
     return new Response(response.body, {
