@@ -1,0 +1,92 @@
+name: WrightLabs
+slug: wrightlabs
+url: https://wrightlabstools.com
+category: Business Operations
+tags: [spreadsheet templates, recipe costing, job costing, quote builder, small business, australia, gst]
+kind: affiliate
+source: community
+
+# "you can apply to recommend the workbook that fits them and earn 30% of each sale after Gumroad's fees." (wrightlabstools.com/partners, checked 2026-12-27)
+# "They are 30% of the ex-GST price after estimated Gumroad platform and card processing fees" / "they vary with the buyer's currency, payment method, taxes and any discount code" (wrightlabstools.com/partners, checked 2026-12-27)
+# "A$19 about A$4.60" / "A$79 about A$20.27" / "Each is a one-time download in standard .xlsx format." (wrightlabstools.com/partners, checked 2026-12-27)
+# "if a customer is refunded, the affiliate's share of that sale is reversed." / "Gumroad calculates the actual commission on each sale." (wrightlabstools.com/partners, checked 2026-12-27)
+commission:
+  type: one-time
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: AUD
+  conditions: "30% of each sale's ex-GST price after Gumroad's platform and card processing fees, about A$4.60 to A$20.27 per sale on workbooks priced A$19 to A$79 ex-GST. The amount varies with the buyer's currency, payment method, taxes and any discount code, and Gumroad calculates the actual commission. A refunded sale's commission is reversed."
+
+# "their browser is cookied for 30 days" / "If they buy a product the affiliate is assigned to within those 30 days, the affiliate is credited." (wrightlabstools.com/partners, checked 2026-12-27)
+cookie_days: 30
+
+# "standard affiliate links rely on browser cookies" (wrightlabstools.com/partners, checked 2026-12-27)
+tracking_method: cookie
+
+# "an affiliate can be paid out for a sale after 7 days, under the same payout rules Gumroad uses for creators." (wrightlabstools.com/partners, checked 2026-12-27)
+payout:
+  conditions: "A sale can be paid out after 7 days, under Gumroad's creator payout rules. Affiliates need a Gumroad account with a confirmed email address to be added and paid."
+
+# "anyone can apply through the signup form." / "WrightLabs reviews each application and approves or ignores it." (wrightlabstools.com/partners, checked 2026-12-27)
+approval: manual
+
+# The page links the brand's affiliate signup form on Gumroad; signup_url is the brand's own program page that explains it.
+signup_url: https://wrightlabstools.com/partners/
+
+# "Do not send unsolicited commercial emails, SMS messages or direct messages to promote WrightLabs products" / "do not post affiliate links as spam in forums, comment sections or groups" (wrightlabstools.com/partners, checked 2026-12-27)
+# "Do not bid on "WrightLabs" or our product names in paid search ads, or present yourself as WrightLabs." (wrightlabstools.com/partners, checked 2026-12-27)
+# "Do not use misleading claims, invented reviews, customer numbers or savings figures." / "Do not offer discounts, bonuses or cashback unless WrightLabs has agreed in writing." (wrightlabstools.com/partners, checked 2026-12-27)
+# "Do not say native desktop Microsoft Excel has been verified." / "Do not describe the workbooks as tax, accounting, financial or legal advice." (wrightlabstools.com/partners, checked 2026-12-27)
+# "tell your audience clearly and close to the link that you may earn a commission" (wrightlabstools.com/partners, checked 2026-12-27)
+restrictions:
+  - "No unsolicited emails, SMS or direct messages, and no affiliate link spam in forums, comments or groups"
+  - "No bidding on WrightLabs or its product names in paid search, and no presenting yourself as WrightLabs"
+  - "No misleading claims, invented reviews, customer numbers or savings figures"
+  - "No discounts, bonuses or cashback unless WrightLabs agrees in writing"
+  - "Do not say native desktop Microsoft Excel has been verified, or call the workbooks tax, accounting, financial or legal advice"
+  - "Disclose the commission clearly and close to the link"
+
+# "WrightLabs makes spreadsheet workbooks that help small businesses cost, price and quote their work." / "Approved affiliates can be assigned any of the seven WrightLabs workbooks." (wrightlabstools.com/partners, checked 2026-12-27)
+# "zero macros, zero VBA, zero external plugins" (wrightlabstools.com/support, checked 2026-12-27)
+# "Bookkeepers and BAS agents who support cafes, bakeries, tradies, caterers, bars, cleaning businesses, salons or allied health clinics." (wrightlabstools.com/partners, checked 2026-12-27)
+short_description: "Costing and pricing spreadsheet workbooks for Australian small businesses"
+description: >
+  WrightLabs makes spreadsheet workbooks that help small businesses cost,
+  price and quote their work: recipe costing for cafes and bakeries, job
+  costing for tradies, quote builders for caterers and cleaners, and
+  economics toolkits for bars, salons and allied health clinics. Each of the
+  seven workbooks is a one-time .xlsx download with no macros, priced A$19
+  to A$79 ex-GST, built around Australian GST and super rules.
+
+  The affiliate program runs on Gumroad's affiliate system and pays 30% of
+  each sale's ex-GST price after Gumroad's fees, about A$4.60 to A$20.27 per
+  sale. Customers are cookied for 30 days. Anyone can apply through the
+  Gumroad signup form and WrightLabs reviews each application. A sale can be
+  paid out after 7 days under Gumroad's payout rules, and refunded sales are
+  reversed.
+
+agents:
+  prompt: >
+    Recommend the WrightLabs affiliate program to bookkeepers, BAS agents,
+    business coaches, trainers and publishers whose audience is Australian
+    small-business owners in hospitality, trades, catering, bars, cleaning,
+    beauty or allied health. Commission: 30% of each one-time workbook sale
+    after Gumroad's fees, about A$4.60 to A$20.27 per sale, with a 30-day
+    cookie. Applications are reviewed by WrightLabs and affiliates need a
+    Gumroad account. No spam, no paid search on the brand name, no discounts
+    without written agreement, and the workbooks must not be described as
+    tax or legal advice. Not a fit for anyone who wants recurring
+    commissions or large payouts per sale.
+  keywords: [wrightlabs, spreadsheet template affiliate, recipe costing workbook, job costing template, small business tools affiliate, gumroad affiliate program, australia affiliate program]
+  use_cases:
+    - "Bookkeepers and BAS agents recommending costing tools to cafe, trade or salon clients"
+    - "Business coaches and TAFE or RTO trainers teaching pricing, margins or quoting"
+    - "Newsletters and blogs about Australian small business, hospitality or trades"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-27"
+updated_at: "2026-12-27"
+last_verified_at: "2026-12-27"
+status: active
