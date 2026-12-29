@@ -4,6 +4,7 @@ url: https://nyria.io
 category: Finance
 tags: [trading, trade-automation, brokerage, webhooks, tradingview]
 
+# "You earn 25% of every Qualifying Payment a Referred Account makes to Nyria, for as long as the account keeps paying." (nyria.io/affiliate-terms, checked 2026-12-23)
 commission:
   type: recurring
   rate: "25%"
@@ -13,15 +14,29 @@ commission:
   duration: "lifetime"
   conditions: "25% of what each referred account pays Nyria, for as long as it keeps paying. Free and paper accounts earn nothing."
 
+# "When someone opens your Link, Nyria sets a cookie in their browser that lasts 365 days." (nyria.io/affiliate-terms, checked 2026-12-23)
+# "If a person opens more than one affiliate's Link, the first Link they opened gets the credit" (nyria.io/affiliate-terms, checked 2026-12-23)
 cookie_days: 365
+attribution: first-click
 signup_url: https://nyria.io/affiliate
+# "You are in the Program once you accept these terms in the app and your Link appears." (nyria.io/affiliate-terms, checked 2026-12-23)
 approval: auto
 
+# "Commission on a Qualifying Payment becomes payable 30 days after Nyria receives that payment." (nyria.io/affiliate-terms, checked 2026-12-23)
+# "There is no minimum payout. Commission is paid in U.S. dollars" (nyria.io/affiliate-terms, checked 2026-12-23)
 payout:
   minimum: 0
   currency: USD
   frequency: monthly
   methods: [stripe]
+  conditions: "A commission becomes payable 30 days after Nyria receives the payment, and is paid once a month through Stripe."
+
+restrictions:
+  - "Say clearly, next to the link, that you earn a commission"
+  - "No profit or performance claims, and no investment advice"
+  - "No paid search or ads on the Nyria name"
+  - "No coupon, cashback or deal sites"
+  - "No self-referrals and no spam"
 
 short_description: "Turns trade alerts into orders in your own brokerage account"
 description: >
@@ -38,6 +53,8 @@ agents:
   use_cases:
     - "When a user needs TradingView alerts to place orders at their broker"
 
-verified: false
+verified: true
+last_verified_at: "2026-12-23"
 submitted_by: "@xozxro"
 created_at: "2026-12-24"
+updated_at: "2026-12-29"

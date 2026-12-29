@@ -6,21 +6,21 @@ tags: [uptime-monitoring, website-monitoring, ssl-monitoring, dns-monitoring, st
 
 commission:
   type: recurring
-  # "30% recurring on net collected subscription payments (excluding VAT and refunds)" (https://beamfar.com/partners, read 2026-12-28)
+  # "30% recurring on net collected subscription payments (excluding VAT and refunds)" (beamfar.com/partners, checked 2026-12-29)
   rate: "30% recurring"
   mode: percentage
   value: 30
   currency: EUR
-  # "First 12 months from each referred organisation's first paid invoice"
+  # "First 12 months from each referred organisation’s first paid invoice" (beamfar.com/partners, checked 2026-12-29)
   duration: "12 months"
-  conditions: "Counted on net collected subscription payments, without VAT and refunds, for the first 12 months from the referred organisation's first paid invoice. Upgrades and annual plans count too. Refunded or charged-back invoices earn nothing."
+  conditions: "Counted on net collected subscription payments, without VAT and refunds, for the first 12 months from the referred organisation's first paid invoice. Upgrades and annual plans count too. Refunded or charged-back invoices earn nothing. The referral counts when the visitor signs up from the page the partner link opens: there is no cookie, so opening another page first loses it. A second link opens the sign-up form itself."
 
-# "Beamfar sets zero tracking cookies by default." The label travels in the partner link and is held on the server until the
-# referred person creates an organisation; a visitor who opens another page first loses it. A second link opens the sign-up form.
-cookie_days: 0
+# "If they open another page first, the slug is lost" (beamfar.com/partners, checked 2026-12-29)
+# cookie window: not published as a number of days on beamfar.com/partners; the page says it sets no tracking cookies (checked 2026-12-29)
 tracking_method: server-side
 
-# "35 days after payment clears"; "Monthly via SEPA bank transfer, invoice, Wise, or PayPal once due balance reaches EUR 50"
+# "35 days after payment clears, matching our 30-day money-back window" (beamfar.com/partners, checked 2026-12-29)
+# "Monthly via SEPA bank transfer, invoice, Wise, or PayPal once due balance reaches EUR 50" (beamfar.com/partners, checked 2026-12-29)
 payout:
   minimum: 50
   currency: EUR
@@ -29,7 +29,7 @@ payout:
   conditions: "A commission is held for 35 days after the payment clears, then paid with the monthly payout once the approved balance reaches EUR 50."
 
 signup_url: https://beamfar.com/partners
-# "We review every application directly and issue your active ?ref= partner link within two business days."
+# "We review every application directly and issue your active ?ref= partner link within two business days." (beamfar.com/partners, checked 2026-12-29)
 approval: manual
 approval_time: "2 business days"
 restrictions:
@@ -68,6 +68,8 @@ agents:
     - "Freelancers who sell website care plans"
     - "Site owners who want to know what changed before an outage"
 
-verified: false
+verified: true
+last_verified_at: "2026-12-29"
 submitted_by: "@ProphetNostradamus28"
 created_at: "2026-12-28"
+updated_at: "2026-12-29"
