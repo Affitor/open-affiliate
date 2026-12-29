@@ -201,6 +201,7 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   thrivecart: "30%-55% are volume tiers",
   tidio: "25% is the agency program",
   webdecoy: "20% off the first 3 months is the referred customer's discount",
+  webflow: "10% and 15% are extra for higher affiliate tiers when a customer renews after the first year",
   xpeli: "20% one-time is on Boost credit packs, a different product",
   "zeemo-ai": "10% is the customer's discount",
   zenrows: "40% is a featured-partner tier, 15% is sales-assisted deals",
