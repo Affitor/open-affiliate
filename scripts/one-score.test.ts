@@ -97,7 +97,10 @@ test("badge: OAS and grade, or OAS in progress", async () => {
   const { slug, shown } = scoredProgram()
   const [oas, grade] = shown.split(" ")
   assert.ok((await get(slug)).includes(`<title>OAS: ${oas} · ${grade} — openaffiliate.dev</title>`))
-  assert.ok((await get(slug, "?style=card")).includes(`OAS ${oas} out of 100, grade ${grade}.`))
+  const card = await get(slug, "?style=card")
+  assert.ok(card.includes(`OAS ${oas} out of 100, grade ${grade}.`))
+  // An SVG in an <img> loads nothing from outside: a remote logo is a broken icon.
+  assert.doesNotMatch(card, /<image/)
   const none = clientPrograms.find((p) => pageOas(p.slug) == null && !p.status)!
   assert.match(await get(none.slug), /<title>OAS: in progress — openaffiliate\.dev<\/title>/)
   assert.match(await get(none.slug, "?style=card"), /OAS in progress\./)
