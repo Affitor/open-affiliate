@@ -8,7 +8,7 @@ import type { GuidePost } from "@/lib/guides"
  */
 export const guide: GuidePost = {
   slug: "make-money-with-affiliate-marketing",
-  checked: "2026-10-21",
+  checked: "2026-12-29",
   title: (year) => `Make Money With Affiliate Marketing in ${year}`,
   description:
     "Anyone can make money with affiliate marketing online. For the same referral, some affiliates get paid once and others every month. Here is why.",
@@ -33,26 +33,26 @@ export const guide: GuidePost = {
       steps: [
         {
           title: "How long a click counts",
-          text: "A sale counts only within the program's window after the click. HeyGen, for one, credits a referral only when it buys within a set time after clicking.",
+          text: "A sale counts only within the program's window after the click. CookieYes, for one, credits a referral only when they sign up within a set window after clicking.",
           link: { label: "Programs with a long cookie", href: "/best/long-cookie-affiliate-programs" },
         },
         {
           title: "How long the commission lasts",
-          text: "HeyGen pays for the first months of a subscription, Better Stack for a customer's first year and DashThis for as long as the client stays. The same rate is worth more the longer it lasts.",
+          text: "Surfshark pays once per sale, OmniSEO for a customer's first year and CookieYes for a set number of years. The same rate is worth more the longer it lasts.",
           link: { label: "Lifetime commission programs", href: "/best/lifetime-affiliate-programs" },
         },
         {
           title: "When a commission clears",
-          text: "Many programs hold a commission through a refund or money-back period. Better Stack pays only after its money-back period, and HeyGen's commissions clear a holding period before payout.",
+          text: "Many programs hold a commission through a refund or money-back period. CookieYes pays only after a customer has kept a paid plan for a set period, and Surfshark cancels the commission when a customer is refunded.",
         },
         {
           title: "How much you must earn before a payout",
-          text: "A payout minimum keeps small balances waiting. DashThis pays once you pass its threshold and send an invoice, and DeskTime pays on request once you reach its minimum.",
+          text: "A payout minimum keeps small balances waiting. Surfshark pays on request once you pass its threshold, and CookieYes rolls a smaller balance over to the next month.",
           link: { label: "Programs with no payout minimum", href: "/programs?minpayout=0" },
         },
         {
           title: "Who counts as a referral",
-          text: "Conditions can rule sales out. DeskTime pays only once you have referred more than one customer, excludes current and former customers, deducts refunds, and voids commission not withdrawn within a year.",
+          text: "Conditions can rule sales out. OmniSEO excludes existing customers and recent sales prospects, and Supademo pays nothing when you sign up through your own link.",
         },
       ],
     },
@@ -67,6 +67,26 @@ export const guide: GuidePost = {
     "The programs used as examples above, with the terms we verified on each one's own page.",
   programs: [
     {
+      slug: "surfshark",
+      bestFor: "Best for privacy and security content",
+      why: "Surfshark is a security suite built around a VPN, with antivirus, breach alerts and personal data removal. Its {affiliate program} pays a share of each new sale and nothing on renewals, and you request the payout once you pass its minimum.",
+    },
+    {
+      slug: "cookieyes",
+      bestFor: "Best for web design content",
+      why: "CookieYes adds a cookie consent banner to websites and helps them follow privacy laws such as GDPR. Its {affiliate program} pays a recurring share of a customer's first paid subscription for a set number of years, once the customer has stayed active for a short period.",
+    },
+    {
+      slug: "supademo",
+      bestFor: "Best for product and sales content",
+      why: "Supademo builds interactive product demos for sales, onboarding and training. Its {affiliate program} pays a share of each payment a referred customer makes, up to a cap per customer, for as long as they stay.",
+    },
+    {
+      slug: "omniseo",
+      bestFor: "Best for SEO and AI search content",
+      why: "OmniSEO shows brands where they appear in AI answers and what to change to be recommended more often. Its {affiliate program} on PartnerStack pays a share of every payment a referral makes in their first year.",
+    },
+    {
       slug: "heygen",
       bestFor: "Best for video creators",
       why: "HeyGen is an AI video platform that turns text into videos with realistic AI avatars, in many languages and with a custom brand voice. Its {Social Creator program} pays a share of each subscription for its first months when the referral buys within a set time after the click, and is open to creators who publish original video.",
@@ -76,22 +96,13 @@ export const guide: GuidePost = {
       bestFor: "Best for developer and DevOps audiences",
       why: "Better Stack combines uptime monitoring, log management and incident response for developers. Its {affiliate program} pays a share of the net revenue from each referred customer for their first year, after processing and platform fees, and only after its money-back period.",
     },
-    {
-      slug: "desktime",
-      bestFor: "Best for remote team and productivity content",
-      why: "DeskTime is automatic time tracking software for teams, with app and website tracking, project time tracking, AI summaries and shift scheduling. Its own {affiliate program} pays a share of each referred customer's payments for a set period after their first payment, on request once you reach the minimum.",
-    },
-    {
-      slug: "dashthis",
-      bestFor: "Best for agency and marketing reporting content",
-      why: "DashThis creates marketing dashboards and reports for digital marketers and agencies. Its {affiliate program} on FirstPromoter pays a share of referred customers' purchases, subscriptions and add-ons included, for as long as they remain clients, and you send an invoice to be paid.",
-    },
   ],
   rulesIntro: "Rules from the programs above that can cost you a commission, in their own terms:",
   rules: [
+    { slug: "surfshark", text: "Surfshark: commission is cancelled when the customer is refunded, and links for your own purchase earn nothing." },
+    { slug: "supademo", text: "Supademo: no search ads on any keyword, and no discount or offer websites." },
+    { slug: "cookieyes", text: "CookieYes: paid ads need written approval first, and must link to your own site." },
     { slug: "heygen", text: "HeyGen: original video content only, with no SEO or blog-only promotion, paid search or self-referrals." },
-    { slug: "desktime", text: "DeskTime: no groups or pages in social communities created to publicize DeskTime offers, and no promotion on coupon sites." },
-    { slug: "dashthis", text: "DashThis: no unapproved promotional materials, coupons or incentives." },
   ],
   mistakes: [
     {
@@ -128,7 +139,7 @@ export const guide: GuidePost = {
     },
     {
       q: "Can I make money without a big audience?",
-      a: "Some programs approve new affiliates automatically and pay on the first sale; others set audience requirements, like HeyGen's minimum following. Start with programs whose terms fit the audience you have.",
+      a: "Some programs approve new affiliates automatically and pay on the first sale; others set audience requirements, like Shopify's request for an active website or an established audience. Start with programs whose terms fit the audience you have.",
     },
   ],
   related: ["high-paying-affiliate-programs", "recurring-affiliate-programs", "lifetime-affiliate-programs"],

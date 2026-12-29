@@ -478,11 +478,11 @@ test("the payout FAQ says a program pays on its network's terms only when it has
       assert.ok(!p.payout.frequency, `${post.slug}: ${p.slug} has a ${p.payout.frequency} schedule on record but the FAQ says it pays on its network's terms`)
     }
   }
-  // Reclaim (PartnerStack, a monthly schedule on record, no method) is not "on PartnerStack's terms".
-  const ai = STANDARD.find((p) => p.slug === "ai-affiliate-programs")!
-  const sel = postSelection(ai, asOfDate(ai))
-  assert.ok(sel.shown.some((s) => s.program.slug === "reclaim" && s.program.payout.frequency))
-  assert.doesNotMatch(standardFaq(ai, sel, typeSplit(ai, sel)).find((f) => /pay out\?$/.test(f.q))!.a, /Reclaim AI pays on/)
+  // Calilio (PartnerStack, a monthly schedule on record, no method) is not "on PartnerStack's terms".
+  const lifetime = STANDARD.find((p) => p.slug === "lifetime-affiliate-programs")!
+  const sel = postSelection(lifetime, asOfDate(lifetime))
+  assert.ok(sel.shown.some((s) => s.program.slug === "calilio" && s.program.payout.frequency && !s.program.payout.methods?.length))
+  assert.doesNotMatch(standardFaq(lifetime, sel, typeSplit(lifetime, sel)).find((f) => /pay out\?$/.test(f.q))!.a, /Calilio pays on/)
   assert.ok(checked > 0, "no post has a program paid on its network's terms")
 })
 

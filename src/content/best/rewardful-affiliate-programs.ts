@@ -10,11 +10,11 @@ import type { BestPost } from "@/lib/best-posts"
  */
 export const post: BestPost = {
   slug: "rewardful-affiliate-programs",
-  checked: "2026-10-20",
+  checked: "2026-12-29",
   layout: "standard",
   title: (n, year) => `${n} Best Rewardful Affiliate Programs in ${year}`,
   description:
-    "The best affiliate programs that run on Rewardful, from presentation and language tools to social, podcast and SEO software, with verified terms for each.",
+    "The best affiliate programs that run on Rewardful, from language and writing tools to social, monitoring and SEO software, with verified terms for each.",
   intro:
     "Rewardful is affiliate tracking software that SaaS companies use to run their own programs, so each program below is run by the brand itself, with its own terms. Many pay a share of every payment for months or for life.",
   lookFor: {
@@ -36,7 +36,7 @@ export const post: BestPost = {
       },
       {
         name: "Fit with your readers",
-        text: "A podcast host suits podcasters and a social scheduler suits social media managers. Match the tool to the audience before the rate.",
+        text: "A writing app suits authors and a social scheduler suits social media managers. Match the tool to the audience before the rate.",
       },
       {
         name: "Where signups count",
@@ -46,12 +46,6 @@ export const post: BestPost = {
   },
   guides: ["how-to-start-affiliate-marketing", "make-money-with-affiliate-marketing"],
   programs: [
-    {
-      slug: "decktopus",
-      bestFor: "Best for presentation and pitch content",
-      verdict: "A recurring share with automatic approval, a fit for presentation and pitch content.",
-      why: "Decktopus is an AI presentation maker that generates complete decks from prompts, with custom branding, layouts and speaker notes. Its {affiliate program} pays a recurring commission on each sale, monthly via PayPal, and approval is automatic.",
-    },
     {
       slug: "talkio-ai",
       bestFor: "Best for language learning audiences",
@@ -77,38 +71,44 @@ export const post: BestPost = {
       why: "Ocoya is an AI-powered social media management tool that plans and schedules posts across the major networks from one calendar, with a design studio, a social inbox, link-in-bio pages, workflows and an API. Its {affiliate program} pays a share of each referred subscription every billing cycle for the customer's first year, and referred customers get a discount.",
     },
     {
-      slug: "podia",
-      bestFor: "Best for course creators and coaches",
-      verdict: "A fit for course creators and coaches; it does not work with coupon sites.",
-      why: "Podia is an all-in-one platform for creators to sell courses, digital downloads, coaching and events, run a community and send email marketing from their own Podia website. Its {affiliate program} pays a share of every sale made through your link for up to a year, after a waiting period, and welcomes reviews, tutorials and comparisons.",
+      slug: "cartoonize",
+      bestFor: "Best for photo and design content",
+      verdict: "A lifetime share and a long cookie, a fit for photo editing and design content.",
+      why: "Cartoonize is an online photo editor that turns photos into cartoons, sketches and other art, and also removes backgrounds and resizes images. Its {affiliate program} pays a monthly share on every new customer for as long as they stay, by PayPal.",
     },
     {
-      slug: "outranking",
-      bestFor: "Best for SEO writers and agencies",
-      verdict: "A lifetime share for SEO writers and agencies.",
-      why: "Outranking is an AI-powered SEO content platform that helps writers and agencies research a topic, build briefs, write first drafts and optimize against on-page SEO factors. Its {affiliate program} pays a share of each purchase and again on every renewal for as long as the customer stays active.",
+      slug: "novlr",
+      bestFor: "Best for fiction writers",
+      verdict: "A year of payments on each writer you refer, with applications reviewed.",
+      why: "Novlr is a writing workspace for authors, owned by its writers, with goals, sprints and a focus mode. Its {partner program} pays a share of all payments a referred writer makes in their first year, monthly by PayPal.",
     },
     {
-      slug: "transistor",
-      bestFor: "Best for podcasters",
-      verdict: "A lifetime share for podcast audiences; ads that compete with its marketing are not allowed.",
-      why: "Transistor is a podcast hosting platform for unlimited shows on one account, with video podcasts, private podcasts for teams, distribution to podcast apps, transcription, analytics and a website builder. Its {affiliate program} pays every month on each referred customer for as long as they keep paying, and affiliates get brand assets and a dashboard.",
+      slug: "typeless",
+      bestFor: "Best for productivity content",
+      verdict: "A year of payments on each subscriber; app store purchases and paid ads earn nothing.",
+      why: "Typeless is an AI voice dictation app that writes clean text in any app while you speak. Its {affiliate program} pays a share for each eligible subscriber's first year, and only purchases made through the desktop checkout count.",
     },
     {
-      slug: "originality-ai",
-      bestFor: "Best for publishers and content agencies",
-      verdict: "A year of payments with automatic approval, a fit for publishers and content agencies.",
-      why: "Originality.ai is an AI content detector and plagiarism checker for publishers, agencies and schools, which also checks facts, grammar and readability, with bulk scans, extensions and an API. Its {affiliate program} pays a recurring share of what referred customers spend for up to a year.",
+      slug: "ohdear",
+      bestFor: "Best for developers and web agencies",
+      verdict: "A year of payments, with a high payout minimum in euro and an invoice to send.",
+      why: "Oh Dear watches websites for downtime, expiring certificates, broken links, failing cron jobs and slow pages, and hosts status pages. Its {affiliate program} pays a share of each payment a new customer makes in their first year, and general keyword ads are allowed as long as they leave out its name.",
+    },
+    {
+      slug: "lowfruits",
+      bestFor: "Best for SEO and niche site content",
+      verdict: "A share for up to a year, for content that uses no paid ads or coupon sites.",
+      why: "LowFruits is a keyword research tool that finds easier keywords by spotting weak sites in search results. Its {affiliate program} pays a share of each customer's payments for up to a year, monthly, and reviews every application.",
     },
   ],
   picks: [
-    { label: "Best for presentations", slug: "decktopus" },
     { label: "Best for language learning", slug: "talkio-ai" },
     { label: "Best for social media", slug: "ocoya" },
-    { label: "Best for course creators", slug: "podia" },
-    { label: "Best for podcasters", slug: "transistor" },
+    { label: "Best for writers", slug: "novlr" },
+    { label: "Best for developers", slug: "ohdear" },
+    { label: "Best for SEO content", slug: "lowfruits" },
   ],
   howWeChose:
-    "We started from the programs that run on Rewardful in the OpenAffiliate registry and whose terms we verified in the last few months, then our editors picked a mix across presentation, language, social, video, creator, podcast and SEO tools, left out the ones our earlier posts already cover, and ordered them by commission as the registry records it. Some pay for a year and some for the life of the customer, so check how long each one pays.",
+    "We started from the programs that run on Rewardful in the OpenAffiliate registry and whose terms we verified in the last few months, then our editors picked a mix across language, social, design, writing, monitoring and SEO tools, and ordered them by commission as the registry records it. Some pay for a year and some for the life of the customer, so check how long each one pays.",
   related: ["recurring-affiliate-programs", "lifetime-affiliate-programs", "saas-affiliate-programs"],
 }
