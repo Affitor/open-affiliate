@@ -77,7 +77,7 @@ test("catalog: 11 checks, Transparency 70 and Partner value 30", () => {
 
 test("all met: 70 + 30 = 100, with the page checked and the verified date", () => {
   const s = scoreProgram(yaml("full"), TODAY)
-  assert.deepEqual([s.transparency, s.partner_value, s.oas, oasValue(s)], [70, 30, 100, 100])
+  assert.deepEqual([s.transparency, s.partner_value, s.oas, oasValue(s, TODAY)], [70, 30, 100, 100])
   assert.equal(s.version, "v1")
   assert.equal(s.checked_at, "2026-10-13")
   assert.equal(s.page_url, "https://full.example/affiliates")
@@ -119,7 +119,7 @@ test("T4 and V2 minimum: USD 50 or less after the frozen FX; none = 0; other cur
   assert.deepEqual([state(pay(undefined), "T4"), state(pay(undefined), "V2")], ["not_public", "not_public"])
   const jpy = scoreProgram(yaml("p", pay(5000, "JPY")), TODAY)
   assert.equal(states(jpy).V2, "checking")
-  assert.equal(oasValue(jpy), null, "a check on our side leaves the score in progress")
+  assert.equal(oasValue(jpy, TODAY), null, "a check on our side leaves the score in progress")
 })
 
 test("T5 methods, T7 approval: stated or Not published", () => {
@@ -183,7 +183,7 @@ test("held out: points spread inside the part, parts stay /70 and /30, weights u
   assert.deepEqual([t8.state, t8.max, t8.points], ["held_out", 0, 0])
   assert.equal(s.checks.find((c) => c.id === "T1")!.max, (12 * 70) / 64)
   assert.equal(s.transparency, 70)
-  assert.equal(oasValue(s), 100, "a held-out check never blocks the score")
+  assert.equal(oasValue(s, TODAY), 100, "a held-out check never blocks the score")
   // T6 held out: 62 points left, so a program missing only T5 (8) keeps 70 - 8 × 70/62.
   const t6 = scoreProgram(yaml("p", { payout: { minimum: 50, currency: "USD", frequency: "monthly" } }), TODAY, ["T6"])
   assert.equal(t6.transparency, round1(70 - (8 * 70) / 62))
@@ -203,7 +203,7 @@ test("a part with nothing left to assess is Checking, never a crash", () => {
   const bare = { cookie_days: undefined, payout: { methods: ["paypal"] } }
   const s = scoreProgram(yaml("p", bare), TODAY, ["T3", "T4", "T6"])
   assert.deepEqual([states(s).V1, states(s).V2, states(s).V3], ["checking", "checking", "checking"])
-  assert.equal(oasValue(s), null)
+  assert.equal(oasValue(s, TODAY), null)
   const dir = join(process.cwd(), "programs")
   const raw = readdirSync(dir).filter((f) => f.endsWith(".yaml")).map((f) => parse(readFileSync(join(dir, f), "utf8")) as ProgramYaml)
   assert.doesNotThrow(() => scoreAll(raw, TODAY, ["T3", "T4", "T6"]))
@@ -226,7 +226,7 @@ test("eligibility: unverified, referral and paused are not scored; a review olde
   assert.equal(isScored({ ...yaml("a"), kind: undefined }), true)
   assert.deepEqual(scoreAll([yaml("b"), yaml("a"), yaml("c", { verified: false })], TODAY).map((s) => s.slug), ["a", "b"])
   const old = scoreProgram(yaml("old", { last_verified_at: "2026-06-01" }), TODAY)
-  assert.equal(oasValue(old), null)
+  assert.equal(oasValue(old, TODAY), null)
   assert.ok(old.checks.every((c) => c.state === "checking" && c.points === 0))
 })
 
@@ -284,12 +284,12 @@ test("v1.1/v1.2: an absent term is Not published only with a marker; unmarked it
 
   const unmarked = scoreProgram(yaml("p", { restrictions: null, not_published: null }), TODAY)
   assert.equal(states(unmarked).T8, "checking")
-  assert.deepEqual([unmarked.transparency, unmarked.oas, oasValue(unmarked)], [null, null, null], "an unchecked term neither costs nor gives points")
+  assert.deepEqual([unmarked.transparency, unmarked.oas, oasValue(unmarked, TODAY)], [null, null, null], "an unchecked term neither costs nor gives points")
 
   // An unmarked absent cookie leaves T3 and V1 unassessed.
   const cookie = scoreProgram(yaml("p", { cookie_days: undefined, not_published: {} }), TODAY)
   assert.deepEqual([states(cookie).T3, states(cookie).V1], ["checking", "checking"])
-  assert.equal(oasValue(cookie), null)
+  assert.equal(oasValue(cookie, TODAY), null)
 
   // A marker for another field does not mark this one.
   assert.equal(states(scoreProgram(yaml("p", { approval: undefined, not_published: { cookie_days: "2026-10-15" } }), TODAY)).T7, "checking")
@@ -306,18 +306,18 @@ test("v1.2 (spec fixtures): a number needs every check assessed; only a gate-lev
     yaml("thin", { commission: { type: "recurring", rate: "30%", duration: null }, payout: null, approval: undefined, restrictions: null, not_published: null }),
     TODAY,
   )
-  assert.equal(oasValue(thin), null)
+  assert.equal(oasValue(thin, TODAY), null)
   assert.deepEqual(thin.checks.filter((c) => c.state === "met").map((c) => c.id), ["T1", "T3", "V1"])
 
   // All 11 assessed, approval and rules marked Not published: a number, below 100.
   const assessed = scoreProgram(yaml("p", { approval: undefined, restrictions: null }), TODAY)
   assert.ok(assessed.checks.every((c) => c.state !== "checking" && c.state !== "held_out"))
-  assert.deepEqual([assessed.transparency, assessed.partner_value, oasValue(assessed)], [58, 30, 88])
+  assert.deepEqual([assessed.transparency, assessed.partner_value, oasValue(assessed, TODAY)], [58, 30, 88])
 
   // A check held out for every program after a gate (HELD_OUT) still spreads its points: T8 out, T1-T7 scaled to 70.
   const gate = scoreProgram(yaml("p", { restrictions: null, not_published: null }), TODAY, ["T8"])
   assert.equal(states(gate).T8, "held_out")
-  assert.deepEqual([gate.transparency, oasValue(gate)], [70, 100])
+  assert.deepEqual([gate.transparency, oasValue(gate, TODAY)], [70, 100])
 })
 
 test("v1.1 markers are validated at build: known terms, real dates, a map", () => {
