@@ -6,6 +6,7 @@ import sitemap from "../src/app/sitemap"
 import { blogApplyHref } from "../src/lib/apply-cta"
 import { isAffitorHref } from "../src/lib/affitor-link"
 import { commissionRank, getProgram, isLive } from "../src/lib/programs"
+import { compareCommission } from "../src/lib/commission-order"
 import { DISCLOSURE_SOURCE, GUIDES, guideCopyStrings, guidePath, guideSelection, guideTitle, registryFacts } from "../src/lib/guides"
 import { GuideView } from "../src/components/guide-view"
 import { blogEntries } from "../src/lib/blog"
@@ -20,7 +21,6 @@ import { BestListView } from "../src/components/best-list-view"
 import { AFFITOR_ATTR, AFFITOR_MARKETPLACE, affitorUrl } from "../src/lib/affitor-link"
 
 const blogAffitorHref = (slug: string) => affitorUrl("blog", slug, AFFITOR_MARKETPLACE)
-import { compareCommission } from "../src/lib/commission-order"
 import { requires, AFFITOR_LINE, guideReadMoreLinks, NOT_RECORDED, NOT_STATED, PROS_CONS_MAX, READ_MORE_COUNT, STATED_TWO_WAYS, picksSentence, readMoreLinks, requirementsText, twoValueText, programDetails, prosCons, splitLink, standardFaq, tableRow, typeSplit, listCampaign, listReadMoreLinks } from "../src/lib/best-standard"
 import { CAPTURES, CAPTURE_SKIPPED, NETWORK_CAPTURES, NETWORK_CAPTURE_SKIPPED } from "../src/lib/best-captures"
 import { NETWORKS_POST, NETWORKS_POST_PATH, networkEntries, networkReadMoreLinks, networksFaq } from "../src/lib/networks-post"
@@ -859,13 +859,13 @@ test("AI agent hub keeps programs that publish no rate, after every ranked row, 
 
 // Both claims below were published wrong once: the copy kept the sentence when the programs changed.
 test("a post or guide that says its programs approve automatically lists only programs that do", () => {
-  const says = /\b(these programs|every program[^.]*|each one) approves? (new affiliates|you) automatically/i
+  const says = /\bapproves? (new affiliates|you) (automatically|instantly)/i
   const pages = [
     ...POSTS.map((p) => ({ slug: p.slug, text: [p.description, p.intro, p.howWeChose].join(" "), programs: p.programs })),
     ...GUIDES.map((g) => ({ slug: g.slug, text: g.programsIntro, programs: g.programs })),
   ]
   const claiming = pages.filter((p) => says.test(p.text))
-  assert.ok(claiming.length >= 3, `only ${claiming.map((p) => p.slug).join(", ")} matched: has the wording changed?`)
+  assert.ok(claiming.length >= 4, `only ${claiming.map((p) => p.slug).join(", ")} matched: has the wording changed?`)
   for (const page of claiming) {
     for (const { slug } of page.programs) {
       assert.equal(getProgram(slug)?.approval, "auto", `${page.slug} says its programs approve automatically; ${slug} does not say so`)
@@ -877,10 +877,10 @@ test("a post that says it is ordered by commission is", () => {
   const claiming = POSTS.filter((p) => /ordered them by commission/i.test(p.howWeChose))
   assert.ok(claiming.length >= 5, `only ${claiming.length} posts matched: has the wording changed?`)
   for (const post of claiming) {
-    const ranks = post.programs.map(({ slug }) => getProgram(slug)!)
-    for (let i = 1; i < ranks.length; i++) {
+    const listed = post.programs.map(({ slug }) => getProgram(slug)!)
+    for (let i = 1; i < listed.length; i++) {
       // Programs with the same rank may stand in any order.
-      const [a, b] = [ranks[i - 1], ranks[i]]
+      const [a, b] = [listed[i - 1], listed[i]]
       assert.ok(
         commissionRank(a) === commissionRank(b) || compareCommission(a, b, commissionRank, -1) < 0,
         `${post.slug}: ${a.slug} is above ${b.slug}, which ranks higher by commission`,
