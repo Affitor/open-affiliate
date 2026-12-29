@@ -8,11 +8,11 @@ tags:
 - Ad Creative
 - SaaS
 - E-commerce Tools
-# "Earn up to 40% recurring revenue" (adcreative.ai/affiliate, checked 2026-10-18)
-# "You’ll continue to earn rewards for as long as your referred customer maintains their subscription." (adcreative.ai/affiliate, checked 2026-10-18)
-# "Bronze" / "$0 - $2000" / "30%" (adcreative.ai/affiliate, checked 2026-10-18)
-# "Silver" / "$2000 - $5000" / "35%" (adcreative.ai/affiliate, checked 2026-10-18)
-# "Gold" / "Over $5000" / "40%" (adcreative.ai/affiliate, checked 2026-10-18)
+# "Earn up to 40% recurring revenue" (www.adcreative.ai/affiliate, checked 2026-12-29)
+# "You’ll continue to earn rewards for as long as your referred customer maintains their subscription." (www.adcreative.ai/affiliate, checked 2026-12-29)
+# "Bronze" / "$0 - $2000" / "30%" (www.adcreative.ai/affiliate, checked 2026-12-29)
+# "Silver" / "$2000 - $5000" / "35%" (www.adcreative.ai/affiliate, checked 2026-12-29)
+# "Gold" / "Over $5000" / "40%" (www.adcreative.ai/affiliate, checked 2026-12-29)
 commission:
   type: tiered
   rate: "30%-40%"
@@ -20,15 +20,16 @@ commission:
   value: 40
   currency: USD
   duration: lifetime
-  conditions: "Bronze pays 30% for the displayed $0-$2,000/month revenue band, Silver 35% for $2,000-$5,000/month, and Gold 40% over $5,000/month. Exact overlapping band boundaries are not explained. Commission continues while the referred customer stays subscribed. The linked PartnerStack offer states the matching 30% starting rate. Commissions undergo a standard 30-day validation period after invoicing, with payment issued within 60 days on average. There is no minimum payout threshold; earnings may be withdrawn on request once available. Payout methods and currency are not published in the reviewed public program sources."
-# cookie_days and payout.methods: not assessed in this pass; the linked application is a JavaScript shell. Generic network defaults are not used.
-# "there’s no minimum payout threshold" (adcreative.ai/affiliate, checked 2026-10-18)
+  conditions: "Bronze pays 30% for the displayed $0-$2,000/month revenue band, Silver 35% for $2,000-$5,000/month, and Gold 40% over $5,000/month. Exact overlapping band boundaries are not explained. Commission continues while the referred customer stays subscribed. Commissions undergo a standard 30-day validation period after invoicing, with payment issued within 60 days on average. There is no minimum payout threshold; earnings may be withdrawn on request once available. Payout methods and currency are not published in the reviewed public program sources."
+# cookie_days and payout.methods: not published on www.adcreative.ai/affiliate (checked 2026-12-29); its application link goes to PartnerStack (partnerstack.com), which is not read. Generic network defaults are not used.
+# "there’s no minimum payout threshold" (www.adcreative.ai/affiliate, checked 2026-12-29)
 payout:
   minimum: 0
-  # "you can withdraw your earnings at any time" (www.adcreative.ai/affiliate, checked 2026-10-18); subject to validation and payment delays described in conditions.
+  # "you can withdraw your earnings at any time" (www.adcreative.ai/affiliate, checked 2026-12-29); subject to validation and payment delays described in conditions.
   frequency: on-request
 signup_url: https://www.adcreative.ai/affiliate
 approval: manual
+# Rules from the program's application page, read 2026-10-18; not on www.adcreative.ai/affiliate, not read again on 2026-12-29.
 restrictions:
   - "Paid search, display and paid social traffic must land on a value-adding page you control before clicking through; no direct paid affiliate linking"
   - "No toolbar or coupon-overlay injection, cookie stuffing, forced redirects, hidden clicks or manipulated attribution"
@@ -60,8 +61,8 @@ agents:
 verified: true
 submitted_by: community
 created_at: 2026-04-17
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-18"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: community
 logo_url: https://cdn.brandfetch.io/idiiURgY2x/w/256/h/256/theme/dark/logo.png?c=1bxtwjz48s37dxrwob1iv46t3nySzUcFgVs
@@ -71,5 +72,5 @@ signup_url_type: official
 verified_by: backfill-auto
 verified_at: 2026-04-18 21:44:54.635000+00:00
 not_published:
-  cookie_days: '2026-10-18'
-  payout.methods: '2026-10-18'
+  cookie_days: '2026-12-29'
+  payout.methods: '2026-12-29'

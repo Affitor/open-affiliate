@@ -8,6 +8,7 @@ tags:
 - ai
 - saas
 - marketing
+# "Earn 30% recurring commissions for 12 months on every customer you refer, including renewals and upgrades." (www.frase.io/partners/affiliates, checked 2026-12-29)
 commission:
   type: recurring
   rate: "30%"
@@ -15,21 +16,23 @@ commission:
   value: 30
   currency: USD
   duration: "12 months"
-  conditions: "30% recurring commissions for 12 months on every referred customer, including renewals and upgrades."
+  # "To receive commissions, you need more than 1 active referred customer." (www.frase.io/partners/affiliates, checked 2026-12-29)
+  conditions: "30% recurring commissions for 12 months on every referred customer, including renewals and upgrades. You need more than 1 active referred customer to receive commissions."
+# "Track conversions for 60 days after a visitor clicks your affiliate link" (www.frase.io/partners/affiliates, checked 2026-12-29)
 cookie_days: 60
 attribution: last-click
 tracking_method: cookie
 payout:
   minimum: 100
   currency: USD
-  # "Affiliates receive payments monthly via PayPal for commissions earned in the previous month." (https://www.frase.io/partners/affiliates, checked 2026-10-18)
+  # "Affiliates receive payments monthly via PayPal for commissions earned in the previous month." (www.frase.io/partners/affiliates, checked 2026-12-29)
   methods: [paypal]
-  # "Affiliates receive payments monthly via PayPal for commissions earned in the previous month." (https://www.frase.io/partners/affiliates, checked 2026-10-18)
+  # "Affiliates receive payments monthly via PayPal for commissions earned in the previous month." (www.frase.io/partners/affiliates, checked 2026-12-29)
   frequency: monthly
 signup_url: https://www.frase.io/partners/affiliates
 approval: manual
 approval_time: "2-3 business days"
-# "Bidding on Frase's brand name via Search Engine Ads is not allowed." (https://affiliates.frase.io/, checked 2026-10-18)
+# "Bidding on Frase's brand name via Search Engine Ads is not allowed." (affiliates.frase.io, read 2026-10-18; not read again on 2026-12-29)
 restrictions:
   - "No bidding on Frase's brand name via search engine ads"
 marketing_materials: true
@@ -55,7 +58,7 @@ agents:
 verified: true
 submitted_by: community
 created_at: '2026-04-18'
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: community
