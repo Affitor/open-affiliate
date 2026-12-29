@@ -6,7 +6,7 @@ tags: [ai-video, illustrated-video, text-to-video, voiceover, content-creation]
 
 commission:
   type: recurring
-  # "Every payment. Each time someone you referred is charged for their subscription, 30% of it is recorded as your commission" (vsub.io/affiliate, checked 2026-10-13)
+  # "Every payment. Each time someone you referred is charged for their subscription, 30% of it is recorded as your commission" (vsub.io/affiliate, checked 2026-12-29)
   rate: "30%"
   mode: percentage
   value: 30
@@ -14,10 +14,10 @@ commission:
   duration: lifetime
   conditions: "30% of every subscription payment, the first month and every renewal, for as long as the referred customer stays subscribed. One-off purchases such as lifetime deals do not earn commission. Each commission clears 14 days after the payment, once the refund window has passed."
 
-# "A click keeps you credited for 30 days, and after the signup the referral is permanent" (vsub.io/affiliate, checked 2026-10-13)
+# "A click keeps you credited for 30 days, and after the signup the referral is permanent" (vsub.io/affiliate, checked 2026-12-29)
 cookie_days: 30
 
-# "Payouts go out on the 15th of each month if your cleared balance is over $50." Paid by PayPal (vsub.io/affiliate, checked 2026-10-13)
+# "Payouts go out on the 15th of each month if your cleared balance is over $50." Paid by PayPal (vsub.io/affiliate, checked 2026-12-29)
 payout:
   minimum: 50
   currency: USD
@@ -25,10 +25,14 @@ payout:
   methods: [paypal]
 
 signup_url: https://vsub.io/affiliate
+# "No application needed" (vsub.io/affiliate, checked 2026-12-29)
 approval: auto
+# "Running any kind of Google Ads is not allowed." (vsub.io/affiliate, checked 2026-12-29)
 restrictions:
   - "Open to content creators only: referrals must come from content you publish yourself"
   - "Self-referrals earn nothing"
+  - "No Google Ads of any kind"
+  - "Dropping your discount code on coupon sites without adding anything of your own does not count as a referral"
 
 dashboard_url: null
 network: in-house
@@ -57,8 +61,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

@@ -8,6 +8,8 @@ tags:
   - productivity
   - marketing
   - saas
+# "Earn up to 30% lifetime commissions" (capsulecrm.com/partner-program/affiliate, checked 2026-12-29)
+# "The customer must not have already visited the Capsule website via another source within the past 30 days;" (capsulecrm.com/partner-program/affiliate/terms, checked 2026-12-29)
 commission:
   type: recurring
   rate: "20%"
@@ -15,9 +17,9 @@ commission:
   value: 20
   currency: USD
   duration: "lifetime"
-  conditions: "20% for the customer lifetime on up to 25 customers, 25% from 26 to 50 customers and 30% above 50. The brand FAQ states payment via PayPal on the 1st of each month; the agreement makes processing subject to PartnerStack terms, fees and validation. Account activation requires submitted proof of promotional content and team approval."
+  conditions: "20% for the customer lifetime on up to 25 customers, 25% from 26 to 50 customers and 30% above 50. The brand FAQ states payment via PayPal on the 1st of each month; the agreement makes processing subject to PartnerStack terms, fees and validation. A customer who already visited the Capsule website through another source in the past 30 days does not count. Account activation requires submitted proof of promotional content and team approval."
+# "The cookies on our website last for 30 days." (capsulecrm.com/partner-program/affiliate, checked 2026-12-29)
 cookie_days: 30
-attribution: last-click
 tracking_method: cookie
 signup_url: https://capsulecrm.com/partner-program/affiliate/
 approval: manual
@@ -53,13 +55,14 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api
+# "Referral fees are paid via PayPal once a month on the 1st day of the month." (capsulecrm.com/partner-program/affiliate, checked 2026-12-29)
 payout:
   frequency: monthly
   methods:
     - paypal
 not_published:
-  payout.minimum: '2026-10-18'
+  payout.minimum: '2026-12-29'
