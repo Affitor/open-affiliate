@@ -295,7 +295,7 @@ test("WebMCP is a silent no-op when unsupported or refused", async () => {
 
 test("the programs and categories in our docs' examples are in the registry", async () => {
   const docs = [
-    "README.md", "AGENTS.md", "packages/cli/README.md", "packages/sdk/README.md", "scripts/generate-md.ts",
+    "README.md", "AGENTS.md", "packages/cli/README.md", "packages/sdk/README.md", "docs/data-pipeline.md", "scripts/generate-md.ts",
     ...["api", "cli", "features", "quickstart", "sdk"].map((page) => `src/app/docs/${page}/page.tsx`),
     "src/app/embed/page.tsx",
   ]
@@ -305,16 +305,16 @@ test("the programs and categories in our docs' examples are in the registry", as
   let filters = 0
   for (const path of docs) {
     const text = readFileSync(path, "utf8")
-    // `openaffiliate info x`, getProgram("x"), oa.get("x"), /programs/x, /badge/x
-    for (const m of text.matchAll(/(?:openaffiliate (?:info|add) |getProgram\("|oa\.get\("|openaffiliate\.dev\/(?:api\/)?(?:programs|badge)\/|["`]\/(?:api\/)?(?:programs|badge)\/)([a-z0-9][a-z0-9-]*)/g)) {
+    // `openaffiliate info x`, verify-programs.ts x, getProgram("x"), oa.get("x"), /programs/x, /badge/x
+    for (const m of text.matchAll(/(?:openaffiliate (?:info|add) |verify-programs\.ts |getProgram\("|oa\.get\("|openaffiliate\.dev\/(?:api\/)?(?:programs|badge)\/|["`]\/(?:api\/)?(?:programs|badge)\/)([a-z0-9][a-z0-9-]*)/g)) {
       const res = await detail(new NextRequest(`${BASE}/api/programs/${m[1]}`), { params: Promise.resolve({ slug: m[1] }) })
       assert.equal(res.status, 200, `${path}: "${m[0]}" names a program we do not list`)
       programs++
     }
-    for (const m of text.matchAll(/--category (?:"([^"]+)"|(\w+))/g)) {
+    for (const m of text.matchAll(/(?:--category "|\bcategory: ")([^"]+)"|(?:--category |[?&]category=)(\w+)/g)) {
       assert.ok(names.has(m[1] ?? m[2]), `${path}: "${m[0]}" is not a category`)
       filters++
     }
   }
-  assert.ok(programs >= 15 && filters >= 2, `found only ${programs} programs and ${filters} categories: the patterns no longer match the docs`)
+  assert.ok(programs >= 15 && filters >= 4, `found only ${programs} programs and ${filters} categories: the patterns no longer match the docs`)
 })
