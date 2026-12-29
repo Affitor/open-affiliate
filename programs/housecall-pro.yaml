@@ -30,7 +30,7 @@ signup_url: https://www.housecallpro.com/paid-affiliates/
 approval: manual
 # "Our team will reach out within a few days." (housecallpro.com/paid-affiliates, checked 2026-12-29)
 approval_time: a few days
-# Country, qualified lead and lead exhaustion rules: housecallpro.com/paid-affiliates (checked 2026-12-29). The other rules: the brand's affiliate guidelines document linked from that page, read 2026-10-18.
+# Country, qualified lead and lead exhaustion rules: housecallpro.com/paid-affiliates (checked 2026-12-29). The other rules: Housecall Pro's own affiliate guidelines document (a Google Doc), read 2026-10-18; not read again on 2026-12-29.
 restrictions:
   - "Refer genuine home-service businesses only in the United States or Canada, using accurate contact information and genuine intent to be contacted"
   - "Do not submit fabricated, incomplete or intentionally incorrect leads"
