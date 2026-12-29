@@ -19,6 +19,7 @@ commission:
 cookie_days: 365
 attribution: first-click
 signup_url: https://nyria.io/affiliate
+# "You are in the Program once you accept these terms in the app and your Link appears." (nyria.io/affiliate-terms, checked 2026-12-23)
 approval: auto
 
 # "Commission on a Qualifying Payment becomes payable 30 days after Nyria receives that payment." (nyria.io/affiliate-terms, checked 2026-12-23)

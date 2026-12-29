@@ -2,6 +2,8 @@ name: "Discounty"
 slug: "discounty"
 url: "https://discounty.ai"
 category: "E-Commerce"
+not_published:
+  payout.methods: "2026-12-29"
 verified: true
 last_verified_at: "2026-12-29"
 
