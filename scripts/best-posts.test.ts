@@ -5,7 +5,8 @@ import { commissionUnknown, livePrograms } from "../src/lib/programs"
 import sitemap from "../src/app/sitemap"
 import { blogApplyHref } from "../src/lib/apply-cta"
 import { isAffitorHref } from "../src/lib/affitor-link"
-import { getProgram, isLive } from "../src/lib/programs"
+import { commissionRank, getProgram, isLive } from "../src/lib/programs"
+import { compareCommission } from "../src/lib/commission-order"
 import { DISCLOSURE_SOURCE, GUIDES, guideCopyStrings, guidePath, guideSelection, guideTitle, registryFacts } from "../src/lib/guides"
 import { GuideView } from "../src/components/guide-view"
 import { blogEntries } from "../src/lib/blog"
@@ -853,5 +854,37 @@ test("AI agent hub keeps programs that publish no rate, after every ranked row, 
   assert.ok(html.includes("/programs/symphony-by-wix") && html.includes("Rate not published"))
   for (const other of BEST_LISTS.filter((l) => l !== list && !l.directory)) {
     assert.ok(buildBestList(other).rows.every((p) => !commissionUnknown(p.commission)), `${other.slug} shows a program with no rate`)
+  }
+})
+
+// Both claims below were published wrong once: the copy kept the sentence when the programs changed.
+test("a post or guide that says its programs approve automatically lists only programs that do", () => {
+  const says = /\bapproves? (new affiliates|you) (automatically|instantly)/i
+  const pages = [
+    ...POSTS.map((p) => ({ slug: p.slug, text: [p.description, p.intro, p.howWeChose].join(" "), programs: p.programs })),
+    ...GUIDES.map((g) => ({ slug: g.slug, text: g.programsIntro, programs: g.programs })),
+  ]
+  const claiming = pages.filter((p) => says.test(p.text))
+  assert.ok(claiming.length >= 4, `only ${claiming.map((p) => p.slug).join(", ")} matched: has the wording changed?`)
+  for (const page of claiming) {
+    for (const { slug } of page.programs) {
+      assert.equal(getProgram(slug)?.approval, "auto", `${page.slug} says its programs approve automatically; ${slug} does not say so`)
+    }
+  }
+})
+
+test("a post that says it is ordered by commission is", () => {
+  const claiming = POSTS.filter((p) => /ordered them by commission/i.test(p.howWeChose))
+  assert.ok(claiming.length >= 5, `only ${claiming.length} posts matched: has the wording changed?`)
+  for (const post of claiming) {
+    const listed = post.programs.map(({ slug }) => getProgram(slug)!)
+    for (let i = 1; i < listed.length; i++) {
+      // Programs with the same rank may stand in any order.
+      const [a, b] = [listed[i - 1], listed[i]]
+      assert.ok(
+        commissionRank(a) === commissionRank(b) || compareCommission(a, b, commissionRank, -1) < 0,
+        `${post.slug}: ${a.slug} is above ${b.slug}, which ranks higher by commission`,
+      )
+    }
   }
 })
