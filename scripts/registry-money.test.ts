@@ -171,6 +171,7 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   dext: "70% is the annual-plan rate, a plan split, not a step",
   "eleven-labs-inc": "11% is the Business-plan rate, a plan split (also in OPEN_FIELD_CONFLICTS)",
   fastmail: "10% is the customer's discount",
+  flatkey: "15% to 20% are partner rates given on application, not a step",
   foragent: "20% off the first 3 months with a promo code is the customer's discount, not a second commission",
   "hix-ai": "10% is the second-tier share on sub-affiliates",
   "hosting-com": "20% is for other products (reseller, Windows, domains)",
