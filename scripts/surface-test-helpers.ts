@@ -24,7 +24,7 @@ export async function restListPrograms(query: string): Promise<Record<string, un
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function mcpCall(name: string, args: Record<string, unknown>): Promise<any> {
-  const { POST } = createMcpRoute("")
+  const { POST } = createMcpRoute()
   const res = await POST(
     new Request("http://localhost/mcp", {
       method: "POST",

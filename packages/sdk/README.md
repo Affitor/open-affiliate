@@ -17,7 +17,7 @@ import { searchPrograms, getProgram, listCategories } from "openaffiliate-sdk";
 const programs = await searchPrograms("email", { category: "Marketing" });
 
 // Get program details
-const program = await getProgram("stripe");
+const program = await getProgram("hubspot");
 
 // List categories
 const categories = await listCategories();
@@ -39,7 +39,7 @@ const results = await oa.search("database", {
   verified_only: true,
 });
 
-const program = await oa.get("supabase");
+const program = await oa.get("hubspot");
 const categories = await oa.categories();
 ```
 

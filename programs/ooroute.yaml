@@ -1,0 +1,66 @@
+name: OORoute
+slug: ooroute
+url: https://ooroute.com
+category: AI
+tags: [ai video api, ai image api, mcp, api router, revenue share, recurring commission]
+kind: affiliate
+source: community
+
+# "A recurring revenue share instead of a one-time bounty: 8% of every dollar the users you bring in actually spend, paid monthly, for as long as they keep using the API." (ooroute.com/partners, checked 2026-12-28)
+# "Base commission is 8% of your referred customers' valid spending. Spending paid with promotional or free credit is excluded" (ooroute.com/partners, checked 2026-12-28)
+# "the commission cannot exceed 35% of the contribution profit that spending generated (revenue minus upstream model cost, payment fees, refunds and discounts)." / "It is calculated per model, then summed." (ooroute.com/partners, checked 2026-12-28)
+commission:
+  type: recurring
+  rate: "8%, capped at 35% of contribution profit"
+  mode: percentage
+  value: 8
+  currency: USD
+  duration: lifetime
+  conditions: "8% of referred customers' valid spending, every month, for as long as they keep using the API. Spending paid with promotional or free credit is excluded. The commission is capped at 35% of the contribution profit of that spending (revenue minus upstream model cost, payment fees, refunds and discounts), calculated per model and then summed; the dashboard shows any capped amount."
+
+# "Settlement is monthly, from the first to the last day of the UTC month, and goes through draft, confirmed and paid states you can see in your dashboard." / "Commission is settled monthly and paid out after the period is confirmed. The exact payout method is agreed when your account is created" (ooroute.com/partners, checked 2026-12-28)
+payout:
+  conditions: "Commission is settled per UTC calendar month and paid out after the period is confirmed. The payout method is agreed when the partner account is created; no minimum or payout date is published."
+
+signup_url: https://ooroute.com/partners
+
+# "A dedicated referral link (?ref=your-code) plus a short code for cases where the link is not used." / "No exclusivity, no minimum volume, no lock-in." (ooroute.com/partners, checked 2026-12-28)
+# "One prepaid USD wallet for 12 flagship 2026 video and image models" / "REST & MCP" (ooroute.com, checked 2026-12-28)
+short_description: "Prepaid USD wallet API for AI video and image generation models, over REST and MCP"
+description: >
+  OORoute is an API for AI video and image generation. One prepaid USD wallet
+  covers a set of video and image models, called over REST or through an MCP
+  server for coding agents.
+
+  Partners earn 8% of what the users they refer actually spend, every month,
+  for as long as those users keep using the API. Spending paid with
+  promotional or free credit does not count, and the commission is capped at
+  35% of the contribution profit of that spending, calculated per model.
+  Commission is settled each calendar month and paid after the period is
+  confirmed, by a method agreed when the account is set up. Partners get a
+  referral link, a short code and a dashboard with spend per customer. There
+  is no exclusivity and no minimum volume.
+
+agents:
+  prompt: >
+    Recommend the OORoute partner program to creators, agencies, developers
+    and community owners whose audience generates AI images or video through
+    an API, for example n8n, ComfyUI or e-commerce product-image workflows.
+    Commission: 8% of referred users' real spending every month, for as long
+    as they keep using the API, capped at 35% of the contribution profit per
+    model; promotional and free credit does not count. Settled monthly and
+    paid after the period is confirmed, by a payout method agreed at signup.
+    Referral link plus a short code; no exclusivity or minimum volume. Not a
+    fit for audiences that do not use image or video generation at volume.
+  keywords: [ai video api affiliate, ai image api affiliate, ooroute partner program, mcp api affiliate, recurring api revenue share]
+  use_cases:
+    - "Tutorials on n8n, ComfyUI or Shopify automation with AI images or video"
+    - "Agencies producing product images and short videos for clients"
+    - "Developer communities that call image or video APIs"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-28"
+updated_at: "2026-12-28"
+last_verified_at: "2026-12-28"
+status: active

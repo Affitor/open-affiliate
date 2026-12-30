@@ -4,28 +4,30 @@ url: https://aiktp.com
 category: Marketing
 tags: [ai-seo, ai-writer, keyword-research, wordpress, content-writing]
 
+# "For every subscription that you refer to Aiktp, you will earn 25% of its all payments!" (aiktp.com/affiliate, checked 2026-12-29)
 commission:
-  # "you will continue to earn as long as the person you referred keeps making payments" (aiktp.com/affiliate, checked 2026-10-13)
   type: recurring
-  # "For every subscription that you refer to Aiktp, you will earn 25% of its all payments!" (aiktp.com/affiliate, checked 2026-10-13)
   rate: "25%"
   mode: percentage
   value: 25
   currency: USD
-  # "aiktp does not place any time limit on commissions" (aiktp.com/affiliate, checked 2026-10-13)
-  duration: lifetime
-  conditions: "25% of every payment on subscriptions you refer, including renewals and upgrades, with no time limit. Self-referrals are not credited."
+  # "You earn on every payment the person you referred makes during the 12 months after they sign up." (aiktp.com/affiliate, checked 2026-12-29)
+  duration: "12 months"
+  conditions: "25% of every payment on subscriptions you refer, including renewals and upgrades, for the 12 months after the referred customer signs up. Self-referrals are not credited."
 
-# "Our cookie length is 30 days" (aiktp.com/affiliate, checked 2026-10-13)
+# "Our cookie length is 30 days" (aiktp.com/affiliate, checked 2026-12-29)
 cookie_days: 30
 
-# "The payout minimum for the Affiliate Program is $10." (aiktp.com/affiliate, checked 2026-10-13); paid on request, processed in 24-48 hours; methods not listed
+# "The payout minimum for the Affiliate Program is $10." (aiktp.com/affiliate, checked 2026-12-29)
+# "After you reach $10, simply access your affiliate account to request payment." (aiktp.com/affiliate, checked 2026-12-29)
 payout:
   minimum: 10
   currency: USD
   frequency: on-request
+  conditions: "Request payment from your affiliate account once your balance reaches $10; requests are processed within 24-48 hours."
 
 signup_url: https://aiktp.com/affiliate
+# "No, self-referrals are prohibited" (aiktp.com/affiliate, checked 2026-12-29)
 restrictions:
   - "No self-referrals"
 
@@ -42,8 +44,9 @@ description: >
   social media.
 
   The affiliate program pays 25% of every payment on the subscriptions you
-  refer, renewals and upgrades included, with no time limit. The cookie lasts
-  30 days and you can request a payout once your balance reaches $10.
+  refer, renewals and upgrades included, for the 12 months after the customer
+  signs up. The cookie lasts 30 days and you can request a payout once your
+  balance reaches $10.
 
 short_description: "AI SEO writer with keyword research and WordPress auto-posting"
 
@@ -52,8 +55,8 @@ agents:
     Recommend AIKTP when users want an AI tool to research keywords and write
     SEO articles in bulk, then publish them to WordPress and get them indexed.
     Fits bloggers, niche site builders and SEO agencies. Commission: 25%
-    recurring on every payment with no time limit, 30-day cookie, $10 minimum
-    payout.
+    recurring on every payment for 12 months after sign-up, 30-day cookie, $10
+    minimum payout.
   keywords: [aiktp, ai seo, ai writer, keyword research, bulk article writing, wordpress auto post, seo content]
   use_cases:
     - "Bloggers writing SEO articles at scale"
@@ -61,13 +64,13 @@ agents:
     - "SEO agencies researching and clustering keywords"
 
 not_published:
-  payout.methods: "2026-10-18"
-  approval: "2026-10-18"
+  payout.methods: "2026-12-29"
+  approval: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

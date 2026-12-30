@@ -4,6 +4,7 @@ url: https://dalilou.com
 category: Sales
 tags: [ai-sales-agent, lead-generation, chatbot, wordpress]
 
+# "Partners start with a 10% recurring commission for 12 months on eligible referred subscriptions." (affitor.com/marketplace/dalilou, checked 2026-12-29)
 commission:
   type: recurring
   rate: "10%"
@@ -13,20 +14,25 @@ commission:
   duration: 12 months
   conditions: Commissions are held 30 days after the sale for refunds and chargebacks. For commissions approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have paid the covering invoice; earlier approved commissions became withdrawable on approval. At least $20 must be available before a withdrawal request. Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may apply and is shown before confirmation.
 
+# "60-day attribution window" (affitor.com/marketplace/dalilou, checked 2026-12-29)
 cookie_days: 60
 attribution: last-click
 tracking_method: cookie
 
+# "Minimum payout: $20, combined across all your programs." (affitor.com/marketplace/dalilou, checked 2026-12-29)
+# "Wise or bank transfer, tax forms collected" (affitor.com/marketplace/dalilou, checked 2026-12-29)
+# "Request a withdrawal" (affitor.com/docs/partners/payouts, checked 2026-12-29); the partner asks for each payout, so frequency is on-request (ruling 18)
 payout:
   minimum: 20
   currency: USD
   methods:
     - wise
     - bank
+  frequency: on-request
 
-# "Participation in the Program is subject to approval by Dalilou." (https://dalilou.com/affiliate-terms/, checked 2026-10-18)
+# "Participation in the Program is subject to approval by Dalilou." (dalilou.com/affiliate-terms/, checked 2026-12-29)
 approval: manual
-# "Self-referrals intended to obtain commission on the partner’s own Dalilou subscription." (https://dalilou.com/affiliate-terms/, checked 2026-10-18)
+# "Self-referrals intended to obtain commission on the partner’s own Dalilou subscription." (dalilou.com/affiliate-terms/, checked 2026-12-29)
 restrictions:
   - No self-referrals intended to obtain commission on the partner's own Dalilou subscription
   - No cookie stuffing or forced referral tracking
@@ -48,7 +54,8 @@ description: >-
   Dalilou is an AI sales agent that turns website visitors into qualified leads through automated
   conversations, lead qualification and scoring. It captures contact details, works out what each
   visitor wants and, on eligible plans, lets prospects book appointments directly in the Dalilou
-  widget.
+  widget. Partners start at 10%; after at least €300 in validated referred revenue, Dalilou may
+  move a partner to 20% on later revenue.
 short_description: AI sales agent that turns website visitors into qualified leads
 
 agents:
@@ -71,8 +78,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-12"
-updated_at: "2026-10-23"
-last_verified_at: "2026-10-23"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: affitor-api
 status: active

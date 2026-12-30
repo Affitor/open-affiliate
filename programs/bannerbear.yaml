@@ -4,8 +4,8 @@ url: https://bannerbear.com
 category: Developer Tools
 tags: ["image-generation", "creative-automation", "video-generation", "marketing-automation"]
 
-# "You get a monthly recurring 30% commission for every customer who signs up through your affiliate link" (www.bannerbear.com/affiliate/, checked 2026-10-18)
-# "for as long as their Bannerbear account is active" (www.bannerbear.com/affiliate/, checked 2026-10-18)
+# "You get a monthly recurring 30% commission for every customer who signs up through your affiliate link" (www.bannerbear.com/affiliate/, checked 2026-12-29)
+# "for as long as their Bannerbear account is active" (www.bannerbear.com/affiliate/, checked 2026-12-29)
 commission:
   type: recurring
   rate: "30%"
@@ -15,11 +15,14 @@ commission:
   duration: "lifetime"
   conditions: "30% monthly recurring commission for each customer who signs up through the affiliate link, for as long as the Bannerbear account is active. The public page does not publish an attribution window, payout minimum, methods or schedule."
 
-# cookie_days: not published on www.bannerbear.com/affiliate/ (checked 2026-10-18)
+# cookie_days: not published on www.bannerbear.com/affiliate/ (checked 2026-12-29)
 
-# payout: minimum, methods and schedule not published on www.bannerbear.com/affiliate/ (checked 2026-10-18)
+# payout: minimum, methods and schedule not published on www.bannerbear.com/affiliate/ (checked 2026-12-29)
+
+# approval: not stated on www.bannerbear.com/affiliate/ (checked 2026-12-29)
 
 signup_url: https://www.bannerbear.com/affiliate/
+# "Running Google Ads for any keywords, brand or non-brand." (www.bannerbear.com/affiliate/, checked 2026-12-29)
 restrictions:
   - "No Google Ads for brand or non-brand keywords"
   - "No cookie stuffing or malicious activity"
@@ -56,8 +59,14 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-18"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-18"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual
+not_published:
+  cookie_days: "2026-12-29"
+  payout.minimum: "2026-12-29"
+  payout.methods: "2026-12-29"
+  payout.frequency: "2026-12-29"
+  approval: "2026-12-29"

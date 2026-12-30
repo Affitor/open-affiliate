@@ -5,6 +5,7 @@ category: Marketing
 tags:
   - marketing
   - saas
+# "Collect 50% of every payment your referral makes in their first year, paid out monthly." (omniseo.com/affiliates, checked 2026-12-29)
 commission:
   type: recurring
   rate: 50%
@@ -13,9 +14,11 @@ commission:
   currency: USD
   duration: "12 months"
   conditions: Earn 50% commission for the first year of every new customer! (plans start at $89/mo)
+# "Our 90-day cookie means you get credit even if they convert later." (omniseo.com/affiliates, checked 2026-12-29)
 cookie_days: 90
 attribution: last-click
 tracking_method: cookie
+# "via PayPal or Stripe, paid the month after you earn" (omniseo.com/affiliates, checked 2026-12-29); "Payments due hereunder will be made within forty-five (45) days after the end of the calendar month" (omniseo.com/partner-agreement, checked 2026-12-29)
 payout:
   currency: USD
   frequency: net-60
@@ -24,7 +27,7 @@ payout:
   - stripe
   conditions: Payments due hereunder will be made within forty-five (45) days after the end of the calendar month in which the corresponding amounts are collected by the Company. The affiliate page separately advertises monthly PayPal or Stripe payouts in the following month; both descriptions are retained.
 signup_url: https://omniseo.com/affiliates/
-# Restrictions assessed 2026-10-19 from brand-published captures dated 2026-10-18; https://omniseo.com/partner-agreement/
+# "you will not purchase ads that direct to your site(s) or through an Affiliate Link that could be considered as competing" / "in no event shall you be entitled to payment of Commission under this Agreement if you are eligible to receive a revenue share payment" (omniseo.com/partner-agreement, checked 2026-12-29); the other rules are in the same agreement
 restrictions:
   - "Competitors of the company or its affiliates cannot participate"
   - "Do not use your own affiliate link to buy OmniSEO products for yourself"
@@ -56,6 +59,7 @@ restrictions:
   - "Obtain sufficient rights and permissions to provide lead data for company sales and marketing and to grant use of your marks; do not participate in conflict with existing agreements"
   - "Ensure third parties performing sales or referrals on your behalf comply with applicable laws; do not export, re-export, transfer or permit use of products by prohibited countries or individuals"
   - "Do not assign or transfer the agreement, including through merger, reorganization, asset sale or change of control, without prior written consent"
+  - "No commission if you are eligible for a revenue share under OmniSEO's Solutions Partner Program Agreement"
 marketing_materials: true
 api_available: false
 dedicated_manager: false
@@ -79,10 +83,11 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-19"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api
+# "we will review your application and notify you whether you have been accepted" (omniseo.com/partner-agreement, checked 2026-12-29)
 approval: manual
 not_published:
-  payout.minimum: '2026-10-18'
+  payout.minimum: '2026-12-29'

@@ -25,7 +25,7 @@ export default function CLIPage() {
             desc: "Search programs by keyword",
           },
           {
-            cmd: "npx openaffiliate search --category Database --type recurring",
+            cmd: "npx openaffiliate search --category CRM --type recurring",
             desc: "Filter by category and commission type",
           },
           {
@@ -33,11 +33,11 @@ export default function CLIPage() {
             desc: "Filter by commission, output as JSON",
           },
           {
-            cmd: "npx openaffiliate info stripe",
+            cmd: "npx openaffiliate info hubspot",
             desc: "Get full program details",
           },
           {
-            cmd: "npx openaffiliate info stripe --json",
+            cmd: "npx openaffiliate info hubspot --json",
             desc: "Get details as JSON (for scripting)",
           },
           {
@@ -45,7 +45,7 @@ export default function CLIPage() {
             desc: "List all categories with program counts",
           },
           {
-            cmd: "npx openaffiliate add supabase",
+            cmd: "npx openaffiliate add hubspot",
             desc: "Add program to your .openaffiliate.json",
           },
         ].map((item) => (

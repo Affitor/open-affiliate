@@ -387,7 +387,8 @@ export function programMd(entry: Program): string {
   ].filter(Boolean).join("\n")
 
   const links = [
-    p.signup_url && !hasNoProgram(p) ? `Sign up: ${mdUrl(p.signup_url)}` : null,
+    // A paused program cannot be joined: the HTML page shows no join button either.
+    p.signup_url && !hasNoProgram(p) && p.status !== "paused" ? `Sign up: ${mdUrl(p.signup_url)}` : null,
     `Website: ${mdUrl(p.url)}`,
     `Full listing: ${BASE}/programs/${p.slug}`,
     `JSON: ${BASE}/api/programs/${p.slug}`,

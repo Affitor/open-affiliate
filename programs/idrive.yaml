@@ -7,6 +7,7 @@ tags:
   - productivity
   - content-management
   - saas
+# "The current referral fee schedule is 25% of Qualifying Revenues resulting from subscription accounts on a recurring basis." (www.idrive.com/reseller/partner-terms, checked 2026-12-29)
 commission:
   type: recurring
   rate: "25%"
@@ -14,21 +15,25 @@ commission:
   value: 25
   currency: USD
   duration: null
-  conditions: "Referral Partner Program: 25% recurring commission on IDrive cloud backup, IDrive e2 and BMR referrals. Paid quarterly."
+  conditions: "Referral Partner Program: 25% recurring commission on IDrive cloud backup, IDrive e2 and BMR referrals, for as long as the customer keeps the service. Overuse and on-demand storage charges, bulk reseller accounts and card processing fees do not count. Paid quarterly."
 attribution: last-click
 tracking_method: cookie
 payout:
-  # "A ten dollar ($10.00) minimum threshold is required before payment will be made via PayPal." (https://www.idrive.com/reseller/partner-terms, checked 2026-10-18)
+  # "A ten dollar ($10.00) minimum threshold is required before payment will be made via PayPal." (www.idrive.com/reseller/partner-terms, checked 2026-12-29)
   minimum: 10
   currency: USD
-  # "Domestic Partners may select to receive commission payments by PayPal, paper check, or eCheck." (https://www.idrive.com/reseller/partner-terms, checked 2026-10-18)
+  # "Domestic Partners may select to receive commission payments by PayPal, paper check, or eCheck." (www.idrive.com/reseller/partner-terms, checked 2026-12-29)
   methods: [paypal, check]
-  # "We pay the Partner referral commission on a quarterly basis for core services like backup, restore, and sync" (https://www.idrive.com/reseller/partner-terms, checked 2026-10-18)
+  # "We pay the Partner referral commission on a quarterly basis for core services like backup, restore, and sync" (www.idrive.com/reseller/partner-terms, checked 2026-12-29)
   frequency: quarterly
 
 signup_url: https://www.idrive.com/reseller/
-approval: manual
-restrictions: null
+# approval: "manual" came from the PartnerStack import; www.idrive.com/reseller/ and /reseller/partner-terms say nothing about approving applicants (checked 2026-12-29), so the value is left out
+# "the referred accounts have to be credit card-based only" / "Accounts created using any discount promotion code are excluded from this Partner Program." / "Partners must stay active by adding at least one new paid referral per year." (www.idrive.com/reseller/partner-terms, checked 2026-12-29)
+restrictions:
+  - "Referred accounts must pay by credit card; accounts that pay by check do not count"
+  - "Accounts created with a discount promotion code earn no commission"
+  - "Add at least one new paid referral per year, or the partner account is canceled"
 marketing_materials: true
 api_available: false
 dedicated_manager: false
@@ -49,11 +54,11 @@ agents:
     - Teams looking for security solutions
     - Companies evaluating IDrive vs alternatives
 not_published:
-  cookie_days: "2026-10-18"
+  cookie_days: "2026-12-29"
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-21"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api

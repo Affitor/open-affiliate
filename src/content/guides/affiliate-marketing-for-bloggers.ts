@@ -7,7 +7,7 @@ import type { GuidePost } from "@/lib/guides"
  */
 export const guide: GuidePost = {
   slug: "affiliate-marketing-for-bloggers",
-  checked: "2026-10-21",
+  checked: "2026-12-29",
   title: (year) => `Affiliate Marketing for Bloggers in ${year}`,
   description:
     "Affiliate marketing for bloggers: the posts that earn commissions, how to pick programs that fit your blog, and where to place and disclose your links.",
@@ -64,6 +64,26 @@ export const guide: GuidePost = {
     "Programs whose terms suit a blog: links on your own site, a long cookie window, or a commission that keeps paying. Each one lists the terms we verified on its own page.",
   programs: [
     {
+      slug: "generatepress",
+      bestFor: "Best for WordPress tutorials",
+      why: "GeneratePress is a lightweight WordPress theme with a block-based site builder. Its {affiliate program} pays a share of each new premium license sale once the sale is past its refund period, and applications are reviewed.",
+    },
+    {
+      slug: "keywords-everywhere",
+      bestFor: "Best for SEO and blogging tips",
+      why: "Keywords Everywhere is a browser extension that shows search volume, competition and traffic data while you browse. Its {affiliate program} pays a share of every subscription payment and renewal for as long as the customer keeps the plan.",
+    },
+    {
+      slug: "shopify",
+      bestFor: "Best for e-commerce blogs",
+      why: "Shopify is an all-in-one commerce platform for online stores and in-person sales. Its {affiliate program} pays a flat amount when a new merchant buys a full-price plan through your link, and it asks applicants for an active website or an established audience.",
+    },
+    {
+      slug: "sender",
+      bestFor: "Best for blogs about email marketing",
+      why: "Sender is an email and SMS marketing platform with automation, built for businesses that want to keep costs down. Its {affiliate program} pays a share of each customer's payments for as long as they stay subscribed, at a higher rate as your monthly sales grow.",
+    },
+    {
       slug: "wp-engine",
       bestFor: "Best for WordPress and web design blogs",
       why: "WP Engine is a managed WordPress hosting platform for small businesses, agencies and enterprises, with WooCommerce and headless options. Its {affiliate program} pays once per new hosting plan, a fixed amount or the first month's payment, whichever is higher, with no commission on upgrades or add-ons, and applications are reviewed by hand.",
@@ -73,23 +93,14 @@ export const guide: GuidePost = {
       bestFor: "Best for established newsletter writers",
       why: "Ghost is an open-source publishing platform with websites, newsletters and paid memberships in one product, and Ghost(Pro) is its managed hosting. Its {referral program} pays a share of every payment a referred Ghost(Pro) customer makes for as long as they stay, and asks applicants for their own Ghost publication with an established audience.",
     },
-    {
-      slug: "poptin",
-      bestFor: "Best for blogs about growing an email list",
-      why: "Poptin provides popups, forms and email marketing tools that help site owners capture leads and build conversion campaigns. Its {affiliate program} pays a share of transactions from new customers you refer, recurring while their subscriptions are active, and you request payment once your balance passes the minimum.",
-    },
-    {
-      slug: "benchmark-email",
-      bestFor: "Best for newsletter and small business blogs",
-      why: "Benchmark Email is email marketing software for small businesses, with a drag-and-drop editor, templates, an AI assistant, signup forms and a free plan. Its {affiliate program} on Trackdesk pays a share of every monthly payment from a referred customer for a set number of months, or a one-time share on an annual plan.",
-    },
   ],
   rulesIntro: "Rules from the programs above that matter on a blog, in their own terms:",
   rules: [
+    { slug: "generatepress", text: "GeneratePress: no Google Ads with your affiliate link and no promotion on coupon sites." },
+    { slug: "sender", text: "Sender: no bidding on brand-related keywords, and no spam." },
+    { slug: "shopify", text: "Shopify: commission only on full-price plans, and not every application is approved." },
     { slug: "wp-engine", text: "WP Engine: affiliate links only on domains you own; social traffic must go through your own landing page, and direct linking is forbidden." },
     { slug: "ghost", text: "Ghost: accounts with no successful referrals are suspended." },
-    { slug: "poptin", text: "Poptin: no unsolicited emails, forum posts or social media messages promoting Poptin." },
-    { slug: "benchmark-email", text: "Benchmark Email: promotional email only to opt-in recipients." },
   ],
   mistakes: [
     {

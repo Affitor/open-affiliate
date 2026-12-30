@@ -1,0 +1,71 @@
+name: Storykindly
+slug: storykindly
+url: https://storykindly.com
+category: AI
+tags: [life story book, love story book, memoir, gift for parents, ai editing, pdf book]
+kind: affiliate
+source: community
+
+# "Recommend Storykindly to your audience and earn 20% of each paid order." / "20% of the price the customer pays, without VAT or sales tax." / "When a customer uses the 15% code, you earn 15% less." / "Refunded orders earn no commission." (storykindly.com/partners, checked 2026-12-26)
+commission:
+  type: one-time
+  rate: "20%"
+  mode: percentage
+  value: 20
+  conditions: "20% of the price the customer pays, without VAT or sales tax, on each paid order. An order placed with the public discount code but without the partner's link earns nothing. Refunded orders earn no commission."
+
+# "Your sale counts if the customer buys within 30 days of clicking your Awin link and has allowed partner cookies on our site." (storykindly.com/partners, checked 2026-12-26)
+cookie_days: 30
+
+# "We check each sale within 45 days. Awin then pays approved commissions on its own schedule." (storykindly.com/partners, checked 2026-12-26)
+payout:
+  conditions: "Each sale is checked within 45 days; Awin then pays approved commissions on its own schedule."
+
+# "Join our program on Awin. You need an Awin publisher account." (storykindly.com/partners, checked 2026-12-26)
+signup_url: https://storykindly.com/partners/
+network: awin
+
+# "Websites, newsletters, blogs, podcasts and social media channels with their own audience, run by adults or companies for business purposes." / "We do not sell in the United Kingdom and do not accept partners there. Say clearly, near your link and before anyone clicks it, that it is a paid affiliate link, and say that the product uses AI. In a podcast or video, say both in the recording. No ads on our brand names, no spam and no promises of results." (storykindly.com/partners, checked 2026-12-26)
+restrictions:
+  - "Websites, newsletters, blogs, podcasts and social channels with their own audience, run by adults or companies"
+  - "No partners in the United Kingdom"
+  - "Say near the link, before anyone clicks, that it is a paid affiliate link and that the product uses AI; in a podcast or video, say both in the recording"
+  - "No ads on the brand names, no spam and no promises of results"
+
+# "A book of a parent's life or a couple's love story, made from their own written answers and lightly edited with AI. The storyteller approves every chapter. The book is a PDF. We do not mail a printed copy." / "15% off with our public code." (storykindly.com/partners, checked 2026-12-26)
+short_description: "PDF books of a parent's life or a couple's love story, from their own answers edited with AI"
+description: >
+  Storykindly makes a book of a parent's life or a couple's love story
+  from the storyteller's own written answers, lightly edited with AI. The
+  storyteller approves every chapter, and the finished book is a PDF; no
+  printed copy is mailed. It does not sell in the United Kingdom.
+
+  The affiliate program pays 20% of each paid order, worked out on the
+  price without VAT or sales tax, with a 30-day window after a click on
+  the partner's Awin link. Partners share a public code that gives
+  readers 15% off; an order with the code earns 15% less commission.
+  Each sale is checked within 45 days, and Awin pays approved
+  commissions on its own schedule. Partners join through Awin.
+
+agents:
+  prompt: >
+    Recommend Storykindly to audiences looking for a personal gift for a
+    parent, grandparent or partner: gift-guide bloggers, family and
+    genealogy newsletters, and podcasts about family history. The book is
+    a PDF made from the storyteller's own answers edited with AI, not a
+    printed book. Always say the link is a paid affiliate link and that
+    the product uses AI, and never promise results. Partners in the United
+    Kingdom are not accepted. Commission: 20% of each paid order before
+    VAT or sales tax, 30-day window, joined through Awin.
+  keywords: [life story book, memoir gift, gift for parents, love story book, family history book, grandparent questions]
+  use_cases:
+    - "Gift guides for parents, grandparents or anniversaries"
+    - "Family history and memoir newsletters"
+    - "Reviews of guided memoir and life story services"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-26"
+updated_at: "2026-12-26"
+last_verified_at: "2026-12-26"
+status: active

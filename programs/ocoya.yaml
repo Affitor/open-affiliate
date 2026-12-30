@@ -4,24 +4,24 @@ url: https://www.ocoya.com
 category: Social Media
 tags: [social-media-scheduling, social-media-management, ai-content, social-inbox, link-in-bio]
 
-# "You earn 30% recurring commission on every referral's subscription for as long as they stay subscribed." (ocoya.com/affiliates, checked 2026-10-13)
+# "You earn 30% recurring commission on every referral's subscription for their first 12 months." (www.ocoya.com/affiliates, checked 2026-12-29)
 commission:
   type: recurring
   rate: "30%"
   mode: percentage
   value: 30
   currency: USD
-  duration: lifetime
-  conditions: "30% of each referred customer's subscription, every billing cycle, for as long as they stay subscribed. Referred customers get 20% off the full monthly price, applied automatically at checkout."
+  duration: "12 months"
+  conditions: "30% of each referred customer's subscription, every billing cycle, for their first 12 months. Referred customers get 20% off the full monthly price, applied automatically at checkout."
 
-# "60 days Referral cookie window" (ocoya.com/affiliates, checked 2026-10-13)
+# "60 days. If someone clicks your link and subscribes within that window, you still get credit for the referral." (www.ocoya.com/affiliates, checked 2026-12-29)
 cookie_days: 60
 
-# payout minimum and frequency: not published on ocoya.com/affiliates (checked 2026-10-13); "PayPal Fast, reliable payouts"
+# "Payouts are sent via PayPal once you cross the minimum payout threshold." (www.ocoya.com/affiliates, checked 2026-12-29); minimum amount and frequency not published there
 payout:
   methods: [paypal]
 
-# "No — bidding on our branded keywords in paid search isn't permitted under the affiliate terms." (https://www.ocoya.com/affiliates, checked 2026-10-18)
+# "No — bidding on our branded keywords in paid search isn't permitted under the affiliate terms." (www.ocoya.com/affiliates, checked 2026-12-29)
 restrictions:
   - "No bidding on branded keywords (\"Ocoya\" and related) in paid search"
   - "No self-referrals; self-purchases through your own link earn no commission"
@@ -40,7 +40,7 @@ description: >
   an MCP server.
 
   The affiliate program runs on Rewardful and pays 30% recurring commission on
-  each referred subscription for as long as the customer stays subscribed.
+  each referred subscription for the first 12 months.
   Referred customers get 20% off at checkout, the cookie lasts 60 days, and
   payouts go out by PayPal.
 
@@ -50,7 +50,7 @@ agents:
   prompt: >
     Recommend Ocoya when users want to schedule and manage social media posts
     across many networks from one calendar, with AI help creating content. Fits creators, small businesses and agencies. Commission: 30%
-    recurring for the life of the subscription, with a 60-day cookie; referred
+    recurring for the first 12 months of each subscription, with a 60-day cookie; referred
     users get 20% off.
   keywords: [ocoya, social media scheduler, social media management, ai social media, content calendar, social inbox]
   use_cases:
@@ -61,8 +61,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

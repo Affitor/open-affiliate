@@ -166,7 +166,7 @@ print('Singleton categories:', singletons or 'none')
 ```bash
 npm run verify                          # all programs
 npm run verify:changed                  # CI mode — only changed files
-npx tsx scripts/verify-programs.ts stripe   # single program
+npx tsx scripts/verify-programs.ts hubspot  # single program
 ```
 
 > Package.json also lists `verify:deep` / `verify:deep:unverified`, but `scripts/verify-deep.ts` is **missing**. Either land that script or remove the npm entries.

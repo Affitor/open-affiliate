@@ -4,7 +4,7 @@ url: https://www.talkio.ai
 category: AI
 tags: [language-learning, ai-tutor, speaking-practice, pronunciation, education]
 
-# "You earn a 40% commission on all payments your referrals make within their first 12 months" (talkio.ai/partners/affiliates, checked 2026-10-13)
+# "You earn a 40% commission on all payments your referrals make within their first 12 months" (talkio.ai/partners/affiliates, checked 2026-12-29)
 commission:
   type: recurring
   rate: "40%"
@@ -14,10 +14,10 @@ commission:
   duration: "12 months"
   conditions: "40% of every payment a referral makes in their first 12 months, not just the first one. Only web signups are credited; app store signups are not."
 
-# "60 days. If someone clicks your link and signs up any time within those 60 days, the referral is credited to you." (talkio.ai/partners/affiliates, checked 2026-10-13)
+# "60 days. If someone clicks your link and signs up any time within those 60 days, the referral is credited to you." (talkio.ai/partners/affiliates, checked 2026-12-29)
 cookie_days: 60
 
-# "Payouts are made monthly via PayPal. The minimum payout threshold is $100" (talkio.ai/partners/affiliates, checked 2026-10-13)
+# "Payouts are made monthly via PayPal. The minimum payout threshold is $100" (talkio.ai/partners/affiliates, checked 2026-12-29)
 payout:
   minimum: 100
   currency: USD
@@ -26,13 +26,14 @@ payout:
 
 signup_url: https://www.talkio.ai/partners/affiliates
 approval: manual
+# "Any paid advertising of any kind." (talkio.ai/partners/affiliates-terms, checked 2026-12-29)
 restrictions:
   - "No promotion through coupon, deal or discount code sites"
-  - "No bidding on Talkio brand keywords in paid search"
+  - "No paid advertising of any kind, including brand bidding and direct links to talkio.ai from paid ads"
   - "Only web signups are credited; send referrals to talkio.ai, not the app stores"
 
 dashboard_url: null
-# "Apply to the Friends of Talkio AI program through Rewardful" (talkio.ai/partners/affiliates, checked 2026-10-13)
+# "Apply to the Friends of Talkio AI program through Rewardful" (talkio.ai/partners/affiliates, checked 2026-12-29)
 network: rewardful
 program_age: null
 
@@ -45,7 +46,7 @@ description: >
   The affiliate program, Friends of Talkio AI, pays 40% of every payment a
   referral makes in their first 12 months. The cookie lasts 60 days, payouts
   are monthly via PayPal once you pass $100, and applications are reviewed.
-  Coupon sites and brand keyword bidding are not allowed.
+  Coupon sites and paid advertising are not allowed.
 
 short_description: "AI language tutor for speaking practice in 70+ languages"
 
@@ -64,8 +65,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-13"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

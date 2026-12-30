@@ -9,24 +9,24 @@ import type { BestPost } from "@/lib/best-posts"
  */
 export const post: BestPost = {
   slug: "high-paying-affiliate-programs",
-  checked: "2026-10-18",
+  checked: "2026-12-29",
   layout: "standard",
   title: (n, year) => `${n} Highest-Paying Affiliate Programs in ${year}`,
   description:
     "High paying affiliate programs, from big payouts per customer to recurring commission on every payment. See what each rate means and when you get paid.",
   intro:
-    "The highest paying affiliate programs pay in very different ways: a large flat amount per customer, milestones as a deal moves forward, or a share of every payment. We read each one's own terms for how and when it pays.",
+    "The highest paying affiliate programs pay in very different ways: a large flat amount per customer, a large share of a sale, or a share of every payment. We read each one's own terms for how and when it pays.",
   lookFor: {
     heading: "How to choose a high-paying affiliate program",
     intro: "A big headline figure is only part of the deal. Check these before you apply:",
     criteria: [
       {
         name: "What the figure is",
-        text: "A flat amount per customer, the top of a range, a milestone reward and a share of every payment read alike in a headline and pay very differently.",
+        text: "A flat amount per customer, the top of a range, a capped share and a share of every payment read alike in a headline and pay very differently.",
       },
       {
         name: "When it is paid",
-        text: "Large payouts often wait for a holding period, a qualified demo or a closed deal, and a cancelled or refunded customer can take the commission back.",
+        text: "Large payouts often wait for a holding or qualification period, and a cancelled or refunded customer can take the commission back.",
       },
       {
         name: "Who buys",
@@ -46,28 +46,10 @@ export const post: BestPost = {
   guides: ["make-money-with-affiliate-marketing", "how-to-start-affiliate-marketing"],
   programs: [
     {
-      slug: "marketerhire",
-      bestFor: "Best for marketing and startup audiences",
-      verdict: "A large flat payout per new customer, a fit for marketing and startup audiences.",
-      why: "MarketerHire gives companies on-demand access to vetted marketing talent, with a no-risk trial to start. Its {referral program} pays a flat amount for every new customer referral, paid upfront.",
-    },
-    {
-      slug: "rippling",
-      bestFor: "Best for HR and B2B software content",
-      verdict: "Milestone rewards for B2B and HR content, from a qualified demo to a new customer.",
-      why: "Rippling runs HR, IT and Finance in one place: payroll, benefits, compliance, company devices and expenses. Its {partner program}, run on PartnerStack, pays in milestones: a reward when a referred company reaches a qualified demo and a larger one when it becomes a customer, each paid once per new customer.",
-    },
-    {
       slug: "dreamhost",
       bestFor: "Best for web hosting content",
       verdict: "A wide range of flat payouts by product, but each commission waits through a long holding period.",
       why: "DreamHost is an independent, employee-owned web host with shared hosting, managed WordPress hosting, VPS, dedicated servers and an AI website builder. Its {affiliate program} pays a flat amount per approved referral, set by product and billing term, approved only if the referral does not cancel or miss a payment.",
-    },
-    {
-      slug: "moz",
-      bestFor: "Best for SEO audiences",
-      verdict: "A natural fit for SEO audiences, with a dedicated account team for affiliates.",
-      why: "Moz makes SEO software: Moz Pro for keyword research, rank tracking, site audits and link analysis, and Moz Local for managing local business listings. Its {affiliate program}, run on Impact, pays per signup, more for Moz Pro than for Moz Local.",
     },
     {
       slug: "interserver",
@@ -82,10 +64,16 @@ export const post: BestPost = {
       why: "WP Engine is managed WordPress hosting for small businesses, agencies and enterprises, with a WooCommerce solution and a headless platform. Its {affiliate program} pays once per new hosting plan: a fixed amount for the Lite plan and, for every other plan, a fixed amount or the first month's payment, whichever is higher.",
     },
     {
-      slug: "elementor",
-      bestFor: "Best for WordPress site builders",
-      verdict: "A large share of the first purchase, a fit for WordPress site builders, without PPC ads or coupon sites.",
-      why: "Elementor is a drag-and-drop website builder for WordPress; Elementor One bundles the builder with AI tools, image optimization and email, and Elementor Host is managed WordPress hosting. Its {affiliate program} pays a share of the first purchase only, at a higher rate on Elementor One during its launch phase than on Editor Pro or Elementor Host.",
+      slug: "shopify",
+      bestFor: "Best for e-commerce content",
+      verdict: "A large flat amount per new store, a fit for e-commerce sites with an established audience.",
+      why: "Shopify is an all-in-one commerce platform for online stores and in-person sales. Its {affiliate program}, run on Impact, pays a flat amount when a new merchant buys a full-price plan through your link. The amount depends on where the merchant is, and not every applicant is approved.",
+    },
+    {
+      slug: "guesty",
+      bestFor: "Best for short-term rental content",
+      verdict: "A reward that grows with each rental listing, paid only after the listings qualify.",
+      why: "Guesty is an operations platform for short-term rental and hospitality businesses. Its {referral program} pays a flat amount for a customer's first active listing and a smaller one for each listing after it, up to a cap per customer. Each listing has to stay active and take paid bookings through a qualification period.",
     },
     {
       slug: "creative-fuel",
@@ -100,18 +88,30 @@ export const post: BestPost = {
       why: "StoryChief is a content marketing platform for teams and agencies, with strategy, an AI marketing agent, SEO articles, approvals, a calendar and multi-channel publishing. Its {agency partnership program} pays a large share of a referred client's first invoice and a smaller share of every invoice after it, for as long as the client stays, while StoryChief runs the demo and onboarding.",
     },
     {
-      slug: "craft",
-      bestFor: "Best for notes and productivity content",
-      verdict: "A share of every payment for the first year and a long window to count a referral, a fit for productivity content.",
-      why: "Craft is a docs and notes app for Mac, Windows, iPhone, iPad, Android, Vision Pro and the web, for writing, planning and sharing documents as web pages. Its {affiliate program}, run on Impact, pays a share of every payment for the first year on new subscriptions, upgrades and renewals, and a referral counts when a new account upgrades within a long window after the click.",
+      slug: "omniseo",
+      bestFor: "Best for AI search content",
+      verdict: "A large share of a customer's first year, a fit for SEO and AI search audiences.",
+      why: "OmniSEO shows brands where they appear in AI answers from ChatGPT, Google AI Overviews and Perplexity. Its {affiliate program}, run on PartnerStack, pays a share of every payment a referral makes in their first year, not only the first one.",
+    },
+    {
+      slug: "oxylabs",
+      bestFor: "Best for developer and data audiences",
+      verdict: "A large share of a customer's purchase, up to a cap per client, without pay-per-click ads.",
+      why: "Oxylabs sells proxies and web data tools, including scraping and search APIs and ready-made datasets, for teams that collect public web data. Its {affiliate program} pays a share of each referred customer's purchase up to a cap per client, and recurring deals can be arranged with an account manager.",
+    },
+    {
+      slug: "surfshark",
+      bestFor: "Best for privacy and security content",
+      verdict: "A large share of each new sale, with nothing on renewals unless you agree a separate deal.",
+      why: "Surfshark is a security suite built around a VPN, with antivirus, breach alerts and personal data removal. Its {affiliate program} pays a share of each new sale, on request once you pass its minimum, and cancels the commission when a customer is refunded.",
     },
   ],
   picks: [
-    { label: "Best for a large flat payout", slug: "marketerhire" },
-    { label: "Best for B2B content", slug: "rippling" },
+    { label: "Best for e-commerce", slug: "shopify" },
     { label: "Best for web hosting", slug: "dreamhost" },
-    { label: "Best for YouTubers", slug: "creative-fuel" },
-    { label: "Best for agencies", slug: "storychief" },
+    { label: "Best for vacation rentals", slug: "guesty" },
+    { label: "Best for developers", slug: "oxylabs" },
+    { label: "Best for privacy content", slug: "surfshark" },
   ],
   howWeChose:
     "We started from the programs at the high end of our registry, kept those whose terms we verified on the brand's own page in the last few months, and ordered them by commission as the registry records it.",

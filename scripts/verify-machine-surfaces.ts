@@ -931,6 +931,11 @@ for (const file of readdirSync(PUBLIC, { recursive: true }) as string[]) {
     fail("the .md terms check passed an empty Commission conditions line");
   }
   if (termsMdProblems(off, `${offMd}\n## Restrictions\n\n`).length === 0) fail("the .md terms check passed an empty Restrictions section");
+  // A paused program cannot be joined, so its twin carries no sign-up link.
+  const paused = termsPages.find((p) => p.status === "paused");
+  if (!paused) fail("no paused program to probe the .md sign-up check with");
+  const pausedMd = requireText(join("programs", `${paused.slug}.md`));
+  if (termsMdProblems(paused, `${pausedMd}\nSign up: <${paused.signupUrl ?? paused.url}>\n`).length === 0) fail("the .md terms check passed a paused twin with a sign-up link");
   const row = `- [${off.name}](${BASE_URL}/programs/${off.slug}.md) — 20% recurring, ${off.cookieDays}d cookie (unverified, terms unconfirmed)`;
   if (unconfirmedCookieRow(row) !== off.slug) fail("the index row check passed an unverified row with a cookie window");
 }
