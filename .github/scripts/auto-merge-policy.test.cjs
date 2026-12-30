@@ -415,7 +415,9 @@ const paused = (slug) =>
     syncedYaml(slug, {
       status: "paused",
       note: "No longer listed on the Affitor marketplace as of 2026-10-13.",
-    }).replace('updated_at: "2026-10-12"', 'updated_at: "2026-10-13"')
+    })
+      .replace('updated_at: "2026-10-12"', 'updated_at: "2026-10-13"')
+      .replace("verified: true", "verified: false")
   )
 
 /** One updates sync: alpha's rate went 20% → 25%, gone left Affitor. */
@@ -639,6 +641,12 @@ test("affitor-sync: a term that differs from the API, or a field the sync does n
   // A pause Affitor does not confirm: the program is still listed.
   const notGone = await evaluateSync({ fetchJson: affitorApi([...SYNC_API, affitorProgram("gone")]) })
   assert.match(notGone.reasons.join("\n"), /does not confirm gone left/)
+
+  // A pause that still calls the terms verified: its page would fail verify:machine-surfaces (PR890).
+  const gone = paused("gone")
+  const stillVerified = { ...gone, content: gone.content.replace("verified: false", "verified: true") }
+  const unconfirmed = await evaluateSync({ files: [SYNC_FILES[0], stillVerified] })
+  assert.match(unconfirmed.reasons.join("\n"), /a paused listing must be verified: false: programs\/gone\.yaml/)
 })
 
 test("affitor-sync: an unreachable, failed or paged API blocks the merge", async () => {

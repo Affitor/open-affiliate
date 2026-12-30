@@ -755,7 +755,11 @@ async function evaluateAffitorSyncPolicy({
         if (!PAUSE_NOTE.test(String(program.status_note ?? ""))) {
           reasons.push(`status_note is not the sync's pause note: ${name}`)
         }
-        allowed = [["status"], ["status_note"], ["updated_at"]]
+        // The sync stops confirming the terms of a program that left.
+        if (program.verified !== false) {
+          reasons.push(`a paused listing must be verified: false: ${name}`)
+        }
+        allowed = [["status"], ["status_note"], ["verified"], ["updated_at"]]
       }
     } else {
       const data = isRecord(detail) && detail.success === true ? detail.data : null

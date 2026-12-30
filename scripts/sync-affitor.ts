@@ -1111,13 +1111,16 @@ export async function run(o: RunOptions): Promise<{ entries: Entry[]; written: s
       entry.notes = made.notes
       writes.push([join(o.programsDir, `${entry.oa_slug}.yaml`), made.text])
     } else if (entry.action === "pause" && listing) {
-      // A pause re-verifies nothing, so last_verified_at stays where it was.
+      // A pause re-verifies nothing, so last_verified_at stays where it was, and
+      // the terms stop being confirmed: the site shows no confirmed terms for a
+      // paused program, and verify:machine-surfaces fails on one that says so.
       const note = `No longer listed on the Affitor marketplace as of ${o.today}.`
       const { text, diffs } = edit(
         readFileSync(listing.path, "utf8"),
         [
           [["status"], "paused"],
           [["status_note"], note],
+          [["verified"], false],
         ],
         [[["updated_at"], o.today]],
         entry.file!,
