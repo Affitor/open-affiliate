@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs"
+import { isDeepStrictEqual } from "node:util"
 import { gzipSync } from "node:zlib"
 import {
   commissionRank as fullCommissionRank,
@@ -8,7 +9,7 @@ import {
   livePrograms as fullPrograms, // client lists only live programs
   programs as allPrograms,
 } from "../src/lib/programs"
-import type { Columns } from "../src/lib/client-columns"
+import { toColumns, type Columns } from "../src/lib/client-columns"
 import { confirmedPitch, termsConfirmed } from "../src/lib/confirmed-terms"
 import { getOasScore, oasCell, programOas as fullProgramOas } from "../src/lib/oas"
 import {
@@ -60,6 +61,7 @@ const clientBySlug = new Map(
 if (allClientPrograms.length !== allPrograms.length) {
   fail(`row count differs: client=${allClientPrograms.length}, full=${allPrograms.length}`)
 }
+const expectedRows: object[] = []
 for (const fullProgram of allPrograms) {
   const clientProgram = clientBySlug.get(fullProgram.slug)
   if (!clientProgram) fail(`missing ${fullProgram.slug}`)
@@ -90,6 +92,7 @@ for (const fullProgram of allPrograms) {
     payoutMinimum: termsConfirmed(fullProgram) ? fullProgram.payout.minimum : undefined,
     status: fullProgram.status && fullProgram.status !== "active" ? fullProgram.status : undefined,
   }
+  expectedRows.push(expectedProjection)
   const normalizedClientProgram = {
     ...clientProgram,
     commission: {
@@ -133,9 +136,13 @@ for (const fullProgram of allPrograms) {
   }
 }
 
-const raw = JSON.parse(readFileSync(clientRegistryPath, "utf8")) as { count: number; columns: Columns }
-for (const [name, values] of Object.entries(raw.columns)) {
-  if (values.length !== raw.count) fail(`column ${name} has ${values.length} values for ${raw.count} programs`)
+// The file itself, not only what the reader makes of it: no other column, and
+// no other value in one.
+const raw = JSON.parse(readFileSync(clientRegistryPath, "utf8")) as { columns: Columns }
+if (Object.keys(raw).join() !== "generated_at,count,categories,columns") fail(`unexpected keys: ${Object.keys(raw).join(", ")}`)
+const expectedColumns = toColumns(expectedRows)
+for (const name of new Set([...Object.keys(raw.columns), ...Object.keys(expectedColumns)])) {
+  if (!isDeepStrictEqual(raw.columns[name], expectedColumns[name])) fail(`column ${name} differs from the full registry`)
 }
 
 // The bundler ships the JSON without the indentation the committed file has.

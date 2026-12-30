@@ -650,7 +650,7 @@ function arrayItems(text: string, open: number): { items: string[]; end: number 
 }
 
 const COLUMN = /(["']?)([\w.$-]+)\1\s*:\s*\[/y
-const TERM_NAME = new RegExp(`^(?:${TERM_FIELDS})$`)
+const TERM_NAME = new RegExp(`(?:^|\\.)(?:${TERM_FIELDS})$`)
 
 /**
  * Data stored as one array per field: each object with a slug array, and that
