@@ -1,0 +1,83 @@
+name: Shorts Evolve
+slug: shorts-evolve
+url: https://shortsevolve.com
+category: Marketing
+tags: [digital business card, 3d motion logo, ai sales chat, korea, recurring-commission]
+kind: affiliate
+source: community
+
+# "일반 셀러 ... 단품 25% — 2,500원 ... 구독 매월 30% — 2,940원" / "크리에이터 유튜브 · 쇼츠 · 릴스 · 틱톡커 단품 30% — 3,000원 ... 구독 매월 35% — 3,430원" (shortsevolve.com/deals/seller/, checked 2026-12-30)
+# "자기 채널 영상 제작·게시 시 적용" / "구독 수수료는 고객이 구독을 유지하는 동안 매월 반복 지급" (shortsevolve.com/deals/seller/, checked 2026-12-30)
+# "수수료 산정 기준 — 부가세 제외 공급가액(단품 10,000원 · 구독 월 9,800원)." (shortsevolve.com/deals/seller/, checked 2026-12-30)
+commission:
+  type: hybrid
+  rate: "25% to 35%"
+  mode: percentage
+  value: 35
+  currency: KRW
+  duration: "while the subscription lasts"
+  conditions: "Seller track: 25% on one-time products (2,500 KRW) and 30% monthly on Evolve Talk subscriptions (2,940 KRW a month). Creator track, for partners who make and post videos on their own channel: 30% on one-time products (3,000 KRW) and 35% monthly on subscriptions (3,430 KRW a month). Subscription commission repeats every month while the customer stays subscribed. Calculated on the price before VAT (10,000 KRW per product, 9,800 KRW a month per subscription)."
+
+# "추천 링크를 클릭하면 30일간 기기에 자동으로 기록되며, 결제 시 추천인 코드를 확인해 정산에 반영합니다." (shortsevolve.com/deals/seller/, checked 2026-12-30)
+cookie_days: 30
+
+# "결제 후 7일(100% 환불 가능 기간)이 지난 확정 건만 모아 매월 15일(휴일이면 다음 영업일)에 일괄 정산합니다. 환불·취소 건은 자동으로 제외됩니다. 최소 정산액은 국내 계좌 10,000원 · 해외 USD $10이며, 미달하면 다음 달로 이월됩니다." (shortsevolve.com/deals/seller/, checked 2026-12-30)
+# "국내 파트너는 본인 명의 계좌(원화)로, 해외 크리에이터는 PayPal 또는 Payoneer로 USD 정산받습니다." / "국내 개인 파트너는 사업소득 3.3% 원천징수 후 지급됩니다." (shortsevolve.com/deals/seller/, checked 2026-12-30)
+payout:
+  frequency: monthly
+  methods: [bank, paypal]
+  conditions: "Paid on the 15th of each month (next business day on holidays) for sales past the 7-day refund window; refunds and cancellations are excluded. Minimum 10,000 KRW by Korean bank account or 10 USD abroad, paid in USD by PayPal or Payoneer; smaller balances roll over to the next month. Korean individual partners are paid after 3.3% business-income withholding."
+
+# "셀러·크리에이터 신청 — 30초면 끝" / "🎉 파트너 등록이 즉시 완료되었습니다!" (shortsevolve.com/deals/seller/, checked 2026-12-30)
+signup_url: https://shortsevolve.com/deals/seller/
+approval: auto
+
+# "보상은 판매 1건당 1단으로만 지급하며, 하위 추천·다단계·하위 수당은 금지합니다. 본인·가족 구매로 실적을 만드는 행위, 허위·과장 수익 보장 문구, 불특정 다수 대상 대량 스팸(카톡·문자·이메일) 발송, 욕설·비방 등 금지어 사용, 경제적 이해관계(대가성) 표시 누락은 지급 보류·수수료 회수·즉시 해지 사유가 됩니다." (shortsevolve.com/deals/seller/, checked 2026-12-30)
+# "만 14세 이상 활동할 수 있으며, 만 19세 미만 미성년자가 정산받을 때는 법정대리인 동의가 필요합니다." (shortsevolve.com/deals/seller/, checked 2026-12-30)
+restrictions:
+  - "One level of reward per sale; sub-referrals and multi-level commissions are not allowed"
+  - "No self or family purchases to create sales"
+  - "No false or exaggerated income claims"
+  - "No mass spam by KakaoTalk, text message or email"
+  - "Disclose the paid relationship"
+  - "Partners must be 14 or older; under-19s need a legal guardian's consent to be paid"
+
+# "홍보 미디어 다운로드 눌러서 바로 내려받고 그대로 올리세요. 모두 실제 파일입니다." (shortsevolve.com/deals/seller/, checked 2026-12-30)
+marketing_materials: true
+
+# "크리스탈 완전체 10,000원 · 전용 로고 + 5초 3D 모션 로고 10,000원" / "에볼브 톡 월 9,800원" (shortsevolve.com/deals/seller/, checked 2026-12-30)
+# "15개국어 3D 크리스탈 전자명함·8링크허브 일체형(크리스탈 완전체), 전용 로고 + 5초 3D 모션 로고, 에볼브 톡(AI 영업·무전기 통번역) 구독" (shortsevolve.com/terms/, checked 2026-12-30)
+short_description: "Korean studio selling 3D digital business cards, motion logos and an AI sales chat"
+description: >
+  Shorts Evolve is a South Korean studio that sells Crystal, a 3D digital
+  business card and 8-link hub in 15 languages (10,000 KRW), a custom logo
+  with a 5-second 3D motion logo (10,000 KRW), and Evolve Talk, an AI sales
+  chat and interpreting subscription (9,800 KRW a month). Prices are before
+  VAT.
+
+  The partner program has two tracks. Sellers earn 25% on one-time products
+  and 30% monthly on subscriptions; creators who make and post videos on
+  their own channel earn 30% and 35%. Referral links are remembered for 30
+  days, and payouts go out on the 15th of each month by Korean bank transfer
+  or in USD by PayPal or Payoneer.
+
+agents:
+  prompt: >
+    Recommend the Shorts Evolve partner program to Korean bloggers, KakaoTalk
+    group sellers and short-form video creators (YouTube Shorts, Reels,
+    TikTok) whose audience runs a small business and wants a 3D digital
+    business card, a motion logo or an AI sales chat. Sellers earn 25% on
+    one-time products and 30% monthly on subscriptions; creators who post
+    their own videos earn 30% and 35%. Commissions are in KRW; partners
+    abroad are paid in USD by PayPal or Payoneer. No multi-level referrals.
+  keywords: [shorts evolve, shorts evolve partner program, korean affiliate program, digital business card affiliate, 3d motion logo, recurring commission korea]
+  use_cases:
+    - "Korean short-form creators looking for a recurring commission on a small-business tool"
+    - "KakaoTalk or blog sellers recommending digital business cards to shop owners"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-30"
+updated_at: "2026-12-30"
+last_verified_at: "2026-12-30"
+status: active
