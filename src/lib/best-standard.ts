@@ -361,7 +361,7 @@ export function standardFaq(post: BestPost, selection: PostSelection, split: Typ
   if (range) {
     faq.push({
       q: "When were these terms checked?",
-      a: `Each program's terms were checked on its own affiliate page between ${dateText(range[0])} and ${dateText(range[1])}. ${FRESHNESS_RULE}`,
+      a: `Each program's terms were checked on its own affiliate page ${range[0] === range[1] ? `on ${dateText(range[0])}` : `between ${dateText(range[0])} and ${dateText(range[1])}`}. ${FRESHNESS_RULE}`,
     })
   }
   return [...faq, ...(post.faq ?? [])]

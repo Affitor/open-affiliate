@@ -7,6 +7,7 @@ tags:
 - sales
 - e-commerce
 - marketing
+# "you'll earn 20% on all the fees we collect. You'll get paid monthly for as long as they remain a Ticket Tailor user." (www.tickettailor.com/partners, checked 2026-12-29)
 commission:
   type: recurring
   rate: "20%"
@@ -15,9 +16,13 @@ commission:
   currency: USD
   duration: "lifetime"
   conditions: "Earn 20% of all Ticket Tailor fees your referral is charged (excluding tax), paid monthly for as long as they remain a user. Referrals get 50 free credits."
+# "Your referral will be valid as long as the user signs up within 90 days after they first click on the link." (www.tickettailor.com/partners, checked 2026-12-29)
 cookie_days: 90
 attribution: last-click
 tracking_method: cookie
+# "Once you've earned over $5 in referral revenue we'll invite you to create a PartnerStack account." (www.tickettailor.com/partners, checked 2026-12-29)
+# "Payments are verified and paid out the month after your commission is earned." (www.tickettailor.com/partners, checked 2026-12-29)
+# "You will need to link a Stripe or PayPal account." (www.tickettailor.com/partners, checked 2026-12-29)
 payout:
   minimum: 5
   currency: USD
@@ -26,7 +31,7 @@ payout:
   conditions: "After referral revenue exceeds $5, Ticket Tailor invites the referrer to create a PartnerStack account and link Stripe or PayPal. Commissions are verified and paid in the month after they are earned; its example makes February commissions available on March 13. Referrers are responsible for declaring and paying any tax due on their earnings."
 
 signup_url: https://www.tickettailor.com/partners
-# Scoped restrictions from https://www.tickettailor.com/partners (checked 2026-10-19).
+# Scoped restrictions from www.tickettailor.com/partners, /legal/terms-of-use (section 7) and /legal/acceptable-use-policy (checked 2026-12-29).
 restrictions:
   - "Do not use your own Ticket Tailor referral link to purchase its Services for yourself."
   - "Do not spam people; comply with local data-privacy and trading laws when referring Ticket Tailor."
@@ -76,7 +81,7 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: '2026-04-18'
-updated_at: "2026-10-19"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api

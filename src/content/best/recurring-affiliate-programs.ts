@@ -10,11 +10,11 @@ import { AFFITOR_SAAS_SOFTWARE_POST } from "@/lib/affitor-link"
  */
 export const post: BestPost = {
   slug: "recurring-affiliate-programs",
-  checked: "2026-10-18",
+  checked: "2026-12-29",
   layout: "standard",
   title: (n, year) => `${n} Best Recurring Affiliate Programs in ${year}`,
   description:
-    "Recurring affiliate programs that keep paying while referrals stay subscribed: email, web, sales and dev tools, with terms checked on each brand's page.",
+    "Recurring affiliate programs that keep paying while referrals stay subscribed: web, video, sales and dev tools, with terms checked on each brand's page.",
   intro:
     "A recurring commission pays you again each time your referral pays, so how long it lasts matters as much as the rate. We read each program's own terms for the rate, the length and the rules.",
   lookFor: {
@@ -48,22 +48,22 @@ export const post: BestPost = {
   guides: ["how-to-start-affiliate-marketing", "make-money-with-affiliate-marketing"],
   programs: [
     {
-      slug: "convertkit",
-      bestFor: "Best for creators and newsletter writers",
-      verdict: "One of the most natural recommendations for any audience that builds an email list, with a status bonus for partners who keep referring.",
-      why: "Kit is the email platform built for creators: bloggers, YouTubers, podcasters and course creators use it for newsletters, automations and landing pages. Its {affiliate program} pays a share of each referral's payments for their first year, and partners who keep referring move up to a status level with an ongoing bonus after that.",
-    },
-    {
       slug: "webflow",
       bestFor: "Best for designers and no-code builders",
-      verdict: "A strong fit for web design, agency and no-code content, where readers are choosing a platform for a client or a portfolio.",
+      verdict: "A strong fit for web design, agency and no-code content, where readers are choosing a platform for their own business or portfolio.",
       why: "Webflow lets designers and developers build production websites visually, with a CMS and hosting included. The {Webflow affiliate program} pays a share of a referred customer's subscription for their first year on a paid plan, and applications are reviewed by hand.",
     },
     {
       slug: "waalaxy",
       bestFor: "Best for sales and LinkedIn outreach audiences",
-      verdict: "Pays for as long as your referral pays, and approves applications automatically.",
+      verdict: "Pays for as long as your referral pays, a fit for lead generation content.",
       why: "Waalaxy automates LinkedIn and email outreach for lead generation. Its {affiliate program} pays a share of your referrals' payments for as long as they keep paying.",
+    },
+    {
+      slug: "tubebuddy",
+      bestFor: "Best for YouTube creators",
+      verdict: "A year of payments from the first click, a fit for creators who teach YouTube growth.",
+      why: "TubeBuddy gives YouTube creators SEO, keyword research and thumbnail tools. Its {affiliate program} pays a share of the purchases a referral makes in the year after their first click, once each purchase clears a holding period.",
     },
     {
       slug: "ticket-tailor",
@@ -90,22 +90,22 @@ export const post: BestPost = {
       why: "Landbot builds chatbots for websites and WhatsApp to capture leads, answer support questions and run surveys. Its {affiliate program} pays a recurring commission on all plans for up to a set period, monthly through PartnerStack.",
     },
     {
-      slug: "krispcall-communications-inc",
-      bestFor: "Best for business phone audiences",
-      verdict: "Pays on subscriptions and renewals for the life of the account, a fit for business communications content.",
-      why: "KrispCall is a cloud phone system that brings calls, SMS, voicemail and virtual numbers into one app. Its {affiliate program} pays a share of workspace subscriptions and renewals made through your referral.",
+      slug: "typeless",
+      bestFor: "Best for writing and productivity content",
+      verdict: "A year of payments on each subscriber, but only desktop checkouts count.",
+      why: "Typeless is an AI voice dictation app that turns speech into clean text in any app, on Mac, Windows, Linux and phones. Its {affiliate program} runs on Rewardful and pays a share for a subscriber's first year. App store purchases earn nothing, and paid ads are not allowed.",
     },
     {
-      slug: "surveysparrow",
-      bestFor: "Best for survey and feedback tools",
-      verdict: "A share of every sale for the lifetime of the customer, a fit for research and customer experience content.",
-      why: "SurveySparrow makes mobile-friendly surveys with a chat-like experience. Its {partner program} pays a share of every sale, recurring over the lifetime of the customer.",
+      slug: "usercentrics",
+      bestFor: "Best for agencies and web consultants",
+      verdict: "A year of payments that follows the customer's plan, a fit for agencies and web consultants.",
+      why: "Usercentrics is a consent management platform for websites and apps, and the company behind Cookiebot. Its {affiliate program} runs on Impact and pays each month for a customer's first year, worked out on the plan they are on that month.",
     },
     {
-      slug: "raycast",
-      bestFor: "Best for Mac power users",
-      verdict: "A Mac-only tool with a discount for your referrals, so it suits developer and productivity audiences on macOS.",
-      why: "Raycast is a productivity launcher for macOS built for developers. Its {affiliate program} pays a recurring share of Pro subscriptions, paid in pounds sterling through Wise, and your referrals get a discount when they sign up.",
+      slug: "donorbox",
+      bestFor: "Best for nonprofit audiences",
+      verdict: "Several years of payments on each organization, without Google Ads.",
+      why: "Donorbox gives nonprofits donation forms, recurring giving, events and peer-to-peer fundraising. Its {affiliate partner program} pays a share of the fees a referred organization pays Donorbox for a set number of years, and only signups through your link count.",
     },
     {
       slug: "kyma-api",
@@ -115,14 +115,14 @@ export const post: BestPost = {
     },
   ],
   picks: [
-    { label: "Best for creators", slug: "convertkit" },
     { label: "Best for designers", slug: "webflow" },
     { label: "Best for sales teams", slug: "waalaxy" },
-    { label: "Best for developers", slug: "better-stack" },
-    { label: "Best for event organizers", slug: "ticket-tailor" },
+    { label: "Best for YouTubers", slug: "tubebuddy" },
+    { label: "Best for web agencies", slug: "usercentrics" },
+    { label: "Best for nonprofits", slug: "donorbox" },
   ],
   howWeChose:
-    "We started from the programs in our registry whose commission is recurring and whose terms we verified on the brand's own page, then picked a mix across email, web, sales, developer and business tools, starting with the programs readers find us for in search. A commission that recurs for a year and one that recurs for life sit side by side here, so check the length in each section.",
+    "We started from the programs in our registry whose commission is recurring and whose terms we verified on the brand's own page, then picked a mix across web, video, sales, developer, privacy and nonprofit tools, starting with the programs readers find us for in search. A commission that recurs for a year and one that recurs for life sit side by side here, so check the length in each section.",
   related: ["ai-affiliate-programs", "security-recurring-affiliate-programs", "high-paying-affiliate-programs"],
   affitorNote: {
     before: "Comparing affiliate platforms? See the ",

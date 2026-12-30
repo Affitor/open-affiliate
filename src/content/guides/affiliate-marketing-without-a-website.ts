@@ -9,7 +9,7 @@ import type { GuidePost } from "@/lib/guides"
  */
 export const guide: GuidePost = {
   slug: "affiliate-marketing-without-a-website",
-  checked: "2026-10-21",
+  checked: "2026-12-29",
   title: (year) => `Affiliate Marketing Without a Website (${year})`,
   description:
     "Yes, you can do affiliate marketing without a website: use a newsletter, video channel or social account. The catch: many programs limit where you promote.",
@@ -60,19 +60,24 @@ export const guide: GuidePost = {
     "These programs approve new affiliates automatically, on terms we verified, so you can get a link without a manual review. Approval without review does not mean a website is optional; read each one's rules on where you may promote.",
   programs: [
     {
-      slug: "decktopus",
-      bestFor: "Best for business and education audiences",
-      why: "Decktopus is an AI presentation maker that generates complete decks from prompts, with custom branding, layouts and speaker notes. Its {affiliate program} pays a recurring commission on each sale, and approval is automatic.",
+      slug: "linktwin",
+      bestFor: "Best for creators who share links",
+      why: "LinkTwin turns a shared link into a smart link that opens in the matching app instead of a social network's built-in browser. Its {affiliate program} approves you automatically and pays a share of each payment for as long as the customer keeps the subscription.",
     },
     {
-      slug: "originality-ai",
-      bestFor: "Best for writers and editors",
-      why: "Originality.ai is an AI content detector and plagiarism checker for publishers, agencies and schools that also checks facts, grammar, readability and editorial guidelines. Its {affiliate program} pays a recurring share of what referred customers spend for up to a year, and approval is automatic.",
+      slug: "jrney",
+      bestFor: "Best for career communities",
+      why: "JRNEY is an AI resume builder and resume checker with AI interview practice. Its {partner program} approves you automatically and pays a share of every payment your customers make for as long as they keep paying, and your audience gets a discount on a first purchase.",
     },
     {
-      slug: "copyspace-ai",
-      bestFor: "Best for SEO and blogging communities",
-      why: "CopySpace.ai is an AI tool for SEO blogging that researches a topic, writes long-form articles and publishes them with one click. Its {affiliate program} pays a share of every referral's payments for the lifetime of the customer, and approval is instant after a short form.",
+      slug: "pulsepost",
+      bestFor: "Best for social media managers",
+      why: "PulsePost is a scheduler that publishes to X, YouTube, Threads, Bluesky and more from one calendar. Its {partner program} approves you automatically and pays a share of a customer's payments for a year, after a holding period.",
+    },
+    {
+      slug: "provide-support",
+      bestFor: "Best for web and support communities",
+      why: "Provide Support is live chat software that lets a team answer website visitors from desktop, mobile or browser apps. Its {affiliate program} approves you automatically, has no payout minimum and pays on every active subscription that comes in through your link, renewals included.",
     },
     {
       slug: "strikingly",
@@ -82,9 +87,10 @@ export const guide: GuidePost = {
   ],
   rulesIntro: "Real rules from the programs above, in their own terms:",
   rules: [
-    { slug: "decktopus", text: "Decktopus: no spamming or unsolicited commercial email, and no advertising that conceals or misrepresents your identity." },
+    { slug: "jrney", text: "JRNEY: disclose the partner link or code in every post, and promise no job, interview or score." },
+    { slug: "linktwin", text: "LinkTwin: no bot, fake or spam traffic, and paid campaigns only with approval first." },
+    { slug: "pulsepost", text: "PulsePost: no spam, fake reviews or incentivised signups, and a disclosure next to every link." },
     { slug: "strikingly", text: "Strikingly: no brand terms in your site URL, redirect pages or domain forwarding, and no cookie stuffing." },
-    { slug: "originality-ai", text: "Originality.ai: no Google Ads that send traffic directly to Originality.ai with an affiliate link." },
   ],
   mistakes: [
     {

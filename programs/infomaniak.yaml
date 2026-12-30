@@ -7,7 +7,9 @@ tags: [web-hosting, cloud-storage, email-hosting, cloud-computing, swiss-hosting
 
 commission:
   type: tiered
-  # "You receive up to 50% commission by recommending products"; tiers 25%, 30%, 35%, 50% (infomaniak.com/en/membership, checked 2026-10-13)
+  # "You receive up to 50% commission by recommending products" (www.infomaniak.com/en/membership, checked 2026-12-29)
+  # "your commission rate will increase from 25% to 30%" (same page, checked 2026-12-29); the 35% and 50% tiers and the CHF thresholds are in the page's tier table
+  # "The affiliate programme covers all our products, except domain names, Housing and Very High Availability Hosting." (same page, checked 2026-12-29)
   rate: "25% to 50%"
   mode: tiered
   value: 50
@@ -15,14 +17,14 @@ commission:
   duration: null
   conditions: "Rate rises with cumulative earnings: 25% up to CHF 50, 30% from CHF 50, 35% from CHF 1,000, 50% from CHF 20,000. Covers all products except domain names, Housing and Very High Availability hosting. Paid via PayPal or Infomaniak prepaid account at the end of each month once earnings reach CHF 50."
 
-# cookie window: not published on infomaniak.com/en/membership (checked 2026-10-13)
+# cookie window: not published on www.infomaniak.com/en/membership (checked 2026-12-29); the FAQ it links could not be read that day
 
-# "Earnings are paid automatically at the end of each month if the amount is equal to or greater than CHF 50.00." (infomaniak.com/en/membership, checked 2026-10-13)
+# "Your affiliate commissions are paid via PayPal or your Infomaniak prepaid account." (www.infomaniak.com/en/membership, checked 2026-12-29)
+# "Earnings are paid automatically at the end of each month if the amount is equal to or greater than CHF 50.00." (www.infomaniak.com/en/membership, checked 2026-12-29)
 payout:
   currency: CHF
   frequency: monthly
   methods: [paypal]
-  # "Earnings are paid automatically at the end of each month if the amount is equal to or greater than CHF 50.00." (https://www.infomaniak.com/en/membership, checked 2026-10-18)
   minimum: 50
 
 signup_url: https://www.infomaniak.com/en/membership
@@ -67,8 +69,8 @@ not_published:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

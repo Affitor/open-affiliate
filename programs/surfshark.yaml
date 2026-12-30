@@ -4,6 +4,8 @@ url: https://surfshark.com
 category: Security
 tags: [vpn, antivirus, privacy, online-security, data-removal]
 
+# "Competitive 40% revenue share on new sales." / "We start by paying a 40% commission on new sales." (surfshark.com/affiliate, checked 2026-12-29)
+# "Surfshark shall not make any payments for recurring sales unless specifically agreed otherwise via the Advertising Agreement" (surfshark.com/affiliate-terms-and-conditions, checked 2026-12-29)
 commission:
   type: one-time
   rate: "40%"
@@ -11,28 +13,39 @@ commission:
   value: 40
   currency: USD
   duration: null
-  conditions: "40% of each new sale. Surfshark offers custom payouts or CPA deals based on performance and traffic. The program covers the full suite: VPN, Antivirus, Alert, Search and Incogni."
+  conditions: "40% of each new sale. Surfshark offers custom payouts or CPA deals based on performance and traffic. No payments for recurring sales unless agreed in a separate advertising agreement. The program covers the full suite: VPN, Antivirus, Alert, Search, Alternative ID and Incogni."
 
-# 30 days: "Affiliate cookie duration that lasts 30 days" (surfshark.com/affiliate, checked 2026-10-13)
+# "Affiliate cookie duration that lasts 30 days." (surfshark.com/affiliate, checked 2026-12-29)
 cookie_days: 30
-# "this only applies to the client's most recent visit" (surfshark.com/affiliate FAQ, checked 2026-10-13)
+# "this only applies to the client's most recent visit" (surfshark.com/affiliate, checked 2026-12-29)
 attribution: last-click
 tracking_method: cookie
 
-# "Minimum payout threshold of $100"; payouts on request (surfshark.com/affiliate, checked 2026-10-13)
+# "Minimum payout threshold of $100." / "As for payouts, we do them upon request." (surfshark.com/affiliate, checked 2026-12-29)
+# "shall remit payment to Affiliate within thirty (30) days based upon that invoice" (surfshark.com/affiliate-terms-and-conditions, checked 2026-12-29)
 payout:
   minimum: 100
   currency: USD
   frequency: on-request
+  conditions: "Surfshark has a 30-day money-back guarantee and says it will reimburse you within 30 days after a purchase has been cleared. Payouts are on request above the $100 minimum, and Surfshark remits payment within 30 days of the invoice it generates. If you generate steady revenue, Surfshark can send you an invoice at the beginning of each month without a request."
 
+# "We will reimburse you within 30 days after a purchase has been cleared." (surfshark.com/affiliate, checked 2026-12-29)
 signup_url: https://surfshark.com/affiliate-signup
+# "Surfshark may accept or reject Affiliate's application at Surfshark's sole discretion for any reason." (surfshark.com/affiliate-terms-and-conditions, checked 2026-12-29)
+approval: manual
+# "the respective amount of Affiliate’s Commission shall be cancelled and not paid" when the customer is refunded or charges back (surfshark.com/affiliate-terms-and-conditions, checked 2026-12-29)
+# "use and/or to make bidding for any mark and/or keyword that is identical or similar to or misspellings" / "You are not allowed to use cookie stuffing techniques" / "Offering incentives to users such as cash back or other rewards, except with a prior explicit written consent of Surfshark" / "To place your Affiliate Link to order Subscriptions for yourself" (surfshark.com/affiliate-terms-and-conditions, checked 2026-12-29)
 restrictions:
-  - "Commission clears after the 30-day money-back period"
+  - "Commission is cancelled and not paid when the customer is refunded or charges back"
+  - "No bidding on Surfshark trademarks or similar keywords in paid search or advertising"
+  - "No cookie stuffing or hidden forced clicks"
+  - "No incentives such as cash back or other rewards to users without Surfshark's prior written consent"
+  - "No ordering subscriptions for yourself through your own affiliate link"
 
 marketing_materials: true
 dedicated_manager: true
 dashboard_url: null
-# Main platform is Tunes (HasOffers), which the network enum does not list; also on Impact, CJ and Awin
+# "Tunes (also known as HasOffers) is our main affiliate platform." (surfshark.com/affiliate, checked 2026-12-29); the network enum does not list it; also on Impact, CJ and Awin
 network: null
 program_age: null
 
@@ -62,13 +75,12 @@ agents:
     - "People who want VPN, antivirus and breach alerts in one subscription"
 
 not_published:
-  payout.methods: "2026-10-18"
-  approval: "2026-10-18"
+  payout.methods: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual
