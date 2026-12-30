@@ -3,6 +3,7 @@ import { join, basename } from "path"
 import { parse } from "yaml"
 import { aliasRoutes, commissionTermProblems, noProgramProblems, nonCashAffiliate, notPublishedProblems, payoutLagProblems } from "./program-rules"
 import { createdAtProblems } from "./created-at-rules"
+import { toColumns } from "../src/lib/client-columns"
 import { confirmedPitch, termsConfirmed } from "../src/lib/confirmed-terms"
 
 const PROGRAMS_DIR = join(process.cwd(), "programs")
@@ -373,7 +374,7 @@ async function buildRegistry(): Promise<void> {
     generated_at: registry.generated_at,
     count: programs.length,
     categories,
-    programs: programs.map((p) => ({
+    columns: toColumns(programs.map((p) => ({
       slug: p.slug,
       name: p.name,
       category: p.category,
@@ -399,7 +400,7 @@ async function buildRegistry(): Promise<void> {
       payoutMethods: termsConfirmed(p) && p.payout?.methods?.length ? p.payout.methods : undefined,
       payoutMinimum: termsConfirmed(p) ? p.payout?.minimum : undefined,
       ...(p.status && p.status !== "active" ? { status: p.status } : {}),
-    })),
+    }))),
   }
 
   writeFileSync(

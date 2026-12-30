@@ -987,6 +987,15 @@ for (const file of readdirSync(BUILD_APP, { recursive: true }) as string[]) {
     ["escaped JSON", `const r=JSON.parse("{\\"cookieDays\\":${off.cookieDays},\\"slug\\":\\"${off.slug}\\"}")`, 1],
     ["a nested commission object before the term", `{"slug":"${off.slug}","commission":{"rate":"20%"},"cookieDays":${off.cookieDays}}`, 1],
     ["a brace inside a string", `{"slug":"${off.slug}","description":"example {","cookieDays":${off.cookieDays}}`, 1],
+    ["columns", `{"slug":["${on.slug}","${off.slug}"],"tags":[["a ] b"],[]],"cookieDays":[null,${off.cookieDays}]}`, 1],
+    ["columns in escaped JSON", `JSON.parse('{"payoutMethods":[["paypal"],["wise"]],"slug":["${on.slug}","${off.slug}"]}')`, 1],
+    ["columns with single quotes", `{slug:['${on.slug}','${off.slug}'],approval_time:[null,'2 days']}`, 1],
+    ["columns of different lengths", `{"slug":["${off.slug}","${on.slug}"],"cookieDays":[${off.cookieDays}]}`, 2],
+    ["a slug column of variables", `{slug:[a,b],cookieDays:[${off.cookieDays},null]}`, 1],
+    ["a term inside another column's item", `{"slug":["${on.slug}","${off.slug}"],"oas":[null,{"score":1,"cookieDays":${off.cookieDays}}]}`, 1],
+    ["a dotted column name", `{"slug":["${on.slug}","${off.slug}"],"tags.cookieDays":[null,${off.cookieDays}]}`, 1],
+    ["arrays of another object", `[{"slug":["${off.slug}"]},{"cookieDays":[${off.cookieDays}]}]`, 0],
+    ["columns with only verified terms", `{slug:["${on.slug}","${off.slug}"],cookieDays:[${on.cookieDays},null]}`, 0],
     ["a closing brace inside a string, verified", `{"slug":"${on.slug}","description":"} example","cookieDays":${on.cookieDays}}`, 0],
   ] as const) {
     const scan = chunkScan(probe, shown);
