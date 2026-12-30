@@ -407,9 +407,10 @@ test("one run: take-over, create, conflict, slug-collision, skip and pause", asy
   assert.ok(schema.properties.source.enum.includes(c.source))
   assert.ok(c.short_description.length <= 100)
 
-  // pause: dated note; terms were not re-verified.
+  // pause: dated note; terms were not re-verified and stop being confirmed.
   const g = parse(readFileSync(join(dir, "gone.yaml"), "utf8"))
   assert.equal(g.status, "paused")
+  assert.equal(g.verified, false)
   assert.equal(g.status_note, `No longer listed on the Affitor marketplace as of ${TODAY}.`)
   assert.equal(g.updated_at, TODAY)
   assert.equal(g.last_verified_at, "2026-09-01")
