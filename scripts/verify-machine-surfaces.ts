@@ -992,6 +992,7 @@ for (const file of readdirSync(BUILD_APP, { recursive: true }) as string[]) {
     ["columns with single quotes", `{slug:['${on.slug}','${off.slug}'],approval_time:[null,'2 days']}`, 1],
     ["columns of different lengths", `{"slug":["${off.slug}","${on.slug}"],"cookieDays":[${off.cookieDays}]}`, 2],
     ["a slug column of variables", `{slug:[a,b],cookieDays:[${off.cookieDays},null]}`, 1],
+    ["a term inside another column's item", `{"slug":["${on.slug}","${off.slug}"],"oas":[null,{"score":1,"cookieDays":${off.cookieDays}}]}`, 1],
     ["arrays of another object", `[{"slug":["${off.slug}"]},{"cookieDays":[${off.cookieDays}]}]`, 0],
     ["columns with only verified terms", `{slug:["${on.slug}","${off.slug}"],cookieDays:[${on.cookieDays},null]}`, 0],
     ["a closing brace inside a string, verified", `{"slug":"${on.slug}","description":"} example","cookieDays":${on.cookieDays}}`, 0],

@@ -51,10 +51,16 @@ if (clientCategories.join("\n") !== fullCategories.join("\n")) {
 }
 
 const clientBySlug = new Map(
-  clientPrograms.map((program) => [program.slug, program])
+  allClientPrograms.map((program) => [program.slug, program])
 )
 
-for (const fullProgram of fullPrograms) {
+// Every row, paused and closed programs included: the browser downloads the
+// whole file. The projection leaves the cookie window, payout and any prose
+// stating a term out of an unverified row, so an exact match keeps them out.
+if (allClientPrograms.length !== allPrograms.length) {
+  fail(`row count differs: client=${allClientPrograms.length}, full=${allPrograms.length}`)
+}
+for (const fullProgram of allPrograms) {
   const clientProgram = clientBySlug.get(fullProgram.slug)
   if (!clientProgram) fail(`missing ${fullProgram.slug}`)
 
@@ -82,6 +88,7 @@ for (const fullProgram of fullPrograms) {
     commissionRank: fullCommissionRank(fullProgram),
     payoutMethods: termsConfirmed(fullProgram) && fullProgram.payoutMethods?.length ? fullProgram.payoutMethods : undefined,
     payoutMinimum: termsConfirmed(fullProgram) ? fullProgram.payout.minimum : undefined,
+    status: fullProgram.status && fullProgram.status !== "active" ? fullProgram.status : undefined,
   }
   const normalizedClientProgram = {
     ...clientProgram,
@@ -131,30 +138,6 @@ for (const [name, values] of Object.entries(raw.columns)) {
   if (values.length !== raw.count) fail(`column ${name} has ${values.length} values for ${raw.count} programs`)
 }
 
-/**
- * The browser gets this file whole, paused and closed programs included, so
- * a row of an unverified program carries only the fields named here (no cookie
- * window, payout or approval) and no sentence of prose stating one.
- */
-const UNVERIFIED_FIELDS = new Set([
-  "slug", "name", "category", "tags", "commission", "shortDescription", "verified", "network", "createdAt", "source",
-  "oas", "commissionRank", "status",
-])
-const COMMISSION_FIELDS = new Set(["type", "rate", "mode", "value", "currency", "duration"])
-const fullBySlug = new Map(allPrograms.map((p) => [p.slug, p]))
-for (const row of allClientPrograms) {
-  const full = fullBySlug.get(row.slug)
-  if (!full) fail(`client row ${row.slug} is not in the registry`)
-  if (termsConfirmed(full)) continue
-  const extra = [
-    ...Object.keys(row).filter((key) => !UNVERIFIED_FIELDS.has(key)),
-    ...Object.keys(row.commission).filter((key) => !COMMISSION_FIELDS.has(key)),
-  ]
-  if (extra.length) fail(`unverified ${full.slug} ships ${extra.join(", ")} to the browser`)
-  if (row.shortDescription !== confirmedPitch(full, full.shortDescription)) {
-    fail(`unverified ${full.slug} ships a shortDescription with terms in it`)
-  }
-}
 // The bundler ships the JSON without the indentation the committed file has.
 const gzipBytes = gzipSync(JSON.stringify(raw)).byteLength
 const gzipBudget = Math.min(

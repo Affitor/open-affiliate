@@ -649,9 +649,13 @@ function arrayItems(text: string, open: number): { items: string[]; end: number 
   return { items, end: i }
 }
 
-const COLUMN = new RegExp(`["']?\\b(slug|${TERM_FIELDS})\\b["']?\\s*:\\s*\\[`, "y")
+const COLUMN = /(["']?)([\w.$-]+)\1\s*:\s*\[/y
+const TERM_NAME = new RegExp(`^(?:${TERM_FIELDS})$`)
 
-/** Data stored as one array per field: each object with a slug array, and the term arrays at that object's own level. */
+/**
+ * Data stored as one array per field: each object with a slug array, and that
+ * object's own arrays that hold terms, by name or inside their items.
+ */
 function columnTables(text: string): { slugs: string[]; terms: { name: string; items: string[] }[] }[] {
   return [...text.matchAll(/["']?\bslug\b["']?\s*:\s*\[/g)].flatMap((m) => {
     const start = objectStart(text, m.index! - 1)
@@ -664,8 +668,10 @@ function columnTables(text: string): { slugs: string[]; terms: { name: string; i
       const c = text[i]
       if (column) {
         const { items, end } = arrayItems(text, i + column[0].length - 1)
-        if (column[1] === "slug") slugs = items
-        else terms.push({ name: column[1], items })
+        const name = column[2]
+        if (name === "slug") slugs = items
+        else if (TERM_NAME.test(name)) terms.push({ name, items })
+        else if (items.some((x) => SERIALIZED_TERM.test(x))) terms.push({ name, items: items.map((x) => (SERIALIZED_TERM.test(x) ? x : "null")) })
         i = end
       } else if (QUOTE.has(c)) i = stringEnd(text, i)
       else if (c === "{" || c === "[") depth++
