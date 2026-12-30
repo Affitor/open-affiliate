@@ -36,7 +36,7 @@ description: >-
   and screenshots a user has seen, and finds them again from a description. It works fully
   offline, needs no account, and the data never leaves the computer. It is a one-time purchase for
   one computer and runs on Macs with Apple silicon and on Windows 10 and 11.
-short_description: Finds anything you saw on your Mac or PC from a description, fully offline
+short_description: Search files, pages and screenshots you saw on your Mac or PC, fully offline
 
 agents:
   prompt: >-
@@ -62,6 +62,7 @@ kind: affiliate
 source: affitor-api
 status: active
 restrictions:
+  - "Do not say it records the screen, takes videos, or uploads or syncs anything, and do not promise results"
   - "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing"
   - "No self-referrals: do not refer yourself or your own accounts"
   - No bidding on the brand's keywords in paid search without its written permission

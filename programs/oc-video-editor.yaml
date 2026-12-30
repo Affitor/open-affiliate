@@ -34,8 +34,8 @@ network: affitor
 description: >-
   OC Video Editor is a desktop app for Mac and Windows that edits footage with AI: rough cut,
   audio, colour, graphics and captions. It runs on the user's own Claude or ChatGPT plan. It is
-  sold as a monthly plan, a yearly plan or a lifetime licence for version 1.x, and the monthly and
-  yearly plans have a short free trial.
+  sold as a monthly plan, a yearly plan or a lifetime licence for version 1.x, and new customers
+  can try the monthly or yearly plan free for a short time.
 short_description: AI video editor for Mac and Windows that runs on your own Claude or ChatGPT plan
 
 agents:

@@ -1,8 +1,8 @@
 name: Lilupi
 slug: lilupi
 url: https://lilupi.app
-category: AI
-tags: [ai-photos, selfie, instagram, mobile-app]
+category: Social Media
+tags: [photos, selfie, instagram, mobile-app]
 
 commission:
   type: recurring
@@ -44,10 +44,10 @@ agents:
     TikTok without a photoshoot. Send people to the website: purchases in the mobile apps are
     not counted for affiliates.
   keywords:
-    - ai photo generator
-    - ai selfie photos
+    - selfie photos
     - instagram photos
     - influencer photos
+    - photos without a photoshoot
   use_cases:
     - Creators who need fresh photos of themselves every day
     - Instagram and TikTok users who want photos without a photoshoot
@@ -61,6 +61,7 @@ kind: affiliate
 source: affitor-api
 status: active
 restrictions:
+  - "No bidding on \"Lilupi\" in search ads"
   - "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing"
   - "No self-referrals: do not refer yourself or your own accounts"
   - No bidding on the brand's keywords in paid search without its written permission

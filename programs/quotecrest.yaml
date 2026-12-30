@@ -32,11 +32,12 @@ signup_url: https://affitor.com/marketplace/quotecrest
 network: affitor
 
 description: >-
-  QuoteCrest lets cleaning businesses, plumbers and bookkeepers build an estimate for free, see
-  the total before signing up and send the client a link to approve it. Clients review it without
-  an account. On paid plans, approved work becomes an invoice in QuickBooks Online or Xero once
-  sync is on. Free signups and trials earn affiliates nothing.
-short_description: Estimates with online client approval, synced to QuickBooks Online or Xero
+  QuoteCrest lets cleaning businesses, plumbers and bookkeepers build an estimate for free and see
+  the total before signing up. After signup they can save the draft and send the client a link to
+  approve it; the client needs no account. On paid plans, approved work becomes an invoice once
+  QuickBooks Online or Xero is connected and sync is on. Affiliates earn on eligible payments for
+  up to a year from the referral click; free signups and trials earn nothing.
+short_description: Free estimates that clients approve online, for cleaners, plumbers and bookkeepers
 
 agents:
   prompt: >-
@@ -48,7 +49,7 @@ agents:
     - online quote approval
     - plumber estimates
     - cleaning business quotes
-    - quickbooks estimates
+    - quickbooks invoicing
   use_cases:
     - Cleaning businesses and plumbers sending estimates
     - Bookkeepers turning approved work into invoices

@@ -34,7 +34,7 @@ network: affitor
 description: >-
   Forecourt Social is a marketing tool for vehicle dealerships. Paste a vehicle listing URL and it
   extracts the photographs, specifications and price, then creates a sales post formatted for
-  Facebook. New users get a few free vehicle posts with no credit card.
+  Facebook. Prospective customers can try a few vehicle listings free, with no credit card.
 short_description: Turns a vehicle listing URL into a Facebook-ready sales post for car dealers
 
 agents:

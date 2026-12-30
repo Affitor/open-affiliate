@@ -35,7 +35,7 @@ description: >-
   ScoreTail is a sheet music editor that runs in the browser. Users write, import, arrange and
   share scores, turn a PDF or photo of printed music into an editable score, and ask the AI for
   edits in plain words. It exports PDF, MusicXML, MIDI, audio and score videos. There is a free
-  plan, and Pro starts with a free trial.
+  plan, and new subscribers get a free trial of Pro.
 short_description: Browser-based sheet music editor with AI edits and PDF-to-score import
 
 agents:

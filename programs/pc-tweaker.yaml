@@ -50,7 +50,7 @@ agents:
     - windows privacy
   use_cases:
     - PC gamers adjusting Windows settings
-    - Users who want to change privacy settings and be able to restore them
+    - Users who want to see what a privacy setting does before changing it
 
 verified: true
 submitted_by: affitor
@@ -61,6 +61,9 @@ kind: affiliate
 source: affitor-api
 status: active
 restrictions:
+  - "No paid search ads on PC Tweaker's brand names"
+  - "No coupon-site spam"
+  - "No promised FPS gains or claims that PC Tweaker does not make itself"
   - "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing"
   - "No self-referrals: do not refer yourself or your own accounts"
   - No bidding on the brand's keywords in paid search without its written permission
