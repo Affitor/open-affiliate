@@ -133,17 +133,24 @@ for (const [name, values] of Object.entries(raw.columns)) {
 
 /**
  * The browser gets this file whole, paused and closed programs included, so
- * no row of an unverified program may carry a cookie window, payout or
- * approval key, or a sentence of prose stating one.
+ * a row of an unverified program carries only the fields named here (no cookie
+ * window, payout or approval) and no sentence of prose stating one.
  */
+const UNVERIFIED_FIELDS = new Set([
+  "slug", "name", "category", "tags", "commission", "shortDescription", "verified", "network", "createdAt", "source",
+  "oas", "commissionRank", "status",
+])
+const COMMISSION_FIELDS = new Set(["type", "rate", "mode", "value", "currency", "duration"])
 const fullBySlug = new Map(allPrograms.map((p) => [p.slug, p]))
 for (const row of allClientPrograms) {
   const full = fullBySlug.get(row.slug)
   if (!full) fail(`client row ${row.slug} is not in the registry`)
   if (termsConfirmed(full)) continue
-  for (const key of ["cookieDays", "cookie_days", "payout", "payoutMethods", "payoutMinimum", "approval", "approvalTime"]) {
-    if (key in row) fail(`unverified ${full.slug} ships ${key} to the browser`)
-  }
+  const extra = [
+    ...Object.keys(row).filter((key) => !UNVERIFIED_FIELDS.has(key)),
+    ...Object.keys(row.commission).filter((key) => !COMMISSION_FIELDS.has(key)),
+  ]
+  if (extra.length) fail(`unverified ${full.slug} ships ${extra.join(", ")} to the browser`)
   if (row.shortDescription !== confirmedPitch(full, full.shortDescription)) {
     fail(`unverified ${full.slug} ships a shortDescription with terms in it`)
   }

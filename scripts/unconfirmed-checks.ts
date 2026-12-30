@@ -570,6 +570,22 @@ function stringEnd(text: string, open: number): number {
 
 const QUOTE = new Set(['"', "'"])
 
+/** Index of the brace that opens the object the position sits in, or -1; string literals are skipped. */
+function objectStart(text: string, from: number, reach = Infinity): number {
+  for (let i = from, depth = 0; i >= 0 && from - i < reach; i--) {
+    const c = text[i]
+    if (QUOTE.has(c) && !escaped(text, i)) {
+      i = stringStart(text, i)
+      if (i < 0) return -1
+    } else if (c === "}") depth++
+    else if (c === "{") {
+      if (depth === 0) return i
+      depth--
+    }
+  }
+  return -1
+}
+
 /**
  * The object a position sits in, found by brace depth with string literals
  * skipped ("example {" is not a brace), and the slug key at that object's own
@@ -579,21 +595,7 @@ const QUOTE = new Set(['"', "'"])
 function ownerSlug(text: string, at: number): string | undefined {
   let from = at - 1
   for (let level = 0; level < 4; level++) {
-    let start = -1
-    for (let i = from, depth = 0; i >= 0 && from - i < 50_000; i--) {
-      const c = text[i]
-      if (QUOTE.has(c) && !escaped(text, i)) {
-        i = stringStart(text, i)
-        if (i < 0) return undefined
-      } else if (c === "}") depth++
-      else if (c === "{") {
-        if (depth === 0) {
-          start = i
-          break
-        }
-        depth--
-      }
-    }
+    const start = objectStart(text, from, 50_000)
     if (start === -1) return undefined
     // Forward through the object: its end, and the slug keys at its own depth.
     const slugs = [...text.slice(start + 1, start + 100_000).matchAll(SLUG_KEY)].map((m) => ({ at: start + 1 + m.index!, slug: m[1] }))
@@ -614,9 +616,11 @@ function ownerSlug(text: string, at: number): string | undefined {
   return undefined
 }
 
+const EMBEDDED_JSON = /JSON\.parse\(\s*(["'`])((?:\\.|(?!\1)[^\\])*)\1\s*\)/g
+
 /** The strings a bundle passes to JSON.parse, decoded: data shipped as escaped JSON. */
 function embeddedJson(text: string): string[] {
-  return [...text.matchAll(/JSON\.parse\(\s*(["'`])((?:\\.|(?!\1)[^\\])*)\1\s*\)/g)].map((m) => unescapeJs(m[2]))
+  return [...text.matchAll(EMBEDDED_JSON)].map((m) => unescapeJs(m[2]))
 }
 
 export interface ChunkScan {
@@ -626,21 +630,51 @@ export interface ChunkScan {
   confirmedRecords: number
 }
 
-/** The arrays stored under a field name matching `name`, parsed; null for one that is not JSON. */
-function columnsNamed(text: string, name: string): { name: string; values: unknown[] | null }[] {
-  return [...text.matchAll(new RegExp(`["']?\\b(${name})\\b["']?\\s*:\\s*\\[`, "g"))].map((m) => {
-    const start = m.index! + m[0].length - 1
-    let end = start
-    for (let depth = 0; end < text.length; end++) {
-      if (text[end] === '"') end = stringEnd(text, end)
-      else if (text[end] === "[") depth++
-      else if (text[end] === "]" && --depth === 0) break
+/** The items of the array literal opened at `open`, as source text, and the index of its closing bracket. */
+function arrayItems(text: string, open: number): { items: string[]; end: number } {
+  const items: string[] = []
+  let from = open + 1
+  let i = open + 1
+  for (let depth = 0; i < text.length; i++) {
+    const c = text[i]
+    if (QUOTE.has(c)) i = stringEnd(text, i)
+    else if (c === "[" || c === "{") depth++
+    else if (depth > 0 && (c === "]" || c === "}")) depth--
+    else if (depth === 0 && (c === "," || c === "]")) {
+      if (c === "," || text.slice(from, i).trim()) items.push(text.slice(from, i).trim())
+      from = i + 1
+      if (c === "]") break
     }
-    try {
-      return { name: m[1], values: JSON.parse(text.slice(start, end + 1)) as unknown[] }
-    } catch {
-      return { name: m[1], values: null }
+  }
+  return { items, end: i }
+}
+
+const COLUMN = new RegExp(`["']?\\b(slug|${TERM_FIELDS})\\b["']?\\s*:\\s*\\[`, "y")
+
+/** Data stored as one array per field: each object with a slug array, and the term arrays at that object's own level. */
+function columnTables(text: string): { slugs: string[]; terms: { name: string; items: string[] }[] }[] {
+  return [...text.matchAll(/["']?\bslug\b["']?\s*:\s*\[/g)].flatMap((m) => {
+    const start = objectStart(text, m.index! - 1)
+    if (start === -1) return []
+    let slugs: string[] = []
+    const terms: { name: string; items: string[] }[] = []
+    for (let i = start + 1, depth = 0; i < text.length; i++) {
+      COLUMN.lastIndex = i
+      const column = depth === 0 ? COLUMN.exec(text) : null
+      const c = text[i]
+      if (column) {
+        const { items, end } = arrayItems(text, i + column[0].length - 1)
+        if (column[1] === "slug") slugs = items
+        else terms.push({ name: column[1], items })
+        i = end
+      } else if (QUOTE.has(c)) i = stringEnd(text, i)
+      else if (c === "{" || c === "[") depth++
+      else if (c === "}" || c === "]") {
+        if (depth === 0) break
+        depth--
+      }
     }
+    return terms.length ? [{ slugs, terms }] : []
   })
 }
 
@@ -663,17 +697,18 @@ export function chunkScan(text: string, confirmed: (slug: string) => boolean | u
       if (shown === true) scan.confirmedRecords++
       else if (shown === false && scan.problems.length < 5) scan.problems.push(`${JSON.stringify(m[0])} for ${owner}`)
     }
-    for (const { values: slugs } of columnsNamed(body, "slug")) {
-      if (!slugs?.length) continue
-      for (const { name, values } of columnsNamed(body, TERM_FIELDS)) {
-        if (values === null) scan.problems.push(`a ${name} array the check cannot read`)
-        // Another length: one program's own list, judged above.
-        if (values?.length !== slugs.length) continue
-        values.forEach((value, i) => {
-          if (value === null) return
-          const shown = confirmed(String(slugs[i]))
+  }
+  // JSON handed to JSON.parse is read decoded only: its inner quotes are not JavaScript's.
+  for (const body of [text.replace(EMBEDDED_JSON, "null"), ...embeddedJson(text)]) {
+    for (const { slugs, terms } of columnTables(body)) {
+      for (const { name, items } of terms) {
+        if (items.length !== slugs.length) scan.problems.push(`${name} has ${items.length} values for ${slugs.length} slugs`)
+        items.forEach((item, i) => {
+          if (/^(?:null|undefined|void 0|)$/.test(item)) return
+          const slug = /^(["'])([a-z0-9-]+)\1$/.exec(slugs[i] ?? "")?.[2]
+          const shown = slug === undefined ? false : confirmed(slug)
           if (shown === true) scan.confirmedRecords++
-          else if (shown === false && scan.problems.length < 5) scan.problems.push(`${name} ${JSON.stringify(value)} for ${slugs[i]}`)
+          else if (shown === false && scan.problems.length < 5) scan.problems.push(`${name} ${item} for ${slug ?? "an unreadable slug"}`)
         })
       }
     }

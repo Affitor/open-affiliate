@@ -24,7 +24,8 @@ export function toColumns(rows: object[]): Columns {
   return Object.fromEntries(names.map((name) => [name, flat.map((row) => row[name] ?? null)]))
 }
 
-export function fromColumns(columns: Columns): Record<string, unknown>[] {
+export function fromColumns(columns: Columns | undefined): Record<string, unknown>[] {
+  if (!columns) throw new Error("client-registry.json has the old layout: run `npm run registry:build`")
   const rows: Record<string, unknown>[] = columns.slug.map(() => ({}))
   for (const [name, values] of Object.entries(columns)) {
     const [key, inner] = name.split(".")
