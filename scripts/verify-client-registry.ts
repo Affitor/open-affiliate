@@ -24,9 +24,9 @@ import {
 // ceiling caps total weight far below the ~205 KB full-registry chunk that
 // #104 took off the catalog pages.
 // 30 Dec 2026: measured without the file's indentation, which the browser never
-// gets (134,864 gzip bytes for the built chunk, 150,269 for the file). The
+// gets (134,864 gzip bytes for the built chunk, 149,994 for the file). The
 // per-program budget moves with the measure; the ceiling stays.
-const CLIENT_REGISTRY_GZIP_PER_PROGRAM = 82
+const CLIENT_REGISTRY_GZIP_PER_PROGRAM = 80
 const CLIENT_REGISTRY_GZIP_CEILING = 150_000
 const clientRegistryPath = new URL(
   "../src/lib/client-registry.json",
