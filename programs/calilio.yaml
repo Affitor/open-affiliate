@@ -8,6 +8,7 @@ tags:
 - infrastructure
 - productivity
 - sales
+# "You earn a 30% Lifetime Commission on net workspace subscription revenue actually received by Calilio from each Qualified Referral." (www.calilio.com/legal/affiliate-terms-and-conditions, checked 2026-12-29)
 commission:
   type: recurring
   rate: "30%"
@@ -15,11 +16,14 @@ commission:
   value: 30
   currency: USD
   duration: "lifetime"
-  conditions: "30% commission for as long as the referred user is active. The September 2026 agreement pays on the 8th of each month (next business day if needed), once the balance reaches $5 USD. Its commercial terms govern marketing-page statements; the listing separately describes a 30-day hold and availability around the 13th. The program listing names PayPal and Stripe withdrawal options."
+  conditions: "30% of net subscription revenue for as long as the referred customer keeps paying, on the paid Standard and Premium plans, monthly or annual. Not payable on wallet top-ups, phone number charges, usage charges or AI and transcription charges. Commission ends if the customer is refunded, moves to a free plan, lapses or cancels. Calilio's terms govern over statements on its marketing pages."
+# "That cookie lasts 90 days." (www.calilio.com/legal/affiliate-terms-and-conditions, checked 2026-12-29)
 cookie_days: 90
-attribution: last-click
+# "If a person clicks links from more than one Partner within the Attribution Window, the referral is credited to the first Partner whose link they clicked." (www.calilio.com/legal/affiliate-terms-and-conditions, checked 2026-12-29)
+attribution: first-click
 tracking_method: cookie
 signup_url: https://www.calilio.com/partners
+# "Current Calilio employees and contractors may not participate." / "You must not bid on Calilio brand keywords in any paid search or paid social campaign." (www.calilio.com/legal/affiliate-terms-and-conditions, checked 2026-12-29)
 restrictions:
   - Partners must be at least 18; current employees and contractors cannot participate; one account per person or entity
   - Only new customers on paid Standard or Premium plans qualify; no existing or former customers or active sales leads
@@ -55,15 +59,17 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: '2026-04-18'
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api
+# "Commissions are paid on the 8th of each month, covering commission that became payable in the previous calendar month." (www.calilio.com/legal/affiliate-terms-and-conditions, checked 2026-12-29)
+# "Payment is issued once your balance reaches 5 US dollars." (www.calilio.com/legal/affiliate-terms-and-conditions, checked 2026-12-29)
+# payout.methods: the earlier PayPal and Stripe came from the PartnerStack listing, which is not read; Calilio's terms say "the methods available in PartnerStack" (checked 2026-12-29)
 payout:
   minimum: 5
   currency: USD
   frequency: monthly
-  methods:
-    - paypal
-    - stripe
+  conditions: "Paid on the 8th of each month (next business day if it falls on a weekend or holiday) for commission that became payable in the previous calendar month, once the balance reaches 5 US dollars. A customer's annual payment is paid in full in the next payment run."
+# "Approval is at Calilio's discretion, and we may decline an application without giving reasons." (www.calilio.com/legal/affiliate-terms-and-conditions, checked 2026-12-29)
 approval: manual

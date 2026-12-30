@@ -13,7 +13,7 @@ function hashIp(ip: string): string {
   return createHash("sha256").update(ip + "openaffiliate-salt").digest("hex").slice(0, 16);
 }
 
-// GET /api/votes?slugs=vercel,stripe,notion
+// GET /api/votes?slugs=vercel,hubspot,notion
 export async function GET(req: NextRequest) {
   const supabase = getSupabase();
   const slugsParam = req.nextUrl.searchParams.get("slugs");

@@ -51,12 +51,12 @@ export default function FeaturesPage() {
               {
                 title: "Connect Tabs",
                 desc: "Each program page has ready-to-copy code for CLI, AI SDK, and MCP Config integration.",
-                href: "/programs/stripe",
+                href: "/programs/hubspot",
               },
               {
                 title: "Badge Embed",
                 desc: "SVG badges for your README. Copy the Markdown snippet from any program page.",
-                href: "/programs/supabase",
+                href: "/programs/hubspot",
               },
               {
                 title: "Submit",

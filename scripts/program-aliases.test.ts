@@ -5,8 +5,7 @@
  * Reads src/lib/registry.json, so run it after build-registry (CI runs it after
  * `npm run build`, whose prebuild does that).
  *
- * Run with `npx tsx --test --test-force-exit scripts/program-aliases.test.ts`:
- * mcp-handler keeps a module-level timer alive (see no-program.test.ts).
+ * Run with `npx tsx --test scripts/program-aliases.test.ts`.
  */
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
@@ -34,7 +33,7 @@ async function rest(slug: string): Promise<Response> {
 }
 
 async function mcpGetProgram(slug: string): Promise<string> {
-  const { POST } = createMcpRoute("")
+  const { POST } = createMcpRoute()
   const res = await POST(
     new Request("http://localhost/mcp", {
       method: "POST",

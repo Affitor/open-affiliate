@@ -7,6 +7,7 @@ category: Analytics
 tags:
 - saas
 - analytics
+# "Earn 25% recurring commissions for every referral to Fathom Analytics and give your audience $10 off their first invoice." (usefathom.com/affiliates, checked 2026-12-29)
 commission:
   type: recurring
   rate: "25%"
@@ -15,6 +16,7 @@ commission:
   currency: USD
   duration: null
   conditions: "Open to paying Fathom customers only. Your audience gets $10 off their first invoice. Commissions clear after 30 days; claim by Wise bank transfer ($200 minimum) or account credit ($20 minimum)."
+# "Your attribution cookie is active for 30 days for every referral click." (usefathom.com/affiliates, checked 2026-12-29)
 cookie_days: 30
 attribution: last-click
 tracking_method: cookie
@@ -22,10 +24,10 @@ payout:
   minimum: 200
   currency: USD
   methods: [wise]
-  # "Request a payout whenever you like from your Partners dashboard" (https://usefathom.com/affiliates, checked 2026-10-18)
+  # "Request a payout whenever you like from your Partners dashboard" (usefathom.com/affiliates, checked 2026-12-29)
   frequency: on-request
 signup_url: https://usefathom.com/affiliates
-# "Paid Search Policy: Affiliates MAY NOT bid on company name, product name +, or misspelled keywords ("Fathom", "Fathom Analytics") for the purpose of PPC on the search engines" (https://usefathom.com/legal/affiliate-terms, checked 2026-10-18)
+# "Paid Search Policy: Affiliates MAY NOT bid on company name, product name +, or misspelled keywords ("Fathom", "Fathom Analytics") for the purpose of PPC on the search engines" (usefathom.com/legal/affiliate-terms, checked 2026-12-29)
 restrictions:
   - "No self-referrals"
   - "No coupon, deal, loyalty, cash-back, rewards or virtual mall websites"
@@ -55,12 +57,12 @@ agents:
   - Sites wanting GA alternatives
   - Privacy-focused teams tracking essentials
 not_published:
-  commission.duration: "2026-10-18"
-  approval: "2026-10-18"
+  commission.duration: "2026-12-29"
+  approval: "2026-12-29"
 verified: true
 submitted_by: community
 created_at: '2026-04-18'
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: community

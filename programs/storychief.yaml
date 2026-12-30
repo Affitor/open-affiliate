@@ -6,7 +6,7 @@ tags: [content-marketing, content-calendar, multi-channel-publishing, seo-conten
 
 commission:
   type: recurring
-  # "earn 50% on their first invoice, then 20% for as long as they stay" (storychief.io/partnership-program, checked 2026-10-13)
+  # "earn 50% on their first invoice, then 20% for as long as they stay" (storychief.io/partnership-program, checked 2026-12-29)
   rate: "50% then 20%"
   mode: percentage
   value: 50
@@ -14,8 +14,8 @@ commission:
   duration: lifetime
   conditions: "Agency referral program: 50% of the referred client's first invoice, then 20% of every invoice after it for as long as the client stays a customer. StoryChief runs the demo, closes the deal and onboards the client. Actual commission depends on the plan the client chooses."
 
-# cookie_days: not published on storychief.io/partnership-program (checked 2026-10-13)
-# payout: not published on storychief.io/partnership-program (checked 2026-10-13)
+# cookie_days: not published on storychief.io/partnership-program (checked 2026-12-29)
+# payout: not published on storychief.io/partnership-program (checked 2026-12-29)
 
 signup_url: https://www.storychief.io/partnership-program
 approval: manual
@@ -59,15 +59,15 @@ agents:
     - "Teams that need review and approval workflows for content"
 
 not_published:
-  cookie_days: "2026-10-18"
-  payout.minimum: "2026-10-18"
-  payout.methods: "2026-10-18"
-  payout.frequency: "2026-10-18"
+  cookie_days: "2026-12-29"
+  payout.minimum: "2026-12-29"
+  payout.methods: "2026-12-29"
+  payout.frequency: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-21"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

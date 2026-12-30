@@ -6,18 +6,19 @@ tags: [wordpress, wordpress-theme, page-builder, blocks, starter-sites]
 
 commission:
   type: one-time
-  # "You'll receive 30% commission for every new sale you refer." (generatepress.com/affiliate-terms, checked 2026-10-13)
+  # "You’ll receive 30% commission for every" / "new sale" / "you refer." (generatepress.com/affiliate-terms, checked 2026-12-29)
   rate: "30%"
   mode: percentage
   value: 30
   currency: USD
   duration: null
-  conditions: "Paid on new GP Premium license sales. Commissions are paid once they are older than 30 days and the purchase has not been refunded. Self-referrals do not count."
+  conditions: "Paid on new GP Premium license sales. The terms also say \"up to 30%\" once, and GeneratePress may change the percentage without notice. Commissions are paid once they are older than 30 days and the purchase has not been refunded. Self-referrals, including with a different email address, do not count."
 
-# "The referral cookies remain valid for 30 days unless the customer deletes them or withdraws consent sooner." (generatepress.com/affiliate-terms, checked 2026-10-13)
+# "The referral cookies remain valid for 30 days unless the customer deletes them or withdraws consent sooner." (generatepress.com/affiliate-terms, checked 2026-12-29)
 cookie_days: 30
 
-# "The minimum payout balance is $75.00"; "We pay out affiliate commissions in USD via PayPal in the first week of every month." (generatepress.com/affiliate-terms, checked 2026-10-13)
+# "The minimum payout balance is $75.00" (generatepress.com/affiliate-terms, checked 2026-12-29)
+# "We pay out affiliate commissions in USD via PayPal in the first week of every month." (generatepress.com/affiliate-terms, checked 2026-12-29)
 payout:
   minimum: 75
   currency: USD
@@ -25,10 +26,15 @@ payout:
   methods: [paypal]
 
 signup_url: https://generatepress.com/affiliates/
+# "We review and moderate all affiliate registrations" (generatepress.com/affiliate-terms, checked 2026-12-29)
 approval: manual
+# "At this time we do not allow affiliates to use Google Ads / AdSense with their affiliate link." (generatepress.com/affiliate-terms, checked 2026-12-29)
+# "GeneratePress may not be promoted on coupon sites" (generatepress.com/affiliate-terms, checked 2026-12-29)
 restrictions:
   - "No Google Ads or AdSense with the affiliate link"
   - "No self-referrals"
+  - "No promotion on coupon sites"
+  - "Use the plain referral link from your account; link-cloaking, redirecting or shortening tools can stop tracking"
 
 dashboard_url: https://generatepress.com/affiliate-area/
 network: in-house
@@ -63,8 +69,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-13"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

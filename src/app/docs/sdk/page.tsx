@@ -37,9 +37,9 @@ const results = await searchPrograms("email", {
 });
 
 // Get a specific program
-const stripe = await getProgram("stripe");
-console.log(stripe.commission.rate); // "25%"
-console.log(stripe.agentPrompt);     // When to recommend`}
+const hubspot = await getProgram("hubspot");
+console.log(hubspot.commission.rate); // "30%"
+console.log(hubspot.agentPrompt);     // When to recommend`}
           />
         </section>
       </div>

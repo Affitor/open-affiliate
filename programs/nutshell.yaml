@@ -8,6 +8,7 @@ tags:
   - productivity
   - sales
   - saas
+# "Earn 20%-40% revenue share for every new customer you refer." (www.nutshell.com/partner-program, checked 2026-12-29)
 commission:
   type: recurring
   rate: "20-40%"
@@ -19,7 +20,7 @@ commission:
 attribution: last-click
 tracking_method: cookie
 signup_url: https://www.nutshell.com/partner-program
-# Restrictions assessed 2026-10-19 from brand-published captures dated 2026-10-18; https://www.nutshell.com/partner-agreement
+# "bidding on Nutshell’s branded keywords and placing affiliate links directly in ads is strictly prohibited" (www.nutshell.com/partner-program, checked 2026-12-29); "in no event shall you be entitled to payment of Commission under this Agreement if you are eligible to receive a revenue share payment" (www.nutshell.com/partner-agreement, checked 2026-12-29); the other rules are in the same agreement
 restrictions:
   - "Competitors of the company or its affiliates cannot participate"
   - "Do not use your own affiliate link to buy Nutshell products for yourself"
@@ -53,6 +54,7 @@ restrictions:
   - "Obtain sufficient rights and permissions to provide lead data for company sales and marketing and to grant use of your marks; do not participate in conflict with existing agreements"
   - "Ensure third parties performing sales or referrals on your behalf comply with applicable laws; do not export, re-export, transfer or permit use of products by prohibited countries or individuals"
   - "Do not assign or transfer the agreement, including through merger, reorganization, asset sale or change of control, without prior written consent"
+  - "No commission if you are eligible for a revenue share under Nutshell's Solutions Partner Program Agreement"
 marketing_materials: true
 api_available: false
 dedicated_manager: false
@@ -76,19 +78,16 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api
+# "Payments due hereunder will be made within forty-five (45) days after the end of the calendar month" (www.nutshell.com/partner-agreement, checked 2026-12-29)
+# The $5 minimum and the methods PayPal, Stripe and bank transfer were read earlier in the PartnerStack payout guide, a page we cannot read; the brand's own pages name no minimum and no method (checked 2026-12-29)
 payout:
-  minimum: 5
-  currency: USD
   frequency: net-60
-  methods:
-  - paypal
-  - stripe
-  - bank
-  conditions: Payments due hereunder will be made within forty-five (45) days after the end of the calendar month in which the corresponding amounts are collected by the Company. The brand-linked PartnerStack payout guide requires at least $5 USD after fees and names PayPal, Stripe or direct deposit. The brand guide separately describes monthly processing and availability approximately one to two months after a purchase; company payment and processing delays apply.
+  conditions: "Payments are made within forty-five (45) days after the end of the calendar month in which the corresponding amounts are collected by the Company (partner agreement). The program page says commissions are available for withdrawal approximately one to two months from the date the referral makes a purchase."
+# "Our team will then review your application and get back to you shortly." (www.nutshell.com/partner-program, checked 2026-12-29)
 approval: manual
 not_published:
-  cookie_days: '2026-10-18'
+  cookie_days: '2026-12-29'

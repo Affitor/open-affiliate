@@ -51,6 +51,7 @@ function row(slug: string, partial: Partial<AffitorProgram> = {}): AffitorProgra
     is_platform_program: false,
     default_policy: { commission_type: "cps_recurring", commission_rate: 20, commission_fixed: null, duration_months: 12 },
     payout_threshold: 50,
+    product_rates: { state: "none", items: [] },
     full_description: {
       "b-1": { type: "heading-two", meta: { order: 1 }, value: [{ text: "How you get paid" }] },
       "b-0": { type: "paragraph", meta: { order: 0 }, value: [{ text: `${slug} measures things. It also reports them.` }] },
@@ -60,7 +61,8 @@ function row(slug: string, partial: Partial<AffitorProgram> = {}): AffitorProgra
 }
 
 /**
- * A fake API shaped like the real one: the list, and a detail per slug.
+ * A fake API shaped like the real one: the list, which never carries
+ * product_rates, and a detail per slug, which does.
  * `down` makes every call fail; `list` and `details` override a response.
  */
 function api(
@@ -69,7 +71,7 @@ function api(
 ): FetchJson {
   return async (url) => {
     if (opts.down) throw new Error("fetch failed")
-    if (url === LIST) return opts.list ?? { success: true, data: rows }
+    if (url === LIST) return opts.list ?? { success: true, data: rows.map(({ product_rates: _, ...listed }) => listed) }
     const slug = decodeURIComponent(url.slice(LIST.length + 1))
     if (opts.details && slug in opts.details) return opts.details[slug]
     const found = rows.find((r) => r.slug === slug)
@@ -405,9 +407,10 @@ test("one run: take-over, create, conflict, slug-collision, skip and pause", asy
   assert.ok(schema.properties.source.enum.includes(c.source))
   assert.ok(c.short_description.length <= 100)
 
-  // pause: dated note; terms were not re-verified.
+  // pause: dated note; terms were not re-verified and stop being confirmed.
   const g = parse(readFileSync(join(dir, "gone.yaml"), "utf8"))
   assert.equal(g.status, "paused")
+  assert.equal(g.verified, false)
   assert.equal(g.status_note, `No longer listed on the Affitor marketplace as of ${TODAY}.`)
   assert.equal(g.updated_at, TODAY)
   assert.equal(g.last_verified_at, "2026-09-01")
@@ -1210,4 +1213,131 @@ test("the affitor-sync merge lane accepts what the sync writes, and only while t
   assert.deepEqual(unlinked.map((f) => f.filename), ["programs/landerlab.yaml"])
   assert.deepEqual(await lane(unlinked, left), { ...passes, pauses: 1 })
   assert.equal((await lane(unlinked, [LANDER])).eligible, false)
+})
+
+/** Affitor's product_rates for a program that pays by product, as measured on Build to Own 2026-12-28. */
+const BY_PRODUCT = {
+  state: "ready",
+  items: [
+    { label: "Replay", rate: 30, type: "cps_one_time" },
+    { label: "Master", rate: 15, type: "cps_one_time" },
+  ],
+}
+const NONE = { state: "none", items: [] }
+const UNREADABLE = /^product_rates missing or unreadable, so nothing is written$/
+/** Every answer but none with no items, and the reason the report gives. */
+const NOT_NONE: [what: string, product_rates: unknown, reason: RegExp][] = [
+  ["ready", BY_PRODUCT, /^pays by product: edit by hand; Affitor states "Replay" 30% cps_one_time, "Master" 15% cps_one_time$/],
+  ["unavailable", { state: "unavailable", items: [] }, UNREADABLE],
+  ["null", null, UNREADABLE],
+  ["missing", undefined, UNREADABLE],
+  ["none with items", { state: "none", items: BY_PRODUCT.items }, UNREADABLE],
+  ["none without items", { state: "none" }, UNREADABLE],
+  ["none with another key", { state: "none", items: [], partial: true }, UNREADABLE],
+  ["none in a list", { state: ["none"], items: [] }, UNREADABLE],
+  ["another state", { state: "pending", items: [] }, UNREADABLE],
+  ["not an object", "none", UNREADABLE],
+  ["ready without items", { state: "ready", items: [] }, UNREADABLE],
+  ["ready with a rate as text", { state: "ready", items: [{ label: "Replay", rate: "30", type: "cps_one_time" }] }, UNREADABLE],
+  ["ready with a type in a list", { state: "ready", items: [{ label: "Replay", rate: 30, type: ["cps_one_time"] }] }, UNREADABLE],
+  ["ready with no label", { state: "ready", items: [{ rate: 30, type: "cps_one_time" }] }, UNREADABLE],
+]
+
+/** The affitor-sync merge lane's verdict on `files`, with the API answering `rows`. */
+async function mergeLane(files: unknown[], rows: AffitorProgram[]): Promise<{ eligible: boolean; reasons: string[] }> {
+  const policy = requireCjs("../.github/scripts/auto-merge-policy.cjs")
+  const repo = { full_name: "Affitor/open-affiliate" }
+  const pullRequest = {
+    user: { login: policy.AFFITOR_SYNC.bot, type: "Bot" },
+    labels: [{ name: policy.AFFITOR_SYNC.label }],
+    base: { ref: "main", repo },
+    head: { ref: `sync/affitor-${TODAY}`, repo },
+    draft: false,
+  }
+  return policy.evaluateAffitorSyncPolicy({ pullRequest, files, fetchJson: api(rows) })
+}
+
+/** Two listings whose rates by product a person wrote: one on Affitor, one a brand's own with an also_on entry. */
+const HAND_WRITTEN = {
+  "course.yaml": `${synced("course", "https://course.example")
+    .replace("type: recurring", "type: one-time")
+    .replace('rate: "10%"\n  mode: percentage\n  value: 10', 'rate: "up to 30%"\n  mode: tiered\n  value: 30')
+    .replace("  currency: USD\n", "  currency: USD\n  conditions: 30% one-time on Replay; 15% one-time on Master.\n")}source: affitor-api
+updated_at: "2026-09-01"
+last_verified_at: "2026-09-01"
+`,
+  "landerlab.yaml": LINKED.replace(
+    "marketplace/landerlab\n",
+    'marketplace/landerlab\n    commission:\n      type: one-time\n      rate: "up to 30%"\n      mode: tiered\n      value: 30\n      currency: USD\n      duration: null\n',
+  ),
+}
+const handRows = (product_rates: unknown) => [row("course", { product_rates }), { ...LANDER, product_rates }]
+
+test("a listing whose program does not answer product_rates none is left byte for byte, and the merge lane refuses to write it", async () => {
+  // What the sync writes once Affitor says none: the pull request the lane must refuse under any other answer.
+  const back = dirWith(HAND_WRITTEN)
+  const defaults = await pullRequestFiles(back, handRows(NONE), TODAY)
+  assert.deepEqual(defaults.map((f) => f.filename).sort(), ["programs/course.yaml", "programs/landerlab.yaml"])
+  const course = parse(readFileSync(join(back, "course.yaml"), "utf8"))
+  assert.deepEqual([course.commission.rate, course.commission.mode, course.commission.duration], ["20%", "percentage", "12 months"])
+  assert.equal(course.commission.conditions, HELD_15)
+  assert.equal(parse(readFileSync(join(back, "landerlab.yaml"), "utf8")).also_on.affitor.commission.rate, "20%")
+  assert.deepEqual((await mergeLane(defaults, handRows(NONE))).reasons, [])
+
+  for (const [what, product_rates, reason] of NOT_NONE) {
+    const rows = handRows(product_rates)
+    const dir = dirWith(HAND_WRITTEN)
+    const { entries, written } = await run({ args: [], programsDir: dir, today: TODAY, fetchJson: api(rows), skip: {} })
+    assert.deepEqual(written, [], what)
+    assert.deepEqual(snapshot(dir), HAND_WRITTEN, what)
+    assert.deepEqual(entries.map((e) => [e.oa_slug, e.action]), [["course", "skip"], ["landerlab", "skip"]], what)
+    for (const e of entries) {
+      assert.match(e.reason, reason, what)
+      assert.equal("affitor_terms" in e, false, `${what}: the default rate is not reported as the terms`)
+    }
+    for (const file of defaults) {
+      const verdict = await mergeLane([file], rows)
+      assert.equal(verdict.eligible, false, `${what} ${file.filename}`)
+      assert.match(verdict.reasons.join("\n"), /product_rates is not none with no items, so a person edits this listing/, what)
+    }
+  }
+})
+
+test("a new program that does not answer product_rates none is held out", async () => {
+  for (const [what, product_rates, reason] of NOT_NONE) {
+    const dir = dirWith({})
+    const { entries, written } = await run({ args: [], programsDir: dir, today: TODAY, fetchJson: api([row("clip", { product_rates })]), skip: {} })
+    assert.deepEqual(written, [], what)
+    assert.equal(entries[0].action, "skip", what)
+    assert.equal(entries[0].file, null, what)
+    assert.match(entries[0].reason, reason, what)
+  }
+})
+
+test("a program that pays by product is reported as such even when its default policy has no commission", async () => {
+  const dir = dirWith(HAND_WRITTEN)
+  const rows = handRows(BY_PRODUCT).map((r) => ({ ...r, default_policy: null }))
+  const { entries, written } = await run({ args: [], programsDir: dir, today: TODAY, fetchJson: api(rows), skip: {} })
+  assert.deepEqual(written, [])
+  for (const e of entries) assert.match(e.reason, /^pays by product: edit by hand; /)
+})
+
+test("a product label cannot break out of its report line", async () => {
+  const label = "A\"\npause x\r```<b>[x](https://e.example) @octocat \u202e\u2028"
+  const rows = handRows({ state: "ready", items: [{ label, rate: 0, type: "cps_recurring" }, { label: "Bản Replay".padEnd(300, "x"), rate: 5, type: "cps_lifetime" }] })
+  const { entries } = await run({ args: ["--dry-run"], programsDir: dirWith(HAND_WRITTEN), today: TODAY, fetchJson: api(rows), skip: {} })
+  const { reason } = entries[0]
+  assert.doesNotMatch(reason, /[\p{C}\p{Zl}\p{Zp}`<>@[\]]/u)
+  assert.ok(reason.includes('"A\\"?pause x????'), reason)
+  assert.ok(reason.includes('" 0% cps_recurring, "Bản Replayxxx'), reason)
+  assert.ok(reason.length < 300, "a long label is cut")
+})
+
+test("the merge lane refuses a commission_type that is not a string, as the sync does", async () => {
+  const good = [row("course", { default_policy: { commission_type: "cps_one_time", commission_rate: 40 } })]
+  const files = await pullRequestFiles(dirWith({ "course.yaml": HAND_WRITTEN["course.yaml"] }), good, TODAY)
+  assert.deepEqual((await mergeLane(files, good)).reasons, [])
+  const bad = [row("course", { default_policy: { commission_type: ["cps_one_time"] as unknown as string, commission_rate: 40 } })]
+  assert.match(String(affitorTerms(bad[0])), /unknown commission type/)
+  assert.match((await mergeLane(files, bad)).reasons.join("\n"), /unknown commission type/)
 })

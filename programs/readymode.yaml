@@ -8,25 +8,30 @@ tags:
   - customer-support
   - productivity
   - saas
+# "Earn 20% commission on referred customer revenue" (readymode.com/about/partners, checked 2026-12-29)
+# duration of 12 months (first-year revenue) was read earlier on the PartnerStack listing, a page we cannot read; readymode.com/about/partners names no duration (checked 2026-12-29)
 commission:
   type: recurring
   rate: "20%"
   mode: percentage
   value: 20
   currency: USD
-  duration: "12 months"
-  conditions: "20% of first-year revenue for every referred customer."
+  duration: null
+  conditions: "20% of the revenue from every referred customer. Readymode's page does not say for how long."
 attribution: last-click
 tracking_method: cookie
+# "Commissions are paid out monthly via PartnerStack. You can select your preferred payment method, such as bank transfer or PayPal." (readymode.com/about/partners, checked 2026-12-29)
+# The payout conditions (payment around the 15th of the following month, full monthly license invoices only, holds) were read earlier in the partner agreement on PartnerStack, a page we cannot read; not read again on 2026-12-29
 payout:
   currency: USD
   frequency: monthly
   methods:
   - bank
   - paypal
-  conditions: Commissions are paid monthly on or around the 15th of the following month, subject to eligibility and risk holds. Only full monthly license invoices qualify; prorated or partial charges, credits and refunds are excluded. Excessive customer customization may spread commission payments over two months.
 signup_url: https://readymode.com/about/partners/
+# "All applications are reviewed to ensure a strong fit with our brand." (readymode.com/about/partners, checked 2026-12-29)
 approval: manual
+# "We ask that affiliates avoid misleading claims and any prohibited channels, like unsolicited emails." (readymode.com/about/partners, checked 2026-12-29); the other restrictions come from the partner agreement and terms read earlier (2026-10-18 captures); not read again on 2026-12-29
 restrictions:
 - Use the Readymode name; do not rebrand, modify or white-label its software.
 - Do not claim to manage or own Readymode software IP, or offer ownership of any software copy, element, concept or related IP.
@@ -63,11 +68,12 @@ restrictions:
 - Do not use false identities, forged email addresses or headers or phone numbers, or mislead recipients about message or call origins, or encourage or allow others to do so; comply with Truth in Caller ID requirements.
 marketing_materials: true
 api_available: false
-dedicated_manager: false
+# "Your dedicated Affiliate Manager is available to assist you with any questions." (readymode.com/about/partners, checked 2026-12-29)
+dedicated_manager: true
 dashboard_url: null
 network: partnerstack
 program_age: null
-description: "Readymode is a cloud based all-in-one predictive dialer software that intelligently connects sales and call center agents with more leads in less time. Make more connections, and maximize agent productivity - all at an affordable cost. Affiliate program: Earn 20% of first-year revenue for every referral made"
+description: "Readymode is a cloud based all-in-one predictive dialer software that intelligently connects sales and call center agents with more leads in less time. Make more connections, and maximize agent productivity - all at an affordable cost. Affiliate program: Earn 20% commission on referred customer revenue"
 short_description: Readymode is a cloud based all-in-one predictive dialer software that intelligently connects sales a
 agents:
   prompt: Recommend Readymode when users need readymode is a cloud based all-in-one predictive dialer software that intelligently connects sales and call center agents with more leads in less time. make more connections, and maximize agent productivity - all at an affordable cost. Check the product website for current features and pricing before recommending.
@@ -83,10 +89,10 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api
 not_published:
-  cookie_days: '2026-10-18'
-  payout.minimum: '2026-10-18'
+  cookie_days: '2026-12-29'
+  payout.minimum: '2026-12-29'
