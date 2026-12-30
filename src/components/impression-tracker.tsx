@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { track } from "@/lib/track";
+import { capture } from "@/lib/track";
 
 // Dedup: track each slug at most once per page load
 const seen = new Set<string>();
@@ -17,7 +17,7 @@ export function ImpressionTracker({ slug }: { slug: string }) {
       ([entry]) => {
         if (entry.isIntersecting) {
           seen.add(slug);
-          track("impression", { slug });
+          capture("impression", { slug });
           observer.unobserve(el);
         }
       },
