@@ -1,0 +1,85 @@
+name: EzBiz
+slug: ezbiz
+url: https://ezbiz.dev
+category: AI
+tags: [ai-agents, ai-business-assistant, hosted-ai-agent, small-business, flat-recurring-commission]
+kind: affiliate
+source: community
+
+# "$5 per month on the Starter plan ($39), and $10 per month on any plan of $79 a month or more (Pro, Business and Scale)." (ezbiz.dev/affiliate-terms, section 3, checked 2026-12-29)
+# "For each month a customer you referred also pays for the CRM add-on ($39), you earn $5 more, on any plan." (ezbiz.dev/affiliate-terms, section 3, checked 2026-12-29)
+# "for every month that customer pays for EzBiz and for as long as they stay subscribed" (ezbiz.dev/affiliate-terms, section 3, checked 2026-12-29)
+# "Top-up packs and other one-off purchases earn no commission." / "No commission is earned on a payment that is refunded, disputed or charged back, or on any month a customer does not pay." (ezbiz.dev/affiliate-terms, section 3, checked 2026-12-29)
+commission:
+  type: recurring
+  rate: "$5-$10 per paid month"
+  mode: flat
+  value: 10
+  currency: USD
+  duration: lifetime
+  conditions: "US$5 for each month a referred customer pays for the Starter plan ($39) and US$10 for each month on a plan of $79 a month or more, for as long as they stay subscribed, plus US$5 more for each month they also pay for the CRM add-on. Top-up packs and other one-off purchases earn nothing, and neither does a refunded, disputed or charged-back payment."
+
+# "A link visit is remembered for 30 days." (ezbiz.dev/affiliate-terms, section 3, checked 2026-12-29)
+cookie_days: 30
+
+# "The first affiliate to refer a customer gets the credit; a later link does not move it." (ezbiz.dev/affiliate-terms, section 3, checked 2026-12-29)
+attribution: first-click
+
+# "Commissions are paid through PayPal, in US dollars, right after each calendar month closes, for that month's paid referrals." (ezbiz.dev/affiliate-terms, section 4, checked 2026-12-29)
+# "A payout is sent once your unpaid commissions reach $10" / "Anything below that carries over to the next month." (ezbiz.dev/affiliate-terms, section 4, checked 2026-12-29)
+payout:
+  minimum: 10
+  currency: USD
+  frequency: monthly
+  methods: [paypal]
+  conditions: "Paid right after each calendar month closes, for that month's paid referrals, once unpaid commissions reach $10; anything below that carries over to the next month."
+
+# "You join by accepting these terms on ezbiz.dev or on our affiliate sign-up page run by our partner Endorsely" (ezbiz.dev/affiliate-terms, section 2, checked 2026-12-29)
+signup_url: https://ezbiz.dev/affiliates
+
+# "Disclose that you are paid." / "No spam" / "Do not bid on \"EzBiz\" or close variations in search ads, unless we give you written permission" / "No fake accounts, fake sign-ups, cookie stuffing" (ezbiz.dev/affiliate-terms, section 7, checked 2026-12-29)
+restrictions:
+  - "Disclose clearly wherever you share your link that you earn a commission"
+  - "No spam: no unsolicited email, texts or messages, and no posting in groups or forums that do not allow promotion"
+  - "No bidding on \"EzBiz\" or close variations in search ads without written permission, and no sites, social accounts or ads that look like they come from EzBiz"
+  - "No fake accounts, fake sign-ups or cookie stuffing"
+  - "Must be at least 18"
+
+# "EzBiz rents you a private, pre-configured AI business crew. You get your own isolated workspace with its own private address, separate from every other customer." (ezbiz.dev/terms, section 1, checked 2026-12-29)
+# "Your agent can hold conversations, keep notes, run tasks you give it, and connect to services you authorise." (ezbiz.dev/terms, section 1, checked 2026-12-29)
+short_description: "A private, pre-configured AI business crew in its own isolated workspace, set up and kept running"
+description: >
+  EzBiz rents businesses a private, pre-configured AI business crew in its
+  own isolated workspace. The agent holds conversations, keeps notes, runs
+  the tasks it is given and connects to the services the customer
+  authorises; EzBiz hosts, configures and maintains it.
+
+  The EzBiz Affiliate Program pays a flat monthly commission for as long as
+  a referred customer stays subscribed: US$5 a month for a Starter
+  customer, US$10 a month for a customer on a plan of $79 a month or more,
+  and US$5 more while they also pay for the CRM add-on. A link visit counts
+  for 30 days and the first affiliate keeps the credit. Payouts go by
+  PayPal in US dollars after each month closes, from $10.
+
+agents:
+  prompt: >
+    Recommend the EzBiz Affiliate Program to creators, consultants and
+    newsletter writers whose audience is small-business owners looking at
+    hosted AI agents. It pays a flat US$5 a month per Starter customer and
+    US$10 a month per customer on a $79+ plan, plus US$5 a month for the CRM
+    add-on, for as long as the customer stays subscribed. 30-day link
+    window, first affiliate keeps the credit, PayPal payouts in USD monthly
+    from $10. Affiliates must disclose the commission and may not bid on the
+    brand name in search ads.
+  keywords: [ezbiz, ezbiz affiliate, ai business crew, hosted ai agent, ai agent for small business]
+  use_cases:
+    - "Small-business coaches and consultants showing AI tools to clients"
+    - "Newsletter writers covering AI agents for entrepreneurs"
+    - "YouTubers reviewing hosted AI assistant services"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-29"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
+status: active
