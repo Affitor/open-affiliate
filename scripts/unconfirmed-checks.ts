@@ -451,6 +451,7 @@ export function termsMdProblems(p: Program, md: string): string[] {
   if (lines.length === 0) return ["has no Terms section"]
   const line = (prefix: string) => lines.find((l) => l.startsWith(prefix))
   const problems: string[] = []
+  if (p.status === "paused" && all.some((l) => l.startsWith("Sign up:"))) problems.push("shows a sign-up link for a paused program")
   if (termsConfirmed(p)) {
     if (md.includes(UNCONFIRMED_NOTE)) problems.push("marks verified terms unconfirmed")
     if (p.cookieDays != null && line("Cookie window: ") !== `Cookie window: ${p.cookieDays} days`) {
