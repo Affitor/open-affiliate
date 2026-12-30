@@ -689,7 +689,8 @@ async function evaluateAffitorSyncPolicy({
           `Affitor identity changed (base ${baseSlug || "none"}, head ${slug || "none"}), a person must confirm: ${name}`
         )
       }
-      pause = program.status === "paused" && base !== null && base.status !== "paused"
+      // The sync pauses active listings only.
+      pause = program.status === "paused" && base !== null && (base.status ?? "active") === "active"
       if (program.status === "paused" && base === null) {
         reasons.push(`a new listing cannot be paused: ${name}`)
       }
