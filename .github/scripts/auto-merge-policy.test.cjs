@@ -415,7 +415,9 @@ const paused = (slug) =>
     syncedYaml(slug, {
       status: "paused",
       note: "No longer listed on the Affitor marketplace as of 2026-10-13.",
-    }).replace('updated_at: "2026-10-12"', 'updated_at: "2026-10-13"')
+    })
+      .replace('updated_at: "2026-10-12"', 'updated_at: "2026-10-13"')
+      .replace("verified: true", "verified: false")
   )
 
 /** One updates sync: alpha's rate went 20% → 25%, gone left Affitor. */
@@ -639,6 +641,23 @@ test("affitor-sync: a term that differs from the API, or a field the sync does n
   // A pause Affitor does not confirm: the program is still listed.
   const notGone = await evaluateSync({ fetchJson: affitorApi([...SYNC_API, affitorProgram("gone")]) })
   assert.match(notGone.reasons.join("\n"), /does not confirm gone left/)
+
+  // A pause that still calls the terms verified: its page would fail verify:machine-surfaces (PR890).
+  const gone = paused("gone")
+  for (const verified of ["verified: true", 'verified: "false"', "verified: null", ""]) {
+    const content = gone.content.replace("verified: false", verified)
+    assert.notEqual(content, gone.content)
+    const unconfirmed = await evaluateSync({ files: [SYNC_FILES[0], { ...gone, content }] })
+    assert.equal(unconfirmed.eligible, false, verified)
+    assert.match(unconfirmed.reasons.join("\n"), /a paused listing must be verified: false: programs\/gone\.yaml/, verified)
+  }
+
+  // The sync pauses active listings only, so a discontinued one stays with a person (Codex PR900 r1).
+  assert.match(gone.baseContent, /status: active/)
+  const baseContent = gone.baseContent.replace("status: active", "status: discontinued")
+  const discontinued = await evaluateSync({ files: [SYNC_FILES[0], { ...gone, baseContent }] })
+  assert.equal(discontinued.eligible, false)
+  assert.match(discontinued.reasons.join("\n"), /Affitor does not list gone|could not read Affitor's detail for gone/)
 })
 
 test("affitor-sync: an unreachable, failed or paged API blocks the merge", async () => {
