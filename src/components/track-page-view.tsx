@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import type { EventType } from "@/lib/event-types";
 import { track } from "@/lib/track";
 
 export function TrackPageView({
@@ -8,7 +9,7 @@ export function TrackPageView({
   slug,
   metadata,
 }: {
-  type?: string;
+  type?: EventType;
   slug?: string;
   metadata?: Record<string, unknown>;
 }) {
