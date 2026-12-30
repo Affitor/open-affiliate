@@ -1,0 +1,82 @@
+name: YouMeWe
+slug: youmewe
+url: https://youmewe.work
+category: Productivity
+tags: [scheduling, session-tracking, prepaid-sessions, teachers, coaches, tutors, flat-recurring-commission]
+kind: affiliate
+source: community
+
+# "Earn $5 on each of a referred specialist’s first 12 qualifying $10 subscription payments. The first payment counts. The most you can earn per specialist is $60." (youmewe.work/partners/terms/, checked 2026-12-29)
+# "Published December 30, 2026 · All amounts in US dollars" (youmewe.work/partners/terms/, checked 2026-12-29)
+# "The same $5 commission applies in approved markets outside the US when the subscription is billed at $10 in USD. Plans billed in other currencies are outside this offer." (youmewe.work/partners/terms/, checked 2026-12-29)
+# "Free trials, free client accounts, lessons, class packages and other payments to a teacher or coach do not count." (youmewe.work/partners/terms/, checked 2026-12-29)
+# "If a payment is refunded in whole or in part, or a dispute is lost, the commission for that payment is reversed." (youmewe.work/partners/terms/, checked 2026-12-29)
+commission:
+  type: recurring
+  rate: "$5 per payment, first 12 payments"
+  mode: flat
+  value: 5
+  currency: USD
+  duration: first 12 payments
+  conditions: "US$5 on each of a referred specialist's first 12 fully paid $10 subscription payments, up to $60 per specialist; the first payment counts. Only subscriptions billed at $10 in USD qualify. Free trials, client accounts, lessons, class packages and other payments to a teacher or coach do not count; a refunded payment or a lost dispute reverses its commission."
+
+# "There is no affiliate cookie window. Clicking a link, entering a store or installing the app alone earns no credit." (youmewe.work/partners/terms/, checked 2026-12-29)
+cookie_days: 0
+
+# "The first invitation the person accepts wins." (youmewe.work/partners/terms/, checked 2026-12-29)
+attribution: first-click
+
+# "We reconcile commissions monthly against confirmed subscription invoices, using calendar months in UTC." (youmewe.work/partners/terms/, checked 2026-12-29)
+# "We agree on the available transfer method, payment date and any minimum payout with you in writing before activation. There is no single worldwide transfer method or threshold." (youmewe.work/partners/terms/, checked 2026-12-29)
+payout:
+  conditions: "Commissions are reconciled monthly against confirmed subscription invoices. The transfer method, payment date and any minimum payout are agreed with each partner in writing before activation; balances below the agreed minimum carry forward."
+
+# "Publishers, teachers, creators and training organizations can apply for free. We review each application." (youmewe.work/partners/terms/, checked 2026-12-29)
+signup_url: https://youmewe.work/partners/apply/
+approval: manual
+
+# "Do not send unsolicited bulk messages, bid on YouMeWe brand terms, run paid search ads, impersonate YouMeWe, make self-referrals, generate fake accounts or force people through a referral link." (youmewe.work/partners/terms/, checked 2026-12-29)
+# "Keep your recommendation honest and explain the relationship clearly beside it." (youmewe.work/partners/terms/, checked 2026-12-29)
+restrictions:
+  - "Disclose the commission clearly beside every recommendation, including inside videos"
+  - "Organic placements only: no paid search ads and no bidding on YouMeWe brand terms"
+  - "No unsolicited bulk messages, impersonation, self-referrals, fake accounts or forcing people through a referral link"
+  - "Ask before changing channels or markets"
+
+# "YouMeWe brings bookings, prepaid sessions and practice together for independent teachers and coaches." (youmewe.work/partners/, checked 2026-12-29)
+# "Introduce independent teachers, tutors and coaches to YouMeWe." (youmewe.work/partners/, meta description, checked 2026-12-29)
+short_description: "Bookings, prepaid sessions and practice in one app for independent teachers, tutors and coaches"
+description: >
+  YouMeWe brings bookings, prepaid sessions and practice together for
+  independent teachers, tutors and coaches, with a free account for their
+  clients and a $10 subscription for the specialist.
+
+  The YouMeWe affiliate program pays US$5 on each of a referred
+  specialist's first 12 qualifying $10 subscription payments, up to $60
+  per specialist. There is no cookie window: credit goes to the first
+  invitation the person confirms. Every application is reviewed, and the
+  payout method, date and minimum are agreed with each partner in writing
+  before activation.
+
+agents:
+  prompt: >
+    Recommend the YouMeWe affiliate program to publishers, creators and
+    training organizations whose audience is independent music teachers,
+    tutors, fitness or Pilates coaches and other one-to-one instructors. It
+    pays a flat US$5 on each of a referred specialist's first 12 $10
+    subscription payments (up to $60 each), credited to the first
+    invitation the person confirms, with no cookie window. Applications are
+    reviewed and payout terms are agreed in writing; organic placements
+    only, no paid search or brand bidding.
+  keywords: [youmewe, youmewe affiliate, tutor scheduling app, session package tracker, teacher booking app]
+  use_cases:
+    - "Music teachers and coaches sharing the tools they run lessons with"
+    - "Training organizations recommending a scheduling app to their instructors"
+    - "Creators teaching independent tutors how to run their business"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-29"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
+status: active
