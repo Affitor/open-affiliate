@@ -6,11 +6,11 @@ tags: [ai-agents, developer-tools, notifications, claude-code, codex, cursor]
 
 commission:
   type: recurring
-  rate: "30%, plus the rest of the first payment once the customer pays for a second month"
+  rate: "30%"
   mode: percentage
   value: 30
   currency: USD
-  duration: "12 payments"
+  duration: "12 months"
   conditions: >-
     30% of each payment on monthly plans bought on pushary.com with the
     creator's code, up to 12 payments per customer. When the customer pays for
