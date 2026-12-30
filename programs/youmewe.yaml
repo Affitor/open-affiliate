@@ -29,7 +29,6 @@ attribution: first-click
 # "We reconcile commissions monthly against confirmed subscription invoices, using calendar months in UTC." (youmewe.work/partners/terms/, checked 2026-12-29)
 # "We agree on the available transfer method, payment date and any minimum payout with you in writing before activation. There is no single worldwide transfer method or threshold." (youmewe.work/partners/terms/, checked 2026-12-29)
 payout:
-  currency: USD
   conditions: "Commissions are reconciled monthly against confirmed subscription invoices. The transfer method, payment date and any minimum payout are agreed with each partner in writing before activation; balances below the agreed minimum carry forward."
 
 # "Publishers, teachers, creators and training organizations can apply for free. We review each application." (youmewe.work/partners/terms/, checked 2026-12-29)
