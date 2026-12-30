@@ -32,7 +32,8 @@ function termRow(own: string, term: string, label: string): string | null {
   return m ? decodeEntities(m[1]) : null
 }
 /** A term field serialized as data: a key with a value, quoted (JSON) or not (a JS object literal). */
-const SERIALIZED_TERM = /["']?\b(?:cookieDays|cookie_days|payoutMethods|approvalTime|approval_time)\b["']?\s*:\s*(?!null\b|undefined\b|void\b)["'\d[]/
+const TERM_FIELDS = "cookieDays|cookie_days|payoutMethods|approvalTime|approval_time"
+const SERIALIZED_TERM = new RegExp(`["']?\\b(?:${TERM_FIELDS})\\b["']?\\s*:\\s*(?!null\\b|undefined\\b|void\\b)["'\\d[]`)
 const SLUG_KEY = /["']?\bslug\b["']?\s*:\s*["']([a-z0-9-]+)["']/g
 
 function decodeEntities(text: string): string {
@@ -625,13 +626,32 @@ export interface ChunkScan {
   confirmedRecords: number
 }
 
+/** The arrays stored under a field name matching `name`, parsed; null for one that is not JSON. */
+function columnsNamed(text: string, name: string): { name: string; values: unknown[] | null }[] {
+  return [...text.matchAll(new RegExp(`["']?\\b(${name})\\b["']?\\s*:\\s*\\[`, "g"))].map((m) => {
+    const start = m.index! + m[0].length - 1
+    let end = start
+    for (let depth = 0; end < text.length; end++) {
+      if (text[end] === '"') end = stringEnd(text, end)
+      else if (text[end] === "[") depth++
+      else if (text[end] === "]" && --depth === 0) break
+    }
+    try {
+      return { name: m[1], values: JSON.parse(text.slice(start, end + 1)) as unknown[] }
+    } catch {
+      return { name: m[1], values: null }
+    }
+  })
+}
+
 /**
  * Shipped data (a browser chunk, a prerendered page's RSC payload): a term
  * field serialized with a value belongs to the record it sits in, wherever the
  * record's slug is, and must not belong to a program whose terms are
  * unconfirmed. Escaped JSON handed to JSON.parse is decoded and read too.
  * `confirmed(slug)` is undefined for a slug that is not a program (the docs'
- * illustrative examples), which is not judged.
+ * illustrative examples), which is not judged. Data stored as one array per
+ * field (client-columns.ts) is read by position against its slug column.
  */
 export function chunkScan(text: string, confirmed: (slug: string) => boolean | undefined): ChunkScan {
   const scan: ChunkScan = { problems: [], confirmedRecords: 0 }
@@ -642,6 +662,20 @@ export function chunkScan(text: string, confirmed: (slug: string) => boolean | u
       const shown = confirmed(owner)
       if (shown === true) scan.confirmedRecords++
       else if (shown === false && scan.problems.length < 5) scan.problems.push(`${JSON.stringify(m[0])} for ${owner}`)
+    }
+    for (const { values: slugs } of columnsNamed(body, "slug")) {
+      if (!slugs?.length) continue
+      for (const { name, values } of columnsNamed(body, TERM_FIELDS)) {
+        if (values === null) scan.problems.push(`a ${name} array the check cannot read`)
+        // Another length: one program's own list, judged above.
+        if (values?.length !== slugs.length) continue
+        values.forEach((value, i) => {
+          if (value === null) return
+          const shown = confirmed(String(slugs[i]))
+          if (shown === true) scan.confirmedRecords++
+          else if (shown === false && scan.problems.length < 5) scan.problems.push(`${name} ${JSON.stringify(value)} for ${slugs[i]}`)
+        })
+      }
     }
   }
   return scan

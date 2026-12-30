@@ -8,6 +8,7 @@ import {
   livePrograms as fullPrograms, // client lists only live programs
   programs as allPrograms,
 } from "../src/lib/programs"
+import type { Columns } from "../src/lib/client-columns"
 import { confirmedPitch, termsConfirmed } from "../src/lib/confirmed-terms"
 import { getOasScore, oasCell, programOas as fullProgramOas } from "../src/lib/oas"
 import {
@@ -15,6 +16,7 @@ import {
   categories as clientCategories,
   commissionDisplay as clientCommissionDisplay,
   commissionLabel as clientCommissionLabel,
+  allPrograms as allClientPrograms,
   programs as clientPrograms,
 } from "../src/lib/client-programs"
 
@@ -26,7 +28,8 @@ import {
 // 30 Dec 2026: measured without the file's indentation, which the browser never
 // gets (134,864 gzip bytes for the built chunk, 149,994 for the file). The
 // per-program budget moves with the measure; the ceiling stays.
-const CLIENT_REGISTRY_GZIP_PER_PROGRAM = 80
+// Same day, one array per field (client-columns.ts): 64.1 bytes per program (111,169 for 1,733).
+const CLIENT_REGISTRY_GZIP_PER_PROGRAM = 66
 const CLIENT_REGISTRY_GZIP_CEILING = 150_000
 const clientRegistryPath = new URL(
   "../src/lib/client-registry.json",
@@ -123,7 +126,10 @@ for (const fullProgram of fullPrograms) {
   }
 }
 
-const raw = readFileSync(clientRegistryPath)
+const raw = JSON.parse(readFileSync(clientRegistryPath, "utf8")) as { count: number; columns: Columns }
+for (const [name, values] of Object.entries(raw.columns)) {
+  if (values.length !== raw.count) fail(`column ${name} has ${values.length} values for ${raw.count} programs`)
+}
 
 /**
  * The browser gets this file whole, paused and closed programs included, so
@@ -131,9 +137,9 @@ const raw = readFileSync(clientRegistryPath)
  * approval key, or a sentence of prose stating one.
  */
 const fullBySlug = new Map(allPrograms.map((p) => [p.slug, p]))
-for (const row of (JSON.parse(raw.toString("utf8")) as { programs: Record<string, unknown>[] }).programs) {
-  const full = fullBySlug.get(String(row.slug))
-  if (!full) fail(`client row ${String(row.slug)} is not in the registry`)
+for (const row of allClientPrograms) {
+  const full = fullBySlug.get(row.slug)
+  if (!full) fail(`client row ${row.slug} is not in the registry`)
   if (termsConfirmed(full)) continue
   for (const key of ["cookieDays", "cookie_days", "payout", "payoutMethods", "payoutMinimum", "approval", "approvalTime"]) {
     if (key in row) fail(`unverified ${full.slug} ships ${key} to the browser`)
@@ -143,7 +149,7 @@ for (const row of (JSON.parse(raw.toString("utf8")) as { programs: Record<string
   }
 }
 // The bundler ships the JSON without the indentation the committed file has.
-const gzipBytes = gzipSync(JSON.stringify(JSON.parse(raw.toString("utf8")))).byteLength
+const gzipBytes = gzipSync(JSON.stringify(raw)).byteLength
 const gzipBudget = Math.min(
   CLIENT_REGISTRY_GZIP_PER_PROGRAM * clientPrograms.length,
   CLIENT_REGISTRY_GZIP_CEILING
