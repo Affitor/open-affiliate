@@ -62,6 +62,7 @@ kind: affiliate
 source: affitor-api
 status: active
 restrictions:
+  - "Say that you earn a commission"
   - "Present the indicator as an analytical tool that gives no trading advice or buy and sell signals"
   - "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing"
   - "No self-referrals: do not refer yourself or your own accounts"

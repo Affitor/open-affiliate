@@ -61,6 +61,7 @@ kind: affiliate
 source: affitor-api
 status: active
 restrictions:
+  - "Label your link as an affiliate link"
   - "No paid search ads on PC Tweaker's brand names"
   - "No coupon-site spam"
   - "No promised FPS gains or claims that PC Tweaker does not make itself"
