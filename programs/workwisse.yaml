@@ -49,7 +49,7 @@ agents:
     - spreadsheet training
   use_cases:
     - Office workers learning Excel for their job
-    - Job seekers who need practical spreadsheet skills
+    - Learners practicing invoice reconciliation in Excel
 
 verified: true
 submitted_by: affitor
