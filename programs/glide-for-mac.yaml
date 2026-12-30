@@ -12,7 +12,7 @@ commission:
   mode: percentage
   value: 30
   currency: USD
-  conditions: "Flat 30% on every lifetime Pro buyout ($9.90 / $14.90 / $24.90); orders are paid out after the 14-day refund window clears."
+  conditions: "Flat 30% on every lifetime Pro buyout (from $9.90 for 3 Macs / $24.90 for 5 Macs); orders are paid out after the 14-day refund window clears."
 
 cookie_days: 180
 tracking_method: cookie
@@ -22,13 +22,13 @@ marketing_materials: true
 
 short_description: "Native Swift Mac mouse utility for gestures, side buttons & smooth scroll; 30% commission"
 description: >
-  Glide for Mac is a lightweight native Swift and AppKit utility (7.0 MB Apple Silicon,
+  Glide for Mac is a lightweight native Swift and AppKit utility (7.1 MB Apple Silicon,
   Apple notarized, macOS 13+) that makes any third-party external mouse feel native on
   macOS without bloated vendor drivers. It combines independent scroll wheel reversal
   (leaving the trackpad untouched), 120Hz smooth scrolling, driverless side buttons 3/4/5,
   right-click mouse gestures, 21 window snapping layouts, and an Option+Tab window switcher.
   Core features are free forever with a 14-day full trial, and Pro is a one-time buyout
-  ($9.90 early bird / $14.90 personal for 3 Macs / $24.90 Geek for 5 Macs).
+  ($9.90 early bird for 3 Macs, regular $14.90 / $24.90 Geek for 5 Macs).
 
   The affiliate program pays a flat 30% commission on every lifetime Pro sale tracked via
   Creem (https://affiliates.creem.io/join/glide-mac) with a 180-day attribution window,
