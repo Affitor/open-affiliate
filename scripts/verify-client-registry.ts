@@ -136,13 +136,15 @@ for (const fullProgram of allPrograms) {
   }
 }
 
-// The file itself, not only what the reader makes of it: no other column, and
-// no other value in one.
+// The file itself, not only what the reader makes of it: nothing in it but the
+// packed projection.
 const raw = JSON.parse(readFileSync(clientRegistryPath, "utf8")) as { columns: Columns }
-if (Object.keys(raw).join() !== "generated_at,count,categories,columns") fail(`unexpected keys: ${Object.keys(raw).join(", ")}`)
-const expectedColumns = toColumns(expectedRows)
-for (const name of new Set([...Object.keys(raw.columns), ...Object.keys(expectedColumns)])) {
-  if (!isDeepStrictEqual(raw.columns[name], expectedColumns[name])) fail(`column ${name} differs from the full registry`)
+const { generated_at } = JSON.parse(readFileSync(new URL("../src/lib/registry.json", import.meta.url), "utf8")) as { generated_at: string }
+const expected = { generated_at, count: allPrograms.length, categories: fullCategories, columns: toColumns(expectedRows) }
+if (!isDeepStrictEqual(raw, expected)) {
+  const names = [...new Set([...Object.keys(raw.columns), ...Object.keys(expected.columns)])]
+  const off = names.filter((name) => !isDeepStrictEqual(raw.columns[name], expected.columns[name]))
+  fail(`the file differs from the packed full registry: ${off.length ? `column ${off.join(", ")}` : "outside the columns"}`)
 }
 
 // The bundler ships the JSON without the indentation the committed file has.
