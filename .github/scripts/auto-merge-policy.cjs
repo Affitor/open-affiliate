@@ -689,7 +689,8 @@ async function evaluateAffitorSyncPolicy({
           `Affitor identity changed (base ${baseSlug || "none"}, head ${slug || "none"}), a person must confirm: ${name}`
         )
       }
-      pause = program.status === "paused" && base !== null && base.status !== "paused"
+      // The sync pauses active listings only.
+      pause = program.status === "paused" && base !== null && (base.status ?? "active") === "active"
       if (program.status === "paused" && base === null) {
         reasons.push(`a new listing cannot be paused: ${name}`)
       }
@@ -755,7 +756,11 @@ async function evaluateAffitorSyncPolicy({
         if (!PAUSE_NOTE.test(String(program.status_note ?? ""))) {
           reasons.push(`status_note is not the sync's pause note: ${name}`)
         }
-        allowed = [["status"], ["status_note"], ["updated_at"]]
+        // The sync stops confirming the terms of a program that left.
+        if (program.verified !== false) {
+          reasons.push(`a paused listing must be verified: false: ${name}`)
+        }
+        allowed = [["status"], ["status_note"], ["verified"], ["updated_at"]]
       }
     } else {
       const data = isRecord(detail) && detail.success === true ? detail.data : null
