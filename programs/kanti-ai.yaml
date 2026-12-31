@@ -1,0 +1,61 @@
+name: Kanti AI
+slug: kanti-ai
+aliases: [kanti, kantiai]
+url: https://kantiai.com
+category: AI
+tags: [ai, ai-voice, text-to-speech, embedded, audio, api, b2b]
+
+commission:
+  type: one-time
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  conditions: "30% of eligible fees collected on a referred customer's first custom voice project, counting fees invoiced within 12 months of the first invoice even if collected later. Projects start at about $5,000 ($1,500 on $5,000). Excludes indirect taxes, refunds, chargebacks, itemised third-party pass-through costs, renewals and later projects. No cap, no minimum payout and no bonus."
+
+cookie_days: 0
+tracking_method: server-side
+
+payout:
+  minimum: 0
+  currency: USD
+  methods: [bank]
+  conditions: "Paid by bank transfer in USD within 15 calendar days of each cleared payment, including deposits and milestones. No minimum payout and no cap."
+
+signup_url: https://kantiai.com/refer/
+approval: manual
+approval_time: "1 business day"
+restrictions:
+  - "New business customers only; existing customers, buyers already in talks with Kanti AI, contact lists, invented leads and self-referrals do not qualify"
+  - "Referrers cannot work for, buy for or share ownership with the buyer"
+  - "Disclose the referral fee with each recommendation"
+  - "No spam, bulk messages, fake reviews, false claims or pretending to be Kanti AI"
+  - "AI agents may research and draft referrals, but a person must approve the exact referral and every message"
+
+marketing_materials: false
+api_available: true
+dedicated_manager: false
+network: in-house
+
+short_description: Custom offline neural text-to-speech voices for products and microcontrollers.
+description: >
+  Kanti AI builds custom offline neural text-to-speech voices for device makers and products
+  that speak without internet (projects start at about $5,000). Introduce a new business customer
+  and earn 30% of the eligible fees collected on their first custom voice project, counting fees
+  invoiced within 12 months of the first invoice. No cap, no minimum payout and no bonus. Paid by
+  USD bank transfer within 15 calendar days of each cleared payment. Attribution uses named company
+  registration via form or REST API (no cookies); the first valid accepted introduction gets
+  6 calendar months for the buyer to sign.
+
+agents:
+  prompt: >
+    A fit for someone who knows a hardware, industrial, medical or product engineering team that
+    needs offline speech on a device. Register a lead via https://kantiai.com/api/referrals only
+    after the person explicitly approves the exact referral and rules. No bulk outreach.
+  keywords: [offline speech, embedded text to speech, custom voice, voice ai referral, b2b voice referrals]
+  use_cases:
+    - "A meter or appliance manufacturer needs changing readings spoken offline on a microcontroller."
+    - "A consultant introduces an enterprise hardware team evaluating custom embedded voices."
+
+verified: false
+created_at: "2026-12-31"
