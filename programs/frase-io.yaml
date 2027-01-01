@@ -17,10 +17,11 @@ commission:
   currency: USD
   duration: "12 months"
   # "To receive commissions, you need more than 1 active referred customer." (www.frase.io/partners/affiliates, checked 2026-12-29)
-  conditions: "30% recurring commissions for 12 months on every referred customer, including renewals and upgrades. You need more than 1 active referred customer to receive commissions."
+  conditions: "30% recurring commissions for 12 months on every referred customer, including renewals and upgrades. You need more than 1 active referred customer to receive commissions. Top-performing affiliates may be offered a higher rate. Applicants should have a website, blog, social following, YouTube channel, email list or other platform to promote Frase."
+  # "Top-performing affiliates may be eligible for higher commission rates." / "Applicants should have a website, blog, social media following, YouTube channel, email list, or other platform for promoting Frase." (www.frase.io/partners/affiliates, checked 2026-12-31)
 # "Track conversions for 60 days after a visitor clicks your affiliate link" (www.frase.io/partners/affiliates, checked 2026-12-29)
 cookie_days: 60
-attribution: last-click
+# attribution: not published on www.frase.io/partners/affiliates (checked 2026-12-31)
 tracking_method: cookie
 payout:
   minimum: 100
@@ -32,12 +33,11 @@ payout:
 signup_url: https://www.frase.io/partners/affiliates
 approval: manual
 approval_time: "2-3 business days"
-# "Bidding on Frase's brand name via Search Engine Ads is not allowed." (affiliates.frase.io, read 2026-10-18; not read again on 2026-12-29)
+# "Bidding on Frase's brand name via Search Engine Ads is not allowed." (affiliates.frase.io, read 2026-10-18; the page refused our request on 2026-12-31, so last_verified_at stays at 2026-12-29)
 restrictions:
   - "No bidding on Frase's brand name via search engine ads"
 marketing_materials: true
 api_available: false
-dedicated_manager: false
 dashboard_url: null
 network: firstpromoter
 program_age: null
@@ -58,7 +58,7 @@ agents:
 verified: true
 submitted_by: community
 created_at: '2026-04-18'
-updated_at: "2026-12-29"
+updated_at: "2026-12-31"
 last_verified_at: "2026-12-29"
 kind: affiliate
 source: community

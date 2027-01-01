@@ -6,19 +6,20 @@ tags: [web-hosting, wordpress-hosting, managed-hosting, cloud-hosting]
 
 commission:
   type: hybrid
-  # "between $50 and $500" / "A 10% recurring commission paid every month for the lifetime of the customer." (kinsta.com/affiliates/faq, checked 2026-12-29)
+  # "between $50 and $500" / "A 10% recurring commission paid every month for the lifetime of the customer." (kinsta.com/affiliates/faq, checked 2026-12-31)
   rate: "$50 to $500 + 10%"
   mode: hybrid
   value: 10
   currency: USD
   duration: lifetime
-  conditions: "A one-time bonus of $50 to $500 based on the plan, plus 10% of the plan's monthly fee (discounts applied, add-ons excluded) for the lifetime of the customer. The bonus is approved after a 2-month qualification period, then the recurring commission starts. Higher tiers by active referrals or MRR unlock extras such as a dedicated affiliate manager."
+  conditions: "A one-time bonus of $50 to $500 based on the plan, plus 10% of the plan's monthly fee (discounts applied, add-ons excluded) for the lifetime of the customer. For Managed Hosting for WordPress only, and only when the customer has never been a Kinsta customer before. The bonus is approved after a 2-month qualification period, then the recurring commission starts. Higher tiers by active referrals or MRR unlock extras such as a dedicated affiliate manager. When the affiliate agreement ends, pending and earlier earned commission is no longer paid."
+  # "For every referral of Managed hosting for WordPress, you earn both:" (kinsta.com/affiliates/faq); "Referred Customer has never previously been a customer of Kinsta;" / "Kinsta shall have no further obligations to Affiliate under this Agreement, including the payment of any pending or prior earned Commissions." (kinsta.com/legal/affiliate-terms) — checked 2026-12-31
 
-# "Benefit from a 60-day tracking cookie and last-touch attribution" (kinsta.com/affiliates, checked 2026-12-29)
+# "Benefit from a 60-day tracking cookie and last-touch attribution" (kinsta.com/affiliates, checked 2026-12-31)
 cookie_days: 60
 attribution: last-click
 
-# "is more than $50.00" / "Payments are made via PayPal between the 15th and 20th of each month." (kinsta.com/affiliates/faq, checked 2026-12-29)
+# "is more than $50.00" / "Payments are made via PayPal between the 15th and 20th of each month." (kinsta.com/affiliates/faq, checked 2026-12-31)
 payout:
   minimum: 50
   currency: USD
@@ -27,13 +28,17 @@ payout:
 
 signup_url: https://kinsta.com/affiliates/
 approval: manual
-# "decision within 3 business days" / "your application is automatically approved by our system." (kinsta.com/affiliates/faq, checked 2026-12-29)
+# "decision within 3 business days" / "your application is automatically approved by our system." (kinsta.com/affiliates/faq, checked 2026-12-31)
 approval_time: "Within 3 business days; Kinsta customers are approved automatically"
-# "Websites without an affiliate disclosure" / "Coupons and deals websites" / "Social media profiles" (kinsta.com/affiliates/faq, checked 2026-12-29); "Affiliates cannot bid" on Kinsta branded terms (same page)
+# "Websites without an affiliate disclosure" / "Coupons and deals websites" / "Social media profiles" (kinsta.com/affiliates/faq, checked 2026-12-31); "Affiliates cannot bid" on Kinsta branded terms (same page)
+# "Self-refer or refer yourself in any fashion. This includes referral of any operation or website in which the Affiliate has a controlling, proprietary, or equitable interest." / "banner exchanges, click exchanges, PPC advertising, pop-up/under, press releases, or similar methods" / embargoed countries (kinsta.com/legal/affiliate-terms, checked 2026-12-31)
 restrictions:
   - "No coupon and deal sites, social media profiles, or list sites without further information"
   - "No bidding on Kinsta branded keywords"
   - "Website must have an affiliate disclosure"
+  - "No self-referrals, including sites you own or have an interest in"
+  - "No sending traffic to Kinsta through banner or click exchanges, pay-to-read, pop-ups or press releases"
+  - "Not open to residents of countries under a US embargo or to people under US, EU or UN sanctions"
 
 marketing_materials: true
 dashboard_url: https://affiliate.kinsta.com/
@@ -64,11 +69,14 @@ agents:
     - "Developers recommending fast, managed WordPress hosting"
     - "Publishers moving a high-traffic WordPress site"
 
+conflicts:
+  - field: restrictions
+    quote: "kinsta.com/legal/affiliate-terms bars affiliates from sending traffic to Kinsta through \"PPC advertising\". kinsta.com/affiliates/faq: \"We don’t have any objections if you run paid ads (without using Kinsta branded terms) to drive traffic to a page on your site that contains a Kinsta affiliate link.\" Checked 2026-12-31."
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-12-29"
-last_verified_at: "2026-12-29"
+updated_at: "2026-12-31"
+last_verified_at: "2026-12-31"
 status: active
 kind: affiliate
 source: manual
