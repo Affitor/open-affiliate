@@ -37,8 +37,8 @@ restrictions:
 # "our affiliate resources hub includes logos, product screenshots, copy blocks and campaign ideas" (babylovegrowth.ai/en/affiliate, FAQ, checked 2026-11-02)
 marketing_materials: true
 dashboard_url: null
-# The sign-up links go to app.getreditus.com/affiliate/sign_up/babylovegrowthai and the page says payouts run "through Reditus, our affiliate platform" (Reditus is not in the network list; not requested). The page also bundles a Rewardful script component, but no page names Rewardful as the program platform
-network: null
+# The sign-up links go to app.getreditus.com/affiliate/sign_up/babylovegrowthai (not requested) and the page says payouts run "through Reditus, our affiliate platform". The page also bundles a Rewardful script component, but no page names Rewardful as the program platform
+network: reditus
 program_age: null
 
 description: >

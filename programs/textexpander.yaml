@@ -80,8 +80,8 @@ conflicts:
 # "Choose from both text and graphic ads to show on your site." (textexpander.com/partners/affiliates, checked 2026-11-25)
 marketing_materials: true
 dashboard_url: null
-# Apply Now links to the TextExpander listing on the Reditus marketplace (app.getreditus.com), which has no schema enum value
-network: null
+# Apply Now links to the TextExpander listing on the Reditus marketplace (app.getreditus.com)
+network: reditus
 program_age: null
 
 description: >

@@ -25,8 +25,8 @@ signup_url: https://www.snitcher.com/partners/creator-program
 approval: auto
 
 dashboard_url: null
-# The page's "Join the affiliate program" button links to Snitcher's listing on Reditus (app.getreditus.com), a platform outside the schema's network list; not requested
-network: null
+# The page's "Join the affiliate program" button links to Snitcher's listing on Reditus (app.getreditus.com), which was not requested
+network: reditus
 program_age: null
 
 description: >

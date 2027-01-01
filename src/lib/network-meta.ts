@@ -139,6 +139,13 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
     website: "https://tapfiliate.com",
     logo: null,
   },
+  reditus: {
+    name: "Reditus",
+    kind: "marketplace",
+    description: "Software SaaS companies use to run affiliate programs, with an affiliate network and marketplace.",
+    website: "https://getreditus.com",
+    logo: null,
+  },
   "in-house": {
     name: "In-house",
     kind: "direct",
