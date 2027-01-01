@@ -437,7 +437,11 @@ test("a search of several words also finds programs with every word; one word re
       const slugs = (ps: Searched[]) => ps.map((p) => p.slug).join(" ")
       // With no sort given, a query lists the programs with it in their name first.
       const inName = (p: Searched, q: string) => p.name.toLowerCase().includes(q)
-      const ranked = (ps: Searched[], q: string) => sort ? ps : [...ps.filter((p) => inName(p, q)), ...ps.filter((p) => !inName(p, q))]
+      // Then the programs with the query as one string, then those with only its words.
+      const ranked = (ps: Searched[], q: string) => {
+        const rank = (p: Searched) => (inName(p, q) ? 0 : before(q)(p) ? 1 : 2)
+        return sort ? ps : [0, 1, 2].flatMap((r) => ps.filter((p) => rank(p) === r))
+      }
       // "php" and "ai-platform" are stored as "PHP" and "AI-platform" in some tags.
       for (const q of ["ai", "video", "email", "php", "tools", "saas", "ai-platform", "copy.ai", "developer-tools", " ai"]) {
         assert.ok(slugs(search({ query: q, sort })) === slugs(ranked(all.filter(before(q)), q)), `${caller}, ${JSON.stringify(q)}: same programs, same order`)
@@ -452,7 +456,15 @@ test("a search of several words also finds programs with every word; one word re
       }
     }
   }
-  const has = (q: string, ...fields: string[]) => everyWordMatcher(q)(fields)
+  // An unverified program's short description can state a cookie window that no page shows; neither search may match on it.
+  const queries = ["Windows apps", "Mac apps", "AI notetaker", "90 day cookie", "AI video tools", "AI code", "email ads", "crm software"]
+  for (const q of queries) {
+    for (const sort of [undefined, "az"] as const) {
+      const [server, client] = callers.map(([, search]) => search({ query: q, sort }).map((p) => p.slug).join(" "))
+      assert.equal(server, client, `${q}: the API and the page find the same programs in the same order`)
+    }
+  }
+  const has = (q: string, ...fields: string[]) => everyWordMatcher(q)(() => fields)
   assert.equal(has("ai tools", "Email tool"), false, "ai is not found inside email")
   assert.equal(has("video ai", "AI", "video-generation"), true, "any order, any field")
   assert.equal(has("video ads", "Video ad maker"), true, "a short plural")
@@ -463,6 +475,8 @@ test("a search of several words also finds programs with every word; one word re
   assert.equal(has("Windows tools", "Window management tool", "90-day cookie window"), false, "Windows is not the plural of window")
   assert.equal(has("Windows tools", "Tool for Windows"), true)
   assert.equal(has("Teams app", "App for a team"), false, "a word off the list matches only as typed")
+  assert.equal(has("email ads", "Ad-free email"), false, "ad-free is not an ad")
+  assert.equal(has("ad free email", "Ad-free email"), true)
   assert.equal(has("canvas tools", "Canva tool"), false)
   assert.equal(has("app builder", "Builder for apps"), true)
   assert.equal(has("copy.ai", "AI copy"), false, "one word as typed is not split")

@@ -143,16 +143,23 @@ export function searchPrograms(
   if (options.longCookie) {
     results = results.filter((program) => (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
   }
+  // As in programs.ts: matches of the query as one string rank ahead of those with only its words.
+  const asTyped = new Set<string>()
   if (options.query) {
     const query = options.query.toLowerCase()
     const everyWord = everyWordMatcher(options.query)
-    results = results.filter(
-      (program) =>
+    for (const program of results) {
+      if (
         program.name.toLowerCase().includes(query) ||
         program.shortDescription.toLowerCase().includes(query) ||
         program.tags.some((tag) => tag.includes(query)) ||
-        program.category.toLowerCase().includes(query) ||
-        everyWord([program.name, program.shortDescription, program.category, ...program.tags])
+        program.category.toLowerCase().includes(query)
+      ) asTyped.add(program.slug)
+    }
+    results = results.filter(
+      (program) =>
+        asTyped.has(program.slug) ||
+        everyWord(() => [program.name, program.shortDescription, program.category, ...program.tags])
     )
   }
 
@@ -199,6 +206,7 @@ export function searchPrograms(
           (a, b) =>
             Number(b.name.toLowerCase().includes(query)) -
               Number(a.name.toLowerCase().includes(query)) ||
+            Number(asTyped.has(b.slug)) - Number(asTyped.has(a.slug)) ||
             byOas(a, b)
         )
       }

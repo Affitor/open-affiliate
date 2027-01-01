@@ -1,7 +1,7 @@
 import { createMcpHandler } from "mcp-handler";
 import type { Implementation } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { livePrograms, categories, confirmedPitch, termsConfirmed } from "@/lib/programs";
+import { livePrograms, categories, confirmedPitch, searchText, termsConfirmed } from "@/lib/programs";
 import { everyWordMatcher } from "@/lib/query-match";
 import { resolveProgram } from "@/lib/program-aliases";
 import { apiProgram } from "@/lib/no-program";
@@ -414,7 +414,7 @@ export function registerTools(server: Parameters<Parameters<typeof createMcpHand
             p.shortDescription.toLowerCase().includes(q) ||
             p.tags.some((t) => t.toLowerCase().includes(q)) ||
             p.category.toLowerCase().includes(q) ||
-            everyWord([p.name, p.shortDescription, p.category, ...p.tags])
+            everyWord(() => searchText(p))
         );
       }
 
