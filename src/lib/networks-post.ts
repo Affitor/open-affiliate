@@ -70,7 +70,7 @@ export const NETWORKS_POST: NetworksPost = {
       },
       {
         name: "Network or software",
-        text: "Tracking software runs a brand's own program, and the brand approves and pays you. Only a network gives you one account for many brands.",
+        text: "Tracking software runs a brand's own program, and you apply to that brand. Only a network gives you one account for many brands.",
       },
     ],
   },
@@ -114,7 +114,7 @@ export const NETWORKS_POST: NetworksPost = {
   ],
   softwareHeading: "Affiliate networks and affiliate software",
   softwareText:
-    "Affiliate software is not a network. A brand runs its own program on it, approves you and pays you itself, so there is no network account to open and no marketplace to browse. These programs in our registry run on affiliate software:",
+    "Affiliate software is not a network. A brand runs its own program on it and you apply to that brand, so there is no network account to open and no marketplace to browse. These programs in our registry run on affiliate software:",
   howWeChose:
     "We listed the affiliate networks in the OpenAffiliate registry that run a marketplace partners join and pay partners themselves, ordered by how many live programs we list on each. Lemon Squeezy is not included. Every network gets the same facts, all from our registry; we do not quote how a network pays or whom it accepts, so read its own pages and each program's terms. The example programs are the highest-scoring verified programs on each network.",
   related: ["saas-affiliate-programs", "recurring-affiliate-programs", "rewardful-affiliate-programs"],
@@ -183,7 +183,7 @@ export function networksFaq(entries: NetworkEntry[], esc: (t: string) => string 
   }
   faq.push({
     q: "What is the difference between an affiliate network and affiliate software?",
-    a: `A network gives you one partner account for many brands and pays you on their behalf. Affiliate software, such as ${andList(software.slice(0, 3).map((s) => esc(s.name)))}, runs a single brand's program: you apply to the brand, and the brand pays you.`,
+    a: `A network gives you one partner account for many brands and pays you on their behalf. Affiliate software, such as ${andList(software.slice(0, 3).map((s) => esc(s.name)))}, runs a single brand's program: you apply to the brand. Who sends the payout depends on the software and the program, so check the program's terms.`,
   })
   faq.push({
     q: "How do affiliate networks pay partners?",
