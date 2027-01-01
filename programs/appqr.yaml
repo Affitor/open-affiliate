@@ -16,7 +16,7 @@ commission:
   # "30% of each eligible paid order" (www.appqr.io/affiliate-program, checked 2027-01-01)
   # The page no longer states a 12-month limit or any other duration.
   duration: null
-  conditions: "30% of each eligible paid order. The page does not say how long commissions on a customer's renewals continue."
+  conditions: "30% of each eligible paid order. The page does not say whether a referred customer's renewals earn commission."
 
 # "A 60-day cookie attributes eligible purchases made after a visitor follows that link." (www.appqr.io/affiliate-program, checked 2027-01-01)
 cookie_days: 60
@@ -33,9 +33,10 @@ payout:
   methods: []
   conditions: "Sent in two windows a month, the 1st and the 15th, once the balance reaches $50 or €50, after a 7 to 12 day hold. Methods and fees depend on the destination."
 # "Can I use paid ads or bid on appqr.io brand terms? + No. Brand bidding, misleading claims, spam, coupon-only promotion, cookie stuffing, and self-referrals are not eligible." (www.appqr.io/affiliate-program, checked 2027-01-01)
+# "Not eligible Brand bidding or impersonation Spam or misleading claims Cookie stuffing Self-referrals" (www.appqr.io/affiliate-program, checked 2027-01-01)
 restrictions:
-  - "No paid ads"
-  - "Brand bidding, misleading claims, spam, coupon-only promotion, cookie stuffing, and self-referrals are not eligible."
+  - "No paid ads or bidding on appqr.io brand terms"
+  - "No impersonation, misleading claims, spam, coupon-only promotion, cookie stuffing or self-referrals."
   - "Partners must clearly disclose their affiliate relationship."
 marketing_materials: false
 api_available: false
