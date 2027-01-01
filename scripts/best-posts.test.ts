@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { BEST_INDEX, BEST_LISTS, HUB_MIN_INDEXED, NO_PROGRAM_SECTION, listCommissionText, bestPath, buildBestList, categoryList, getBestList, indexable, listPageTitle, isAiAgentProgram, AI_AGENT_EXCLUDED, noProgramRows, otherLists } from "../src/lib/best-lists"
-import { commissionUnknown, livePrograms } from "../src/lib/programs"
+import { categoryToSlug, commissionUnknown, livePrograms } from "../src/lib/programs"
 import sitemap from "../src/app/sitemap"
 import { blogApplyHref } from "../src/lib/apply-cta"
 import { isAffitorHref } from "../src/lib/affitor-link"
@@ -216,24 +216,52 @@ test("a hub below the threshold is noindex and out of the sitemap; every other l
   }
 })
 
-test("every category and commission type with enough verified programs gets a list, and no other does", () => {
-  const scoped = BEST_LISTS.filter((l) => l.scope)
-  const want = new Set<string>()
+/** "<category>|<type>" for every pair with enough verified programs, mapped to the slug its list must have. */
+function wantedCategoryLists(): Map<string, string> {
+  const want = new Map<string, string>()
   for (const category of new Set(livePrograms.map((p) => p.category))) {
     for (const type of ["recurring", "one-time"]) {
       const n = livePrograms.filter((p) => p.verified && !commissionUnknown(p.commission) && p.category === category && p.commission.type === type).length
-      if (n >= HUB_MIN_INDEXED) want.add(`${category}|${type}`)
+      if (n >= HUB_MIN_INDEXED) want.set(`${category}|${type}`, `${categoryToSlug(category)}-${type}-affiliate-programs`)
     }
   }
+  return want
+}
+
+/** The wanted pairs no list covers. A hand-written list with the same slug covers its pair: categoryTypeLists makes no second page. */
+function uncovered(want: Map<string, string>, lists: readonly { slug: string }[]): string[] {
+  const slugs = new Set(lists.map((l) => l.slug))
+  return [...want].filter(([, slug]) => !slugs.has(slug)).map(([pair]) => pair)
+}
+
+test("every category and commission type with enough verified programs gets a list, and no other does", () => {
+  const scoped = BEST_LISTS.filter((l) => l.scope)
+  const want = wantedCategoryLists()
   assert.ok(want.size > 0)
-  assert.equal(scoped.length, want.size)
+  assert.deepEqual(uncovered(want, BEST_LISTS), [])
+  assert.equal(new Set(BEST_LISTS.map((l) => l.slug)).size, BEST_LISTS.length)
   for (const list of scoped) {
     assert.ok(list.hub && indexable(list), list.slug)
     const { rows } = buildBestList(list)
     const type = rows[0].commission.type
-    assert.ok(want.has(`${list.scope}|${type}`), list.slug)
+    assert.equal(want.get(`${list.scope}|${type}`), list.slug)
     assert.ok(rows.every((p) => p.category === list.scope && p.commission.type === type), list.slug)
   }
+})
+
+test("a category list that is missing is reported, and only a list with the same slug stands in for it", () => {
+  const want = wantedCategoryLists()
+  // Each generated list in turn: without it, its own pair is reported and no other.
+  for (const list of BEST_LISTS.filter((l) => l.scope)) {
+    const missing = uncovered(want, BEST_LISTS.filter((l) => l !== list))
+    assert.deepEqual(missing.map((pair) => want.get(pair)), [list.slug])
+  }
+  // The hand-written SaaS list covers SaaS recurring; without it the pair is reported.
+  const saas = new Map([["SaaS|recurring", "saas-recurring-affiliate-programs"]])
+  assert.equal(getBestList("saas-recurring-affiliate-programs")?.scope, undefined)
+  assert.deepEqual(uncovered(saas, BEST_LISTS), [])
+  assert.deepEqual(uncovered(saas, BEST_LISTS.filter((l) => l.slug !== "saas-recurring-affiliate-programs")), ["SaaS|recurring"])
+  assert.deepEqual(uncovered(new Map([["Nowhere|recurring", "nowhere-recurring-affiliate-programs"]]), BEST_LISTS), ["Nowhere|recurring"])
 })
 
 test("a per-category list is linked from its own category only", () => {
