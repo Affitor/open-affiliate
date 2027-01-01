@@ -30,7 +30,17 @@ export function networkName(p: Program): string | null {
   return displayName(n)
 }
 
-/** "20% recurring for 12 months" / "$15 per sale" / null when nothing was published. */
+/**
+ * What a flat payout is paid for when the stored rate names something other
+ * than a sale: "$75 per qualified lead", "up to USD 23 per user (US)". Null
+ * otherwise, and the payout reads as per sale.
+ */
+function payoutUnit(c: Program["commission"]): string | null {
+  if (c.mode !== "flat") return null
+  return /\bper ((?:(?:new|qualified|referred) )*(?:lead|user|host|business|customer|demo call)(?: \([A-Z]{2}\))?)/.exec(String(c.rate))?.[1] ?? null
+}
+
+/** "20% recurring for 12 months" / "$15 per sale" / "$75 per qualified lead" / null when nothing was published. */
 export function earningPhrase(p: Program): string | null {
   const c = p.commission
   if (commissionUnknown(c)) return null
@@ -41,7 +51,9 @@ export function earningPhrase(p: Program): string | null {
     return c.duration ? `${amount} recurring for ${c.duration}` : `${amount} recurring`
   }
   if (isCreditReward(c)) return `${amount} per referral`
-  return `${amount} per sale`
+  // "$10 to $500 per signup" or "20% then 10%" is already a full sentence part.
+  if (c.mode !== "flat" && /\bper\b|\bthen\b|, /.test(amount)) return amount
+  return `${amount} per ${payoutUnit(c) ?? "sale"}`
 }
 
 /** Title label after the figure; empty when the raw rate already says it. */
@@ -49,7 +61,7 @@ function rateLabel(c: Program["commission"]): string {
   if (c.mode === "hybrid") return ""
   if (c.type === "recurring") return " Recurring"
   if (isCreditReward(c)) return " per Referral"
-  if (c.mode === "flat") return " per Sale"
+  if (c.mode === "flat") return ` per ${(payoutUnit(c) ?? "sale").replace(/\b[a-z]/g, (x) => x.toUpperCase())}`
   return c.type === "one-time" ? " One-Time" : ""
 }
 

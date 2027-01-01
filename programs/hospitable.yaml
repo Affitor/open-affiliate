@@ -8,7 +8,7 @@ tags: [vacation-rental-software, short-term-rentals, property-management, channe
 # "Each referred host counts once, regardless of how many properties they bring." (hospitable.com/affiliates, checked 2026-12-31)
 commission:
   type: one-time
-  rate: "$200"
+  rate: "$200 per qualified host"
   mode: flat
   value: 200
   currency: USD
