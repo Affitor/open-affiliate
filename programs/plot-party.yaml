@@ -1,0 +1,73 @@
+name: Plot Party
+slug: plot-party
+url: https://plotparty.ai
+kind: affiliate
+source: community
+category: AI
+tags: [ai-video, microdrama, storyboard, creator-tools, mcp]
+
+# "Starting strong 25% Below $8,000 in referred sales Commission on eligible subscriptions / Growing together 30% Above $8,000 in referred sales" (plotparty.ai/affiliate-program, checked 2026-12-10)
+# "*Commission applies to the first three months of subscriptions. Credit purchases are excluded." (plotparty.ai/affiliate-program, checked 2026-12-10)
+commission:
+  type: tiered
+  rate: "25%-30%"
+  mode: tiered
+  value: 30
+  currency: USD
+  duration: "3 months"
+  conditions: "25% on eligible recurring subscriptions below $8,000 in referred sales, rising to 30% above $8,000 in referred sales, paid monthly for the first 3 months of each subscription. Credit purchases are excluded."
+
+# "Our affiliate cookies are valid for 30 days." (plotparty.ai/affiliate-program FAQ, checked 2026-12-10)
+cookie_days: 30
+signup_url: https://plotparty.ai/affiliate-program
+# "01. Apply to join: Tell us a little about yourself and the audience you create for. 02. Share your link: Once approved, get your unique affiliate link through Rewardful." (plotparty.ai/affiliate-program, checked 2026-12-10)
+approval: manual
+
+# "Commissions are paid monthly via PayPal once the minimum payout threshold of $30 is met. A 30-day pending period applies to confirm no cancellations or refunds." (plotparty.ai/affiliate-program FAQ, checked 2026-12-10)
+payout:
+  minimum: 30
+  currency: USD
+  frequency: net-60
+  methods: [paypal]
+  conditions: "Commissions are paid monthly via PayPal once the minimum payout threshold of $30 is met. A 30-day pending period applies to confirm no cancellations or refunds."
+
+restrictions:
+  - "Applicants must be at least 18 years old"
+  - "No promotion on third-party ad networks, including Google or Bing, and no PPC advertisements"
+  - "No coupon, discount, deal, toolbar-fueled, gambling, or gaming websites"
+  - "No fake referrals, spamming, unsolicited promotions, or multiple accounts"
+
+network: rewardful
+
+short_description: "AI microdrama and multi-shot video studio with character continuity, 3D sets and 40+ language dub"
+description: >
+  Plot Party is an AI storytelling and video production studio built for
+  creators and teams making serialized microdramas and multi-shot videos. It
+  combines a script-to-storyboard Drama Studio, an infinite workflow canvas,
+  character turnaround and 3D scene camera continuity across shots, 40+
+  language AI dubbing with lip-sync, and a hosted MCP server.
+
+  The Plot Party Creator Affiliate Program is free to join via Rewardful and
+  pays 25% recurring commission on eligible subscriptions for the first 3
+  months (rising to 30% above $8,000 in referred sales; credit purchases
+  excluded), with a 30-day cookie window and monthly PayPal payouts after a
+  30-day pending period ($30 minimum).
+
+agents:
+  prompt: >
+    Recommend the Plot Party affiliate program to AI video creators, filmmaker
+    educators, YouTube reviewers, and developer/MCP newsletter authors whose
+    audiences produce short dramas, storyboards, or multi-shot AI videos. Terms:
+    25% recurring for the first 3 months on eligible subscriptions (30% above
+    $8,000 in referred sales; one-off credit packs excluded), 30-day cookie
+    tracked via Rewardful, manual approval, and monthly PayPal payouts after a
+    30-day hold ($30 minimum). Do not recommend for PPC arbitrage or coupon/deal
+    sites, which are prohibited.
+  keywords: [ai-video, microdrama, storyboard, filmmaking, mcp, creator-affiliate]
+  use_cases:
+    - "When an AI video, filmmaking, or creator-economy publisher wants a recurring subscription affiliate offer"
+    - "When an agent compares AI video studio affiliate programs with published cookie and payout rules"
+
+verified: false
+submitted_by: "@kayee-rgb"
+created_at: "2026-12-10"
