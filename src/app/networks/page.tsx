@@ -9,6 +9,7 @@ import { serializeJsonLd } from "@/lib/json-ld";
 import { AffitorLink } from "@/components/affitor-link";
 import { affitorUrl, AFFITOR_SAAS_SOFTWARE_POST } from "@/lib/affitor-link";
 import { NETWORKS_POST_PATH } from "@/lib/networks-post";
+import { NetworkCompareTable } from "@/components/network-compare-table";
 import {
   networksByProgramCount,
   networkToSlug,
@@ -19,6 +20,7 @@ import {
   IN_HOUSE,
   NETWORK_META,
   NETWORK_KIND_LABEL,
+  NOT_COMPARED,
 } from "@/lib/programs";
 
 const SITE = "https://openaffiliate.dev";
@@ -54,7 +56,7 @@ function networksData() {
   const inHouse = stats.find((n) => n.network === IN_HOUSE)?.programCount ?? 0;
   const total = stats.reduce((sum, n) => sum + n.programCount, 0);
   const networked = total - inHouse;
-  const byKind = (kind: string) => networks.filter((n) => networkKind(n.network) === kind).map((n) => networkName(n.network));
+  const byKind = (kind: string) => networks.filter((n) => networkKind(n.network) === kind && !NOT_COMPARED.includes(n.network)).map((n) => networkName(n.network));
   const [first, ...rest] = networks;
 
   const intro = first
@@ -124,7 +126,8 @@ export function generateMetadata(): Metadata {
 }
 
 export default function NetworksPage() {
-  const { cards, inHouse, intro, faq } = networksData();
+  const { networks, cards, inHouse, total, intro, faq } = networksData();
+  const notCompared = networks.filter((n) => NOT_COMPARED.includes(n.network)).map((n) => networkName(n.network));
 
   return (
     <div className="oa-frame">
@@ -178,15 +181,42 @@ export default function NetworksPage() {
         <p className="oa-label">Directory</p>
         <h1 className="mt-2 text-title md:text-display font-semibold tracking-[-0.03em]">Affiliate Networks</h1>
         <p className="mt-1 font-mono text-meta text-muted-foreground tabular-nums">{cards.length} networks · {inHouse} {inHouse === 1 ? "program" : "programs"} in-house</p>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
+          An affiliate network gives you one partner account for many brands. Affiliate software runs a single brand&apos;s program, so you join that brand and it pays you.
+        </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Not sure which to join?{" "}
-          <Link href={NETWORKS_POST_PATH} className="text-foreground underline underline-offset-4 decoration-line-strong hover:decoration-current">Compare the best affiliate networks</Link>
-          , or see the{" "}
+          For example programs on each network, see{" "}
+          <Link href={NETWORKS_POST_PATH} className="text-foreground underline underline-offset-4 decoration-line-strong hover:decoration-current">the best affiliate networks</Link>
+          . If you run a program yourself, see the{" "}
           <AffitorLink href={affitorUrl("list", "networks", AFFITOR_SAAS_SOFTWARE_POST)} source="list" cta="best_software_saas" className="text-foreground underline underline-offset-4 decoration-line-strong hover:decoration-current">best affiliate software for SaaS</AffitorLink>.
         </p>
       </header>
 
-      <section className="oa-band" aria-label="Networks">
+      <section className="oa-band" aria-labelledby="networks-compare-h">
+        <h2 id="networks-compare-h" className="text-lg font-semibold">Compare affiliate networks</h2>
+        <p className="mb-4 mt-1 max-w-3xl text-sm text-muted-foreground">
+          Counts are programs listed on OpenAffiliate, not everything a network carries. The last column counts programs whose terms we verified.
+        </p>
+        <NetworkCompareTable />
+        {notCompared.length > 0 && (
+          <p className="mt-3 text-sm text-muted-foreground">{`${listNames(notCompared)} ${notCompared.length === 1 ? "is" : "are"} not included in this comparison.`}</p>
+        )}
+      </section>
+
+      <section className="oa-band" aria-labelledby="networks-choose-h">
+        <div className="max-w-3xl">
+          <h2 id="networks-choose-h" className="text-lg font-semibold">How to choose an affiliate network</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-foreground/80">
+            <li><strong className="font-semibold text-foreground">Start with your audience.</strong> Open a network and look for programs your readers would buy from. A long list does not help if none of it fits them.</li>
+            <li><strong className="font-semibold text-foreground">Check whether commission repeats.</strong> Some networks list mostly recurring programs and others list few. Each program page shows how long the commission lasts.</li>
+            <li><strong className="font-semibold text-foreground">Read the program&apos;s own terms.</strong> Two programs on the same network can differ in commission, cookie window and payout rules.</li>
+            <li><strong className="font-semibold text-foreground">Look beyond networks.</strong> {`${inHouse} of the ${total} programs listed here are run by the brand itself, with no network account.`}</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="oa-band" aria-labelledby="networks-all-h" data-networks-list>
+        <h2 id="networks-all-h" className="mb-3 text-lg font-semibold">All networks and software</h2>
         <ul className="border-t border-border">
           {cards.map((net) => {
             const name = networkName(net.network);
@@ -199,7 +229,7 @@ export default function NetworksPage() {
                 >
                   <ProgramLogo slug={net.network} name={name} src={meta?.logo ?? null} size={32} className="shrink-0" />
                   <div className="min-w-0">
-                    <h2 className="text-sm font-semibold group-hover:underline">{name}</h2>
+                    <h3 className="text-sm font-semibold group-hover:underline">{name}</h3>
                     {meta && <p className="line-clamp-2 text-meta text-muted-foreground md:line-clamp-none md:truncate">{meta.description}</p>}
                   </div>
                   <span className="hidden md:block">

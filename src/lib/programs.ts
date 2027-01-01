@@ -1,6 +1,6 @@
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
-import { networkKind, networkName } from "./network-meta"
+import { NOT_COMPARED, networkKind, networkName } from "./network-meta"
 import { commissionUnknown, compareCommission, compareText } from "./commission-order"
 import { programOas } from "./oas"
 import { compareByOas } from "./oas-shown"
@@ -454,6 +454,7 @@ export function slugToCategory(slug: string): string | undefined {
 export {
   NETWORK_META,
   NETWORK_KIND_LABEL,
+  NOT_COMPARED,
   networkHeading,
   networkKind,
   networkName,
@@ -470,6 +471,7 @@ export function networkHowToJoin(network: string): string {
     return "Affitor runs a marketplace: you create one partner account, then apply to each program inside it."
   }
   const name = networkName(network)
+  if (NOT_COMPARED.includes(network)) return `These programs are listed on ${name}. Check each brand's own page for how to join.`
   switch (networkKind(network)) {
     case "marketplace":
       return `${name} runs a marketplace: you apply once, then request access to individual programs from inside it.`

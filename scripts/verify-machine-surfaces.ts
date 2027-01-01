@@ -47,6 +47,8 @@ import {
   commissionDisplay,
   categories,
   categoryToSlug,
+  NOT_COMPARED,
+  networkKind,
   networkToSlug,
   programs,
   isLive,
@@ -1236,7 +1238,26 @@ const cardRows = [...byCount].sort((a, b) =>
 const inHouseCount = networkRows.find((row) => row.network === IN_HOUSE)?.count ?? 0;
 const plural = (n: number) => `${n} ${n === 1 ? "program" : "programs"}`;
 
-const anchors = [...networksIndex.matchAll(/<a [^>]*href="\/networks\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+/** The comparison table, recounted here from the registry: networks, then software, most programs first. */
+const compareTable = /<table data-network-compare[\s\S]*?<\/table>/.exec(networksIndex)?.[0] ?? "";
+if (!compareTable) fail("networks.html has no comparison table");
+const compareRows = ["marketplace", "software"].flatMap((kind) =>
+  byCount.filter((row) => networkKind(row.network) === kind && !NOT_COMPARED.includes(row.network))
+);
+const compareLinks = [...compareTable.matchAll(/href="\/networks\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+sameRows("networks.html comparison", compareLinks, compareRows.map((row) => networkToSlug(row.network)));
+const compareTexts = compareTable.split("<tr").filter((tr) => tr.includes('href="/networks/')).map((tr) => visibleText(`<tr${tr}`).replace(/\s+/g, " ").trim());
+compareRows.forEach((row, i) => {
+  const recurring = liveList.filter((p) => p.network === row.network && p.verified && p.commission.type === "recurring").length;
+  const want = row.verified < 5 ? "—" : `${recurring} of ${row.verified} verified`;
+  const text = compareTexts[i] ?? "";
+  if (!text.endsWith(want) || !new RegExp(`\\b${row.count}\\b`).test(text)) {
+    fail(`networks.html comparison row for ${row.network} should show ${row.count} and end with "${want}": ${text}`);
+  }
+});
+
+const cardsHtml = networksIndex.slice(networksIndex.indexOf("data-networks-list"));
+const anchors = [...cardsHtml.matchAll(/<a [^>]*href="\/networks\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
 sameRows(
   "networks.html cards",
   anchors.map((m) => m[1]),
@@ -1270,7 +1291,7 @@ const faq = (
 ).map((q) => ({ q: q.name ?? "", a: q.acceptedAnswer?.text ?? "" }));
 const [top1, top2, top3] = byCount;
 const faqWant: [string, string[]][] = [
-  ["What is an affiliate network?", cardRows.map((row) => networkName(row.network))],
+  ["What is an affiliate network?", cardRows.filter((row) => !NOT_COMPARED.includes(row.network)).map((row) => networkName(row.network))],
   [
     "Which affiliate network has the most programs?",
     top1
