@@ -10,6 +10,8 @@ commission:
   mode: "percentage"
   value: 40
   currency: "USD"
+  # "The 40% recurring offer applies to eligible subscription referrals. For firm licenses, distribution or lifetime deals, confirm commission terms in writing before promoting a specific offer." (nexapilot.xyz/partners, checked 2026-12-31)
+  conditions: "40% of eligible recurring subscription payments. Firm licenses, distribution and lifetime deals are not part of this offer unless NexaPilot confirms the terms in writing."
 payout:
   minimum: 50
   currency: "USD"
