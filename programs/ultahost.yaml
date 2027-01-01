@@ -19,7 +19,8 @@ commission:
   duration: null
   # "we do not pay commission for hosting renewals or upgrades"; "we do not pay commission for additional services like domains, Cloudflare protection, SSL certificates or other" (ultahost.com/affiliates, checked 2027-01-01)
   # "If a referred customer receives a refund or initiates a chargeback, the corresponding commission will be reversed or deducted from future commission payouts." (ultahost.com/affiliate-program-agreement, last revised 2026-12-30, checked 2027-01-01)
-  conditions: "One commission per new customer, on the first purchase of any hosting package. The affiliate page sets the share at 40%, while the Affiliate Program Agreement sets 60%. Renewals, upgrades, domains, SSL certificates, taxes and other add-ons earn nothing, and a refund or chargeback takes the commission back."
+  # "An active account refers to a referred new user who creates an account and does not cancel within 30 (thirty) days." (ultahost.com/affiliate-program-agreement, last revised 2026-12-30, checked 2027-01-01)
+  conditions: "One commission per new customer, on the first purchase of any hosting package. The affiliate page sets the share at 40%, while the Affiliate Program Agreement sets 60%. A referred account that cancels within 30 days does not count. Renewals, upgrades, domains, SSL certificates, taxes and other add-ons earn nothing, and a refund or chargeback takes the commission back."
 # "Tracking cookies are stored for up to 90 days" (ultahost.com/affiliate-program-agreement, last revised 2026-12-30, checked 2027-01-01)
 cookie_days: 90
 attribution: last-click
@@ -37,6 +38,7 @@ signup_url: https://ultahost.com/affiliates
 approval: manual
 # "You must be at least 18 years old to participate in the Program."; "you must clearly disclose your affiliate relationship"; "bidding on UltaHost trademark keywords in paid search"; "Black-hat SEO and spam link-building techniques are strictly prohibited."; "Only promotional materials approved by UltaHost may be used" (ultahost.com/affiliate-program-agreement, last revised 2026-12-30, checked 2027-01-01)
 # "placing orders through your own affiliate link, or using VPN services to purchase via your own affiliate link" (ultahost.com/affiliate-program-agreement, last revised 2026-12-30, checked 2027-01-01)
+# "For a period of 3 months following termination, you agree not to directly or indirectly solicit UltaHost customers" (ultahost.com/affiliate-program-agreement, last revised 2026-12-30, checked 2027-01-01)
 restrictions:
   - "You must be at least 18"
   - "Clearly disclose that you are an affiliate when you publish endorsements or reviews"
@@ -44,11 +46,14 @@ restrictions:
   - "No self-referrals, including orders through your own link or over a VPN"
   - "No spam, black-hat SEO or spam link-building"
   - "Use only promotional materials that UltaHost allows"
+  - "For 3 months after the agreement ends, do not solicit UltaHost customers"
 marketing_materials: true
 api_available: false
-dedicated_manager: false
+# "Receive personalized support and expert guidance from your dedicated manager" (ultahost.com/affiliates, checked 2027-01-01)
+dedicated_manager: true
 dashboard_url: null
 # "approved affiliates get their dashboard and links"; "You can also press the withdraw button at the top of your affiliate portal." (ultahost.com/affiliates, checked 2027-01-01)
+# "Commission statements are sent to your designated email address."; "you must complete the online application on our website and agree to this Agreement" (ultahost.com/affiliate-program-agreement, last revised 2026-12-30, checked 2027-01-01)
 network: in-house
 program_age: null
 description: 'Ultahost offers domain registration, reliable web hosting, and intuitive website building tools, empowering

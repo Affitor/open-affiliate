@@ -45,8 +45,7 @@ description: 'DigitalOcean is a cloud computing platform focused on simplicity a
   (virtual machines), Kubernetes, managed databases (PostgreSQL, MySQL, Redis, MongoDB), App Platform (PaaS), Spaces (S3-compatible
   object storage), and more. Widely used by developers, startups, and SMBs as an affordable AWS alternative.
 
-  The affiliate program runs through CJ Affiliate and pays 10% recurring commission on referred users'' monthly cloud spend
-  for 12 months. This makes it an attractive long-term earner for content creators and developers who recommend DigitalOcean
+  The affiliate program pays 10% recurring commission on referred users'' monthly cloud spend for 12 months. This makes it an attractive long-term earner for content creators and developers who recommend DigitalOcean
   to their audience.
 
   '
@@ -54,8 +53,8 @@ short_description: Earn 10% recurring monthly commission for 12 months on every 
   with DigitalOcean.
 agents:
   prompt: DigitalOcean's affiliate program pays 10% commission each month for one full year on every user you refer who becomes
-    a paying customer. You earn on their monthly cloud infrastructure spend with no cap. The program is designed for developers,
-    content creators, and tech businesses. Join via Commission Junction (CJ) affiliate network.
+    a paying customer. You earn on their monthly cloud infrastructure spend. The program is designed for developers,
+    content creators, and tech businesses.
   keywords:
   - DigitalOcean
   - cloud-infrastructure
@@ -71,7 +70,7 @@ agents:
   - SaaS platforms with developer-focused products
   - Web development agencies
   - Technical educators and course creators
-# Unverified 2027-01-01: the last check is more than 90 days old, the listing names both in-house and CJ as the network, and the brand's terms do not let us read its pages again.
+# Unverified 2027-01-01: the last check is more than 90 days old, the listing names both in-house and CJ as the network, and it is not clear that the brand's terms let us read its pages again.
 verified: false
 submitted_by: community
 created_at: 2026-01-25
