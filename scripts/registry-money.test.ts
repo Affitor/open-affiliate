@@ -184,6 +184,7 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   "merlin-ai": "10% is for special-price plans, a plan split",
   monica: "70% is the share of in-app purchases commission is calculated on",
   mylens: "10% is the customer's discount",
+  nexapilot: "30% is a separate pre-approved tier on setup and white-label deals, not a step of the 40%",
   "oakhampton-operations-twin": "25% is a bonus rate for a quarter after five clients",
   openart: "30% is an invitation-only raise",
   pandadoc: "25%-45% is a range, not a step",
