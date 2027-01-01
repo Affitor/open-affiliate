@@ -69,6 +69,7 @@ import {
   NO_PROGRAM_SECTION,
   noProgramRows,
   type BestList,
+  type BestListData,
 } from "../src/lib/best-lists"
 import { hasNoProgram, noProgramAlternatives, noProgramAnswer } from "../src/lib/no-program"
 import { blogEntries, type BlogEntry } from "../src/lib/blog"
@@ -83,6 +84,7 @@ import { applyButton, blogApplyHref } from "../src/lib/apply-cta"
 import {
   DISCLOSURE,
   FRESHNESS_RULE,
+  freshnessRule,
   checkedRange,
   checkedText,
   cookieText,
@@ -92,12 +94,13 @@ import {
   postFaq,
   postReady,
   postSelection,
+  postList,
   postTitle,
   type BestPost,
   type PostSelection,
 } from "../src/lib/best-posts"
 
-import { AFFITOR_LINE, earnShown, guideReadMoreLinks, picksSentence, programDetails, prosCons, readMoreLinks, standardFaq, tableRow, typeSplit, listCampaign, listReadMoreLinks } from "../src/lib/best-standard"
+import { AFFITOR_LINE, earnShown, rankedListText, guideReadMoreLinks, picksSentence, programDetails, prosCons, readMoreLinks, standardFaq, tableRow, typeSplit, listCampaign, listReadMoreLinks } from "../src/lib/best-standard"
 import { AFFITOR_MARKETPLACE, affitorUrl } from "../src/lib/affitor-link"
 import { outboundUrl } from "../src/lib/outbound-link"
 
@@ -1225,6 +1228,22 @@ export function leaderboardMd(): string | null {
 
 // ---------- Best-of lists --------------------------------------------------
 
+/** One row of a ranked list: the page's columns, in its order, then the program page's apply link with the list UTM. */
+function listRowMd(list: BestList, p: BestListData["rows"][number]): string {
+  const cookie = termsConfirmed(p) && p.cookieDays != null ? `, ${p.cookieDays}d cookie` : ""
+  // A referral reward keeps its published wording, as the page does.
+  const terms =
+    list.unpublishedLast && commissionUnknown(p.commission)
+      ? listCommissionText(p, list)
+      : p.kind === "referral"
+      ? [listCommissionText(p), p.commission.type, p.commission.duration ? `for ${p.commission.duration}` : null]
+          .filter(Boolean)
+          .join(" ")
+      : commissionLine(p.commission)
+  const facts = mdEscape(`${terms}${cookie}, network: ${networkName(p.network ?? IN_HOUSE)}`)
+  return `[${mdEscape(p.name)}](${BASE}/programs/${p.slug}.md) — ${facts}${statusMark(p)}, sign up: ${mdUrl(applyButton(p, "list").href)}`
+}
+
 /**
  * Same rows, intro and FAQ as the list's page, from the same builder. The hub
  * (/best, written to best.md) is the one llms.txt points at, and it links every
@@ -1234,24 +1253,7 @@ function bestListMd(list: BestList, path: string): string {
   const ranked = !path.startsWith("/categories/")
   const data = buildBestList(list)
   const { intro, faq } = bestListCopy(data, mdEscape)
-  const rows = data.rows
-    .map((p, i) => {
-      const cookie = termsConfirmed(p) && p.cookieDays != null ? `, ${p.cookieDays}d cookie` : ""
-      // A referral reward keeps its published wording, as the page does.
-      const terms =
-        list.unpublishedLast && commissionUnknown(p.commission)
-          ? listCommissionText(p, list)
-          : p.kind === "referral"
-          ? [listCommissionText(p), p.commission.type, p.commission.duration ? `for ${p.commission.duration}` : null]
-              .filter(Boolean)
-              .join(" ")
-          : commissionLine(p.commission)
-      // The page's columns, in its order: commission, type, duration, cookie,
-      // network, then the program page's apply link with the list UTM, as the page shows it.
-      const facts = mdEscape(`${terms}${cookie}, network: ${networkName(p.network ?? IN_HOUSE)}`)
-      return `${i + 1}. [${mdEscape(p.name)}](${BASE}/programs/${p.slug}.md) — ${facts}${statusMark(p)}, sign up: ${mdUrl(applyButton(p, "list").href)}`
-    })
-    .join("\n")
+  const rows = data.rows.map((p, i) => `${i + 1}. ${listRowMd(list, p)}`).join("\n")
   return joinSections([
     // A category list's H1, criteria and FAQ carry the category name, which
     // no enum guards; bestListCopy escaped the FAQ's share of it.
@@ -1334,6 +1336,7 @@ function bestPostMd(post: BestPost, selection: PostSelection, path: string): str
 function standardPostMd(post: BestPost, selection: PostSelection, path: string): string {
   const range = checkedRange(selection)
   const lede = picksSentence(post, selection)
+  const full = post.rankedList ? postList(post) : undefined
   const table = [
     "| Program | Commission | Cookie | Payout |",
     "|---|---|---|---|",
@@ -1372,7 +1375,9 @@ function standardPostMd(post: BestPost, selection: PostSelection, path: string):
     section("Programs at a glance", table),
     post.lookFor && howToChoose ? section(mdEscape(post.lookFor.heading), howToChoose) : null,
     section("Programs", programsMd),
-    section("How we chose", `${mdEscapeProse(post.howWeChose)} ${FRESHNESS_RULE} Rankings are never paid for.`),
+    // Bullets, in the page's order: numbered items are the reviewed programs.
+    full ? section(rankedListText(full).heading, [rankedListText(full).intro, buildBestList(full).rows.map((p) => `- ${listRowMd(full, p)}`).join("\n")].join("\n\n")) : null,
+    section("How we chose", `${mdEscapeProse(post.howWeChose)} ${freshnessRule(post)} Rankings are never paid for.`),
     `${AFFITOR_LINE.before}${AFFITOR_LINE.anchor}${AFFITOR_LINE.after} ${mdUrl(affitorUrl("blog", post.slug, AFFITOR_MARKETPLACE))}`,
     section("Read more", readMoreLinks(post).map((l) => `- [${mdEscape(l.label)}](${BASE}${l.href}.md)`).join("\n")),
     faq.length ? section("FAQ", faq.map(f => `### ${f.q.replace(/#/g, "\\#")}\n\n${f.a}`).join("\n\n")) : null,

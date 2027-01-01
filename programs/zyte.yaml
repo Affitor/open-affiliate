@@ -5,7 +5,7 @@ url: https://www.zyte.com
 category: Developer Tools
 tags: [web-scraping-api, data-extraction, proxy-management, scrapy-cloud, headless-browser]
 
-# "50% Commission Commission Type Recurring monthly Commission Duration Until customer unsubscribes Commission Limitation Up to $2,000 per client" (www.zyte.com/affiliate/, checked 2026-10-20)
+# "50% Commission Commission Type Recurring monthly Commission Duration Until customer unsubscribes Commission Limitation Up to $2,000 per client" (www.zyte.com/affiliate/, checked 2026-12-31)
 commission:
   type: recurring
   rate: "50%"
@@ -15,10 +15,10 @@ commission:
   duration: lifetime
   conditions: "50% recurring monthly commission on each new customer who signs up through your link and becomes a paid user, until the customer unsubscribes, capped at $2,000 per client."
 
-# "The cookie duration is 60 days, meaning you’ll receive credit for any sales made by customers who click your referral link within that time frame." (www.zyte.com/affiliate/, checked 2026-10-20)
+# "The cookie duration is 60 days, meaning you’ll receive credit for any sales made by customers who click your referral link within that time frame." (www.zyte.com/affiliate/, checked 2026-12-31)
 cookie_days: 60
 
-# "Payment Frequency Monthly on the 15th Payout Methods PayPal Minimum Payout $150" (www.zyte.com/affiliate/, checked 2026-10-20)
+# "Payment Frequency Monthly on the 15th Payout Methods PayPal Minimum Payout $150" (www.zyte.com/affiliate/, checked 2026-12-31)
 payout:
   minimum: 150
   currency: USD
@@ -27,7 +27,7 @@ payout:
   conditions: "Commissions are paid monthly on the 15th via PayPal once earnings reach $150."
 
 signup_url: https://www.zyte.com/affiliate/
-# "Once approved, you’ll receive instant access to your unique referral link, which you can use to promote Zyte." (www.zyte.com/affiliate/, checked 2026-10-20)
+# "Once approved, you’ll receive instant access to your unique referral link, which you can use to promote Zyte." (www.zyte.com/affiliate/, checked 2026-12-31)
 approval: manual
 restrictions:
   - "Do not place Zyte ads on online auction platforms like eBay or Amazon"
@@ -36,7 +36,7 @@ restrictions:
 
 marketing_materials: true
 dashboard_url: null
-# "Join Now" goes to affiliates.zyte.com/register, which resolves to an Ambassador portal host and renders with JavaScript only, so no terms could be read there; the platform is not in the network list (www.zyte.com/affiliate/, checked 2026-10-20)
+# "Join Now" goes to affiliates.zyte.com/register, which resolves to an Ambassador portal host and renders with JavaScript only, so no terms could be read there; the platform is not in the network list (checked 2026-10-20; the portal was not opened again on 2026-12-31)
 network: null
 program_age: null
 
@@ -70,8 +70,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-20"
-updated_at: "2026-10-20"
-last_verified_at: "2026-10-20"
+updated_at: "2026-12-31"
+last_verified_at: "2026-12-31"
 status: active
 kind: affiliate
 source: manual
