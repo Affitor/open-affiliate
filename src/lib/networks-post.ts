@@ -45,7 +45,7 @@ export interface NetworksPost {
 
 export const NETWORKS_POST: NetworksPost = {
   slug: "affiliate-networks",
-  checked: "2026-10-21",
+  checked: "2026-12-31",
   title: (n, year) => `${n} Best Affiliate Networks in ${year}`,
   description:
     "The best affiliate networks for partners, from PartnerStack and Impact to CJ and Awin: how each pays, how you join, and real programs on each one.",
@@ -90,7 +90,7 @@ export const NETWORKS_POST: NetworksPost = {
     {
       network: "affitor",
       partnerUrl: AFFITOR_MARKETPLACE,
-      why: "Affitor is an affiliate network for SaaS: you open one partner account, then apply to each program in its {marketplace}, where some programs approve you instantly.",
+      why: "Affitor is an affiliate network for SaaS: you open one partner account, then apply to each program in its {marketplace}, where some programs accept partners automatically.",
       verdict: "A fit for partners promoting SaaS and AI tools.",
     },
     {
@@ -102,7 +102,7 @@ export const NETWORKS_POST: NetworksPost = {
     {
       network: "awin",
       partnerUrl: "https://www.awin.com/us/publishers/content-creator-influencer",
-      why: "Awin is a global affiliate network, and the owner of ShareASale, where {publishers} join advertisers' programs from one account, from websites to social channels.",
+      why: "Awin is a global affiliate network, now also home to former ShareASale accounts, where {publishers} join advertisers' programs from one account, from websites to social channels.",
       verdict: "A fit for content creators, including those without a website.",
     },
     {
@@ -111,18 +111,12 @@ export const NETWORKS_POST: NetworksPost = {
       why: "CJ Affiliate, formerly Commission Junction, is an affiliate network where {publishers} apply to advertisers' programs from one account.",
       verdict: "A fit for publishers working with established brands, with payouts in many currencies.",
     },
-    {
-      network: "lemonsqueezy",
-      partnerUrl: "https://docs.lemonsqueezy.com/help/affiliates/becoming-an-affiliate",
-      why: "Lemon Squeezy is a merchant of record for software and digital products, with an {Affiliate Hub} where approved affiliates browse and join store programs.",
-      verdict: "A fit for promoting indie software and digital products; a small fee comes out of each referral.",
-    },
   ],
   softwareHeading: "Affiliate networks and affiliate software",
   softwareText:
     "Affiliate software is not a network. A brand runs its own program on it, approves you and pays you itself, so there is no network account to open and no marketplace to browse. These programs in our registry run on affiliate software:",
   howWeChose:
-    "We listed every affiliate network in the OpenAffiliate registry that runs a marketplace partners join and pays partners itself, ordered by how many live programs we list on each. How each one pays and how you join come from its own public pages, which we quote and date in our data; a network whose terms bar automated reading is shown without them. The example programs are the highest-scoring verified programs on each network.",
+    "We listed every affiliate network in the OpenAffiliate registry that runs a marketplace partners join and pays partners itself, ordered by how many live programs we list on each. How each one pays and how you join come from its own public pages, which we quote and date in our data; a network whose terms bar automated reading is shown without them. Lemon Squeezy is left out because it has announced that it is shutting down. The example programs are the highest-scoring verified programs on each network.",
   related: ["saas-affiliate-programs", "recurring-affiliate-programs", "rewardful-affiliate-programs"],
   guides: ["what-is-affiliate-marketing", "how-to-start-affiliate-marketing"],
 }
@@ -205,12 +199,7 @@ export function networksFaq(entries: NetworkEntry[], esc: (t: string) => string 
   const awin = entries.find((e) => e.network === "awin")
   faq.push({
     q: "Do affiliate networks charge partners?",
-    a: `Some do. ${[
-      awin?.terms ? `Awin asks for a small deposit to join, refunded at your first payment threshold` : null,
-      entries.some((e) => e.network === "lemonsqueezy" && e.terms) ? `Lemon Squeezy takes a small fee from each referral` : null,
-    ]
-      .filter(Boolean)
-      .join(", and ")}. Read each network's payout page before you count on a figure.`,
+    a: `Some do. ${awin?.terms ? "Awin asks for a small deposit to join, refunded at your first payment threshold. " : ""}Read each network's payout page before you count on a figure.`,
   })
   if (awin?.terms) {
     faq.push({
