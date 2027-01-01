@@ -12,6 +12,7 @@ name: Sync Affitor
 #                                category, description and agents block, then
 #                                reviews and merges. While one is open, no
 #                                other is opened and it is never touched.
+#                                Carries each listing's logo when there is one.
 # Split, so term updates are never held up by new listings.
 #
 # The pull requests are opened with a token of the org's "OpenAffiliate Sync"
@@ -66,6 +67,16 @@ jobs:
           else
             echo "programs/ already matches Affitor"
           fi
+
+      # A new listing's pull request carries its logo: nothing merges the
+      # branch rebuild-registry.yml pushes, so a logo fetched there never
+      # reached main. A missing logo never fails the sync.
+      - name: Fetch logos for new listings
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        run: |
+          slugs="$(git ls-files --others --exclude-standard -- programs | sed -E 's#^programs/(.+)\.yaml$#\1#' | paste -sd, -)"
+          if [ -n "$slugs" ]; then npx tsx scripts/fetch-logos.ts --slug="$slugs" || true; fi
 
       - name: Mint the App token
         if: steps.changes.outputs.changed == 'true'
@@ -161,7 +172,7 @@ jobs:
             else
               branch="sync/affitor-new-$day"
               git switch -q -c "$branch"
-              git add -- programs
+              git add -- programs public/logos
               {
                 echo "New listings from the Affitor marketplace API by \`scripts/sync-affitor.ts\`."
                 echo
