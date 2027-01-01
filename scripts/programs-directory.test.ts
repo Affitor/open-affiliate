@@ -14,6 +14,7 @@ import { verifiedDate } from "../src/lib/best-lists"
 import type { OasScore } from "../src/lib/oas"
 import { commissionDisplay as commissionDisplayServer, commissionUnknown, confirmedTerms, getProgram, IN_HOUSE, isLive, liveNetworks, livePrograms, networkName, networksByName, networkToSlug, programs, type Program } from "../src/lib/programs"
 import { searchPrograms as searchServer } from "../src/lib/programs"
+import { restListPrograms } from "./surface-test-helpers"
 import { queryRanker } from "../src/lib/query-match"
 import { confirmedPitch } from "../src/lib/confirmed-terms"
 import { commissionFigure } from "../src/lib/program-page"
@@ -425,7 +426,7 @@ test("/programs hub: counts and date computed, rows in leaderboard order, FAQ fr
 })
 
 // "AI video tools" found nothing while "AI video" found dozens: a query was matched as one string.
-test("search: the API and the page find the same programs in the same order, on the text a reader sees", () => {
+test("search: the API and the page find the same programs in the same order, on the text a reader sees", async () => {
   // The rules written out a second time, from the registry: what each query must find, and its rank.
   const expected = (q: string, words: RegExp[], withDescription: boolean) => (slug: string) => {
     const p = getProgram(slug)!
@@ -441,7 +442,9 @@ test("search: the API and the page find the same programs in the same order, on 
     ["AI video tools", [word("ai"), word("videos?"), word("tools?")]],
     ["AI code", [word("ai"), word("code")]],
     ["Windows apps", [word("windows"), word("apps?")]],
-    ["video 30% commission", [word("videos?"), word("30"), word("commission")]],
+    ["video 30% commission", [word("videos?"), /(^|[^0-9.,])30%/, word("commission")]],
+    ["$20 commission", [/\$20($|[^a-z0-9.,%]|[.,]($|[^0-9]))/, word("commission")]],
+    ["20% commission", [/(^|[^0-9.,])20%/, word("commission")]],
     // Some unverified programs state a cookie window we do not show; no search may find them by it.
     ["90 day cookie", [word("90"), word("day"), word("cookie")]],
     ["90-day cookie", [word("90"), word("day"), word("cookie")]],
@@ -457,6 +460,8 @@ test("search: the API and the page find the same programs in the same order, on 
         const label = `${q}, ${sort}${includeDescription ? ", with descriptions" : ""}`
         assert.ok(slugs(searchServer({ query: q, sort, includeDescription })) === want, `API: ${label}`)
         if (!includeDescription) assert.ok(slugs(searchPrograms({ query: q, sort })) === want, `page: ${label}`)
+        const rest = await restListPrograms(new URLSearchParams({ q, sort, include_description: String(includeDescription) }).toString())
+        assert.ok(slugs(rest as { slug: string }[]) === want, `REST: ${label}`)
       }
     }
     assert.ok(slugs(searchServer({ query: q.toUpperCase() })) === slugs(searchServer({ query: q.toLowerCase() })), `${q}: capitals change nothing`)
@@ -479,6 +484,15 @@ test("search by words: whole words, a fixed list of plurals, and ad-free is not 
   assert.equal(has("email ads", "Ad-free email"), false, "ad-free is not an ad")
   assert.equal(has("ad free email", "Ad-free email"), true)
   assert.equal(has("free ads", "Free email", "ad-free"), false, "only the words ad free, in that order, mean ad-free")
+  assert.equal(has("ads free email", "Ad-free email"), false, "ads free is not ad free")
+  assert.equal(has("$20 commission", "Earn 20% commission"), false, "money is not a percentage")
+  assert.equal(has("20% commission", "Earn $20 commission"), false)
+  assert.equal(has("30% commission", "Commission of 50%, paid after 30 days"), false)
+  assert.equal(has("$20 commission", "Commission of $200", "$20,000", "$20.50"), false, "amounts match whole")
+  assert.equal(has("5% commission", "Commission of 15%", "2.5%"), false)
+  assert.equal(has("$1,000 commission", "Commission: up to $1,000."), true)
+  assert.equal(has("20% commission", "Commission (10-20%)"), true)
+  assert.equal(has("20 commission", "Commission of 20%"), true, "a number without a sign matches either")
   assert.equal(has("canvas tools", "Canva tool"), false)
   assert.equal(has("app builder", "Builder for apps"), true)
   assert.equal(has("copy.ai", "AI copy"), false, "one word as typed is not split")

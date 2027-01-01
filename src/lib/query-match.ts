@@ -11,6 +11,20 @@ function singularOrPlural(word: string): string {
   return PLURALS.has(singular) ? `${singular}s?` : word
 }
 
+/** An amount of money or a percentage, kept whole: "$20" is not "20%", and "30%" is not "30 days". */
+const AMOUNT = "[$€£]\\p{N}+(?:[.,]\\p{N}+)*|\\p{N}+(?:[.,]\\p{N}+)*%"
+const WORDS = new RegExp(`${AMOUNT}|[\\p{L}\\p{N}]+`, "gu")
+
+/** A pattern that finds one word of a query in lowercase text, whole. */
+function wordPattern(word: string, next: string | undefined): RegExp {
+  if (/[$€£%]/.test(word)) {
+    return new RegExp(`(?<!\\p{N}|\\p{N}[.,])${word.replace(/[$.]/g, "\\$&")}(?![\\p{L}\\p{N}%]|[.,]\\p{N})`, "u")
+  }
+  // "ad free" as typed also finds "ad-free"; "ads free" does not.
+  const forms = `${singularOrPlural(word)}(?!-free)${next === "free" ? `|${word}` : ""}`
+  return new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${forms})(?:$|[^\\p{L}\\p{N}])`, "u")
+}
+
 /** The text one search reads: the name first, then the other fields, as a reader sees them. */
 export type SearchFields = [name: string, ...others: string[]]
 
@@ -26,17 +40,13 @@ export type SearchFields = [name: string, ...others: string[]]
  * Rank 2 needs a query of several words; "copy.ai" and "developer-tools" are
  * one. Words match whole, the plurals above aside, so "ai" does not find
  * "email". A word before "-free" means the opposite: "ads" does not find
- * "ad-free" unless the query says "ad free".
+ * "ad-free" unless the query says "ad free". "$20" and "20%" are words too.
  */
 export function queryRanker(query: string): (fields: SearchFields) => 0 | 1 | 2 | null {
   const q = query.toLowerCase()
-  const split = /\s/.test(q.trim()) ? q.split(/[^\p{L}\p{N}]+/u).filter(Boolean) : []
+  const split = /\s/.test(q.trim()) ? q.match(WORDS) ?? [] : []
   const words = split.length > 1 ? split : []
-  const edge = "[^\\p{L}\\p{N}]"
-  const patterns = words.map((word, i) => {
-    const notFree = words[i + 1] === "free" ? "" : "(?!-free)"
-    return new RegExp(`(?:^|${edge})${singularOrPlural(word)}${notFree}(?:$|${edge})`, "u")
-  })
+  const patterns = words.map((word, i) => wordPattern(word, words[i + 1]))
   return (fields) => {
     const text = fields.map((field) => field.toLowerCase())
     if (text[0].includes(q)) return 0

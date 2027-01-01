@@ -240,12 +240,15 @@ for (const base of ["", "/api"]) {
 
   test(`${base}/mcp search returns what the API and the page return, in the same order`, async () => {
     const rpc = rpcClient(base)
-    for (const query of [undefined, "php", "AI video tools", "AI code", "Windows apps", "video 30% commission", "90 day cookie", "90-day cookie"]) {
-      const result = await rpc("tools/call", { name: "search_programs", arguments: { query } }, CallToolResultSchema)
-      const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
-      const found = slugs(result.structuredContent!.programs as { slug: string }[])
-      assert.ok(found === slugs(searchServer({ query })), `${query}: MCP and API`)
-      assert.ok(found === slugs(searchPage({ query })), `${query}: MCP and page`)
+    const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+    for (const query of [undefined, "php", "AI video tools", "AI code", "Windows apps", "video 30% commission", "$20 commission", "90 day cookie", "90-day cookie"]) {
+      for (const verified of [undefined, true]) {
+        const result = await rpc("tools/call", { name: "search_programs", arguments: { query, verified_only: verified } }, CallToolResultSchema)
+        const found = slugs(result.structuredContent!.programs as { slug: string }[])
+        const label = `${query}${verified ? ", verified only" : ""}`
+        assert.ok(found === slugs(searchServer({ query, verified })), `${label}: MCP and API`)
+        assert.ok(found === slugs(searchPage({ query, verified })), `${label}: MCP and page`)
+      }
     }
   })
 
