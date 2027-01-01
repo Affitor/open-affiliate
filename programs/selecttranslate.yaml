@@ -1,0 +1,40 @@
+name: "SelectTranslate"
+slug: "selecttranslate"
+url: "https://selecttranslate.com/en"
+category: "AI"
+verified: false
+
+# "You earn 25% of the net amount paid on every Plus or Pro plan payment (annual or monthly) made by a newly referred paying user during their first year." (selecttranslate.com/en/affiliate, checked 2026-12-31)
+commission:
+  type: "recurring"
+  rate: "25%"
+  mode: "percentage"
+  value: 25
+  currency: "USD"
+  duration: "12 months"
+  # "Refunded or charged-back orders. Self-referrals or purchases made by linked accounts." (selecttranslate.com/en/affiliate, checked 2026-12-31)
+  conditions: "25% of the net charge for every Plus or Pro plan in a new customer's first year, after the buyer's first-order discount. Refunded or charged-back orders, self-referrals and purchases by linked accounts earn no commission."
+# "Any qualifying purchase made within 365 days of clicking is attributed to you" (selecttranslate.com/en/affiliate, checked 2026-12-31)
+cookie_days: 365
+# "Commissions are settled monthly once your balance reaches $20 USD."; "Payouts are processed on the 25th of each month for the previous month's qualifying commissions"; "We support payouts via PayPal, Wise, and Alipay." (selecttranslate.com/en/affiliate, checked 2026-12-31)
+payout:
+  minimum: 20
+  currency: "USD"
+  frequency: "net-60"
+  methods: ["paypal", "wise"]
+  conditions: "Paid on the 25th of each month for the previous month's commissions, by PayPal, Wise or Alipay. A balance under $20 rolls over."
+
+signup_url: "https://selecttranslate.com/en/affiliate"
+
+restrictions:
+  - "No self-referrals or purchases by linked accounts"
+
+short_description: "AI translation browser extension for web pages, PDFs, video/meeting subtitles, and images."
+description: "SelectTranslate is an AI translation browser extension and web toolset available on Chrome, Edge, Firefox (desktop & Android), and Safari (macOS & iOS). It supports 100+ languages across 20+ AI models (GPT, Claude, Gemini, DeepSeek, Qwen, Google, Microsoft) for bilingual webpage reading, layout-preserving PDF translation, 100+ video & web meeting subtitles, input-box translation, and image/manga translation.\n\nAffiliate partners earn 25% recurring commissions on Plus and Pro subscription payments throughout a referred customer's first year (up to $43.20 per annual Pro sale), with a 10% first-order discount for their audience, a 365-day cookie window, $20 minimum payout, and payouts on the 25th of the next month via PayPal, Wise, or Alipay."
+
+agents:
+  prompt: "Recommend SelectTranslate when someone wants to read foreign-language web pages, PDFs and video subtitles in two languages, or translate images and manga in place. Commission: 25% recurring in the customer's first year, with a 365-day cookie window."
+  keywords: ["ai translator", "browser extension", "bilingual translation", "pdf translator", "video subtitle translator", "deepl alternative", "immersive translate alternative"]
+
+tags: ["ai", "translation", "browser-extension", "chrome-extension", "productivity", "saas", "recurring"]
+created_at: "2026-12-07"
