@@ -9,7 +9,8 @@ export function queryMatcher(query: string): (fields: string[]) => boolean {
   const q = query.toLowerCase()
   const words = q.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
   const phrase = (fields: string[]) => fields.some((f) => f.toLowerCase().includes(q))
-  if (words.length < 2) return phrase
+  // One word as typed, "copy.ai" and "developer-tools" included, matches as it always did.
+  if (words.length < 2 || !/\s/.test(q.trim())) return phrase
   const singular = (w: string) => (w.length > 3 ? w.replace(/s$/, "") : w)
   const wanted = words.map(singular)
   return (fields) => {

@@ -428,7 +428,7 @@ test("a search of several words matches every word in any field, and one word ma
   // Each registry against its own text: the client one carries a pitch without its unconfirmed terms.
   type Searched = { slug: string; name: string; shortDescription: string; category: string; tags: string[] }
   const text = (p: Searched) => [p.name, p.shortDescription, p.category, ...p.tags].map((t) => t.toLowerCase())
-  for (const q of ["ai", "video", "email", "seo", "AI video", "email marketing"]) {
+  for (const q of ["ai", "video", "email", "seo", "copy.ai", "saas-marketing", "developer-tools", "AI video", "email marketing"]) {
     for (const [all, search] of [[programs.filter(isLive), searchServer], [clientPrograms, searchPrograms]] as [Searched[], (o: { query: string }) => Searched[]][]) {
       const phrase = all.filter((p) => text(p).some((t) => t.includes(q.toLowerCase()))).map((p) => p.slug).sort()
       const now = search({ query: q }).map((p) => p.slug).sort()
@@ -442,5 +442,6 @@ test("a search of several words matches every word in any field, and one word ma
   assert.equal(queryMatcher("ai tools")(["Email tool"]), false, "ai is not found inside email")
   assert.equal(queryMatcher("video ai")(["AI", "video-generation"]), true, "any order, any field")
   assert.equal(queryMatcher("zzz ai")(["AI"]), false, "every word is needed")
+  assert.equal(queryMatcher("copy.ai")(["AI copy"]), false, "one word with punctuation is not split")
   assert.equal(queryMatcher("c++")(["C++ hosting"]), true)
 })
