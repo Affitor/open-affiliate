@@ -15,7 +15,7 @@ import type { OasScore } from "../src/lib/oas"
 import { commissionDisplay as commissionDisplayServer, commissionUnknown, confirmedTerms, getProgram, IN_HOUSE, isLive, liveNetworks, livePrograms, networkName, networksByName, networkToSlug, programs, type Program } from "../src/lib/programs"
 import { searchPrograms as searchServer } from "../src/lib/programs"
 import { restListPrograms } from "./surface-test-helpers"
-import { queryRanker } from "../src/lib/query-match"
+import { queryRanker, wordsOnly } from "../src/lib/query-match"
 import { confirmedPitch } from "../src/lib/confirmed-terms"
 import { commissionFigure } from "../src/lib/program-page"
 import { hasNoProgram } from "../src/lib/no-program"
@@ -433,7 +433,9 @@ test("search: the API and the page find the same programs in the same order, on 
     const text = [p.name, confirmedPitch(p, p.shortDescription), p.category, ...p.tags, ...(withDescription ? [confirmedPitch(p, p.description)] : [])].map((t) => t.toLowerCase())
     if (text[0].includes(q.toLowerCase())) return 0
     if (text.some((t) => t.includes(q.toLowerCase()))) return 1
-    return words.length > 0 && words.every((w) => w.test(text.join("\n"))) ? 2 : 3
+    // Word by word, only the name, category and tags count: never a sentence, with descriptions or not.
+    const labels = [p.name, p.category, ...p.tags].join("\n").toLowerCase()
+    return words.length > 0 && words.every((w) => w.test(labels)) ? 2 : 3
   }
   const word = (w: string) => new RegExp(`(^|[^a-z0-9])${w}($|[^a-z0-9])`)
   const queries: [string, RegExp[]][] = [
@@ -442,8 +444,22 @@ test("search: the API and the page find the same programs in the same order, on 
     ["AI video tools", [word("ai"), word("videos?"), word("tools?")]],
     ["AI code", [word("ai"), word("code")]],
     ["Windows apps", [word("windows"), word("apps?")]],
-    // Its words are only in a commission and a hidden text: no result.
-    ["lifetime recurring SSH", [word("lifetimes?"), word("recurring"), word("ssh")]],
+    ["AI video", [word("ai"), word("videos?")]],
+    ["AI writing tools", [word("ai"), word("writing"), word("tools?")]],
+    ["web hosting", [word("web"), word("hosting")]],
+    ["AI agents", [word("ai"), word("agents?")]],
+    ["free phone numbers", [word("free"), word("phone"), word("numbers")]],
+    // Words that sentences hold apart, or deny.
+    ["lifetime recurring SSH", [word("lifetime"), word("recurring"), word("ssh")]],
+    ["lifetime cookie", [word("lifetime"), word("cookie")]],
+    ["instant payout", [word("instant"), word("payout")]],
+    ["meeting bot", [word("meeting"), word("bot")]],
+    ["AI diagnostic agents", [word("ai"), word("diagnostic"), word("agents?")]],
+    ["AI subscription", [word("ai"), word("subscription")]],
+    ["no minimum payout", [word("no"), word("minimum"), word("payout")]],
+    ["no recurring commission", [word("no"), word("recurring"), word("commission")]],
+    ["email free", [word("email"), word("free")]],
+    ["C platform", [word("c"), word("platform")]],
   ]
   // Joined into one string: a failing diff of two lists of a thousand slugs takes minutes to print.
   const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
@@ -485,24 +501,29 @@ test("search with a number or a sign: matched only as typed, on the listing's ow
   }
 })
 
-test("search by words: whole words, a fixed list of plurals, and ad-free is not an ad", () => {
-  const has = (q: string, name: string, ...others: string[]) => queryRanker(q)([name, ...others]) !== null
-  assert.equal(has("ai tools", "Email tool"), false, "ai is not found inside email")
-  assert.equal(has("video ai", "AI", "video-generation"), true, "any order, any field")
-  assert.equal(has("video ads", "Video ad maker"), true, "a short plural")
-  assert.equal(has("video news", "New video editor"), false, "news is not the plural of new")
-  assert.equal(has("class business", "Business classes"), false, "classes is off the plural list")
-  assert.equal(has("iOS software", "SmartReach.io", "Cold email software"), false, "iOS is not the plural of io")
-  assert.equal(has("AI ATS", "AI applications at scale"), false, "ATS is not the plural of at")
-  assert.equal(has("Windows tools", "Window management tool", "90-day cookie window"), false, "Windows is not the plural of window")
-  assert.equal(has("Windows tools", "Tool for Windows"), true)
-  assert.equal(has("Teams app", "App for a team"), false, "a word off the list matches only as typed")
-  assert.equal(has("email ads", "Ad-free email"), false, "ad-free is not an ad")
-  assert.equal(has("ad free email", "Ad-free email"), true)
-  assert.equal(has("free ads", "Free email", "ad-free"), false, "only the words ad free, in that order, mean ad-free")
-  assert.equal(has("ads free email", "Ad-free email"), false, "ads free is not ad free")
-  assert.equal(has("canvas tools", "Canva tool"), false)
-  assert.equal(has("app builder", "Builder for apps"), true)
-  assert.equal(has("copy.ai", "AI copy"), false, "one word as typed is not split")
-  assert.equal(has("zzz ai", "AI"), false, "every word is needed")
+test("search by words: whole words of the name, category and tags, and a fixed list of plurals", () => {
+  const rank = (q: string, labels: [string, ...string[]], ...sentences: string[]) => queryRanker(q)({ labels, sentences })
+  assert.equal(rank("ai tools", ["Email tool"]), null, "ai is not found inside email")
+  assert.equal(rank("video ai", ["AI", "video-generation"]), 2, "any order, any label")
+  assert.equal(rank("video ads", ["Video ad maker"]), 2, "a short plural")
+  assert.equal(rank("app builder", ["Builder for apps"]), 2)
+  assert.equal(rank("video news", ["New video editor"]), null, "news is not the plural of new")
+  assert.equal(rank("class business", ["Business classes"]), null, "classes is off the plural list")
+  assert.equal(rank("iOS software", ["SmartReach.io", "software"]), null, "iOS is not the plural of io")
+  assert.equal(rank("Windows tools", ["Window tool"]), null, "Windows is not the plural of window")
+  assert.equal(rank("Windows tools", ["Tool for Windows"]), 2)
+  assert.equal(rank("zzz ai", ["AI"]), null, "every word is needed")
+  // Sentences match as typed only: loose words would join what they keep apart or deny.
+  assert.equal(rank("lifetime cookie", ["Shop"], "Lifetime commission with a 90-day cookie"), null)
+  assert.equal(rank("meeting bot", ["Notes", "meeting"], "A no-bot recorder"), null, "one word in the labels is not enough")
+  assert.equal(rank("meeting recorder", ["Notes"], "The meeting recorder for teams"), 1)
+  assert.equal(rank("meeting recorder", ["Meeting Recorder"]), 0)
+})
+
+test("search by words: letters and spaces in any script, trimmed; anything else is matched as typed", () => {
+  for (const q of ["  Voilà\tAI  ", "ai", "học máy"]) assert.equal(wordsOnly(q), true, q)
+  for (const q of ["", "  ", "AI-free tools", "C++ platform", "20% tools", "copy.ai", "AI, video"]) assert.equal(wordsOnly(q), false, q)
+  const voila = searchServer({ query: "  Voilà\tAI  " }).map((p) => p.slug)
+  assert.deepEqual(voila, ["voila"])
+  assert.deepEqual(searchPrograms({ query: "  Voilà\tAI  " }).map((p) => p.slug), voila)
 })

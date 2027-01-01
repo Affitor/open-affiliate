@@ -317,7 +317,10 @@ function searchText(p: Program, withDescription = false): SearchFields {
   const key = `${withDescription} ${p.slug}`
   let text = searchTexts.get(key)
   if (!text) {
-    text = [p.name, confirmedPitch(p, p.shortDescription), p.category, ...p.tags, ...(withDescription ? [confirmedPitch(p, p.description)] : [])]
+    text = {
+      labels: [p.name, p.category, ...p.tags],
+      sentences: [confirmedPitch(p, p.shortDescription), ...(withDescription ? [confirmedPitch(p, p.description)] : [])],
+    }
     searchTexts.set(key, text)
   }
   return text

@@ -5,21 +5,18 @@
  */
 const PLURALS = new Set(["ad", "agent", "app", "brand", "creator", "developer", "llm", "tool", "video", "workflow"])
 
-/** A pattern for a word, and for its other number when it is in PLURALS. */
-function singularOrPlural(word: string): string {
+/** A pattern that finds one word of a query in lowercase text, whole, and its other number when it is in PLURALS. */
+function wordPattern(word: string): RegExp {
   const singular = word.replace(/s$/, "")
-  return PLURALS.has(singular) ? `${singular}s?` : word
+  const form = PLURALS.has(singular) ? `${singular}s?` : word
+  return new RegExp(`(?:^|[^\\p{L}\\p{N}])${form}(?:$|[^\\p{L}\\p{N}])`, "u")
 }
 
-/** A pattern that finds one word of a query in lowercase text, whole. */
-function wordPattern(word: string, next: string | undefined): RegExp {
-  // "ad free" as typed also finds "ad-free"; "ads free" does not.
-  const forms = `${singularOrPlural(word)}(?!-free)${next === "free" ? `|${word}` : ""}`
-  return new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${forms})(?:$|[^\\p{L}\\p{N}])`, "u")
+/** What one search reads of a program: its labels (the name first, then category and tags), and its sentences as a reader sees them. */
+export interface SearchFields {
+  labels: [name: string, ...others: string[]]
+  sentences: string[]
 }
-
-/** The text one search reads: the name first, then the other fields, as a reader sees them. */
-export type SearchFields = [name: string, ...others: string[]]
 
 /**
  * Words only: letters and spaces. Any other character can carry the meaning
@@ -36,25 +33,25 @@ export function wordsOnly(query: string): boolean {
  * the /programs page. It gives a program's rank for a query, or null for no match:
  *
  *   0  the query, as one string, is in the name
- *   1  the query, as one string, is in another field
- *   2  every word of it is in the text, in any order and any field, so
- *      "AI video tools" finds a program tagged "video" in the AI category
+ *   1  the query, as one string, is in another label or a sentence
+ *   2  every word of it is in the labels, in any order and any label, so
+ *      "AI video tools" finds a program tagged "video" and "tools" in the AI category
  *
- * Rank 2 needs a query of several words. Words match whole, the plurals above
- * aside, so "ai" does not find "email". A word before "-free" means the opposite: "ads" does not find
- * "ad-free" unless the query says "ad free".
+ * Rank 2 needs a query of several words, and reads no sentences: words picked
+ * out of them join up what they keep apart ("lifetime" commission, 90-day
+ * "cookie") or deny ("no minimum"). Words match whole, the plurals above aside,
+ * so "ai" does not find "email".
  */
 export function queryRanker(query: string): (fields: SearchFields) => 0 | 1 | 2 | null {
   const q = query.toLowerCase()
-  const split = q.trim().split(/\s+/)
-  const words = split.length > 1 ? split : []
-  const patterns = words.map((word, i) => wordPattern(word, words[i + 1]))
-  return (fields) => {
-    const text = fields.map((field) => field.toLowerCase())
-    if (text[0].includes(q)) return 0
-    if (text.some((field) => field.includes(q))) return 1
+  const words = q.trim().split(/\s+/)
+  const patterns = words.length > 1 ? words.map(wordPattern) : []
+  return ({ labels, sentences }) => {
+    const lower = labels.map((label) => label.toLowerCase())
+    if (lower[0].includes(q)) return 0
+    if (lower.some((label) => label.includes(q)) || sentences.some((sentence) => sentence.toLowerCase().includes(q))) return 1
     if (patterns.length === 0) return null
-    const all = text.join("\n")
+    const all = lower.join("\n")
     return patterns.every((pattern) => pattern.test(all)) ? 2 : null
   }
 }

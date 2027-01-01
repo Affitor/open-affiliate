@@ -249,6 +249,8 @@ for (const base of ["", "/api"]) {
         assert.ok(found === slugs(searchServer({ query, verified })), `${label}: MCP and API`)
         assert.ok(found === slugs(searchPage({ query, verified })), `${label}: MCP and page`)
       }
+      const typed = await rpc("tools/call", { name: "search_programs", arguments: { query, commission_type: "recurring" } }, CallToolResultSchema)
+      assert.ok(slugs(typed.structuredContent!.programs as { slug: string }[]) === slugs(searchServer({ query, commissionType: "recurring" })), `${query}, recurring only`)
     }
   })
 
@@ -269,6 +271,9 @@ for (const base of ["", "/api"]) {
         const want = livePrograms.filter((p) => (!verified || p.verified) && [p.name, p.shortDescription, p.category, ...p.tags].some((text) => text.toLowerCase().includes(query)))
         assert.ok(slugs(result.structuredContent!.programs as { slug: string }[]) === slugs(want), `${query}${verified ? ", verified only" : ""}`)
       }
+      const typed = await rpc("tools/call", { name: "search_programs", arguments: { query, commission_type: "recurring" } }, CallToolResultSchema)
+      const want = livePrograms.filter((p) => p.commission.type === "recurring" && [p.name, p.shortDescription, p.category, ...p.tags].some((text) => text.toLowerCase().includes(query)))
+      assert.ok(slugs(typed.structuredContent!.programs as { slug: string }[]) === slugs(want), `${query}, recurring only`)
     }
     assert.equal(sorted, 0)
   })

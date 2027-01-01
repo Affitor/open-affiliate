@@ -156,7 +156,7 @@ export function searchPrograms(
     )
     rank = (program) => (program.name.toLowerCase().includes(query) ? 0 : 1)
   } else {
-    ({ results, rank } = matchQuery(results, options.query, (program) => [program.name, program.shortDescription, program.category, ...program.tags]))
+    ({ results, rank } = matchQuery(results, options.query, (program) => ({ labels: [program.name, program.category, ...program.tags], sentences: [program.shortDescription] })))
   }
 
   switch (options.sort ?? "relevance") {
