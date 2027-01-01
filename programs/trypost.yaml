@@ -2,7 +2,8 @@ name: "TryPost"
 slug: "trypost"
 url: "https://trypost.it"
 category: "Social Media"
-verified: false
+kind: affiliate
+source: community
 
 # "You earn 30% of each Subscription Payment made by your Referred Customers, for as long as they keep paying, subject to these Affiliate Terms." (trypost.it affiliate program terms, checked 2026-12-31)
 commission:
@@ -18,6 +19,7 @@ commission:
 cookie_days: 90
 attribution: "last-click"
 # "Each Commission stays pending for 30 days after the customer's payment."; "We pay approved Commissions once a month, when they add up to at least US$ 50." (trypost.it affiliate program terms, checked 2026-12-31)
+# Method: "using the payment methods offered in the Affiliate Platform", with no list (same, checked 2026-12-31)
 payout:
   minimum: 50
   currency: "USD"
@@ -25,11 +27,14 @@ payout:
   conditions: "Each commission stays pending for 30 days after the customer's payment, then approved commissions are paid once a month. A balance under $50 carries over."
 
 signup_url: "https://trypost.it/affiliates"
+# "Create your affiliate account in a couple of minutes. No cost, no approval hoops." (trypost.it/affiliates, checked 2026-12-31)
+# "We may refuse an application, and we may ask how you plan to promote TryPost before or after accepting you." (trypost.it affiliate program terms, checked 2026-12-31)
 approval: "auto"
+# The program runs on Affonso ("the third-party service we use to run the Program, currently Affonso"), which the network field has no value for (same, checked 2026-12-31)
 
 # Sections 2, 6, 7, 8, 9 and 12 (trypost.it affiliate program terms, checked 2026-12-31)
 restrictions:
-  - "You must be at least 18"
+  - "You must be at least 18, and TryPost may refuse an application"
   - "Say clearly, close to the link, that you may earn a commission"
   - "No bidding on the TryPost name in any ad platform, and add it as a negative keyword in search campaigns"
   - "No ads that link straight to TryPost; they must lead to your own page"
@@ -51,3 +56,9 @@ agents:
 tags: ["saas", "social-media", "scheduling", "open-source", "mcp"]
 submitted_by: "@luizmazini"
 created_at: "2026-12-07"
+not_published:
+  payout.methods: "2026-12-31"
+verified: true
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
+status: active

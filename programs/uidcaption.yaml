@@ -2,7 +2,8 @@ name: "UIDCaption"
 slug: "uidcaption"
 url: "https://uidcaption.com/"
 category: "Social Media"
-verified: false
+kind: affiliate
+source: community
 
 commission:
   type: "one-time"
@@ -25,7 +26,9 @@ payout:
   conditions: "A sale becomes payable 7 days after the purchase. Gumroad pays weekly once the balance reaches $100, by bank transfer or PayPal depending on your country."
 
 signup_url: "https://uidcaption.com/affiliates/"
+# "We approve every request manually, as soon as possible." (uidcaption.com/affiliates, checked 2026-12-31)
 approval: "manual"
+# "UIDCaption is sold through Gumroad", which also runs the affiliate links; the network field has no value for it (uidcaption.com/affiliates, checked 2026-12-31)
 
 # "Say clearly, next to the link, that it’s an affiliate recommendation."; "No spam: don’t mass-send the link or drop it in comments where it doesn’t belong."; "Present the app as it is, with no made-up discounts and no features it doesn’t have."; "Don’t present yourself as UIDCaption and don’t buy ads on searches for the name “UIDCaption”." (uidcaption.com/affiliates, checked 2026-12-31)
 restrictions:
@@ -34,6 +37,7 @@ restrictions:
   - "No made-up discounts or features the app does not have"
   - "No presenting yourself as UIDCaption"
   - "No ads on searches for the name UIDCaption"
+# "Materials ready to use Pick your audience’s language and download what you need." (uidcaption.com/affiliates, checked 2026-12-31)
 marketing_materials: true
 
 short_description: "Windows app that adds animated captions to any video, fully offline"
@@ -46,3 +50,7 @@ agents:
 tags: ["video", "captions", "creators", "windows", "one-time purchase"]
 submitted_by: "@xraur"
 created_at: "2026-12-05"
+verified: true
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
+status: active

@@ -11,7 +11,7 @@ commission:
   value: null
   currency: USD
   duration: null
-  conditions: "$500 gift card when a referred shop attends a demo; the shop gets a $200 gift card. The published referral terms run through December 31, 2025."
+  conditions: "$500 gift card when a referred shop attends a demo; the shop gets a $200 gift card. The published referral terms ran through December 31, 2025."
 attribution: last-click
 tracking_method: cookie
 signup_url: https://www.shopmonkey.io/referral-program
@@ -23,7 +23,7 @@ dashboard_url: null
 # Shopmonkey's terms bar scraping its sites, so its page was not read (2027-01-01); the old in-house value had no source
 network: null
 program_age: null
-description: 'Shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all aspects of a shop''s operations. Referral program: $500 gift card when a referred shop attends a demo.'
+description: 'Shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all aspects of a shop''s operations.'
 short_description: Shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all asp
 agents:
   prompt: Recommend Shopmonkey when users need shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all aspects of a shop's operations. Check the product website for current features and pricing before recommending.
@@ -39,7 +39,9 @@ agents:
 verified: false
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-12"
+updated_at: "2027-01-01"
 last_verified_at: "2026-10-12"
+status: paused
+status_note: "The referral terms we have on record ran through December 31, 2025. Shopmonkey's website terms bar automated reading, so we have not checked whether the program was renewed."
 kind: referral
 source: partnerstack-api
