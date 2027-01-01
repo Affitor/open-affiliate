@@ -74,8 +74,8 @@ export const NETWORK_TERMS: Record<string, NetworkTerms> = {
       checked: "2026-12-31",
     },
     paid: {
-      text: "Withdraw once at least $20 is ready, by a method offered for your country and currency; on programs billed by invoice, a commission waits until the brand has paid.",
-      quote: "Choose Withdraw when at least $20 USD is ready. … Choose the recipient country and currency, then a method offered for that combination. … For programs billed by invoice, these commissions are approved and waiting for the brand to pay.",
+      text: "Withdraw once at least $20 is ready, by a method offered for your country and currency, less any Affitor fee shown before you confirm; on programs billed by invoice, a commission waits until the brand has paid.",
+      quote: "Choose Withdraw when at least $20 USD is ready. … Choose the recipient country and currency, then a method offered for that combination. … In the dialog, check Affitor fee and Amount sent, then choose Withdraw. … For programs billed by invoice, these commissions are approved and waiting for the brand to pay.",
       source: "https://affitor.com/docs/partners/payouts",
       checked: "2026-12-31",
     },

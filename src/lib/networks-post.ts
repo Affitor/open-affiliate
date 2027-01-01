@@ -199,7 +199,7 @@ export function networksFaq(entries: NetworkEntry[], esc: (t: string) => string 
   const awin = entries.find((e) => e.network === "awin")
   faq.push({
     q: "Do affiliate networks charge partners?",
-    a: `Some do. ${awin?.terms ? "Awin asks for a small deposit to join, refunded at your first payment threshold. " : ""}Read each network's payout page before you count on a figure.`,
+    a: `Some do. ${awin?.terms ? "Awin asks for a small deposit to join, refunded at your first payment threshold. " : ""}${entries.some((e) => e.network === "affitor" && e.terms) ? "Affitor can take a fee on a withdrawal, shown before you confirm it. " : ""}Read each network's payout page before you count on a figure.`,
   })
   if (awin?.terms) {
     faq.push({
