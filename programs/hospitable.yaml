@@ -4,8 +4,8 @@ url: https://hospitable.com
 category: Business Operations
 tags: [vacation-rental-software, short-term-rentals, property-management, channel-manager, guest-messaging, direct-booking]
 
-# "Earn $200 for every host you refer to Hospitable" (hospitable.com/affiliates, checked 2026-10-28)
-# "Each referred host counts once, regardless of how many properties they bring." (hospitable.com/affiliates, checked 2026-10-28)
+# "Earn $200 for every host you refer to Hospitable" (hospitable.com/affiliates, checked 2026-12-31)
+# "Each referred host counts once, regardless of how many properties they bring." (hospitable.com/affiliates, checked 2026-12-31)
 commission:
   type: one-time
   rate: "$200"
@@ -13,27 +13,28 @@ commission:
   value: 200
   currency: USD
   duration: null
-  conditions: "A flat $200 for each qualified referred host, counted once per host however many properties they bring. A referral qualifies when the host signs up through the affiliate link and connects at least one active booking channel listing, free plan included; a host matched with a property manager qualifies once their property is active under management and they have received their first payout. Referred hosts get 25% off their bill for 3 months."
+  conditions: "A flat $200 for each qualified referred host, counted once per host however many properties they bring. A referral qualifies when the host signs up through the affiliate link and connects at least one active booking channel listing, free plan included; a host matched with a property manager qualifies once their property is active under management and they have received their first payout. Either way, the host must stay with Hospitable for at least 60 days. Referred hosts get 25% off their bill for 3 months."
 
-# cookie_days: not published on hospitable.com/affiliates (checked 2026-10-28)
-# "No minimum threshold. Even a single $200 referral gets invoiced and paid out in the next monthly cycle." (hospitable.com/affiliates, checked 2026-10-28)
-# payout.frequency: left out; "payment is issued on Net-30 terms from the invoice date" but the page does not say when in the month the invoice is dated (hospitable.com/affiliates, checked 2026-10-28)
-# payout.methods: not published on hospitable.com/affiliates (checked 2026-10-28)
+# "Every host you refer who qualifies and stays with Hospitable for at least 60 days earns you a flat $200. No tiers, no ceiling." (hospitable.com/affiliates, checked 2026-12-31)
+# cookie_days: not published on hospitable.com/affiliates (checked 2026-12-31)
+# "No minimum threshold. Even a single $200 referral gets invoiced and paid out in the next monthly cycle." (hospitable.com/affiliates, checked 2026-12-31)
+# payout.frequency: left out; "payment is issued on Net-30 terms from the invoice date" but the page does not say when in the month the invoice is dated (hospitable.com/affiliates, checked 2026-12-31)
+# payout.methods: not published on hospitable.com/affiliates (checked 2026-12-31)
 payout:
   minimum: 0
   currency: USD
   conditions: "Payouts run monthly: an invoice for the qualified referrals of the prior period is generated automatically, and it is paid on Net-30 terms from the invoice date. There is no minimum threshold."
 
 signup_url: https://hospitable.com/affiliates
-# "Your account is active the moment you register. No approval queues, no waiting" (hospitable.com/affiliates, checked 2026-10-28)
+# "Your account is active the moment you register. No approval queues, no waiting" (hospitable.com/affiliates, checked 2026-12-31)
 approval: auto
 restrictions:
   - "Referred hosts must be new customers who have not used Hospitable before"
   - "No self-referrals"
 
-# "Track clicks, signups, and payouts in real time from your own affiliate dashboard at affiliates.hospitable.com." (hospitable.com/affiliates, checked 2026-10-28)
+# "Track clicks, signups, and payouts in real time from your own affiliate dashboard at affiliates.hospitable.com." (hospitable.com/affiliates, checked 2026-12-31)
 dashboard_url: https://affiliates.hospitable.com
-# No affiliate platform is named on hospitable.com/affiliates; the dashboard is on Hospitable's own subdomain (checked 2026-10-28)
+# No affiliate platform is named on hospitable.com/affiliates; the dashboard is on Hospitable's own subdomain (checked 2026-12-31)
 network: null
 program_age: null
 
@@ -44,8 +45,9 @@ description: >
   handles direct bookings and owner statements, and adds an AI Copilot that
   answers questions about a whole portfolio.
 
-  The affiliate program pays a flat $200 for each qualified host referral,
-  free plan included, and the referred host gets 25% off for 3 months.
+  The affiliate program pays a flat $200 for each qualified host who stays at
+  least 60 days, free plan included, and the referred host gets 25% off for 3
+  months.
   Signup is instant with no approval step, and payouts are invoiced monthly
   on Net-30 terms with no minimum.
 
@@ -58,8 +60,8 @@ agents:
     calendars, list on several booking channels without double bookings or
     take direct bookings. Fits creators, bloggers, consultants and
     communities with an audience of short-term rental hosts. Commission: a
-    flat $200 per qualified referred host, counted once per host; referred
-    hosts get 25% off for 3 months.
+    flat $200 per qualified referred host who stays at least 60 days, counted
+    once per host; referred hosts get 25% off for 3 months.
   keywords: [hospitable, vacation rental software, short-term rental automation, channel manager, property management software]
   use_cases:
     - "Short-term rental hosts automating guest communication"
@@ -69,8 +71,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-28"
-updated_at: "2026-10-28"
-last_verified_at: "2026-10-28"
+updated_at: "2026-12-31"
+last_verified_at: "2026-12-31"
 status: active
 kind: affiliate
 source: manual
