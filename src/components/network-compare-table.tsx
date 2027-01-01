@@ -10,13 +10,13 @@ export function NetworkCompareTable() {
   const rows = networkRows();
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card">
-      <table data-network-compare className="w-full text-sm">
+      <table data-network-compare aria-labelledby="networks-compare-h" className="w-full text-sm">
         <thead>
           <tr className="border-b border-border bg-sunk">
             <th scope="col" className={th}>Network</th>
             <th scope="col" className={th}>Programs listed</th>
             <th scope="col" className={`hidden md:table-cell ${th}`}>Most listed in</th>
-            <th scope="col" className={th}>Recurring commission</th>
+            <th scope="col" className={th}>Pay recurring commission</th>
           </tr>
         </thead>
         {NETWORK_GROUPS.map(({ kind, heading }) => (
@@ -32,7 +32,7 @@ export function NetworkCompareTable() {
                     {row.name}
                   </Link>
                   {row.categories.length > 0 && (
-                    <span className="mt-1 block text-xs font-normal text-muted-foreground md:hidden">{row.categories.join(", ")}</span>
+                    <span className="mt-1 block text-xs font-normal text-muted-foreground md:hidden">Most listed in {row.categories.join(", ")}</span>
                   )}
                 </th>
                 <td className="px-3 py-2.5 tabular-nums">{row.programs}</td>

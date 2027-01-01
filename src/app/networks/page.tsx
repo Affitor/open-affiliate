@@ -182,7 +182,7 @@ export default function NetworksPage() {
         <h1 className="mt-2 text-title md:text-display font-semibold tracking-[-0.03em]">Affiliate Networks</h1>
         <p className="mt-1 font-mono text-meta text-muted-foreground tabular-nums">{cards.length} networks · {inHouse} {inHouse === 1 ? "program" : "programs"} in-house</p>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          An affiliate network gives you one partner account for many brands. Affiliate software runs a single brand&apos;s program, so you join that brand and it pays you.
+          An affiliate network gives you one partner account for many brands. Affiliate software is the tool a brand runs its own program on, so you join that brand&apos;s program rather than a network.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           For example programs on each network, see{" "}
@@ -195,7 +195,7 @@ export default function NetworksPage() {
       <section className="oa-band" aria-labelledby="networks-compare-h">
         <h2 id="networks-compare-h" className="text-lg font-semibold">Compare affiliate networks</h2>
         <p className="mb-4 mt-1 max-w-3xl text-sm text-muted-foreground">
-          Counts are programs listed on OpenAffiliate, not everything a network carries. The last column counts programs whose terms we verified.
+          Counts are programs listed on OpenAffiliate, not everything a network carries. The last column shows how many of each one&apos;s verified programs pay a recurring commission.
         </p>
         <NetworkCompareTable />
         {notCompared.length > 0 && (
@@ -208,9 +208,9 @@ export default function NetworksPage() {
           <h2 id="networks-choose-h" className="text-lg font-semibold">How to choose an affiliate network</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-foreground/80">
             <li><strong className="font-semibold text-foreground">Start with your audience.</strong> Open a network and look for programs your readers would buy from. A long list does not help if none of it fits them.</li>
-            <li><strong className="font-semibold text-foreground">Check whether commission repeats.</strong> Some networks list mostly recurring programs and others list few. Each program page shows how long the commission lasts.</li>
+            <li><strong className="font-semibold text-foreground">Check whether commission repeats.</strong> Some networks list mostly recurring programs and others list few. Check how long it lasts on the program&apos;s page; not every program states it.</li>
             <li><strong className="font-semibold text-foreground">Read the program&apos;s own terms.</strong> Two programs on the same network can differ in commission, cookie window and payout rules.</li>
-            <li><strong className="font-semibold text-foreground">Look beyond networks.</strong> {`${inHouse} of the ${total} programs listed here are run by the brand itself, with no network account.`}</li>
+            <li><strong className="font-semibold text-foreground">Look beyond networks.</strong> {`${inHouse} of the ${total} programs listed here are on no network or affiliate software that we know of.`}</li>
           </ul>
         </div>
       </section>

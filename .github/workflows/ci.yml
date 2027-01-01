@@ -28,7 +28,6 @@ jobs:
       - run: npx tsx --test scripts/saved-programs.test.ts scripts/new-feed.test.ts scripts/created-at.test.ts
       - run: npx tsx --test scripts/posthog-noise.test.ts
       - run: npx tsx --test scripts/apply-cta.test.ts
-      - run: npx tsx --test scripts/network-compare.test.ts
       - run: npx tsx --test scripts/sync-affitor.test.ts
       - run: npx tsx --test scripts/registry-money.test.ts
       - run: npx tsx --test scripts/verify-programs.test.ts
@@ -63,6 +62,7 @@ jobs:
       - run: npx tsx --test scripts/affitor-links.test.ts
       - run: npx tsx --test scripts/docs-og.test.ts
       - run: npx tsx --test scripts/programs-directory.test.ts
+      - run: npx tsx --test --test-force-exit scripts/network-compare.test.ts
       - run: npx tsx --test --test-force-exit scripts/best-posts.test.ts
       - run: npx tsx --test --test-force-exit scripts/best-titles.test.ts
       - run: npm run verify:client-registry

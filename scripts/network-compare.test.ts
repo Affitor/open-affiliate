@@ -19,6 +19,7 @@ test("each row counts the registry's programs; categories that tie are all shown
     const count = (c: string) => programs.filter((p) => p.category === c).length
     assert.ok(r.categories.length <= 3, r.name)
     const least = Math.min(...r.categories.map(count))
+    if (r.programs >= 20) assert.ok(r.categories.length > 0, `${r.name}: no category shown`)
     for (const c of new Set(programs.map((p) => p.category))) {
       if (!r.categories.includes(c)) assert.ok(r.categories.length === 0 || count(c) < least, `${r.name}: ${c} has as many programs as one shown`)
     }
@@ -27,7 +28,7 @@ test("each row counts the registry's programs; categories that tie are all shown
 
 test("a network we do not compare gets no word on how to join it", () => {
   for (const n of NOT_COMPARED) {
-    for (const text of [NETWORK_META[n].description, networkHowToJoin(n)]) assert.doesNotMatch(text, /appl(y|ies)|marketplace|browse|join store|once/i, n)
+    for (const text of [NETWORK_META[n].description, networkHowToJoin(n)]) assert.doesNotMatch(text, /appl(y|ies)|marketplace|browse|join (store|them|it|once)|once/i, n)
     assert.ok(livePrograms.some((p) => p.network === n), `${n} has no live program left: remove it from NOT_COMPARED`)
   }
 })
