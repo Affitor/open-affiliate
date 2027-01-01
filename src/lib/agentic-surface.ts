@@ -59,5 +59,9 @@ export function negotiateMarkdown(request: NextRequest) {
   if (explicit || (markdown && markdownPaths.has(twin))) {
     response.headers.set("Content-Type", "text/markdown; charset=utf-8")
   }
+  // A program's .md twin names its HTML page as the one to index. Agents still read the twin.
+  if (explicit && path.startsWith("/programs/") && markdownPaths.has(path)) {
+    response.headers.set("Link", `<https://openaffiliate.dev${path.slice(0, -".md".length)}>; rel="canonical"`)
+  }
   return response
 }

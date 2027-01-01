@@ -143,6 +143,7 @@ const PLAIN_ANCHORS = new Set([
   "src/app/programs/a-z/letter-bar.tsx | `#${id}`", // A–Z letter jump: an anchor on the same page
   "src/app/page.tsx | `/networks/${networkToSlug(network)}`", // homepage networks band, internal (N-2)
   "src/app/programs/a-z/page.tsx | `/programs/${slug}`", // A–Z directory, internal (N-2)
+  "src/app/programs/a-z/page.tsx | letterPath(g.letter)", // A–Z heading to the letter's own page, internal
   "src/app/programs/programs-view.tsx | `/programs/${r.slug}`", // /programs first page, server-rendered in the list's fallback, internal
   "src/components/affitor-link.tsx | href",
   "src/app/programs/[slug]/track-view.tsx | href",
@@ -169,6 +170,7 @@ const REVIEWED_LINKS = new Set([
   "src/app/layout.tsx | href", // footer list
   "src/app/page.tsx | e.href", // homepage posts: blogEntries()
   "src/app/page.tsx | href",
+  "src/app/programs/a-z/[letter]/page.tsx | letterPath(g.letter)", // the letter pages, internal
   "src/app/rankings/leaderboard/leaderboard-table.tsx | full",
   "src/app/rankings/leaderboard/leaderboard-table.tsx | slug ? `${basePath}?category=${slug}` : basePath",
   "src/components/best-list-view.tsx | e.href", // category "Posts about": blogEntries()

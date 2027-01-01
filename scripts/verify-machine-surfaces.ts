@@ -41,7 +41,7 @@ import { GUIDES, guidePath, guideSelection, guideTitle, type GuidePost } from ".
 import { programMd } from "./generate-md";
 import { affitorAnchorProblems } from "./affitor-checks";
 import { sectionProblems } from "./directory-checks";
-import { directoryGroups, homepageSets } from "../src/lib/programs-directory";
+import { directoryGroups, homepageSets, letterPath } from "../src/lib/programs-directory";
 import { gzipSync } from "node:zlib";
 import {
   commissionDisplay,
@@ -1749,6 +1749,15 @@ async function checkServedPages(): Promise<string> {
       for (const [what, html] of mutations) {
         if (sectionProblems(html, "all-programs", order, true).length === 0) fail(`the /programs/a-z directory check passed a page ${what}`);
       }
+      // Each letter's own page, and a letter that has none.
+      for (const g of directoryGroups(programs)) {
+        const res = await fetch(`${base}${letterPath(g.letter)}`);
+        if (res.status !== 200) fail(`${letterPath(g.letter)} answered ${res.status}`);
+        const problems = sectionProblems(await res.text(), "letter-programs", g.programs.map((p) => p.slug), true);
+        if (problems.length) fail(`${letterPath(g.letter)} ${problems.join("; ")}`);
+      }
+      const noLetter = await fetch(`${base}/programs/a-z/zz`);
+      if (noLetter.status !== 404) fail(`/programs/a-z/zz answered ${noLetter.status}, not 404`);
 
       const homeHtml = await (await fetch(`${base}/`)).text();
       const sets = homepageSets(programs);

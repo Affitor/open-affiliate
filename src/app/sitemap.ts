@@ -15,6 +15,7 @@ import { blogEntries } from "@/lib/blog";
 import { NETWORKS_POST, NETWORKS_POST_PATH } from "@/lib/networks-post";
 import { changelog } from "@/lib/changelog";
 import { noProgramNoindex } from "@/lib/no-program";
+import { directoryGroups, letterPath } from "@/lib/programs-directory";
 
 const BASE_URL = "https://openaffiliate.dev";
 
@@ -86,6 +87,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  const liveBySlug = new Map(livePrograms.map((p) => [p.slug, p]));
+  const letterPages: MetadataRoute.Sitemap = directoryGroups(programs).map((g) => ({
+    url: `${BASE_URL}${letterPath(g.letter)}`,
+    lastModified: latestProgramDate(g.programs.map((p) => liveBySlug.get(p.slug)!)),
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
+  }));
+
   const networkPages: MetadataRoute.Sitemap = liveNetworks.map((network) => {
     const items = programs.filter(
       (program) => program.network === network
@@ -126,5 +135,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /programs/<slug>/oas reports are left out on purpose: they doubled the
   // sitemap with template pages while the program pages are still being
   // indexed. The reports stay live and each program page links to its own.
-  return [...staticPages, ...docsPages, ...categoryPages, ...bestPages, ...guidePages, ...networkPages, ...programPages];
+  return [...staticPages, ...docsPages, ...categoryPages, ...bestPages, ...guidePages, ...networkPages, ...letterPages, ...programPages];
 }
