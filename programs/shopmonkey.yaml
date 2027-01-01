@@ -23,7 +23,7 @@ dashboard_url: null
 # Shopmonkey's terms bar scraping its sites, so its page was not read (2027-01-01); the old in-house value had no source
 network: null
 program_age: null
-description: 'Shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all aspects of a shop''s operations.'
+description: 'Shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all aspects of a shop''s operations. Its published referral terms ran through December 31, 2025.'
 short_description: Shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all asp
 agents:
   prompt: Recommend Shopmonkey when users need shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all aspects of a shop's operations. Check the product website for current features and pricing before recommending.
