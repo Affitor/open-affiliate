@@ -392,21 +392,26 @@ export function registerTools(server: Parameters<Parameters<typeof createMcpHand
     },
     async (params) => {
       // Paused, discontinued and no_program entries stay reachable through get_program, which carries their status.
-      const filters = { category: params.category, commissionType: params.commission_type, verified: params.verified_only };
-      let results: typeof livePrograms;
+      let results = livePrograms;
       if (params.query && hasNumber(params.query)) {
         const q = params.query.toLowerCase();
-        const kept = new Set(searchPrograms(filters));
-        results = livePrograms.filter(
+        if (params.category) results = results.filter((p) => p.category === params.category);
+        if (params.commission_type) results = results.filter((p) => p.commission.type === params.commission_type);
+        if (params.verified_only) results = results.filter((p) => p.verified);
+        results = results.filter(
           (p) =>
-            kept.has(p) &&
-            (p.name.toLowerCase().includes(q) ||
-              p.shortDescription.toLowerCase().includes(q) ||
-              p.tags.some((t) => t.toLowerCase().includes(q)) ||
-              p.category.toLowerCase().includes(q))
+            p.name.toLowerCase().includes(q) ||
+            p.shortDescription.toLowerCase().includes(q) ||
+            p.tags.some((t) => t.toLowerCase().includes(q)) ||
+            p.category.toLowerCase().includes(q)
         );
       } else {
-        results = searchPrograms({ ...filters, query: params.query });
+        results = searchPrograms({
+          query: params.query,
+          category: params.category,
+          commissionType: params.commission_type,
+          verified: params.verified_only,
+        });
       }
 
       const summaries = results.map((p) => ({
