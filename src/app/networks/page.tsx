@@ -61,7 +61,7 @@ function networksData() {
 
   const intro = first
     ? `An affiliate network connects brands with the partners who promote them and pays commission on referred sales. ` +
-      `Of the ${total} live programs in this registry, ${networked} run on ${networks.length} affiliate networks, led by ${networkName(first.network)} with ${first.programCount}; the other ${inHouse} are run in-house by the brand.`
+      `Of the ${total} live programs in this registry, ${networked} run on ${networks.length} affiliate networks, led by ${networkName(first.network)} with ${first.programCount}; the other ${inHouse} are listed as in-house.`
     : `No program in this registry runs on an affiliate network yet.`;
 
   const faq: { q: string; a: string }[] = [];
@@ -86,7 +86,7 @@ function networksData() {
   if (total > 0) {
     faq.push({
       q: "Do you need an affiliate network to join a program?",
-      a: `No. ${inHouse} of the ${total} programs here (${Math.round((inHouse / total) * 100)}%) are listed as in-house, not under a network. Each program's page links to where you apply.`,
+      a: `No. Many brands run their own program. We list ${inHouse} of the ${total} programs here (${Math.round((inHouse / total) * 100)}%) as in-house, not under a network.`,
     });
   }
 
