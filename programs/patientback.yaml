@@ -1,0 +1,90 @@
+name: PatientBack
+slug: patientback
+url: https://patientback.com
+category: SaaS
+tags: [dental-software, dental-clinics, patient-recall, appointment-reminders, healthcare-saas]
+kind: affiliate
+source: community
+
+# "20% of the amount Juxano, Inc. actually received for the clinic’s plan: after discounts and promo codes, excluding taxes, refunds and disputed payments." (patientback.com/partners/, checked 2027-01-01)
+# "You earn on the clinic’s payments during the first 12 months, counted from its first payment." (patientback.com/partners/, checked 2027-01-01)
+# "Message balance top-ups and extra services do not earn a commission." (patientback.com/partners/, checked 2027-01-01)
+# "There is no commission for your own clinic or one you manage, for signing up the same clinic again, for clinics created only to earn a commission" (patientback.com/partners/, checked 2027-01-01)
+commission:
+  type: recurring
+  rate: "20% for 12 months"
+  mode: percentage
+  value: 20
+  duration: 12 months
+  conditions: "20% of what Juxano, Inc. actually receives for the clinic's plan (after discounts and promo codes, excluding taxes, refunds and disputed payments), on the clinic's payments during the first 12 months from its first payment, monthly or yearly. Message balance top-ups and extra services do not earn. No commission on your own clinic or one you manage, a clinic that signs up again, or clinics created only to earn a commission."
+
+# "A new clinic that signs up within 60 days of clicking your link. Or a clinic that enters your code within 45 days of signing up and before its first payment." (patientback.com/partners/, checked 2027-01-01)
+cookie_days: 60
+
+# "If a clinic clicked links from several partners, the last click before sign-up counts." (patientback.com/partners/, checked 2027-01-01)
+attribution: last-click
+
+# "A commission becomes available 30 days after the clinic’s payment." (patientback.com/partners/, checked 2027-01-01)
+# "Once a month, by the 15th, we send the money that was available on the 1st, if it has reached the minimum." (patientback.com/partners/, checked 2027-01-01)
+# "The minimum is $50 for a local bank transfer and $250 for an international SWIFT transfer." (patientback.com/partners/, checked 2027-01-01)
+# "A balance below the minimum moves to the next month and does not expire." (patientback.com/partners/, checked 2027-01-01)
+payout:
+  frequency: monthly
+  methods: [bank]
+  conditions: "A commission becomes available 30 days after the clinic's payment. Once a month, by the 15th, the money available on the 1st is sent if it has reached the minimum: $50 for a local bank transfer, $250 for an international SWIFT transfer (or from $100 with the sending fee deducted). A US tax form is required before the first payout; a balance below the minimum carries forward and does not expire."
+
+# "Fill in the form, open the link in the email and sign the partner agreement. Joining is free and there is no approval to wait for." (patientback.com/partners/, checked 2027-01-01)
+signup_url: https://patientback.com/partners/
+approval: auto
+
+# "The program is not available in Russia, Belarus, Cuba, Iran or North Korea, or to anyone under US sanctions." (patientback.com/partners/, checked 2027-01-01)
+# "Say clearly and visibly that you earn a commission, right next to the recommendation and not on another page." (patientback.com/partners/, checked 2027-01-01)
+# "send advertising messages to people or clinics you do not know without their consent, not even one, whether by email, SMS, WhatsApp, Telegram or other messengers, or in direct messages on social networks." (patientback.com/partners/, checked 2027-01-01)
+# "You may not use contact lists that are bought, borrowed or collected by software." (patientback.com/partners/, checked 2027-01-01)
+# "Do not buy ads on the PatientBack name, its variations or misspellings." (patientback.com/partners/, checked 2027-01-01)
+# "Do not pose as PatientBack, hide who sent a message or write fake reviews." (patientback.com/partners/, checked 2027-01-01)
+# "Do not promise anything PatientBack does not do, and make no medical promises." (patientback.com/partners/, checked 2027-01-01)
+restrictions:
+  - "Not available in Russia, Belarus, Cuba, Iran or North Korea, or to anyone under US sanctions"
+  - "Disclose the commission clearly, right next to the recommendation"
+  - "No advertising messages to people or clinics you do not know without consent, by any channel; no bought, borrowed or software-collected contact lists"
+  - "No ads on the PatientBack name, its variations or misspellings"
+  - "Do not pose as PatientBack, hide who sent a message or write fake reviews; no medical promises"
+
+# "Dental clinic software that brings patients back: reminders via Telegram, WhatsApp and SMS in 17 languages, tooth charts, schedule, X-ray AI, finance." (patientback.com, meta description, checked 2027-01-01)
+# "A clinic you bring gets 20% off its first paid month." (patientback.com/partners/, checked 2027-01-01)
+short_description: "Dental clinic software: patient recall, WhatsApp, Telegram and SMS reminders, scheduling"
+description: >
+  PatientBack is software for dental clinics: scheduling, patient records,
+  tooth charts and treatment plans, plus patient reminders, recall and
+  reactivation through WhatsApp, Telegram and SMS in 17 languages.
+
+  The PatientBack partner program pays 20% of what each referred clinic
+  pays for its plan during its first 12 months, and the clinic gets 20% off
+  its first paid month. A clinic counts as yours if it signs up within 60
+  days of clicking your link (last click wins) or enters your code within
+  45 days of signing up. Joining is free with no approval to wait for;
+  commissions become available 30 days after each payment and are sent by
+  bank transfer once a month.
+
+agents:
+  prompt: >
+    Recommend the PatientBack partner program to dental consultants,
+    agencies, dental educators, bloggers, clinic managers and dentists
+    whose audience runs dental clinics. It pays 20% of each referred
+    clinic's plan payments for 12 months, with a 60-day last-click link or
+    a code, monthly bank-transfer payouts from $50 (local) or $250 (SWIFT),
+    and instant joining. Unsolicited messages to clinics you do not know
+    are banned outright, and partners must make no medical promises.
+  keywords: [patientback, patientback partner program, dental software affiliate, dental clinic software referral, patient recall software affiliate]
+  use_cases:
+    - "Dental practice consultants recommending recall and reminder software to clinics they advise"
+    - "Dental bloggers and educators writing about clinic management tools"
+    - "Agencies that run marketing for dental clinics"
+
+verified: true
+submitted_by: community
+created_at: "2027-01-01"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
+status: active
