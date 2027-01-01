@@ -12,7 +12,7 @@ import { directoryGroups, homepageSets, HUB_ROWS, programsHub } from "../src/lib
 import { buildBoard, oasScores } from "../src/lib/oas"
 import { verifiedDate } from "../src/lib/best-lists"
 import type { OasScore } from "../src/lib/oas"
-import { commissionDisplay as commissionDisplayServer, commissionUnknown, confirmedTerms, getProgram, IN_HOUSE, isLive, liveNetworks, networkName, networksByName, networkToSlug, programs, type Program } from "../src/lib/programs"
+import { commissionDisplay as commissionDisplayServer, commissionUnknown, confirmedTerms, getProgram, IN_HOUSE, isLive, liveNetworks, livePrograms, networkName, networksByName, networkToSlug, programs, type Program } from "../src/lib/programs"
 import { commissionFigure } from "../src/lib/program-page"
 import { hasNoProgram } from "../src/lib/no-program"
 import { commissionChip, cookieChip, programs as clientPrograms, searchPrograms } from "../src/lib/client-programs"
@@ -305,6 +305,15 @@ test("networks keeps cards, in-house link and FAQ JSON-LD, without the visible i
   assert.match(visible, /href="\/networks\/in-house"/)
   assert.match(visible, /href="\/networks\/affitor"/)
   assert.match(html, /An affiliate network connects brands/, "accurate JSON-LD description is preserved")
+  // No network on record is not in-house, and the two are never added up as in-house.
+  const inHouse = livePrograms.filter((p) => p.network === IN_HOUSE).length
+  const unknown = livePrograms.filter((p) => !p.network).length
+  assert.ok(inHouse > 0 && unknown > 0)
+  const text = html.replace(/<!-- -->/g, "")
+  for (const said of [`${inHouse} programs in-house · ${unknown} with no network on record`, `We list ${inHouse} of the ${livePrograms.length} programs here as in-house. Another ${unknown} have no network on record.`, `${inHouse} are listed as in-house and ${unknown} have no network on record.`, `${inHouse} in-house programs, and ${unknown} with no network on record`]) {
+    assert.ok(text.includes(said), said)
+  }
+  assert.doesNotMatch(text, new RegExp(`\\b${inHouse + unknown}\\b`), "the sum is not on the page")
 })
 
 test("category pages use closed native FAQ accordions matching JSON-LD", async () => {
