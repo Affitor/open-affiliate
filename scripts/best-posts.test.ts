@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { BEST_INDEX, BEST_LISTS, HUB_MIN_INDEXED, NO_PROGRAM_SECTION, listCommissionText, bestPath, buildBestList, categoryList, getBestList, indexable, isAiAgentProgram, AI_AGENT_EXCLUDED, noProgramRows, otherLists } from "../src/lib/best-lists"
+import { BEST_INDEX, BEST_LISTS, HUB_MIN_INDEXED, NO_PROGRAM_SECTION, listCommissionText, bestPath, buildBestList, categoryList, getBestList, indexable, listPageTitle, isAiAgentProgram, AI_AGENT_EXCLUDED, noProgramRows, otherLists } from "../src/lib/best-lists"
 import { commissionUnknown, livePrograms } from "../src/lib/programs"
 import sitemap from "../src/app/sitemap"
 import { blogApplyHref } from "../src/lib/apply-cta"
@@ -36,6 +36,7 @@ import {
   earnText,
   postFaq,
   postList,
+  postPageTitle,
   postSelection,
   postTitle,
   readyPost,
@@ -680,6 +681,33 @@ test("a standard post's intro, with its computed picks sentence, stays within ei
     const words = `${post.intro} ${picksSentence(post, selection) ?? ""}`.split(/\s+/).filter(Boolean).length
     assert.ok(words <= 80, `${post.slug}: intro is ${words} words`)
   }
+})
+
+test("a post that keeps its ranked list shows every row of it, in its order, says how many of how many, and its title states the list's counts", () => {
+  const full = POSTS.filter((p) => p.rankedList)
+  assert.deepEqual(full.map((p) => p.slug), ["seo-affiliate-programs"])
+  for (const post of full) {
+    assert.equal(post.layout, "standard")
+    const { html, selection } = renderStandard(post)
+    const list = postList(post)!
+    const { rows, total, verified } = buildBestList(list)
+    const section = html.match(/<section[^>]*data-ranked-list[\s\S]*?<\/section>/)![0]
+    const body = section.slice(section.indexOf("<tbody>"))
+    assert.deepEqual([...body.matchAll(/href="\/programs\/([a-z0-9-]+)"/g)].map((m) => m[1]), rows.map((p) => p.slug))
+    assert.ok(rows.length < total, `${post.slug}: the list is cut, so nothing may call it full`)
+    assert.ok(section.includes(`>Top ${rows.length} ${list.query}</h2>`) && section.includes(`The top ${rows.length} of the ${total} live programs`) && section.includes(`Of the ${total}, ${verified.length} are verified`))
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /full list|complete list/i)
+    const qs = standardFaq(post, selection, typeSplit(post, selection)).map((f) => f.q)
+    assert.ok(qs.some((q) => /pay the most\?$/.test(q)) && qs.some((q) => /^How much do /.test(q)), "the list's own answers stay")
+    // The table is on the page too: an answer about the reviews must say so.
+    const own = standardFaq(post, selection, typeSplit(post, selection)).filter((f) => !/pay the most\?$|^How much do /.test(f.q)).slice(0, 5)
+    for (const f of own) assert.match(f.a, /reviewed here|reviewed program/, f.q)
+    assert.doesNotMatch(own.map((f) => f.a).join(" "), /on this page|programs here|^Each program's/i)
+    assert.ok(html.includes("left out of the reviews until we do"))
+    assert.ok(html.indexOf("data-ranked-list") > html.lastIndexOf("data-post-program="), "the list follows the reviews")
+    assert.equal(postPageTitle(post, selection), listPageTitle(list))
+  }
+  for (const post of STANDARD.filter((p) => !p.rankedList)) assert.doesNotMatch(renderStandard(post).html, /data-ranked-list/, post.slug)
 })
 
 test("only the posts that opt in render the standard layout", () => {
