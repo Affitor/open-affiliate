@@ -18,9 +18,9 @@
  * infrastructure, so the only way in is through the brand. Direct means the
  * brand runs the program itself.
  *
- * Classified from each network's own pages. Dub and Lemon Squeezy were once
- * filed as software; both now run a directory where partners browse and apply
- * (dub.co/help/article/program-marketplace, Lemon Squeezy's Affiliate Hub).
+ * Classified from each network's own pages. Dub was once filed as software; it
+ * now runs a directory where partners browse and apply
+ * (dub.co/help/article/program-marketplace).
  */
 export type NetworkKind = "marketplace" | "software" | "direct"
 
@@ -98,8 +98,7 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
   lemonsqueezy: {
     name: "Lemon Squeezy",
     kind: "marketplace",
-    description:
-      "Merchant of record for software and digital products, with an Affiliate Hub where affiliates browse and join store programs.",
+    description: "Merchant of record for software and digital products.",
     website: "https://www.lemonsqueezy.com",
     logo: "/logos/lemon-squeezy.jpg",
   },
@@ -147,6 +146,9 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
     logo: null,
   },
 }
+
+/** Networks we cannot describe from a source we may read: listed with their programs, but not compared, and no word on how to join. */
+export const NOT_COMPARED: readonly string[] = ["lemonsqueezy"]
 
 /** Display name for a stored network value. Unknown values are title-cased. */
 export function networkName(network: string): string {

@@ -47,6 +47,8 @@ import {
   commissionDisplay,
   categories,
   categoryToSlug,
+  NOT_COMPARED,
+  networkKind,
   networkToSlug,
   programs,
   isLive,
@@ -1236,7 +1238,40 @@ const cardRows = [...byCount].sort((a, b) =>
 const inHouseCount = networkRows.find((row) => row.network === IN_HOUSE)?.count ?? 0;
 const plural = (n: number) => `${n} ${n === 1 ? "program" : "programs"}`;
 
-const anchors = [...networksIndex.matchAll(/<a [^>]*href="\/networks\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+/** The comparison table, recounted here from the registry: networks, then software, most programs first. */
+const compareTable = /<table data-network-compare[\s\S]*?<\/table>/.exec(networksIndex)?.[0] ?? "";
+if (!compareTable) fail("networks.html has no comparison table");
+const compareRows = ["marketplace", "software"].flatMap((kind) =>
+  byCount.filter((row) => networkKind(row.network) === kind && !NOT_COMPARED.includes(row.network))
+);
+const compareLinks = [...compareTable.matchAll(/href="\/networks\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+sameRows("networks.html comparison", compareLinks, compareRows.map((row) => networkToSlug(row.network)));
+const compareOrder = [...compareTable.matchAll(/scope="rowgroup"[^>]*>([^<]+)<|href="\/networks\/([a-z0-9-]+)"/g)].map((m) => m[1] ?? m[2]);
+const slugsOf = (kind: string) => compareRows.filter((row) => networkKind(row.network) === kind).map((row) => networkToSlug(row.network));
+sameRows("networks.html comparison groups", compareOrder, ["Affiliate networks", ...slugsOf("marketplace"), "Affiliate software", ...slugsOf("software")]);
+const compareCells = compareTable
+  .split("<tr")
+  .filter((tr) => tr.includes('href="/networks/'))
+  .map((tr) => [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => visibleText(m[1]).trim()));
+compareRows.forEach((row, i) => {
+  const mine = liveList.filter((p) => p.network === row.network);
+  const recurring = mine.filter((p) => p.verified && p.commission.type === "recurring").length;
+  const [count, categories, share] = compareCells[i] ?? [];
+  const want = row.verified < 5 ? "—" : `${recurring} of ${row.verified} verified`;
+  if (count !== String(row.count) || share !== want) {
+    fail(`networks.html comparison row for ${row.network} should show "${row.count}" and "${want}", and shows "${count}" and "${share}"`);
+  }
+  // Each category named is at least as common as any left out.
+  const size = (category: string) => mine.filter((p) => p.category === category).length;
+  const named = categories === "—" ? [] : (categories ?? "").split(", ");
+  const left = [...new Set(mine.map((p) => p.category))].filter((category) => !named.includes(category));
+  if (named.length && Math.min(...named.map(size)) <= Math.max(0, ...left.map(size))) {
+    fail(`networks.html comparison row for ${row.network} names ${categories}, and another category is as common`);
+  }
+});
+
+const cardsHtml = networksIndex.slice(networksIndex.indexOf("data-networks-list"));
+const anchors = [...cardsHtml.matchAll(/<a [^>]*href="\/networks\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
 sameRows(
   "networks.html cards",
   anchors.map((m) => m[1]),
@@ -1270,7 +1305,7 @@ const faq = (
 ).map((q) => ({ q: q.name ?? "", a: q.acceptedAnswer?.text ?? "" }));
 const [top1, top2, top3] = byCount;
 const faqWant: [string, string[]][] = [
-  ["What is an affiliate network?", cardRows.map((row) => networkName(row.network))],
+  ["What is an affiliate network?", cardRows.filter((row) => !NOT_COMPARED.includes(row.network)).map((row) => networkName(row.network))],
   [
     "Which affiliate network has the most programs?",
     top1
