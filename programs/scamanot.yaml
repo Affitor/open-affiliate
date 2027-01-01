@@ -15,7 +15,8 @@ commission:
   duration: "lifetime"
   # "One-Time Report purchases do not earn a commission."; "Commissions are not earned on free trials, refunded payments, disputed payments or chargebacks, self-referrals, or fraudulent transactions." (scamanot.com/affiliate-terms.html, checked 2026-12-31)
   # "If the commission has already been paid, we will deduct it from your future commissions, which may leave your balance below zero." (scamanot.com/affiliate-terms.html, checked 2026-12-31)
-  conditions: "40% of each subscription charge for as long as the referred subscriber stays subscribed and your affiliate account is active. One-Time Report purchases, free trials, refunded or disputed charges, chargebacks, self-referrals and fraudulent transactions earn no commission. A commission on a charge that is later refunded or disputed is taken back, from later commissions if it was already sent."
+  # "We may terminate your participation immediately, without notice, if we reasonably determine that you have violated these Terms"; "This does not include commissions that are refunded, disputed, or cancelled for a violation of these Terms." (scamanot.com/affiliate-terms.html, checked 2026-12-31)
+  conditions: "40% of each subscription charge for as long as the referred subscriber stays subscribed and your affiliate account is active. One-Time Report purchases, free trials, refunded or disputed charges, chargebacks, self-referrals and fraudulent transactions earn no commission. A commission on a charge that is later refunded or disputed is taken back, from later commissions if it was already sent. Breaking the terms can end your participation at once and cancel unpaid commissions."
 # "The cookie has a 90-day attribution window." (scamanot.com/affiliate-terms.html, checked 2026-12-31)
 cookie_days: 90
 # "Payouts are made via PayPal"; "You can request a payout at any time through your affiliate dashboard once you have the minimum available"; "Each commission becomes available for payout 30 days after it is recorded." (scamanot.com/affiliate-terms.html, checked 2026-12-31)
@@ -35,7 +36,12 @@ approval_time: "1-5 business days"
 # The brand runs the program itself: "You can request a payout at any time through your affiliate dashboard", with links in the format "https://scamanot.com?ref=YOURCODE" (scamanot.com/affiliate-terms.html, checked 2026-12-31)
 network: in-house
 
-# Sections 2, 7 and 8 of the affiliate terms (scamanot.com/affiliate-terms.html, checked 2026-12-31)
+# Section 2: "Be at least 18 years of age"; "Have an active platform"; "Have a valid PayPal account to receive payments"; "Receive written approval from us via email before beginning promotion" (scamanot.com/affiliate-terms.html, checked 2026-12-31)
+# Section 7: "You must clearly and conspicuously disclose that you earn a commission when recommending Scamanot.com"; "Make false or misleading claims about Scamanot.com's capabilities, pricing, or results"; "Use spam, unsolicited email, or robocall promotion"; "Engage in cookie stuffing, forced clicks, or any form of fraudulent attribution"; "Create or use fake reviews, fake testimonials, or impersonate other users" (same)
+# Section 7, paid search: "Use paid search advertising on branded keywords" (same)
+# Section 7: "Work with others, or use multiple accounts, to buy and then cancel, refund, or dispute subscriptions in order to collect commissions"; "Sub-affiliate or share your referral code with other affiliates for split commissions without explicit written permission" (same)
+# Section 7: "For the full breakdown of what we approve and what's off-limits by platform and content type, see our Affiliate Standard." (same). That page could not be read: it refused our request on 2027-01-01.
+# Section 8: "Create websites, social handles, or accounts that could be mistaken for official Scamanot.com properties" (same)
 restrictions:
   - "You must be at least 18, with an active platform and a valid PayPal account, and have written approval before you start promoting"
   - "Clearly disclose that you earn a commission"
@@ -44,7 +50,9 @@ restrictions:
   - "No false or misleading claims, fake reviews or testimonials, or impersonation"
   - "No cookie stuffing, forced clicks or self-referrals"
   - "No sub-affiliates or sharing your code for split commissions without written permission"
-  - "No websites, accounts or domain names that could be mistaken for Scamanot"
+  - "No buying and then cancelling, refunding or disputing subscriptions, alone or with others, to collect commissions"
+  - "No sites or accounts that could be mistaken for Scamanot, and no domains containing its name or close variations"
+  - "Scamanot's Affiliate Standard page sets further rules by platform and content type; read it before promoting"
 
 short_description: "AI-powered scam investigator for suspicious messages, links, job offers and investment pitches."
 # "We don't store your searches. Ever." (scamanot.com, checked 2026-12-31)

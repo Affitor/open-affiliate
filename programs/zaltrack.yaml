@@ -16,7 +16,8 @@ commission:
   duration: "12 months"
   # "What counts Plans and credit packs"; "12 months from the customer's first payment" (www.zaltrack.dev/affiliates, checked 2026-12-31)
   # "A payment that is refunded or lost to a dispute cancels or reduces its commission; if the commission was already paid, the amount is deducted from your next payouts."; "cancel commissions earned in breach of these rules or through fraud, including by deducting amounts already paid for them from your next payouts"; "Deleting your account ends your participation and cancels the commissions not yet paid out" (www.zaltrack.dev/terms §8, last updated December 31, 2026, checked 2026-12-31)
-  conditions: "30% of each charge before tax, plans and credit packs, for 12 months from the referred customer's first purchase. A refund or lost dispute cancels or reduces the commission, and can be deducted from later earnings. Breaking the rules or fraud can cancel commissions, including amounts already received, and can close the account. Deleting your ZalTrack account ends your participation and cancels the commissions you have not yet received."
+  # "we can end your participation by email with 30 days' notice" (www.zaltrack.dev/terms §8, checked 2026-12-31)
+  conditions: "30% of each charge before tax, plans and credit packs, for 12 months from the referred customer's first purchase. A refund or lost dispute cancels or reduces the commission, and can be deducted from later earnings. Breaking the rules or fraud can cancel commissions, including amounts already received, and can close the account. Deleting your ZalTrack account ends your participation and cancels the commissions you have not yet received. ZalTrack can also end your participation with 30 days' notice."
 
 # "Someone who creates an account within 60 days of clicking your link." "If they clicked several affiliates' links, the last click counts." (www.zaltrack.dev/affiliates, checked 2026-12-31)
 cookie_days: 60
