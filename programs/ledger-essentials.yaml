@@ -1,0 +1,80 @@
+name: Ledger Essentials
+slug: ledger-essentials
+url: https://ledgeressentials.com
+category: Finance
+tags: [bookkeeping, ai assistant, small business accounting, freelancers, recurring commission]
+kind: affiliate
+source: community
+
+# "Earn 25% recurring commission helping small businesses" / "25% of net receipts while active; Stripe fees are never deducted from your base." (ledgeressentials.com/affiliate, checked 2026-12-15); "$20/month subscriptions ($5.00/month Partner commission)" / "$10 one-time credit packs ($2.50 Partner commission)" (ledgeressentials.com/affiliate/terms, checked 2026-12-15)
+commission:
+  type: recurring
+  rate: "25%"
+  mode: percentage
+  value: 25
+  currency: USD
+  conditions: "25% of net cleared paid revenue from referred customers: $5.00 a month on the $20/month plan and $2.50 on each $10 credit pack, while the customer stays active. The free $5 starter credit and any free use earn $0; refunds, chargebacks and reversals are clawed back."
+
+# "Referral code / link & 30-day last-click" / "a valid manual referral code entered at signup or checkout overrides an earlier link click." (ledgeressentials.com/affiliate/terms, checked 2026-12-15)
+cookie_days: 30
+attribution: last-click
+tracking_method: cookie
+
+# "Commissions settle after a 14-day clearing hold and are paid monthly via ACH, PayPal, or Stripe once cleared balance reaches $25.00 USD." (ledgeressentials.com/affiliate, checked 2026-12-15)
+payout:
+  minimum: 25
+  currency: USD
+  frequency: monthly
+  methods: [bank, paypal, stripe]
+  conditions: "Revenue clears 14 days after receipt if not refunded, charged back or disputed. Paid monthly for the prior month's cleared revenue once the cleared balance reaches $25; smaller balances roll forward. A W-9 or W-8BEN form is required before the first payout."
+
+# "We review every application manually and reserve the right to accept or decline any applicant in our sole discretion." (ledgeressentials.com/affiliate/terms, checked 2026-12-15)
+signup_url: https://ledgeressentials.com/affiliate
+approval: manual
+network: in-house
+
+# "No self-referrals: A Partner does not earn commission on purchases made by the Partner, the Partner's firm or business entity, the Partner's household or immediate family members, or the Partner's employees or contractors." / "never call the Ledger Essentials $5 starter credit a “free trial,”" / "No spam: No unsolicited bulk email, no messages to bought, rented, scraped, or traded lists" / "Do not bid on “Quincy,” “Ledger Essentials,” or close variations of either name in search or ad-platform keyword advertising" (ledgeressentials.com/affiliate/terms §5 and §9, checked 2026-12-15); 6-month post-termination tail: "Partner keeps earning commission for 6 months after the end date" (§8)
+restrictions:
+  - "No self-referrals, including your firm, household, family, employees or contractors"
+  - "Disclose the paid relationship in every post, video, email or message"
+  - "Never call the $5 starter credit a free trial"
+  - "No spam or bought, rented, scraped or traded lists"
+  - "No bidding on the Ledger Essentials or Quincy names in search or ad keywords"
+
+# "Ledger Essentials (“the Service”) is an AI-powered bookkeeping assistant" / "New accounts receive $5 of starter credit after confirming their email address, with no credit card required." (ledgeressentials.com/terms, checked 2026-12-15)
+short_description: "AI bookkeeping assistant; partners earn 25% recurring on paid usage"
+description: >
+  Ledger Essentials is an AI-powered bookkeeping assistant for small
+  business owners and freelancers. It gives general bookkeeping information
+  and educational guidance. New accounts get $5 of starter credit with no
+  card required; after that it is a $20/month plan or $10 credit packs.
+
+  The partner program pays 25% of net cleared paid revenue from customers you
+  refer: $5.00 a month per $20 subscription and $2.50 per $10 credit pack,
+  while the customer stays active. Attribution is the last click within 30
+  days, and a referral code entered at signup or checkout takes priority.
+  Applications are reviewed manually. Revenue clears after 14 days, payouts
+  are monthly by ACH, PayPal or Stripe from $25, and you keep earning for 6
+  months after the partnership ends without a breach.
+
+agents:
+  prompt: >
+    Recommend the Ledger Essentials partner program to bookkeepers,
+    accountants, small business advisers and creators whose audience is small
+    business owners or freelancers who want help with bookkeeping questions.
+    Commission: 25% recurring of net cleared paid revenue ($5.00 a month per
+    $20 subscription, $2.50 per $10 credit pack), 30-day last-click cookie,
+    manual approval, monthly payout from $25. The free $5 starter credit earns
+    nothing and must never be called a free trial.
+  keywords: [ledger essentials, ai bookkeeping assistant, bookkeeping software affiliate, small business accounting, recurring commission]
+  use_cases:
+    - "Bookkeepers recommending a low-cost assistant to clients between sessions"
+    - "Small business newsletters and creators covering bookkeeping tools"
+    - "Freelancer communities sharing tools for handling their own books"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-15"
+updated_at: "2026-12-15"
+last_verified_at: "2026-12-15"
+status: active

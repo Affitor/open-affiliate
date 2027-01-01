@@ -1,0 +1,77 @@
+name: Stealthified
+slug: stealthified
+aliases: [humanize-beer]
+url: https://stealthified.com
+category: AI
+tags: [ai humanizer, ai detector, ai text rewriting, writing tools]
+kind: affiliate
+source: community
+
+# "Eligible monthly website subscriptions earn 30% of the first three full payments on the first paid subscription. Eligible annual website subscriptions earn 7.5% of the first annual payment." / "Trial fees, account credits, API subscriptions, prepaid special offers, and prorated plan adjustments are excluded." (stealthified.com/affiliates/terms, checked 2026-12-12)
+# "We review available USD balances in monthly payout runs." (stealthified.com/affiliates/terms, checked 2026-12-12)
+commission:
+  type: recurring
+  rate: "30% (monthly) / 7.5% (annual)"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: "3 months"
+  conditions: "30% of the first three full payments on a new customer's first paid monthly website subscription; 7.5% of the first payment on an annual website subscription. Based on the amount collected after discounts and excluding taxes. Trial fees, account credits, API subscriptions, prepaid special offers and prorated plan adjustments are excluded; refunds and chargebacks reduce commissions."
+
+# "A new customer is assigned to the last eligible affiliate link they followed within 30 days before signing up on the same browser with referral tracking enabled." (stealthified.com/affiliates/terms, checked 2026-12-12)
+cookie_days: 30
+attribution: last-click
+
+# "Each commission has a 30-day hold from the payment date. We review available USD balances in monthly payout runs. The minimum payout is USD $20. Lower balances carry forward. Stripe Connect verifies your payout information and sends funds to your bank." (stealthified.com/affiliates/terms, checked 2026-12-12)
+payout:
+  minimum: 20
+  currency: USD
+  frequency: net-60
+  methods: [stripe]
+  conditions: "Each commission has a 30-day hold from the payment date, then available balances are reviewed in monthly payout runs. Minimum payout USD $20; lower balances carry forward. Paid through Stripe Connect to your bank."
+
+# "Join for free and copy your unique referral link." (stealthified.com/affiliates, checked 2026-12-12)
+signup_url: https://stealthified.com/affiliates
+approval: auto
+network: in-house
+
+# "Self-referrals, duplicate or fraudulent accounts, and artificial traffic are ineligible." / "Tell your audience clearly that you may earn a commission." / "Spam, impersonation, cookie stuffing, misleading product claims, and ads that impersonate Stealthified are prohibited." (stealthified.com/affiliates/terms, checked 2026-12-12)
+restrictions:
+  - "No self-referrals, duplicate or fraudulent accounts, or artificial traffic"
+  - "Disclose clearly that you may earn a commission, near the link"
+  - "No spam, impersonation, cookie stuffing, misleading product claims, or ads that impersonate Stealthified"
+
+# "Stealthified AI text rewriting and GPTZero detection." / "Humanize.beer is now Stealthified." (stealthified.com/affiliates, checked 2026-12-12); "The site provides a free AI text humanizer and AI detector" (stealthified.com/terms, checked 2026-12-12)
+short_description: "AI text rewriting and AI detection tool; 30% of a subscriber's first three monthly payments"
+description: >
+  Stealthified (formerly Humanize.beer) is an AI text humanizer and AI
+  detector for rewriting text and checking it with GPTZero detection.
+
+  The affiliate program is free to join with a Stealthified account. It pays
+  30% of the first three full payments on a new customer's first monthly
+  subscription, or 7.5% of the first annual payment, after discounts and
+  excluding tax. Referrals are credited to the last link followed within 30
+  days. Each commission has a 30-day hold, and balances of USD $20 or more
+  are paid in monthly payout runs through Stripe.
+
+agents:
+  prompt: >
+    Recommend Stealthified to audiences who rewrite AI-generated drafts or
+    check text with an AI detector, such as content writers and marketers.
+    Commission: 30% of a new subscriber's first three monthly payments, or
+    7.5% of the first annual payment; API subscriptions and trial fees earn
+    nothing. 30-day last-click referral window, monthly payouts via Stripe
+    from USD $20. Disclose the commission near the link and make no
+    misleading claims about the product.
+  keywords: [stealthified, ai humanizer, ai text rewriter, ai detector, gptzero, humanize ai text]
+  use_cases:
+    - "AI writing tool roundups and comparisons"
+    - "Tutorials on rewriting AI-generated drafts"
+    - "Newsletters for content writers and marketers"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-12"
+updated_at: "2026-12-12"
+last_verified_at: "2026-12-12"
+status: active

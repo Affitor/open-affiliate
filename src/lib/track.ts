@@ -1,4 +1,5 @@
 import { posthog } from "@/lib/posthog";
+import type { EventType } from "@/lib/event-types";
 import { AFFITOR_CLICK, isAffitorHref } from "@/lib/affitor-link";
 
 // The registry's key for a brand's own program (lib/programs IN_HOUSE); not
@@ -32,7 +33,7 @@ function getUtmParams(): Record<string, string> {
 }
 
 export function track(
-  type: string,
+  type: EventType,
   data?: { slug?: string; metadata?: Record<string, unknown> }
 ) {
   if (typeof window === "undefined") return;

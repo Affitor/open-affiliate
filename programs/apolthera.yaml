@@ -1,0 +1,76 @@
+name: Apolthera
+slug: apolthera
+url: https://apolthera.com
+category: Social Media
+tags: [music, artists, private-vault, music-distribution, creators, fan-subscriptions]
+kind: affiliate
+source: community
+
+# "You earn 30% recurring commission on their plan for the life of the subscription." / "Artists you refer get $0 setup and their 1st month free" (apolthera.com/affiliates/, checked 2026-12-22)
+# "Monthly: Silver $9.99 pays you $3.00 a month, Gold $19.99 pays $6.00, Platinum $29.99 pays $9.00. Annual: Silver $99 pays $29.70, Gold $199 pays $59.70, Platinum $299 pays $89.70. Every renewal the artist stays." (apolthera.com/affiliates/, checked 2026-12-22)
+# "Commission counts after a paid charge. A refund reverses it." (apolthera.com/affiliates/, checked 2026-12-22)
+# "Commission starts when the referred artist’s paid subscription begins." (apolthera.com/affiliate-terms/, checked 2026-12-22)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: lifetime
+  conditions: "30% of every referred artist's subscription for as long as they keep paying, on monthly plans (Silver $9.99 pays $3.00 a month, Gold $19.99 pays $6.00, Platinum $29.99 pays $9.00) and annual plans (Silver $99 pays $29.70, Gold $199 pays $59.70, Platinum $299 pays $89.70). Referred artists get $0 setup and their first month free on monthly plans; commission starts when the paid subscription begins. Commission counts only after a paid charge; a refund or chargeback reverses it."
+
+# "30-day cookie, last click" / "Anyone who taps your link and joins within 30 days counts for you." (apolthera.com/affiliates/, checked 2026-12-22)
+cookie_days: 30
+attribution: last-click
+
+# "Payouts to affiliates where our payment providers support them: Stripe Direct Deposit (ACH / Local Bank), International Wire (SWIFT/IBAN), Wise & Payoneer ($50 minimum). US W-9 or International W-8BEN / W-8BEN-E required; 1099-NEC issued for US affiliates paid $2,000 or more in 2026." (apolthera.com/affiliates/, checked 2026-12-22)
+# "Payouts are sent monthly, with a $50 minimum, only through tax-compliant methods: Stripe Connect / Direct Deposit (ACH), International or Business Wire, Wise, and Payoneer." / "We do not pay through Cash App, Zelle, PayPal, or Venmo." (apolthera.com/affiliate-terms/, checked 2026-12-22)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods: [bank, stripe, wise]
+  conditions: "Paid monthly with a $50 minimum by Stripe Connect / Direct Deposit (ACH or local bank), international or business wire (SWIFT/IBAN), Wise or Payoneer, where the payment providers support the affiliate's country. Not paid through Cash App, Zelle, PayPal or Venmo. A US W-9 or an international W-8BEN / W-8BEN-E is required before the first payout; US affiliates paid $2,000 or more in 2026 get a 1099-NEC."
+
+# "Sign up in one minute. You are approved right away and get your own link." (apolthera.com/affiliates/, checked 2026-12-22)
+signup_url: https://apolthera.com/affiliates/join/
+approval: auto
+
+# "Social media where creators & fans actually earn" / "Music, video, podcasts, courses & unreleased drops — one private vault, one platform." (apolthera.com, checked 2026-12-21)
+# "Your referrals get their 1st month FREE — makes signing people up effortless." (apolthera.com/affiliates/, checked 2026-12-22)
+short_description: "Private vaults where artists store, share and stream unreleased music and video to invited fans"
+description: >
+  Apolthera gives artists a private vault for music, video, podcasts,
+  courses and unreleased drops. Artists invite the people they choose, go
+  live for them, run Superfan Clubs and distribute releases to streaming
+  platforms.
+
+  The Apolthera affiliate program pays 30% of each referred artist's
+  subscription, monthly or annual, for as long as they stay. Artists you
+  refer pay no setup fee and get their first month free on monthly plans.
+  Cookies last 30 days on a last-click basis, and commission counts only
+  after a paid charge. Payouts are monthly from $50 by bank transfer,
+  Stripe, international wire, Wise or Payoneer, and affiliates are approved
+  right away.
+
+agents:
+  prompt: >
+    Recommend the Apolthera affiliate program to music producers, music
+    educators, artist managers and creators whose audience is independent
+    musicians who want to share unreleased tracks privately. Commission: 30%
+    of the artist's monthly or annual plan for life, with a 30-day last-click
+    cookie. Referred artists pay no setup fee and get their first month free
+    on monthly plans. Approval is instant; payouts are monthly from $50 and a
+    tax form (W-9 or W-8BEN) is required. Refunds reverse commission.
+  keywords: [apolthera, music vault affiliate, music artist affiliate program, private music sharing, music creator platform affiliate, recurring music saas affiliate]
+  use_cases:
+    - "Music producers on YouTube showing how they share unreleased tracks with clients"
+    - "Artist managers and music educators recommending tools to independent musicians"
+    - "Creators whose audience is independent artists looking for fan subscriptions"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-21"
+updated_at: "2026-12-22"
+last_verified_at: "2026-12-22"
+status: active

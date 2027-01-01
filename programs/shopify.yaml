@@ -4,26 +4,35 @@ url: https://www.shopify.com
 category: E-Commerce
 tags: [e-commerce, online-store, dropshipping, point-of-sale, website-builder]
 
+# "Earn up to" / "$150 USD" / "per qualified referral." (www.shopify.com/affiliates, checked 2026-12-29)
 commission:
   type: one-time
-  rate: "up to $150"
-  mode: tiered
+  rate: "Up to $150"
+  mode: flat
   value: 150
   currency: USD
   duration: null
-  conditions: "Paid per qualified referral when a new merchant buys a full-price Basic, Grow or Advanced plan through your link. The amount varies by the referral's location; $150 is the maximum. No commission cap."
+  # "Commission amounts vary by referral location." / "There is no cap on how much you can earn as a Shopify Affiliate" (www.shopify.com/affiliates, checked 2026-12-29)
+  conditions: "Paid per qualified referral when a new merchant buys a full-price Basic, Grow or Advanced plan through your link; the amount varies by the referral's location and $150 is the maximum. No commission cap. A referral who starts a free trial is tracked for up to 400 days until the store becomes a paid, full-price store."
 
+# "We track all referrals for 30 days from the moment someone clicks your link." (www.shopify.com/affiliates, checked 2026-12-29)
 cookie_days: 30
 
 payout:
+  # "The Shopify Affiliate Program requires that you earn a minimum balance of $10 USD before withdrawals can be made." (www.shopify.com/affiliates, checked 2026-12-29)
   minimum: 10
   currency: USD
+  # "Shopify issues commissions to your balance only once a month on the 22nd of each month, for the prior month’s referrals." (www.shopify.com/affiliates, checked 2026-12-29)
   frequency: monthly
+  # "The Shopify Affiliate Program supports payment by direct deposit to your bank account or PayPal in most countries." (www.shopify.com/affiliates, checked 2026-12-29)
   methods: [bank, paypal]
+  conditions: "Commissions are issued to your balance once a month on the 22nd, for the prior month's referrals. Affiliates can choose to be paid when their balance reaches a certain amount or on a bi-weekly basis; withdrawals need a minimum balance of $10 USD."
 
 signup_url: https://www.shopify.com/affiliates
+# "Applications to join our program are typically processed within 24 hours." (www.shopify.com/affiliates, checked 2026-12-29)
 approval: manual
 approval_time: "24 hours"
+# "full priced Shopify store plan" / "not every application is approved" / "Own and manage an active website" / "Have an established audience" (www.shopify.com/affiliates, checked 2026-12-29)
 restrictions:
   - "Commission only on full-price Basic, Grow or Advanced plans"
   - "Applicants need an active website or an established audience; not every application is approved"
@@ -61,8 +70,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-12"
-updated_at: "2026-10-12"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

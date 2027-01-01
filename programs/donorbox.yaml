@@ -6,55 +6,57 @@ tags: [nonprofit, fundraising, donations, donation-forms, peer-to-peer-fundraisi
 
 commission:
   type: recurring
-  # "Earn a 15% commission on your referral's Donorbox fees for their first three years on Donorbox." (donorbox.org/affiliate-partner-program, checked 2026-10-13)
+  # "Earn a 15% commission on your referral’s Donorbox fees for their first three years on Donorbox." (donorbox.org/affiliate-partner-program, checked 2026-12-29)
   rate: "15%"
   mode: percentage
   value: 15
   currency: USD
   duration: 3 years
-  conditions: "Paid on a referred organization's platform, add-on and integration fees for its first three years on Donorbox. Donorbox Premium payments are excluded. Only sign-ups through your affiliate link count; clients cannot be added retroactively."
+  conditions: "Paid on a referred organization's platform fees and its separate add-on or integration fees for three years from its sign-up; Donorbox Pro subscription fees count too, but annual or monthly Donorbox Premium payments do not. Only sign-ups through your affiliate link count; clients cannot be added retroactively."
 
-# "Tracking cookies last 45 days." (donorbox.org/affiliate-terms, checked 2026-10-13)
+# "Tracking cookies last 45 days." (donorbox.org/affiliate-terms, checked 2026-12-29)
 cookie_days: 45
 
-# Minimum withheld: affiliate terms 4.1 says $50, while 4.4 says no thresholds (brand capture 2026-10-19).
-# "The minimum commission payout is $50." and "The Affiliate Program only supports PayPal" (donorbox.org/affiliate-terms, checked 2026-10-13)
-# "we'll pay out your commission within 10 days of receiving your client's monthly Donorbox fees" (donorbox.org/affiliate-partner-program, checked 2026-10-13)
+# Minimum withheld: affiliate terms 4.1 says $50, while 4.4 says no thresholds; the program page says $50 twice (checked 2026-12-29).
+# "The minimum commission payout is $50." and "The Affiliate Program only supports PayPal" (donorbox.org/affiliate-terms, checked 2026-12-29)
+# "we’ll pay out your commission within 10 days of receiving your client’s monthly Donorbox fees" (donorbox.org/affiliate-partner-program, checked 2026-12-29)
 payout:
-  conditions: "The affiliate terms disagree on the minimum: section 4.1 says \"The minimum commission payout is $50.\" Section 4.4 says \"We do not enforce any payout thresholds.\" Confirm the applicable threshold before relying on either statement."
+  conditions: "The affiliate terms disagree on the minimum: section 4.1 says \"The minimum commission payout is $50.\" Section 4.4 says \"We do not enforce any payout thresholds.\" The program page states $50. Commission is paid within 10 days of the monthly bill generated for the referred user."
   currency: USD
   frequency: monthly
   methods: [paypal]
 
 conflicts:
   - field: payout.minimum
-    quote: "https://donorbox.org/explore/affiliate-terms \u00a74.1: \"The minimum commission payout is $50.\" Same document \u00a74.4: \"We do not enforce any payout thresholds.\" Captured 2026-10-19."
+    quote: "donorbox.org/affiliate-terms \u00a74.1: \"The minimum commission payout is $50.\" Same document \u00a74.4: \"We do not enforce any payout thresholds.\" Checked 2026-12-29."
+    values: [50, 0]
 signup_url: https://donorbox.org/affiliate-partner-program
 approval: manual
 approval_time: "Usually 2-3 business days"
 
 restrictions:
-  # "Use of LinkedIn Ads, Meta Ads, Twitter Ads, TikTok ads, and other similar display advertising platforms are allowed. It is required that you contact the Donorbox Team before running any paid campaigns" (https://donorbox.org/explore/affiliate-terms, checked 2026-10-18)
+  # "Use of LinkedIn Ads, Meta Ads, Twitter Ads, TikTok ads, and other similar display advertising platforms are allowed. It is required that you contact the Donorbox Team before running any paid campaigns" (donorbox.org/affiliate-terms, checked 2026-12-29)
   - "Contact the Donorbox team before running any paid campaigns"
-  # "All creatives and copy must be approved by the Donorbox team for running ad campaigns on the above advertising platforms." (https://donorbox.org/explore/affiliate-terms, checked 2026-10-18)
+  # "All creatives and copy must be approved by the Donorbox team for running ad campaigns on the above advertising platforms." (donorbox.org/affiliate-terms, checked 2026-12-29)
   - "All creatives and copy for ad campaigns on those platforms must be approved by the Donorbox team"
-  # "Use of Donorbox’s logo, brand name or brand related keywords on any ad-related creatives is strictly prohibited without prior approval by the Donorbox team." (https://donorbox.org/explore/affiliate-terms, checked 2026-10-18)
+  # "Use of Donorbox’s logo, brand name or brand related keywords on any ad-related creatives is strictly prohibited without prior approval by the Donorbox team." (donorbox.org/affiliate-terms, checked 2026-12-29)
   - "No Donorbox logo, brand name or brand-related keywords on ad creatives without prior approval by the Donorbox team"
-  # "Use of Google Ads is strictly prohibited without any exceptions." (https://donorbox.org/explore/affiliate-terms, checked 2026-10-18)
+  # "Use of Google Ads is strictly prohibited without any exceptions." (donorbox.org/affiliate-terms, checked 2026-12-29)
   - "Google Ads is prohibited, without exceptions"
-  # "The use of practices that conflict with Donorbox’s marketing efforts cannot be used." (https://donorbox.org/explore/affiliate-terms, checked 2026-10-18)
+  # "The use of practices that conflict with Donorbox’s marketing efforts cannot be used." (donorbox.org/affiliate-terms, checked 2026-12-29)
   - "Practices that conflict with Donorbox's marketing efforts cannot be used"
-  # "Misrepresenting or inaccurately describing Donorbox services, products, brand, or trademark." (https://donorbox.org/explore/affiliate-terms, checked 2026-10-18)
+  # "Misrepresenting or inaccurately describing Donorbox services, products, brand, or trademark." (donorbox.org/affiliate-terms, checked 2026-12-29)
   - "No misrepresenting or inaccurately describing Donorbox services, products, brand or trademark"
-  # "Misleading Users and prospective Users in a manner which implies the inclusion of any product, service, or experience beyond that expressly depicted on Donorbox’s website." (https://donorbox.org/explore/affiliate-terms, checked 2026-10-18)
+  # "Misleading Users and prospective Users in a manner which implies the inclusion of any product, service, or experience beyond that expressly depicted on Donorbox’s website." (donorbox.org/affiliate-terms, checked 2026-12-29)
   - "No misleading users or prospective users into implying any product, service or experience beyond what Donorbox's website depicts"
-  # "Abusing our Affiliate Program or using any fraudulent practices to drive User Conversions or gain commission." (https://donorbox.org/explore/affiliate-terms, checked 2026-10-18)
+  # "Abusing our Affiliate Program or using any fraudulent practices to drive User Conversions or gain commission." (donorbox.org/affiliate-terms, checked 2026-12-29)
   - "No abusing the Affiliate Program or fraudulent practices to drive conversions or gain commission"
-  # "We strictly prohibit the Conversion of an entity who you know is not a legitimate prospective Donorbox customer." (https://donorbox.org/explore/affiliate-terms, checked 2026-10-18)
+  # "We strictly prohibit the Conversion of an entity who you know is not a legitimate prospective Donorbox customer." (donorbox.org/affiliate-terms, checked 2026-12-29)
   - "No converting an entity you know is not a legitimate prospective Donorbox customer"
 marketing_materials: true
-dashboard_url: https://donorbox.tapfiliate.com
-network: tapfiliate
+# "The Kiflo software we partner with in order for you to use to participate in the Affiliate Program." (donorbox.org/affiliate-terms, checked 2026-12-29); Kiflo is not in the network list
+dashboard_url: https://donorbox.kiflo.com/signin
+network: null
 program_age: null
 
 description: >
@@ -88,8 +90,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-19"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

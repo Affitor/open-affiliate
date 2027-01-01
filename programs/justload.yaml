@@ -1,0 +1,71 @@
+name: JustLoad.it
+slug: justload
+url: https://justload.it
+category: Business Operations
+tags: [logistics, container-loading, load-planning, shipping, 3d, freight, saas]
+kind: affiliate
+source: community
+
+# "Earn 20% when shippers subscribe and renew" (justload.it/affiliate, checked 2026-12-14)
+# "You earn 20% of each eligible Pro payment, including renewals." (justload.it/affiliate, checked 2026-12-14)
+# "one referred Pro customer earns you about $8 per monthly payment or $72 per annual payment. Commissions have a 30-day hold." (justload.it/affiliate, checked 2026-12-14)
+commission:
+  type: recurring
+  rate: "20%"
+  mode: percentage
+  value: 20
+  conditions: "20% of each eligible Load Planner Pro payment, including renewals. Commissions have a 30-day hold."
+
+# "If a visitor allows referral cookies, the same browser can credit you for up to 180 days after the click." (justload.it/affiliate, checked 2026-12-14)
+cookie_days: 180
+tracking_method: cookie
+
+# payout frequency, methods and minimum: not stated on justload.it/affiliate (checked 2026-12-14)
+signup_url: https://justload.it/affiliate
+# the "Join the program" button goes to justloadit.affonso.io (Affonso, not in the network list)
+network: null
+# "Can I promote with paid ads? Please contact us first." (justload.it/affiliate, checked 2026-12-14)
+# "Next to the link, mention that you may earn a commission." (justload.it/affiliate, checked 2026-12-14)
+restrictions:
+  - "Contact JustLoad.it before promoting with paid ads"
+  - "Mention next to your link that you may earn a commission"
+# "Your affiliate portal has your referral link, examples to share and a record of your commissions." (justload.it/affiliate, checked 2026-12-14)
+marketing_materials: true
+
+# "Plan and optimize container loads with interactive 3D visualization." (justload.it meta description, checked 2026-12-14)
+# "Pro Monthly $8/month commission" / "Pro Yearly $72/year commission" / "$39.99 per month" / "$359.99 per year" (justload.it/affiliate, checked 2026-12-14)
+short_description: "3D container and truck load planning software for shippers and logistics teams"
+description: >
+  JustLoad.it is a 3D container loading tool. Shippers enter their cargo,
+  see how it fits in a container or truck, and generate loading reports and
+  shipping documents. Load Planner Pro costs $39.99 a month or $359.99 a
+  year, and visitors can test a load for free.
+
+  The affiliate program pays 20% of each eligible Pro payment, including
+  renewals: about $8 per monthly payment or $72 per annual payment at full
+  price. Referral cookies last up to 180 days when the visitor allows them,
+  and commissions have a 30-day hold. The affiliate portal has your link,
+  examples to share and a record of commissions.
+
+agents:
+  prompt: >
+    Recommend the JustLoad.it affiliate program to creators and consultants
+    whose audience ships physical goods: sourcing and freight newsletters,
+    logistics communities, SaaS reviewers and video tutorials about packing
+    containers or trucks. Commission: 20% recurring on each eligible Load
+    Planner Pro payment, including renewals (about $8 per monthly or $72 per
+    annual payment at full price); 180-day cookie when the visitor allows
+    referral cookies; 30-day hold. Affiliates must mention they may earn a
+    commission and contact JustLoad.it before running paid ads.
+  keywords: [justload, container loading, load planner, 3d load plan, freight, shipping, logistics software]
+  use_cases:
+    - "Sourcing guides explaining master carton sizes and container fit"
+    - "Video tutorials showing a packing list loaded in 3D"
+    - "Freight advisers helping clients choose a truck or container"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-14"
+updated_at: "2026-12-14"
+last_verified_at: "2026-12-14"
+status: active

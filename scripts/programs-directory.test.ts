@@ -321,8 +321,10 @@ test("best-of post FAQs use the shared accordion and preserve JSON-LD answers", 
   const post = POSTS[0]
   const list = postList(post)!
   assert.ok(list)
+  // On the day its newest terms were read, so the test does not depend on when it runs.
+  const asOf = new Date(Math.max(...post.programs.map((c) => Date.parse(getProgram(c.slug)?.lastVerifiedAt ?? "")).filter(Number.isFinite)))
   assertFaqAccordion(renderToStaticMarkup(createElement(BestPostView, {
-    post, list, selection: postSelection(post), path: `/best/${post.slug}`,
+    post, list, selection: postSelection(post, asOf), path: `/best/${post.slug}`,
     parent: { name: "Categories", href: "/categories" },
   })))
 })

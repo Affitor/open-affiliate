@@ -13,7 +13,7 @@ function hashIp(ip: string): string {
   return createHash("sha256").update(ip + "openaffiliate-salt").digest("hex").slice(0, 16);
 }
 
-// GET /api/votes/check?slugs=vercel,stripe — check if current user voted
+// GET /api/votes/check?slugs=vercel,hubspot — check if current user voted
 export async function GET(req: NextRequest) {
   const supabase = getSupabase();
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()

@@ -6,18 +6,18 @@ tags: [uptime-monitoring, website-monitoring, ssl-monitoring, cron-monitoring, p
 
 commission:
   type: recurring
-  # "Get 20% LIFETIME commission by promoting the world's leading uptime monitoring service." (uptimerobot.com/affiliate, checked 2026-10-13)
+  # "You get a 20% lifetime, recurring commission on every full-price payment from a user who signs up and subscribes through your affiliate link." (uptimerobot.com/affiliate, checked 2026-12-29)
   rate: "20%"
   mode: percentage
   value: 20
   currency: USD
   duration: lifetime
-  conditions: "Paid on each monthly or annual payment from a referred user for as long as they keep their subscription active. Commission is on full-price payments; on a discounted price it is reduced by the discount percentage. A separate refer-a-friend offer adds UptimeRobot merch for 5+ paying referrals."
+  conditions: "Paid on each monthly or annual payment from a referred user for as long as they keep their subscription active. Commission is on full-price payments; on a discounted price it is reduced by the discount percentage. A separate refer-a-friend program gives UptimeRobot merch from 2 paying referrals. Payout may be held until at least 2 referred users have upgraded to a paid plan."
 
-# "Cookies are valid for 30 days, so the referred user needs to register the UptimeRobot account within 30 days" (uptimerobot.com/affiliate, checked 2026-10-13)
+# "30 days. The user needs to create their UptimeRobot account within 30 days of clicking your link." (uptimerobot.com/affiliate, checked 2026-12-29)
 cookie_days: 30
 
-# "The commissions are paid once a month via PayPal. You can request the payout upon reaching a minimum threshold of $100." (uptimerobot.com/affiliate, checked 2026-10-13)
+# "Commissions are paid once a month via PayPal. You can request a payout once your balance reaches $100." (uptimerobot.com/affiliate, checked 2026-12-29)
 payout:
   minimum: 100
   currency: USD
@@ -25,27 +25,31 @@ payout:
   methods: [paypal]
 
 signup_url: https://uptimerobot.com/affiliate/
+# "You're accepted automatically, so you can start right away." (uptimerobot.com/affiliate, checked 2026-12-29)
 approval: auto
+# "Coupon sites" / "PPC ads that link directly to any UptimeRobot website, including tools and landing pages" / "Self-referrals, i.e. creating another account and referring yourself" (uptimerobot.com/affiliate, checked 2026-12-29)
 restrictions:
   - "No coupon sites"
   - "No PPC ads linking directly to any UptimeRobot website"
   - "No UptimeRobot brand or tool names in PPC ads, domains, subdomains or social media profiles"
   - "No self-referrals"
 
-dashboard_url: https://dashboard.uptimerobot.com/account/affiliate
-network: in-house
+# dashboard_url: the affiliate page now sends applicants to Reditus and says "No UptimeRobot account needed" (uptimerobot.com/affiliate, checked 2026-12-29); no affiliate dashboard link is on the page
+dashboard_url: null
+# "Fill in the short form on Reditus and you're in." (uptimerobot.com/affiliate, checked 2026-12-29). Reditus is not in the network list.
+network: null
 program_age: null
 
 description: >
-  UptimeRobot is an uptime monitoring service used by over 3.4 million users.
+  UptimeRobot is an uptime monitoring service used by over 3.5 million users.
   It checks websites, ports, keywords, cron jobs, ping and SSL certificates,
   and alerts you when something goes down.
 
   The affiliate program pays 20% lifetime recurring commission on every
   monthly or annual payment from users who sign up through your link, for as
-  long as they stay subscribed. There is no approval process: enable the
-  affiliate program in a free UptimeRobot account and start sharing your
-  link. The cookie lasts 30 days, and payouts go out monthly via PayPal once
+  long as they stay subscribed. There is no approval process: fill in the
+  short form on Reditus and start sharing your link; no UptimeRobot account is
+  needed. The cookie lasts 30 days, and payouts go out monthly via PayPal once
   you reach $100.
 
 short_description: "Uptime, SSL, port and cron job monitoring with alerts"
@@ -66,8 +70,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-13"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

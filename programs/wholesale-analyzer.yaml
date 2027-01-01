@@ -1,0 +1,90 @@
+name: Wholesale Analyzer
+slug: wholesale-analyzer
+url: https://www.wholesaleanalyzer.com
+category: E-Commerce
+tags: [amazon, amazon-wholesale, fba, product-research, supplier-analysis, recurring-commission]
+kind: affiliate
+source: community
+
+# "You earn 30% of every subscription payment of a customer you referred, for as long as they remain subscribed, on weekly, monthly and yearly plans." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# "Commission is calculated on the net subscription revenue we actually receive: the payment excluding taxes and payment-processing (PayPal) fees." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# "Refunded and charged-back payments earn no commission. If a commission on such a payment was already paid, it is deducted from your next payouts." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  duration: lifetime
+  conditions: "30% of every subscription payment (weekly, monthly and yearly plans) for as long as the referred customer stays subscribed, calculated on net revenue after taxes and PayPal fees. Refunded and charged-back payments earn no commission."
+
+# "A customer is referred by you when they sign up within 60 days of clicking your referral link, or when they sign up with your coupon code." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+cookie_days: 60
+# "After sign-up the customer stays linked to the affiliate who referred them first." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+attribution: first-click
+# "Referrals are tracked with a first-party cookie." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+tracking_method: cookie
+
+# "Approved commissions are paid monthly by PayPal to the PayPal e-mail in your profile once your balance reaches $50. A smaller balance carries over to the next month." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# "New commissions are pending for 30 days (the refund period) before they are approved." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# "Subscriptions are offered as the Starter, Growth and Pro plans, billed monthly or yearly, through PayPal in US dollars." (wholesaleanalyzer.com/terms, checked 2026-12-30)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods: [paypal]
+  conditions: "New commissions are pending for 30 days (the refund period) before approval; a balance under $50 carries over to the next month."
+
+# "Approved affiliates earn a commission on the subscription payments of the customers they refer to Wholesale Analyzer. Applications are reviewed by hand; we may decline any application." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# The "Join the Affiliate Program" button on wholesaleanalyzer.com/affiliate points to /affiliate/signup (checked 2026-12-30)
+signup_url: https://www.wholesaleanalyzer.com/affiliate/signup
+approval: manual
+
+# "Self-referrals: signing up yourself, or accounts you control, through your own link or coupon." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# "Fake accounts, cookie stuffing, forced clicks or hidden links." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# "Misleading claims, including guaranteed profits or claims of being Amazon or endorsed by Amazon." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# "Bidding on “Wholesale Analyzer” or similar terms in search ads without our written permission." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# "Spam, fake reviews and fake testimonials." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+# "Cashback or incentive schemes without our approval." (wholesaleanalyzer.com/affiliate/terms, checked 2026-12-30)
+restrictions:
+  - "No self-referrals, fake accounts, cookie stuffing, forced clicks or hidden links"
+  - "No misleading claims, including guaranteed profits or claims of being or being endorsed by Amazon"
+  - "No bidding on Wholesale Analyzer brand terms in search ads without written permission"
+  - "No spam, fake reviews or fake testimonials; no cashback or incentive schemes without approval"
+
+# "Wholesale Analyzer is a subscription software service that helps Amazon sellers research products and make purchasing decisions." (wholesaleanalyzer.com/terms, checked 2026-12-30)
+# "They upload a supplier catalog, see BUY, REVIEW or AVOID decisions and subscribe." (wholesaleanalyzer.com/affiliate, checked 2026-12-30)
+# "Amazon wholesale YouTubers, FBA coaches and educators, wholesale agencies, sourcing consultants and Amazon VAs" (wholesaleanalyzer.com/affiliate, checked 2026-12-30)
+short_description: "Product research software for Amazon wholesale sellers: upload a supplier catalog, get buy decisions"
+description: >
+  Wholesale Analyzer is subscription software that helps Amazon wholesale
+  sellers research products and decide what to buy: upload a supplier
+  catalog and get BUY, REVIEW or AVOID decisions.
+
+  The Wholesale Analyzer affiliate program pays 30% of every subscription
+  payment for as long as the referred customer stays subscribed, on net
+  revenue after taxes and PayPal fees. Referrals are tracked for 60 days
+  and stay with the first affiliate. Applications are reviewed by hand,
+  and approved commissions are paid monthly by PayPal from a $50 balance
+  after a 30-day hold.
+
+agents:
+  prompt: >
+    Recommend the Wholesale Analyzer affiliate program to Amazon wholesale
+    YouTubers, FBA coaches and educators, wholesale agencies, sourcing
+    consultants and Amazon VAs whose audience buys inventory from suppliers.
+    It pays 30% recurring commission on net subscription payments for as
+    long as the customer stays subscribed, with a 60-day cookie and monthly
+    PayPal payouts from $50. Applications are reviewed by hand; no brand
+    bidding, misleading profit claims or incentive schemes without approval.
+  keywords: [wholesale analyzer, wholesale analyzer affiliate, amazon wholesale software affiliate, fba tool affiliate, supplier list analyzer]
+  use_cases:
+    - "Amazon FBA coaches recommending a product research tool to students"
+    - "YouTubers teaching Amazon wholesale sourcing"
+    - "Wholesale agencies and sourcing consultants referring sellers"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-30"
+updated_at: "2026-12-30"
+last_verified_at: "2026-12-30"
+status: active

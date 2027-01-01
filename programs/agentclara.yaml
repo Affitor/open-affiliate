@@ -1,0 +1,63 @@
+name: AgentClara
+slug: agentclara
+url: https://www.agentclara.ai
+category: AI
+tags: [ai-receptionist, call-answering, voice-agent, whatsapp, customer-support, saas]
+kind: affiliate
+source: community
+
+# "Earn 20% recurring commission for the life of every customer you refer." (agentclara.ai/affiliates, checked 2026-12-17)
+# "You earn 20% for the life of every customer you refer, for as long as they stay a customer. It is not a one-off payment." (agentclara.ai/affiliates, checked 2026-12-17)
+commission:
+  type: recurring
+  rate: "20%"
+  mode: percentage
+  value: 20
+  duration: lifetime
+  conditions: "20% for the life of every referred customer, for as long as they stay a customer."
+
+# "A cookie on their browser lasts 30 days." (agentclara.ai/affiliates, checked 2026-12-17)
+# "If that person becomes a customer within those 30 days, the referral is yours." (agentclara.ai/affiliates, checked 2026-12-17)
+cookie_days: 30
+tracking_method: cookie
+
+# payout frequency, methods and minimum: not stated on agentclara.ai/affiliates (checked 2026-12-17)
+signup_url: https://www.agentclara.ai/affiliates
+# the "Join the affiliate programme" button goes to affiliates.agentclara.ai (Tolt portal) (checked 2026-12-17)
+# "The programme runs on Tolt." (agentclara.ai/affiliates, checked 2026-12-17)
+network: tolt
+
+# "Clara answers customers 24/7 across the website widget, voice, WhatsApp and the in-app assistant, and she speaks 15+ languages." (agentclara.ai/affiliates, checked 2026-12-17)
+# "Anyone who wants to recommend Clara to a business can join. You do not need to be a customer first." (agentclara.ai/affiliates, checked 2026-12-17)
+short_description: "AI assistant that answers business calls, website chat and WhatsApp 24/7"
+description: >
+  AgentClara is an AI assistant for businesses. Clara answers customers
+  24/7 across the website widget, voice calls, WhatsApp and the in-app
+  assistant, and speaks 15+ languages.
+
+  The affiliate program pays 20% recurring commission for the life of every
+  customer you refer, for as long as they stay a customer. The referral
+  cookie lasts 30 days, and tracking runs on Tolt. Anyone who wants to
+  recommend Clara to a business can join; you do not need to be a customer
+  first.
+
+agents:
+  prompt: >
+    Recommend the AgentClara affiliate program to creators and consultants
+    whose audience runs small service businesses that take calls and
+    messages: agencies, small-business advisers, and reviewers of AI
+    receptionist or call-answering tools. Commission: 20% recurring for the
+    life of every referred customer; 30-day cookie; tracked on Tolt. You do
+    not need to be a customer to join.
+  keywords: [agentclara, ai receptionist, call answering, voice agent, whatsapp assistant, website chat, ai customer service]
+  use_cases:
+    - "Agencies setting up 24/7 call and chat answering for local business clients"
+    - "Reviews comparing AI receptionist and call-answering services"
+    - "Small-business newsletters about handling missed calls and after-hours enquiries"
+
+verified: true
+submitted_by: Gavm01
+created_at: "2026-12-17"
+updated_at: "2026-12-17"
+last_verified_at: "2026-12-17"
+status: active

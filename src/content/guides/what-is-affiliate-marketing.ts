@@ -7,7 +7,7 @@ import type { GuidePost } from "@/lib/guides"
  */
 export const guide: GuidePost = {
   slug: "what-is-affiliate-marketing",
-  checked: "2026-10-21",
+  checked: "2026-12-29",
   title: (year) => `What Is Affiliate Marketing? (${year} Guide)`,
   description:
     "Affiliate marketing is performance-based: brands pay only when a sale happens. See who takes part and the key terms, from commission to cookie window.",
@@ -43,12 +43,12 @@ export const guide: GuidePost = {
         },
         {
           title: "A share of every payment for a set period",
-          text: "A recurring commission that stops after a fixed time. Visme pays a share of every transaction from a referred paying customer for a year.",
+          text: "A recurring commission that stops after a fixed time. OmniSEO pays a share of every payment a referral makes in their first year.",
           link: { label: "Recurring programs", href: "/best/recurring-affiliate-programs" },
         },
         {
           title: "A share for the customer's lifetime",
-          text: "A recurring commission with no end date while the customer keeps paying. Pikzels pays a share of all payments from your referrals, for life.",
+          text: "A recurring commission with no end date while the customer keeps paying. Browse AI pays a share of every payment for as long as a referral stays subscribed.",
           link: { label: "Lifetime commission programs", href: "/best/lifetime-affiliate-programs" },
         },
         {
@@ -78,14 +78,14 @@ export const guide: GuidePost = {
       why: "hosting.com is a web hosting company with shared, WordPress, VPS, dedicated and reseller hosting, domains and SSL certificates. Its {affiliate program} pays a share of the customer's first invoice on hosting products, up to a cap per sale, once the customer stays active for a set period.",
     },
     {
-      slug: "visme",
+      slug: "omniseo",
       bestFor: "Example of a year of payments",
-      why: "Visme is a visual content platform for presentations, documents, infographics, charts, reports and social media graphics. Its {partner program} pays a share of every transaction from referred paying customers for a year.",
+      why: "OmniSEO shows brands where they appear in AI answers and what to change to be recommended more often. Its {affiliate program} pays a share of every payment a referral makes in their first year.",
     },
     {
-      slug: "pikzels",
+      slug: "browse-ai",
       bestFor: "Example of a lifetime commission",
-      why: "Pikzels is an AI thumbnail maker for YouTube that turns a prompt into a thumbnail, recreates thumbnails that already work and scores them on viewer behavior. Its {affiliate program} on FirstPromoter pays a share of all payments from your referrals, for life.",
+      why: "Browse AI lets people extract and monitor data from websites without code. Its {affiliate program} pays a share of every payment for as long as a referral stays subscribed, upgrades included.",
     },
     {
       slug: "greengeeks",
@@ -96,7 +96,7 @@ export const guide: GuidePost = {
   rulesIntro:
     "How a program pays is only part of its terms; the rules decide whether a sale counts. These come from the programs above:",
   rules: [
-    { slug: "visme", text: "Visme: no cash backs, rewards or other incentives to obtain the sale without prior approval." },
+    { slug: "omniseo", text: "OmniSEO: no ads that compete with its own, and no cookie stuffing or pop-ups." },
     { slug: "greengeeks", text: "GreenGeeks: a referral must keep an active hosting account for a set period, or the commission is reversed." },
     { slug: "hosting-com", text: "hosting.com: no self-referrals." },
   ],

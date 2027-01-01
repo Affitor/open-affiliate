@@ -1,0 +1,74 @@
+name: Scryptex Labs
+slug: scryptex-labs
+url: https://scryptexlabs.com
+category: Design
+tags: [website design, small business websites, ai chatbot, website hosting, poland]
+kind: affiliate
+source: community
+
+# "The partner earns 20% of the amount actually paid by the client for the website (after the discount, excluding the chatbot subscription and extra languages), only on that client's first website payment." (scryptexlabs.com/en/partner/terms/, checked 2026-12-15)
+commission:
+  type: one-time
+  rate: "20%"
+  mode: percentage
+  value: 20
+  conditions: "20% of what the client actually pays for the website, on that client's first website payment only. The chatbot subscription and extra language versions earn no commission. A refund or dispute cancels the commission."
+
+# "The last click on a partner link within 30 days (cookie) or a code entered at checkout." (scryptexlabs.com/en/partner/terms/, checked 2026-12-15)
+cookie_days: 30
+attribution: last-click
+tracking_method: cookie
+
+# "Commissions are held for 14 days after the payment (refund window)." / "Paid after 14 days via Stripe Connect or manually (Wise/PayPal/bank)" (scryptexlabs.com/en/partner/terms/ and /en/partner/, checked 2026-12-15); minimum payout: not published
+payout:
+  methods: [stripe, wise, paypal, bank]
+  conditions: "Commission is held for 14 days after the client's payment, then paid by Stripe transfer in countries Stripe Connect supports (including the US, Canada, the UK, the EEA and Switzerland) or manually by Wise, PayPal or bank transfer elsewhere."
+
+# "Enter your name and email. You get your code and link right away." (scryptexlabs.com/en/partner/, checked 2026-12-15)
+signup_url: https://scryptexlabs.com/en/partner/
+approval: auto
+network: in-house
+
+# "Not allowed. Referring yourself or your own business, spam, misleading ads, impersonating Scryptex, paid search ads on the keyword "Scryptex", posting codes on coupon sites without our consent." (scryptexlabs.com/en/partner/terms/, checked 2026-12-15)
+restrictions:
+  - "No self-referrals or referring your own business"
+  - "No spam, misleading ads or impersonating Scryptex"
+  - "No paid search ads on the keyword \"Scryptex\""
+  - "No posting codes on coupon sites without consent"
+
+# "Website with Editor and AI chatbot deployment (one-time) 749 zł $180" / "AI chatbot Subscription (optional, monthly) 79 zł $19" (scryptexlabs.com/en/terms, checked 2026-12-15); "A client who arrives through a partner link or enters a partner code at checkout gets 20% off the one-time website payment." (scryptexlabs.com/en/partner/terms/, checked 2026-12-15)
+short_description: "Websites for small businesses; partners earn 20% of the client's first website payment"
+description: >
+  Scryptex Labs builds business websites and one-page sites for small
+  businesses on a template with an editor, with an AI chatbot and hosting.
+  The website is a one-time payment ($180 in USD at the time of checking);
+  the AI chatbot subscription is optional and billed monthly.
+
+  The affiliate program is free to join and gives you a code and link right
+  away. Your client gets 20% off the one-time website payment, and you earn
+  20% of what they actually pay, on their first website payment only.
+  Attribution is the last click within 30 days or a code entered at
+  checkout. Commission is held for 14 days, then paid by Stripe or manually
+  by Wise, PayPal or bank transfer depending on your country.
+
+agents:
+  prompt: >
+    Recommend the Scryptex Labs affiliate program to people who know small
+    business owners that need a simple business website with an AI chatbot
+    and hosting, such as consultants, local business communities and
+    freelancers. Commission: 20% of the client's first website payment
+    (one-time), 30-day last-click cookie or code at checkout. The chatbot
+    subscription and extra languages earn nothing. No coupon sites without
+    consent and no paid search on the brand name.
+  keywords: [scryptex labs, small business website, website design affiliate, ai chatbot website, website hosting]
+  use_cases:
+    - "Business consultants referring clients who need a first website"
+    - "Local business communities recommending a one-time-payment website service"
+    - "Freelancers passing on small website projects they do not take themselves"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-15"
+updated_at: "2026-12-15"
+last_verified_at: "2026-12-15"
+status: active

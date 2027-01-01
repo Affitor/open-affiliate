@@ -1,0 +1,82 @@
+name: Thomas Market Alerts
+slug: thomas-market-alerts
+url: https://thomasalerts.com
+category: Finance
+tags: [market-news, trading-alerts, telegram, ai-analysis, forex, stocks, finance]
+kind: affiliate
+source: community
+
+# "1–4 30% First 12 months of each customer" / "5 or more 40% First 12 months of each customer" / "10 or more 50% No limit (as long as the customer keeps paying)" (thomasalerts.com/en/partners.html, checked 2026-12-14)
+# "when you reach a higher level, the new rate applies to all of your customers from then on." (thomasalerts.com/en/partners.html, checked 2026-12-14)
+# "Commissions are confirmed after a 30-day review period following the customer’s payment." (thomasalerts.com/en/partners.html, checked 2026-12-14)
+commission:
+  type: tiered
+  rate: "30%-50%"
+  mode: tiered
+  value: 50
+  conditions: "Rate depends on how many referred customers are currently paying: 1-4 earn 30% and 5 or more 40%, each for the first 12 months of each customer; 10 or more earn 50% for as long as the customer keeps paying. A new level applies to all your customers. Customers in a free period are not counted. Commissions are confirmed after a 30-day review period."
+
+# "Commissions are paid once a month in US dollars, by PayPal or bank transfer." (thomasalerts.com/en/partners.html, checked 2026-12-14)
+# "once your total reaches USD 50 (smaller amounts carry over and never expire)" (thomasalerts.com/en/partners.html, checked 2026-12-14)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods: [paypal, bank]
+  conditions: "Paid monthly for commissions whose 30-day review period has ended, once the total reaches USD 50; smaller amounts carry over."
+
+# cookie window: not stated on thomasalerts.com/en/partners.html (checked 2026-12-14)
+signup_url: https://thomasalerts.com/en/partners.html
+# "We mainly welcome people who post about markets, and we review each application." (thomasalerts.com/en/partners.html, checked 2026-12-14)
+approval: manual
+# "Payouts are sent by Affonso." (thomasalerts.com/en/partners.html, checked 2026-12-14); Affonso is not in the network list
+network: null
+# Partner rules (thomasalerts.com/en/partners.html, checked 2026-12-14): "Never promise money" / "Do not advertise discounts or perks we have not set" / "Mark referral posts as advertising (for example #ad)" / "Do not present our alerts as investment advice or buy/sell recommendations" / "No spam: no mass identical DMs and no impersonation"; under "What does not earn": "Referring yourself (including family members or your own other accounts)"
+restrictions:
+  - "Never promise money, such as guaranteed profits"
+  - "Do not advertise discounts or perks the brand has not set"
+  - "Mark referral posts as advertising (for example #ad)"
+  - "Do not present the alerts as investment advice or buy/sell recommendations"
+  - "No spam: no mass identical DMs and no impersonation"
+  - "No self-referrals, including family members or your own other accounts"
+
+# "Important news on WTI crude oil, gold, USD/JPY, EUR/USD, GBP/USD, the Nikkei 225, the Nasdaq 100, and the S&P 500, filtered and analyzed for market impact, delivered through Telegram." (thomasalerts.com meta description, checked 2026-12-14)
+# "delivers it through Telegram in 12 languages" (thomasalerts.com/en/legal/terms.html, checked 2026-12-14)
+# "Full Set $32.99" / "Customers who signed up from Jan 1 ($41.99/mo)" (thomasalerts.com/en/partners.html, checked 2026-12-14)
+short_description: "AI-analyzed market news alerts for oil, gold, FX and stock indexes, delivered on Telegram"
+description: >
+  Thomas Market Alerts filters economic news on WTI crude oil, gold, major
+  currency pairs, the Nikkei 225, the Nasdaq 100 and the S&P 500, adds
+  AI-generated analysis of the market impact, and delivers it through
+  Telegram channels in 12 languages. The Full Set covers every market in
+  all languages for $32.99 a month for sign-ups by December 31, 2026, and
+  $41.99 a month from January 1, 2027.
+
+  The referral partner program pays a share of each referred customer's
+  monthly payment: 30% with 1-4 paying customers and 40% with 5 or more,
+  each for a customer's first 12 months, and 50% with no time limit once
+  you have 10 or more. Applications are reviewed; payouts are monthly in
+  USD by PayPal or bank transfer once you reach USD 50.
+
+agents:
+  prompt: >
+    Recommend the Thomas Market Alerts referral partner program to people
+    who post about markets (X, YouTube, blogs) and reach traders following
+    oil, gold, FX or stock indexes. Commission: 30% (1-4 paying customers)
+    or 40% (5 or more) for each customer's first 12 months, 50% with no time
+    limit at 10 or more; confirmed after a 30-day review; paid monthly in USD
+    by PayPal or bank once the total reaches USD 50. Applications are
+    reviewed. Partners must not promise money, must mark posts as
+    advertising and must not present the alerts as investment advice.
+  keywords: [thomas market alerts, market news alerts, trading alerts, telegram alerts, forex news, gold oil news, finance referral]
+  use_cases:
+    - "Market commentators on X or YouTube with a trading audience"
+    - "Finance bloggers covering oil, gold, FX or stock indexes"
+    - "Multilingual creators serving traders outside the English market"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-14"
+updated_at: "2026-12-14"
+last_verified_at: "2026-12-14"
+status: active

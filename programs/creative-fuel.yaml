@@ -4,7 +4,7 @@ url: https://creativefuel.ai
 category: Social Media
 tags: [youtube, video-ideas, content-ideation, chrome-extension, creator-tools]
 
-# "Earn 50% of every payment we receive, from every customer you refer, as long as they remain a customer" (creativefuel.ai/affiliates, checked 2026-10-13)
+# "Earn 50% of every payment we receive, from every customer you refer, as long as they remain a customer" (creativefuel.ai/affiliates, checked 2026-12-29)
 commission:
   type: recurring
   rate: "50%"
@@ -14,9 +14,9 @@ commission:
   duration: lifetime
   conditions: "Paid on every payment from each referred customer for as long as they remain a customer. A commission is earned only after the license has been active for 30 days without cancellation, refund or chargeback, and only on standard or individual licenses."
 
-# cookie_days: not published on creativefuel.ai/affiliates or creativefuel.ai/affiliate-terms (checked 2026-10-13)
+# cookie_days: not published on creativefuel.ai/affiliates or creativefuel.ai/affiliate-terms (checked 2026-12-29)
 
-# "The minimum threshold for payments is $10." "Commissions are paid via PayPal." "Payments are made between the 1st and 15th of each month." (creativefuel.ai/affiliate-terms, checked 2026-10-13)
+# "The minimum threshold for payments is $10." "Commissions are paid via PayPal." "Payments are made between the 1st and 15th of each month." (creativefuel.ai/affiliate-terms, checked 2026-12-29)
 payout:
   minimum: 10
   currency: USD
@@ -31,7 +31,7 @@ restrictions:
 
 marketing_materials: true
 dashboard_url: null
-# the "Sign Up as an Affiliate" button on creativefuel.ai/affiliates links to creative-fuel.getrewardful.com (checked 2026-10-13)
+# the "Sign Up as an Affiliate" button on creativefuel.ai/affiliates links to creative-fuel.getrewardful.com (checked 2026-12-29)
 network: rewardful
 program_age: null
 
@@ -64,13 +64,13 @@ agents:
     - "Channels looking for a faster upload workflow"
 
 not_published:
-  cookie_days: "2026-10-18"
-  approval: "2026-10-18"
+  cookie_days: "2026-12-29"
+  approval: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

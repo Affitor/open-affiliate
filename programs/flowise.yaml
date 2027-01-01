@@ -58,10 +58,12 @@ agents:
   use_cases:
   - Non-developers prototyping LLM apps
   - Teams needing visual AI workflows
-verified: true
+verified: false
 submitted_by: community
 created_at: '2026-04-18'
-updated_at: "2026-10-18"
+updated_at: "2026-12-31"
 last_verified_at: "2026-10-12"
+status: paused
+status_note: 'flowiseai.com had no DNS address record on 2026-12-29, 2026-12-30 and 2026-12-31, so the site and its affiliate page (flowiseai.com/affiliates) do not load'
 kind: affiliate
 source: community

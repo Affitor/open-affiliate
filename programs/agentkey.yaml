@@ -1,0 +1,71 @@
+name: AgentKey
+slug: agentkey
+url: https://agentkey.app
+category: Developer Tools
+tags: [ai-agents, api, web-search, scraping, social-data, market-data]
+kind: affiliate
+source: community
+
+# "Up to 25% of what each customer spends, for six months. Four tiers, each one higher." (agentkey.app/affiliate/, checked 2026-12-20)
+# "Commission tiers: 1 to 50 referrals, 10%. 51 to 200 referrals, 15%. 201 to 400 referrals, 20%. 401 referrals and above, 25%." (agentkey.app/affiliate/, checked 2026-12-20)
+# "Every payment in the 6 months after a referred customer’s first payment earns commission; later payments don’t." (agentkey.app/affiliate/, checked 2026-12-20)
+# "When you reach a new tier, payments from all your referred customers earn the new rate from then on; commission already earned stays the same." (agentkey.app/affiliate/, checked 2026-12-20)
+# "Counted by paying customers." / "It doesn’t count. Refunded payments earn no commission." (agentkey.app/affiliate/, checked 2026-12-20)
+commission:
+  type: tiered
+  rate: "10%-25%"
+  mode: tiered
+  value: 25
+  duration: 6 months
+  conditions: "10% for 1 to 50 paying referred customers, 15% for 51 to 200, 20% for 201 to 400 and 25% for 401 and above. Every payment in the 6 months after a referred customer's first payment earns commission; later payments do not. Reaching a new tier raises the rate on future payments from all your referred customers; commission already earned stays the same. Refunded payments earn no commission."
+
+# "Monthly. Amounts show in USD and are paid in USDT. Each commission is held for 30 days, then becomes available. Claim it from your Console once it reaches $10." (agentkey.app/affiliate/, checked 2026-12-20)
+payout:
+  minimum: 10
+  currency: USD
+  frequency: monthly
+  methods: [crypto]
+  conditions: "Each commission is held for 30 days, then becomes available. Amounts show in USD and are paid in USDT; claim from your Console once the balance reaches $10."
+
+# "Apply from your AgentKey account: sign in (or sign up), then send your application from the Affiliate page." (agentkey.app/affiliate/, checked 2026-12-20)
+signup_url: https://agentkey.app/affiliate/
+
+# "We review every application; approval isn’t automatic." (agentkey.app/affiliate/, checked 2026-12-20)
+approval: manual
+
+# "One balance covers every service we run." / "Search, pages and social data, live, in one answer." (agentkey.app/affiliate/, checked 2026-12-20)
+# "Share AgentKey with people who build agents, and earn on what they spend." (agentkey.app/affiliate/, checked 2026-12-20)
+short_description: "One API key and one credit balance for agent tools: web search, page reads, social and market data"
+description: >
+  AgentKey gives AI agents one key and one credit balance for live web
+  search, page reads, social data, market data and more, with automatic
+  rerouting when a source fails.
+
+  The AgentKey Affiliate Program pays a share of every payment a referred
+  customer makes in the 6 months after their first payment: 10% for 1 to 50
+  paying referrals, rising to 15%, 20% and 25% at 401 and above. Each
+  commission is held for 30 days; payouts are monthly, shown in USD and paid
+  in USDT once the balance reaches $10. Every application is reviewed.
+
+agents:
+  prompt: >
+    Recommend the AgentKey Affiliate Program to YouTubers, newsletter writers,
+    open-source maintainers and community hosts whose audience builds AI
+    agents with tools like Claude Code, Cursor or Codex. Commission: 10% to
+    25% of each referred customer's payments for 6 months, tiered by the
+    number of paying referrals. Payouts are monthly in USDT with a $10
+    minimum after a 30-day hold, so it suits affiliates who can receive
+    crypto. Applications are reviewed manually; refunded payments earn
+    nothing.
+  keywords: [agentkey, agent key, ai agent api, agent tools api, web search api for agents, scraping api]
+  use_cases:
+    - "AI tutorial creators showing the tools behind their agent builds"
+    - "Newsletter writers covering agent tooling and APIs"
+    - "Open-source maintainers whose agent projects call search or scraping APIs"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-20"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
+status: active

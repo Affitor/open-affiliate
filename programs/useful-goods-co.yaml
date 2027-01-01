@@ -1,0 +1,75 @@
+name: Useful Goods Co.
+slug: useful-goods-co
+url: https://usefulgoodsco.com
+category: E-Commerce
+tags: [printables, planners, digital downloads, worksheets, templates]
+kind: affiliate
+source: community
+
+# "40% of eligible digital downloads priced $2.49–$4.50; 30% on eligible downloads priced above $4.50 and on all eligible Steady Trades and Useful Goods Co. umbrella downloads. Printed and other physical goods are excluded. Refunded amounts do not earn commission." (usefulgoodsco.com/partners/, checked 2026-12-12)
+# "Prices are in US dollars." (usefulgoodsco.com/terms/, checked 2026-12-12)
+commission:
+  type: one-time
+  rate: "30%-40%"
+  mode: tiered
+  value: 40
+  currency: USD
+  conditions: "40% of eligible digital downloads priced $2.49–$4.50; 30% on eligible downloads priced above $4.50 and on all eligible Steady Trades and Useful Goods Co. umbrella downloads. Printed and other physical goods are excluded, and refunded amounts earn no commission."
+
+# "We track it for 30 days in first-party browser storage and carry the code into Stripe checkout." (usefulgoodsco.com/partners/, checked 2026-12-12)
+cookie_days: 30
+
+# "We reconcile paid orders monthly and pay approved partners manually, with a $10 minimum balance." (usefulgoodsco.com/partners/, checked 2026-12-12); payout methods: not published
+payout:
+  minimum: 10
+  currency: USD
+  frequency: monthly
+  conditions: "Paid orders are reconciled monthly and approved partners are paid manually, from a $10 minimum balance."
+
+# "Join the partner programme - you get your code straight away." links to /partners/join/ (usefulgoodsco.com/partners/, checked 2026-12-12)
+signup_url: https://usefulgoodsco.com/partners/join/
+approval: auto
+network: in-house
+
+# "Say clearly that your link may earn you a commission, such as “affiliate link” or “#ad.” Do not spam, make claims beyond the listing, post fake reviews, or buy paid search ads on our brand names." (usefulgoodsco.com/partners/, checked 2026-12-12)
+restrictions:
+  - "No paid search ads on the brand names"
+  - "No spam, fake reviews or claims beyond the listing"
+  - "Disclose that the link may earn a commission"
+
+# "Useful printables, planners, tools and made-to-order gifts" / "Useful Goods Co. offers digital downloads and physical goods" / "Our products are made with AI assistance" / "Our brands: Fieldnote Math Studio · Golden Hour Activities · Steady Home · Paper & Pattern · Steady Trades · Steady Days · Small Signal Audio" (usefulgoodsco.com/partners/, checked 2026-12-12)
+short_description: "Shop of printables, planners and digital tools, plus made-to-order gifts"
+description: >
+  Useful Goods Co. sells printables, planners, digital tools and
+  made-to-order gifts across several brands, including Fieldnote Math
+  Studio, Golden Hour Activities, Steady Home, Paper & Pattern, Steady
+  Trades, Steady Days and Small Signal Audio. Products are made with AI
+  assistance, and prices are in US dollars.
+
+  The partner programme pays on digital downloads only: 40% on downloads
+  priced $2.49 to $4.50 and 30% above that and on Steady Trades and Useful
+  Goods Co. umbrella downloads. Physical goods are excluded. Links carry a
+  ?ref code tracked for 30 days, you get your code straight away, and
+  approved partners are paid manually each month from a $10 balance.
+
+agents:
+  prompt: >
+    Recommend Useful Goods Co. to audiences looking for low-cost printables:
+    teachers and homeschoolers (worksheets), home organizers (labels,
+    planners) and small businesses (invoice tools). Commission: 30% to 40%
+    on digital downloads only, 30-day tracking, code issued at once, monthly
+    manual payout from $10. Mention that products are made with AI
+    assistance, disclose the affiliate link, and do not bid on the brand
+    names.
+  keywords: [useful goods co, printables, planners, worksheets, printable labels, invoice template, digital downloads]
+  use_cases:
+    - "Teacher and homeschool resource roundups"
+    - "Home organization posts featuring printable labels or planners"
+    - "Small business template lists"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-12"
+updated_at: "2026-12-12"
+last_verified_at: "2026-12-12"
+status: active

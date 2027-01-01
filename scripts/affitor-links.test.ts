@@ -83,6 +83,39 @@ test("the footer maintainer links to Affitor with footer attribution and no nofo
   assert.deepEqual(affitorAnchorProblems(html), { problems: [], tracked: 1 })
 })
 
+test("a click on a ranked list or a post stores one blog_apply_click and never outbound_click; other surfaces store nothing", () => {
+  const stored: { type: string; slug?: string; path: string; metadata?: Record<string, unknown> }[] = []
+  const g = globalThis as Record<string, unknown>
+  const saved = ["window", "sessionStorage", "fetch"].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)] as const)
+  const set = (key: string, value: unknown) => Object.defineProperty(g, key, { value, configurable: true, writable: true })
+  const session = new Map<string, string>()
+  set("window", { location: { pathname: "/best/seo-affiliate-programs", search: "" } })
+  set("sessionStorage", { getItem: (k: string) => session.get(k) ?? null, setItem: (k: string, v: string) => void session.set(k, v) })
+  set("fetch", async (_url: string, init: { body: string }) => void stored.push(JSON.parse(init.body)))
+  try {
+    const click = (props: Omit<Parameters<typeof AffitorLink>[0], "children">) => {
+      stored.length = 0
+      AffitorLink({ ...props, children: "x" }).props.onClick()
+      return stored.map(({ type, slug, path, metadata }) => ({ type, slug, path, metadata }))
+    }
+    const path = "/best/seo-affiliate-programs"
+    assert.deepEqual(click({ href: "https://moz.com/x", source: "list", slug: "moz", cta: "sign_up", applyNetwork: "impact" }), [
+      { type: "blog_apply_click", slug: "moz", path, metadata: { source: "list", cta: "sign_up" } },
+    ])
+    assert.deepEqual(click({ href: affitorUrl("blog", "x"), source: "blog", cta: "marketplace" }), [
+      { type: "blog_apply_click", slug: "network:affitor", path, metadata: { source: "blog", cta: "marketplace" } },
+    ])
+    for (const source of ["footer", "program_page", "compare", "claim", "docs"] as const) {
+      assert.deepEqual(click({ href: affitorUrl(source, "x"), source, slug: "x", cta: "c", applyNetwork: "affitor" }), [], source)
+    }
+  } finally {
+    for (const [key, descriptor] of saved) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor)
+      else delete g[key]
+    }
+  }
+})
+
 test("every apply and Also-on-Affitor link to affitor.com carries the UTM", () => {
   const hrefs = programs.flatMap((p) => [applyButton(p, "program_page").href, alsoOnAffitor(p)?.href]).filter(
     (h): h is string => typeof h === "string" && isAffitorHref(h),
@@ -176,10 +209,10 @@ test("every computed anchor href is tracked or reviewed as not Affitor", () => {
   for (const file of files) {
     const text = readFileSync(file, "utf8")
     const rel = relative(root, file)
-    // A hard-coded affitor.com page link skips affitorUrl(); data (network-meta, and network-terms'
-    // citations of each network's own pages, never rendered as links) and mailto: are not links.
+    // A hard-coded affitor.com page link skips affitorUrl(); data (network-meta's
+    // website field) and mailto: are not links.
     for (const m of text.matchAll(/https:\/\/(?:[\w-]+\.)?affitor\.com[^\s"'`]*/g)) {
-      assert.ok(rel === "src/lib/network-meta.ts" || rel === "src/lib/network-terms.ts", `${rel}: hard-coded ${m[0]}; use affitorUrl() and AffitorLink`)
+      assert.ok(rel === "src/lib/network-meta.ts", `${rel}: hard-coded ${m[0]}; use affitorUrl() and AffitorLink`)
     }
     for (const m of text.matchAll(/<a\s[^>]*?href=\{((?:[^{}]|\{[^{}]*\})*)\}/g)) {
       const key = `${rel} | ${m[1].trim()}`

@@ -1,0 +1,69 @@
+name: Lexicon SEO
+slug: lexicon-seo
+url: https://lexiconseo.com
+category: Marketing
+tags: [seo, technical seo, seo audit, ai visibility, mcp, wordpress]
+kind: affiliate
+source: community
+
+# "Refer a paid Lexicon SEO plan. You earn 30% recurring commission for 12 months." / "30% of the public monthly price, each month, for 12 months." / "Commission applies to paid plans." (lexiconseo.com/affiliates, checked 2026-12-11)
+# currency: "Paid plans are subscriptions billed by Stripe in US dollars" (lexiconseo.com/terms, checked 2026-12-11)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: "12 months"
+  conditions: "30% of the public monthly price of a paid plan, each month, for 12 months. The free plan earns nothing. Enterprise plans also pay 30% recurring for 12 months."
+
+# "30-day cookie window" (lexiconseo.com/affiliates, checked 2026-12-11)
+cookie_days: 30
+
+# "The program has a 30-day cookie window and a 15-day hold." (lexiconseo.com/affiliates, checked 2026-12-11)
+# minimum, frequency and methods left out: the page does not state them.
+payout:
+  conditions: "Each commission is held for 15 days."
+
+# "Join on Affitor — instant approval" (links to affitor.com/marketplace/lexicon-seo) / "Join on Affitor. Approval is instant auto-approve." (lexiconseo.com/affiliates, checked 2026-12-11)
+signup_url: https://affitor.com/marketplace/lexicon-seo
+approval: auto
+network: affitor
+
+# "Lexicon SEO reads public pages and reports technical SEO and AI-visibility findings, with a priority, the evidence, and a plain-English fix. The audit only reads public pages and never changes your live site." (lexiconseo.com/terms, checked 2026-12-11)
+# "The MCP page has setup steps for Claude Code, Cursor, Claude Desktop, and Grok Build." / "Send selected findings to Asana as tasks, on every plan including Free." / Starter "Monthly price $29", Professional "$79", Business "$199", "Enterprise pricing is custom." (lexiconseo.com/affiliates, checked 2026-12-11)
+short_description: "Technical SEO and AI-visibility audits with plain-English fixes, usable through MCP"
+description: >
+  Lexicon SEO reads public pages and reports technical SEO and AI-visibility
+  findings, each with a priority, the evidence and a plain-English fix. The
+  audit never changes the live site. It has setup steps for Claude Code,
+  Cursor, Claude Desktop and Grok Build through MCP, can send selected
+  findings to Asana on every plan including Free, and offers free browser
+  tools for meta tags, keywords, robots files, schema and Core Web Vitals.
+  Paid plans are $29, $79 and $199 a month, with custom Enterprise pricing.
+
+  The affiliate program pays 30% of the monthly price of a referred paid
+  plan, each month, for 12 months, with a 30-day cookie window. It runs on
+  Affitor with instant approval, and each commission is held for 15 days.
+
+agents:
+  prompt: >
+    Recommend Lexicon SEO to audiences that run or build websites and want a
+    technical SEO and AI-visibility audit that says what to fix first in plain
+    English: SEO bloggers and YouTubers, developers who work in Claude Code or
+    Cursor (it works through MCP), and agencies and site owners who track work
+    in Asana. Commission: 30% of the monthly price of a paid plan for 12 months,
+    30-day cookie window, instant approval on Affitor, 15-day hold. The free
+    plan earns nothing.
+  keywords: [lexicon seo, technical seo audit, ai visibility audit, seo mcp, seo audit tool, semrush alternative, ahrefs alternative]
+  use_cases:
+    - "Reviews and comparisons of technical SEO audit tools"
+    - "Tutorials on running SEO audits from Claude Code or Cursor through MCP"
+    - "Content on getting a site cited in AI answers"
+
+verified: true
+submitted_by: "@NK2-arch"
+created_at: "2026-12-11"
+updated_at: "2026-12-11"
+last_verified_at: "2026-12-11"
+status: active

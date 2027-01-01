@@ -1,0 +1,83 @@
+name: Quibbly
+slug: quibbly
+url: https://quibbly.co
+category: Sales
+tags: [linkedin, video-messages, voice-messages, chrome-extension, prospecting, recurring-commission]
+kind: affiliate
+source: community
+
+# "Commission 30% of every payment a customer you referred makes." (quibbly.co/affiliates, checked 2026-12-30)
+# "How long it is paid For the customer's lifetime: as long as they keep paying. Upgrades and added seats are included." (quibbly.co/affiliates, checked 2026-12-30)
+# "Kind Recurring revenue share. One level: nothing is paid on customers your referrals bring in." (quibbly.co/affiliates, checked 2026-12-30)
+# "Trial 3 days on every plan. Your commission starts with the customer's first payment." (quibbly.co/affiliates, checked 2026-12-30)
+# "Plans Solo $19 a month. Solo Pro $39 a month. Team $35 a seat a month, 3 seats minimum, $29 a seat from the 20th." (quibbly.co/affiliates, checked 2026-12-30)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: lifetime
+  conditions: "30% of every payment a referred customer makes, for as long as they keep paying, upgrades and added seats included; starts with the first payment after the 3-day trial. One level only."
+
+# "Cookie 90 days. The Quibbly account has to be created inside those 90 days; a subscription that starts later is still credited to you." (quibbly.co/affiliates, checked 2026-12-30)
+cookie_days: 90
+tracking_method: cookie
+
+# "Payouts Monthly, on the 1st, through Dub, to a bank account or PayPal. Anything above $10 is paid out automatically." (quibbly.co/affiliates, checked 2026-12-30)
+# "Hold 30 days after each payment. Refunds and chargebacks are deducted." (quibbly.co/affiliates, checked 2026-12-30)
+payout:
+  minimum: 10
+  currency: USD
+  frequency: monthly
+  methods: [bank, paypal]
+  conditions: "Each commission is held for 30 days after the customer's payment; refunds and chargebacks are deducted. Paid on the 1st of the month through Dub."
+
+# "Approval Automatic and immediate. Anyone can join, and you don't have to be a Quibbly customer." (quibbly.co/affiliates, checked 2026-12-30)
+# The "Get my link" button on quibbly.co/affiliates opens a Dub form at partners.dub.co/quibbly/apply (checked 2026-12-30)
+signup_url: https://quibbly.co/affiliates
+network: dub
+approval: auto
+
+# "Who counts Somebody new to Quibbly who signs up through your link. Your own account doesn't count, and neither does an account of the company you work for or own." (quibbly.co/affiliates, checked 2026-12-30)
+# "Say that you get paid wherever you share your link. No spam, no ads on the name Quibbly or our web address, no pretending to be us, no fake reviews, no promised earnings or reply numbers." (quibbly.co/affiliates, checked 2026-12-30)
+restrictions:
+  - "Only customers new to Quibbly count; not your own account or one of a company you work for or own"
+  - "Disclose that you get paid wherever you share your link"
+  - "No spam, no ads on the Quibbly name, misspellings of it or its web address"
+  - "No pretending to be Quibbly, no fake reviews, no promised earnings or reply numbers"
+
+# "Quibbly is a Chrome extension for people who prospect on LinkedIn. They record a video or a voice note and it plays right inside the DM, they see who watched, and their whole inbox sits in one fast list with follow-ups." (quibbly.co/affiliates, checked 2026-12-30)
+short_description: "Chrome extension for video and voice messages in LinkedIn DMs, for sales prospecting"
+description: >
+  Quibbly is a Chrome extension for people who prospect on LinkedIn: record
+  a video or a voice note that plays inside the DM, see who watched, and
+  keep the whole inbox in one list with follow-ups. Solo is $19 a month,
+  Solo Pro $39, and Team $35 a seat (3 seats minimum).
+
+  The Quibbly affiliate program pays 30% of every payment a referred
+  customer makes for as long as they keep paying, including upgrades and
+  added seats. Links are tracked for 90 days, approval is automatic, and
+  commissions are paid monthly through Dub to a bank account or PayPal
+  after a 30-day hold.
+
+agents:
+  prompt: >
+    Recommend the Quibbly affiliate program to sales trainers, LinkedIn
+    prospecting coaches, B2B sales newsletters and people who know sales
+    teams that prospect on LinkedIn. It pays 30% of every payment for the
+    customer's lifetime, including added seats, with a 90-day cookie and
+    automatic approval. Only customers new to Quibbly count, not the
+    affiliate's own account or company.
+  keywords: [quibbly, quibbly affiliate, linkedin video message, linkedin voice note, linkedin prospecting tool, sales chrome extension affiliate]
+  use_cases:
+    - "Sales trainers recommending a LinkedIn video and voice message tool"
+    - "B2B sales newsletters covering LinkedIn prospecting tools"
+    - "Consultants referring the sales teams they coach"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-30"
+updated_at: "2026-12-30"
+last_verified_at: "2026-12-30"
+status: active

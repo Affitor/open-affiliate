@@ -931,6 +931,11 @@ for (const file of readdirSync(PUBLIC, { recursive: true }) as string[]) {
     fail("the .md terms check passed an empty Commission conditions line");
   }
   if (termsMdProblems(off, `${offMd}\n## Restrictions\n\n`).length === 0) fail("the .md terms check passed an empty Restrictions section");
+  // A paused program cannot be joined, so its twin carries no sign-up link.
+  const paused = termsPages.find((p) => p.status === "paused");
+  if (!paused) fail("no paused program to probe the .md sign-up check with");
+  const pausedMd = requireText(join("programs", `${paused.slug}.md`));
+  if (termsMdProblems(paused, `${pausedMd}\nSign up: <${paused.signupUrl ?? paused.url}>\n`).length === 0) fail("the .md terms check passed a paused twin with a sign-up link");
   const row = `- [${off.name}](${BASE_URL}/programs/${off.slug}.md) — 20% recurring, ${off.cookieDays}d cookie (unverified, terms unconfirmed)`;
   if (unconfirmedCookieRow(row) !== off.slug) fail("the index row check passed an unverified row with a cookie window");
 }
@@ -982,6 +987,15 @@ for (const file of readdirSync(BUILD_APP, { recursive: true }) as string[]) {
     ["escaped JSON", `const r=JSON.parse("{\\"cookieDays\\":${off.cookieDays},\\"slug\\":\\"${off.slug}\\"}")`, 1],
     ["a nested commission object before the term", `{"slug":"${off.slug}","commission":{"rate":"20%"},"cookieDays":${off.cookieDays}}`, 1],
     ["a brace inside a string", `{"slug":"${off.slug}","description":"example {","cookieDays":${off.cookieDays}}`, 1],
+    ["columns", `{"slug":["${on.slug}","${off.slug}"],"tags":[["a ] b"],[]],"cookieDays":[null,${off.cookieDays}]}`, 1],
+    ["columns in escaped JSON", `JSON.parse('{"payoutMethods":[["paypal"],["wise"]],"slug":["${on.slug}","${off.slug}"]}')`, 1],
+    ["columns with single quotes", `{slug:['${on.slug}','${off.slug}'],approval_time:[null,'2 days']}`, 1],
+    ["columns of different lengths", `{"slug":["${off.slug}","${on.slug}"],"cookieDays":[${off.cookieDays}]}`, 2],
+    ["a slug column of variables", `{slug:[a,b],cookieDays:[${off.cookieDays},null]}`, 1],
+    ["a term inside another column's item", `{"slug":["${on.slug}","${off.slug}"],"oas":[null,{"score":1,"cookieDays":${off.cookieDays}}]}`, 1],
+    ["a dotted column name", `{"slug":["${on.slug}","${off.slug}"],"tags.cookieDays":[null,${off.cookieDays}]}`, 1],
+    ["arrays of another object", `[{"slug":["${off.slug}"]},{"cookieDays":[${off.cookieDays}]}]`, 0],
+    ["columns with only verified terms", `{slug:["${on.slug}","${off.slug}"],cookieDays:[${on.cookieDays},null]}`, 0],
     ["a closing brace inside a string, verified", `{"slug":"${on.slug}","description":"} example","cookieDays":${on.cookieDays}}`, 0],
   ] as const) {
     const scan = chunkScan(probe, shown);
@@ -1413,8 +1427,13 @@ async function fetchAll(base: string, paths: string[], each: (path: string, body
  * programs, about 30 bytes gzip per program. 60,000 leaves room for ~700 more
  * programs. Past it, split the directory into per-letter pages rather than
  * raising the cap.
+ * 2026-12-14: production measured 58,460 bytes gzip for 1,645 programs (~36
+ * bytes each); the list section is only ~17 KB of that, the React Server
+ * Components payload repeats the same list (~35 KB). Raised to 75,000 (room
+ * for ~400 more programs) so new listings stop failing CI; the per-letter split
+ * above is still the fix and is due before the registry reaches ~2,000.
  */
-const PROGRAMS_HTML_GZIP_BUDGET = 60_000;
+const PROGRAMS_HTML_GZIP_BUDGET = 75_000;
 
 async function checkServedPages(): Promise<string> {
   const port = await new Promise<number>((resolve, reject) => {

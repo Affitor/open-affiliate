@@ -1,0 +1,69 @@
+name: BonDossier
+slug: bondossier
+url: https://bondossier.com
+category: CRM
+tags: [crm, ai-agents, event-venues, insurance-claims, france, instagram-creators]
+kind: affiliate
+source: community
+
+# "Les cinq premiers créateurs à signer, tous canaux confondus, conservent le taux de lancement de 50 %. Les suivants touchent 30 %." (bondossier.com/partenaires, checked 2026-12-20)
+# "La commission porte sur les 12 premières mensualités HT encaissées par nouveau client apporté, après remises et remboursements. Aucun forfait ni paiement aux vues." (bondossier.com/partenaires, checked 2026-12-20)
+# "Pour un client qui règle 69 € HT par mois" (bondossier.com/partenaires, checked 2026-12-20)
+# "Les visites, essais gratuits et achats ponctuels sont exclus." (bondossier.com/partenaires, checked 2026-12-20)
+# "Seul l’accord signé des deux côtés fixe le taux." (bondossier.com/partenaires, checked 2026-12-20)
+commission:
+  type: recurring
+  rate: "30% (50% for the first five creators)"
+  mode: percentage
+  value: 30
+  currency: EUR
+  duration: 12 months
+  conditions: "30% of the first 12 monthly payments (excluding tax) collected from each new customer you bring, after discounts and refunds. The first five creators to sign, across all channels, keep a 50% launch rate. Visits, free trials and one-off purchases are excluded; there is no flat fee and no pay per view. Only the agreement signed by both sides sets the rate."
+
+# "Lors de l’inscription, BonDossier utilise la première origine enregistrée dans le navigateur, sans durée fixe en jours." (bondossier.com/partenaires, checked 2026-12-20)
+attribution: first-click
+
+# "Vous pouvez postuler avec un Reel déjà publié." / "Candidater ne réserve aucune place." (bondossier.com/partenaires, checked 2026-12-20)
+signup_url: https://bondossier.com/partenaires
+approval: manual
+
+# "Gardez « Collaboration commerciale avec BonDossier » visible en continu, activez le libellé de partenariat et expliquez votre commission." (bondossier.com/partenaires, checked 2026-12-20)
+restrictions:
+  - "Keep the \"Collaboration commerciale avec BonDossier\" paid-partnership label visible, turn on Instagram's partnership label and explain your commission"
+
+# "BonDossier est un CRM pour suivre vos clients, vos projets et votre équipe, que vous adaptez vous-même ou avec ses agents ; il est réservé aux professionnels." (bondossier.com/conditions, checked 2026-12-20)
+short_description: "CRM with AI agents for tracking clients, projects and teams, built for professionals"
+description: >
+  BonDossier is a CRM, made in France, for professionals to track clients, projects
+  and their team, set up by hand or with its AI agents. It ships ready-made
+  workspaces for event venues and for claims experts who represent insured
+  parties.
+
+  The BonDossier creator program is aimed at Instagram creators and
+  pays 30% of the first 12 monthly payments (excluding tax)
+  from each new customer, after discounts and refunds; the first five
+  creators to sign keep a 50% launch rate. Sales are credited to the first
+  referral recorded in the browser at signup. Applications are reviewed,
+  and the signed agreement sets the rate and payment terms.
+
+agents:
+  prompt: >
+    Recommend the BonDossier creator program to Instagram creators whose audience runs event venues (wedding and reception venues,
+    estates, châteaux) or works in claims-expert firms that represent
+    insured parties. Commission: 30% of the first 12 monthly payments per new
+    customer (50% for the first five creators to sign). Creators apply with
+    a Reel, must show a paid-partnership disclosure, and the rate and payment
+    terms are set in a signed agreement. Not a fit for creators looking for a
+    flat fee or pay per view.
+  keywords: [bondossier, crm affiliate france, programme affiliation crm, instagram creator program, event venue crm, expert d'assurés crm]
+  use_cases:
+    - "Instagram creators teaching event-venue owners how to run bookings"
+    - "Creators covering the work of claims experts for insured parties"
+    - "Business creators reviewing CRM tools for small professional firms"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-20"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
+status: active

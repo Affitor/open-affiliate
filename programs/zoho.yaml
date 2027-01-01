@@ -4,7 +4,8 @@ url: https://www.zoho.com
 category: Business Operations
 tags: [business-software, crm, office-suite, email-hosting, accounting, zoho-one]
 
-# "Commission 15% 18% 20%" by tier; "15% of the revenue Zoho receives from the sale in the subsequent 12 months" (zoho.com/affiliate, checked 2026-10-13)
+# "Standard Affiliate" / "Super Affiliate" / "Elite Affiliate" / "$5001 to $15000" / "21 to 50" / "$15001 and above" / "51 and above" (www.zoho.com/affiliate, checked 2026-12-29)
+# "you can earn 15% of the revenue Zoho receives from the sale in the subsequent 12 months" / "we have capped the highest commission for a single deal at" / "$25000" (www.zoho.com/affiliate, checked 2026-12-29)
 commission:
   type: tiered
   rate: "15% to 20%"
@@ -14,24 +15,28 @@ commission:
   duration: "12 months"
   conditions: "Paid on the first purchase of a referred business that is not already a paying Zoho customer, on the revenue Zoho receives in the next 12 months, once the customer has stayed 60 days. Standard tier 15%, Super 18% (revenue $5,001-$15,000 or 21-50 new paid customers), Elite 20% ($15,001+ or 51+). Later purchases of other Zoho products do not earn commission. The highest commission on a single deal is capped at $25,000. Payouts are made in the currency the customer paid in."
 
-# "Cookies set and used as part of this affiliate program have a generous 90-day validity." (zoho.com/affiliate, checked 2026-10-13)
+# "Cookies set and used as part of this affiliate program have a generous 90-day validity." (www.zoho.com/affiliate, checked 2026-12-29)
 cookie_days: 90
 
-# "If the unpaid commissions reflected in your account equals or exceeds $100 you can request a payout." (zoho.com/affiliate, checked 2026-10-13); "Wire transfer and PayPal are the preferred mode of payments"
-# payout frequency: on request, no schedule published on zoho.com/affiliate (checked 2026-10-13)
+# "If the unpaid commissions reflected in your account equals or exceeds $100 you can request a payout." / "Wire transfer and PayPal are the preferred mode of payments" (www.zoho.com/affiliate, checked 2026-12-29)
+# "Once you initiate the payment, it takes 15 days to reflect in your bank account." (www.zoho.com/affiliate, checked 2026-12-29)
 payout:
   minimum: 100
   currency: USD
   frequency: on-request
   methods: [bank, paypal]
+  conditions: "Payouts are requested once unpaid commissions reach $100; once you initiate the payment, it takes 15 days to reflect in your bank account. Payouts are made in the currency the customer paid in."
 
-# "We will review and get back to you in five business days." (https://www.zoho.com/affiliate/signup.html, checked 2026-10-18)
+# "We will review and get back to you in five business days." (www.zoho.com/affiliate/signup.html, checked 2026-12-29)
 approval: manual
+approval_time: "5 business days"
 signup_url: https://www.zoho.com/affiliate/signup.html
+# "If you are an existing reseller, platform partner, or consulting partner with Zoho, you cannot apply for this program." / "The customer must sign up in the same data center that you are registered in as an affiliate." / "No, It is strictly prohibited." / "You are prohibited from reproducing, in whole or in part, any marketing or promotional material" (www.zoho.com/affiliate, checked 2026-12-29)
 restrictions:
   - "Existing Zoho resellers, platform partners and consulting partners cannot join"
   - "The referral must sign up in the same data center the affiliate is registered in"
   - "Affiliates may not sign up with their own link"
+  - "Do not reproduce Zoho's marketing or promotional material as your own"
 
 marketing_materials: true
 dedicated_manager: true
@@ -69,8 +74,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

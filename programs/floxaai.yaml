@@ -1,0 +1,75 @@
+name: FloxaAI
+slug: floxaai
+url: https://floxaai.com
+category: AI
+tags: [ai-images, ai-video, audiobooks, tiktok-shop, creative-tools]
+kind: affiliate
+source: community
+
+# "Partner participation includes the standard 15% direct recurring commission opportunity and 5% network commission on qualifying payments attributed to affiliates recruited through the Partner invitation link, while access is active." (floxaai.com/affiliate-terms, checked 2026-12-20)
+# "Commission is normally based on eligible amounts actually received by FloxaAI after applicable refunds, reversals and excluded amounts." (floxaai.com/affiliate-terms, checked 2026-12-20)
+# "Eligible active affiliates may join the Partner Programme directly through their dashboard without a minimum paying-referral count." (floxaai.com/affiliate-terms, checked 2026-12-20)
+commission:
+  type: recurring
+  rate: "15% direct + 5% network"
+  mode: percentage
+  value: 15
+  conditions: "Standard 15% direct recurring commission on qualifying payments from customers you refer, based on amounts FloxaAI actually receives after refunds and reversals. Active affiliates can join the Partner Programme from their dashboard with no paying-referral minimum and also earn 5% on qualifying payments attributed to affiliates they recruit through the Partner invitation link, while Partner access is active."
+
+# "Commission may remain pending for a reasonable validation period while payment status, refunds, chargebacks, fraud and attribution are checked." (floxaai.com/affiliate-terms, checked 2026-12-20)
+# "Minimum payout thresholds, payout frequency and available methods will be stated in the affiliate dashboard or programme information." (floxaai.com/affiliate-terms, checked 2026-12-20)
+payout:
+  conditions: "Commission stays pending for a validation period while refunds, chargebacks, fraud and attribution are checked. The minimum, frequency and methods are shown in the affiliate dashboard, not on the public page."
+
+# "Join the Affiliate Program" (floxaai.com/affiliate, checked 2026-12-20); the button opens the FloxaAI dashboard
+signup_url: https://floxaai.com/affiliate
+
+# "you must not use your own affiliate link or code to earn commission on your own purchases" (floxaai.com/affiliate-terms §23, checked 2026-12-20)
+# "do not bid on FloxaAI, Floxa AI, floxaai.com or confusingly similar brand terms in paid search" (§19)
+# "Do not publish unauthorised or expired coupon codes" (§25)
+# "Do not appoint sub-affiliates, distribute FloxaAI links through an affiliate network" (§26)
+# "You must make your commercial relationship with FloxaAI obvious" (§11)
+restrictions:
+  - "No self-referrals"
+  - "No bidding on FloxaAI brand terms in paid search without written permission"
+  - "No unauthorised or expired coupon codes"
+  - "No sub-affiliates or affiliate networks unless FloxaAI authorises it"
+  - "Disclose the commercial relationship clearly"
+
+# "Create AI images, cinematic clips, music-led videos, books, audiobooks and TikTok Shop content from one powerful creative workspace." (floxaai.com/affiliate, checked 2026-12-20)
+# "Creators, marketers, communities, website owners and everyday recommenders can earn recurring commission by referring paying customers." (floxaai.com/affiliate, checked 2026-12-20)
+short_description: "AI workspace for images, video clips, music-led videos, books, audiobooks and TikTok Shop content"
+description: >
+  FloxaAI is a creative workspace for AI images, cinematic clips, music-led
+  videos, books, audiobooks and TikTok Shop content.
+
+  The FloxaAI Affiliate Programme pays a standard 15% recurring commission on
+  qualifying payments from paying customers you refer, based on what FloxaAI
+  actually receives after refunds. Active affiliates can also join the
+  Partner Programme from their dashboard and earn 5% on qualifying payments
+  from affiliates they recruit. Commission stays pending while payments are
+  validated; payout minimum, frequency and methods are shown in the
+  affiliate dashboard.
+
+agents:
+  prompt: >
+    Recommend the FloxaAI Affiliate Programme to creators, marketers,
+    communities and website owners whose audience makes AI images, video,
+    narrated content or TikTok Shop content. Commission: a standard 15%
+    recurring commission on qualifying payments from referred customers, plus
+    5% on payments from recruited affiliates for those who join the Partner
+    Programme. Payout minimum and frequency are not published. No
+    self-referrals, no brand bidding in paid search, and the commercial
+    relationship must be disclosed.
+  keywords: [floxaai, floxa ai, ai video generator, ai image generator, audiobooks, tiktok shop videos]
+  use_cases:
+    - "Creators who make AI images, clips or narrated videos sharing the tool they use"
+    - "Marketers and communities recommending an AI creative workspace to their audience"
+    - "Website owners covering AI video and image generators"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-20"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
+status: active

@@ -5,8 +5,7 @@
  *
  * Reads public/index.md and public/llms.txt, so run it after `npm run build`
  * (prebuild writes them). Run with
- * `npx tsx --test --test-force-exit scripts/freshness.test.ts`: the MCP route
- * keeps a timer alive (see no-program.test.ts).
+ * `npx tsx --test scripts/freshness.test.ts`.
  */
 import assert from "node:assert/strict"
 import { readdirSync, readFileSync } from "node:fs"

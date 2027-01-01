@@ -5,7 +5,8 @@ import { commissionUnknown, livePrograms } from "../src/lib/programs"
 import sitemap from "../src/app/sitemap"
 import { blogApplyHref } from "../src/lib/apply-cta"
 import { isAffitorHref } from "../src/lib/affitor-link"
-import { getProgram, isLive } from "../src/lib/programs"
+import { commissionRank, getProgram, isLive } from "../src/lib/programs"
+import { compareCommission } from "../src/lib/commission-order"
 import { DISCLOSURE_SOURCE, GUIDES, guideCopyStrings, guidePath, guideSelection, guideTitle, registryFacts } from "../src/lib/guides"
 import { GuideView } from "../src/components/guide-view"
 import { blogEntries } from "../src/lib/blog"
@@ -21,7 +22,7 @@ import { AFFITOR_ATTR, AFFITOR_MARKETPLACE, affitorUrl } from "../src/lib/affito
 
 const blogAffitorHref = (slug: string) => affitorUrl("blog", slug, AFFITOR_MARKETPLACE)
 import { requires, AFFITOR_LINE, guideReadMoreLinks, NOT_RECORDED, NOT_STATED, PROS_CONS_MAX, READ_MORE_COUNT, STATED_TWO_WAYS, picksSentence, readMoreLinks, requirementsText, twoValueText, programDetails, prosCons, splitLink, standardFaq, tableRow, typeSplit, listCampaign, listReadMoreLinks } from "../src/lib/best-standard"
-import { CAPTURES, CAPTURE_SKIPPED, NETWORK_CAPTURES, NETWORK_CAPTURE_SKIPPED } from "../src/lib/best-captures"
+import { CAPTURES, CAPTURE_SKIPPED } from "../src/lib/best-captures"
 import { NETWORKS_POST, NETWORKS_POST_PATH, networkEntries, networkReadMoreLinks, networksFaq } from "../src/lib/networks-post"
 import { BestNetworksPost, networkHref } from "../src/components/best-networks-post"
 import { parseNotes, termNotes } from "../src/lib/term-notes"
@@ -60,6 +61,10 @@ const AFFITOR_ALLOWED = new Set([
 
 const listSlugs = new Set(BEST_LISTS.map((l) => l.slug))
 
+/** The later of a post's or guide's check date and its programs' newest terms check: reading a program again must not force a new date on unchanged copy. */
+const asOfDate = (g: { checked: string; programs: { slug: string }[] }) =>
+  new Date(Math.min(Date.now(), Math.max(Date.parse(g.checked), ...g.programs.map((p) => Date.parse(getProgram(p.slug)?.lastVerifiedAt ?? "") || 0))))
+
 test("every post sits on a list and names only programs the registry has", () => {
   assert.ok(POSTS.length > 0)
   assert.equal(new Set(POSTS.map((p) => p.slug)).size, POSTS.length, "two posts share a slug")
@@ -89,7 +94,7 @@ test("copy carries no figures: every number on a post comes from the registry", 
 
 test("as of its check date, each post shows enough fresh verified programs, and the title counts them", () => {
   for (const post of POSTS) {
-    const asOf = new Date(post.checked)
+    const asOf = asOfDate(post)
     const selection = postSelection(post, asOf)
     assert.ok(selection.shown.length >= MIN_POST_PROGRAMS, `${post.slug}: ${selection.shown.length} programs shown, dropped ${JSON.stringify(selection.dropped)}`)
     const list = postList(post)!
@@ -115,7 +120,7 @@ test("a program left stale, unverified or off the list is dropped, never shown",
   assert.equal(selection.shown.length, 0, "terms over a year old must not be shown")
   assert.ok(selection.dropped.every((d) => /over \d+ days|not verified|status|qualify|commission/.test(d.reason)))
   const fake = { ...post, programs: [{ slug: "no-such-program", bestFor: "x", why: "x" }] }
-  assert.deepEqual(postSelection(fake, new Date(post.checked)).dropped, [{ slug: "no-such-program", reason: "not in the registry" }])
+  assert.deepEqual(postSelection(fake, asOfDate(post)).dropped, [{ slug: "no-such-program", reason: "not in the registry" }])
 })
 
 test("the Affitor sentence appears only on the posts the plan marks", () => {
@@ -124,7 +129,7 @@ test("the Affitor sentence appears only on the posts the plan marks", () => {
 
 test("every Apply link on a post carries the blog UTM for that post and program", () => {
   for (const post of POSTS) {
-    for (const { program } of postSelection(post, new Date(post.checked)).shown) {
+    for (const { program } of postSelection(post, asOfDate(post)).shown) {
       const params = new URL(blogApplyHref(program, post.slug)).searchParams
       assert.equal(params.get("utm_source"), "openaffiliate", program.slug)
       assert.equal(params.get("utm_medium"), "blog", program.slug)
@@ -258,14 +263,14 @@ test("every guide names only programs the registry has, links only lists that ex
       assert.doesNotMatch(text, NUMBER_WORDS, `${g.slug}: a spelled-out number in copy: ${JSON.stringify(text)}`)
     }
     assert.ok(g.description.length >= 120 && g.description.length <= 155, `${g.slug}: description is ${g.description.length} characters`)
-    const title = guideTitle(g, new Date(g.checked))
-    assert.ok(title.includes(String(new Date(g.checked).getUTCFullYear())) && title.length <= 44, `${g.slug}: title "${title}"`)
+    const title = guideTitle(g, asOfDate(g))
+    assert.ok(title.includes(String(asOfDate(g).getUTCFullYear())) && title.length <= 44, `${g.slug}: title "${title}"`)
   }
 })
 
 test("as of its check date, a guide shows every program it names, live, verified and fresh", () => {
   for (const g of GUIDES) {
-    const asOf = new Date(g.checked)
+    const asOf = asOfDate(g)
     const selection = guideSelection(g, asOf)
     assert.deepEqual(selection.dropped, [], `${g.slug}: dropped ${JSON.stringify(selection.dropped)}`)
     assert.ok(selection.shown.length >= 3, `${g.slug}: ${selection.shown.length} programs`)
@@ -278,7 +283,7 @@ test("as of its check date, a guide shows every program it names, live, verified
 
 test("a guide page: takeaways at the top, compact programs with one tracked link each, the Affitor line, Read more and the FAQ at the end", () => {
   for (const g of GUIDES) {
-    const selection = guideSelection(g, new Date(g.checked))
+    const selection = guideSelection(g, asOfDate(g))
     const html = renderToStaticMarkup(createElement(GuideView, { guide: g, selection, path: guidePath(g) }))
     assert.ok(g.takeaways.length >= 3 && g.takeaways.length <= 5, `${g.slug}: ${g.takeaways.length} takeaways`)
     assert.ok(g.mistakes.length >= 3 && g.mistakes.length <= 5, `${g.slug}: ${g.mistakes.length} common mistakes`)
@@ -465,7 +470,7 @@ test("standard sections: no team note on any program or post; requirements are a
 test("the payout FAQ says a program pays on its network's terms only when it has no schedule of its own", () => {
   let checked = 0
   for (const post of STANDARD) {
-    const selection = postSelection(post, new Date(post.checked))
+    const selection = postSelection(post, asOfDate(post))
     const a = standardFaq(post, selection, typeSplit(post, selection)).find((f) => /pay out\?$/.test(f.q))!.a
     const onTerms = [...a.matchAll(/([^.]*) pays? on [^.]*'s terms\./g)].map((m) => m[1]).join(" | ")
     for (const { program: p } of selection.shown) {
@@ -474,11 +479,11 @@ test("the payout FAQ says a program pays on its network's terms only when it has
       assert.ok(!p.payout.frequency, `${post.slug}: ${p.slug} has a ${p.payout.frequency} schedule on record but the FAQ says it pays on its network's terms`)
     }
   }
-  // Reclaim (PartnerStack, a monthly schedule on record, no method) is not "on PartnerStack's terms".
-  const ai = STANDARD.find((p) => p.slug === "ai-affiliate-programs")!
-  const sel = postSelection(ai, new Date(ai.checked))
-  assert.ok(sel.shown.some((s) => s.program.slug === "reclaim" && s.program.payout.frequency))
-  assert.doesNotMatch(standardFaq(ai, sel, typeSplit(ai, sel)).find((f) => /pay out\?$/.test(f.q))!.a, /Reclaim AI pays on/)
+  // Calilio (PartnerStack, a monthly schedule on record, no method) is not "on PartnerStack's terms".
+  const lifetime = STANDARD.find((p) => p.slug === "lifetime-affiliate-programs")!
+  const sel = postSelection(lifetime, asOfDate(lifetime))
+  assert.ok(sel.shown.some((s) => s.program.slug === "calilio" && s.program.payout.frequency && !s.program.payout.methods?.length))
+  assert.doesNotMatch(standardFaq(lifetime, sel, typeSplit(lifetime, sel)).find((f) => /pay out\?$/.test(f.q))!.a, /Calilio pays on/)
   assert.ok(checked > 0, "no post has a program paid on its network's terms")
 })
 
@@ -516,7 +521,7 @@ test("conflicts[].values items match their field: numbers for payout.minimum, a 
 
 function renderStandard(post: (typeof POSTS)[number]) {
   const list = postList(post)!
-  const selection = postSelection(post, new Date(post.checked))
+  const selection = postSelection(post, asOfDate(post))
   const html = renderToStaticMarkup(
     createElement(BestPostStandard, { post, list, selection, path: bestPath(list), parent: { name: "Best Affiliate Programs", href: "/best" } }),
   )
@@ -586,7 +591,7 @@ test("program details leave out a term with no value, and say plainly when the b
   assert.deepEqual([...notes.notPublished].sort(), ["cookie_days", "payout.methods"])
   assert.deepEqual([...notes.conflicts], ["payout.minimum"])
   for (const post of STANDARD) {
-    for (const { program: p } of postSelection(post, new Date(post.checked)).shown) {
+    for (const { program: p } of postSelection(post, asOfDate(post)).shown) {
       const details = programDetails(p)
       const text = details.map(([k, v]) => `${k}: ${v}`).join("\n")
       assert.doesNotMatch(text, new RegExp(`${NOT_STATED}|${NOT_RECORDED}|${STATED_TWO_WAYS}`), `${p.slug}: an empty-term label in the details`)
@@ -603,7 +608,7 @@ test("program details leave out a term with no value, and say plainly when the b
   }
   // The FAQ never says "not published" for a term the brand states two ways.
   for (const post of STANDARD) {
-    const selection = postSelection(post, new Date(post.checked))
+    const selection = postSelection(post, asOfDate(post))
     const cookieAnswer = standardFaq(post, selection, typeSplit(post, selection)).find((f) => /cookies/i.test(f.q))!.a
     for (const { program: p } of selection.shown) {
       if (p.cookieDays == null && termNotes(p.slug).conflicts.has("cookie_days")) {
@@ -659,7 +664,7 @@ test("two-value terms show only the values recorded in conflicts[].values, in th
   assert.equal(tableRow(verpex).cookie, "30 days or indefinitely")
   assert.match(tableRow(verpex).payout, /^The brand gives two minimums \(\$40 or \$80\) and two schedules/)
   for (const post of STANDARD) {
-    for (const { program: p } of postSelection(post, new Date(post.checked)).shown) {
+    for (const { program: p } of postSelection(post, asOfDate(post)).shown) {
       const { cons } = prosCons(p)
       const forbids = (r: string) => /^(no|do not|don't|never|not)\b/i.test(r)
       const firstOther = cons.findIndex((c) => !forbids(c))
@@ -671,7 +676,7 @@ test("two-value terms show only the values recorded in conflicts[].values, in th
 
 test("a standard post's intro, with its computed picks sentence, stays within eighty words", () => {
   for (const post of STANDARD) {
-    const selection = postSelection(post, new Date(post.checked))
+    const selection = postSelection(post, asOfDate(post))
     const words = `${post.intro} ${picksSentence(post, selection) ?? ""}`.split(/\s+/).filter(Boolean).length
     assert.ok(words <= 80, `${post.slug}: intro is ${words} words`)
   }
@@ -687,7 +692,7 @@ test("only the posts that opt in render the standard layout", () => {
 
 // ---------- /best/affiliate-networks -----------------------------------------
 
-test("the networks post lists only networks that pay partners, with terms quoted from their own unblocked pages", () => {
+test("the networks post lists only networks that pay partners, and states the same registry facts for each", () => {
   const entries = networkEntries()
   assert.ok(entries.length >= 5, `${entries.length} networks`)
   const keys = entries.map((e) => e.network)
@@ -697,20 +702,6 @@ test("the networks post lists only networks that pay partners, with terms quoted
   // Most live programs first.
   for (let i = 1; i < entries.length; i++) assert.ok(entries[i - 1].programs >= entries[i].programs)
   for (const e of entries) {
-    const website = NETWORK_META[e.network].website!
-    // A network's terms are read only when its host is not blocked, and every blocked one says so.
-    assert.equal(e.terms === null, blockedReason(website) !== null, `${e.network}: terms ${e.terms ? "read" : "missing"} but host ${blockedReason(website) ? "blocked" : "allowed"}`)
-    for (const c of e.terms ? [e.terms.join, e.terms.paid] : []) {
-      assert.equal(blockedReason(c.source), null, `${e.network}: ${c.source} is blocked`)
-      assert.match(c.checked, /^\d{4}-\d{2}-\d{2}$/)
-      assert.ok(Date.parse(NETWORKS_POST.checked) - Date.parse(c.checked) <= 90 * 86_400_000, `${e.network}: terms read ${c.checked}`)
-      assert.ok(c.quote.length > 10 && c.text.length > 10)
-    }
-    const capture = NETWORK_CAPTURES[e.network]
-    if (capture) {
-      assert.equal(blockedReason(capture.url), null, `${e.network}: captured a blocked host`)
-      assert.ok(existsSync(join(process.cwd(), "public", capture.src)), `${e.network}: ${capture.src} missing`)
-    } else assert.ok(NETWORK_CAPTURE_SKIPPED[e.network], `${e.network}: no capture and no recorded reason`)
     for (const p of e.examples) assert.ok(p.verified && p.network === e.network)
   }
   const NUMBER_WORDS = /\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|half|dozen)\b/i
@@ -752,6 +743,13 @@ test("the networks post page: one tracked link per network, example programs tra
   const faq = networksFaq(entries)
   assert.deepEqual(ld["@graph"].find((n: { "@type": string }) => n["@type"] === "FAQPage").mainEntity.map((q: { name: string }) => q.name), faq.map((f) => f.q))
   assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), />[^<]*\b(undefined|NaN|null)\b[^<]*</)
+  // Shutting down, so not listed.
+  assert.ok(!entries.some((e) => e.network === "lemonsqueezy"))
+  // One set of facts for every network, Affitor included: no payout or joining line, no capture of anyone's page.
+  const labels = entries.map((e) => [...html.slice(html.indexOf(`data-post-network="${e.network}"`)).split("data-post-network=")[1].split('id="networks-and-software"')[0].matchAll(/<strong[^>]*>([^<]+:)<\/strong>/g)].map((m) => m[1]))
+  for (const l of labels) assert.deepEqual(l, ["Type:", "Programs in OpenAffiliate:"])
+  assert.equal(html.split("data-capture-fallback").length - 1, entries.length)
+  assert.doesNotMatch(html, /How partners get paid|deposit|not read|media\/best\/networks/)
   // In the blog index and the sitemap.
   assert.ok(blogEntries().posts.some((e) => e.href === NETWORKS_POST_PATH))
   assert.ok(sitemap().some((e) => e.url === `https://openaffiliate.dev${NETWORKS_POST_PATH}`))
@@ -849,5 +847,37 @@ test("AI agent hub keeps programs that publish no rate, after every ranked row, 
   assert.ok(html.includes("/programs/symphony-by-wix") && html.includes("Rate not published"))
   for (const other of BEST_LISTS.filter((l) => l !== list && !l.directory)) {
     assert.ok(buildBestList(other).rows.every((p) => !commissionUnknown(p.commission)), `${other.slug} shows a program with no rate`)
+  }
+})
+
+// Both claims below were published wrong once: the copy kept the sentence when the programs changed.
+test("a post or guide that says its programs approve automatically lists only programs that do", () => {
+  const says = /\bapproves? (new affiliates|you) (automatically|instantly)/i
+  const pages = [
+    ...POSTS.map((p) => ({ slug: p.slug, text: [p.description, p.intro, p.howWeChose].join(" "), programs: p.programs })),
+    ...GUIDES.map((g) => ({ slug: g.slug, text: g.programsIntro, programs: g.programs })),
+  ]
+  const claiming = pages.filter((p) => says.test(p.text))
+  assert.ok(claiming.length >= 4, `only ${claiming.map((p) => p.slug).join(", ")} matched: has the wording changed?`)
+  for (const page of claiming) {
+    for (const { slug } of page.programs) {
+      assert.equal(getProgram(slug)?.approval, "auto", `${page.slug} says its programs approve automatically; ${slug} does not say so`)
+    }
+  }
+})
+
+test("a post that says it is ordered by commission is", () => {
+  const claiming = POSTS.filter((p) => /ordered them by commission/i.test(p.howWeChose))
+  assert.ok(claiming.length >= 5, `only ${claiming.length} posts matched: has the wording changed?`)
+  for (const post of claiming) {
+    const listed = post.programs.map(({ slug }) => getProgram(slug)!)
+    for (let i = 1; i < listed.length; i++) {
+      // Programs with the same rank may stand in any order.
+      const [a, b] = [listed[i - 1], listed[i]]
+      assert.ok(
+        commissionRank(a) === commissionRank(b) || compareCommission(a, b, commissionRank, -1) < 0,
+        `${post.slug}: ${a.slug} is above ${b.slug}, which ranks higher by commission`,
+      )
+    }
   }
 })

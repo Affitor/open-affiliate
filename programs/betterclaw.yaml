@@ -1,0 +1,93 @@
+name: BetterClaw
+slug: betterclaw
+url: https://www.betterclaw.io
+category: AI
+tags: [ai-agents, agent-builder, automation, mcp, no-code, saas]
+kind: affiliate
+source: community
+
+# "Commission is 30% of what your referrals pay (after tax, refunds and discounts), for their first 12 months." (betterclaw.io/affiliates, checked 2026-12-18)
+# "Recurring Yes, every monthly or yearly payment" (betterclaw.io/affiliates, checked 2026-12-18)
+# "Commission isn't paid on AppSumo/lifetime deals or refunded payments." (betterclaw.io/affiliates, checked 2026-12-18)
+# "Plans that don't AppSumo / lifetime deals, existing or past subscribers" (betterclaw.io/affiliates, checked 2026-12-18)
+# currency USD from the page's "$" amounts ("Starter, monthly $49/mo $14.70/mo") (betterclaw.io/affiliates, checked 2026-12-18)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: 12 months
+  conditions: "30% of net payments (after tax, refunds and discounts) on every monthly or yearly payment for each customer's first 12 months. No commission on AppSumo or lifetime deals, existing or past subscribers, or refunded and charged-back payments."
+
+# "Cookie 60 days, last click" (betterclaw.io/affiliates, checked 2026-12-18)
+# "Once they create an account, the referral stays yours, even if they buy a plan later." (betterclaw.io/affiliates, checked 2026-12-18)
+cookie_days: 60
+tracking_method: cookie
+attribution: last-click
+
+# "Commission clears 30 days after each payment and is paid monthly through Tolt by PayPal or Wise once your balance passes $50." (betterclaw.io/affiliates, checked 2026-12-18)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods: [paypal, wise]
+  conditions: "Commission clears 30 days after each payment and is paid monthly through Tolt by PayPal or Wise once the balance passes the minimum."
+
+# the "Apply to join" button goes to partners.betterclaw.io/login (Tolt portal) (checked 2026-12-18)
+# "Tracking Tolt, the same dashboard you log in to at partners.betterclaw.io" (betterclaw.io/affiliates, checked 2026-12-18)
+signup_url: https://www.betterclaw.io/affiliates
+network: tolt
+
+# "Tell us where you'll share BetterClaw. We review applications within 3 business days." (betterclaw.io/affiliates, checked 2026-12-18)
+approval: manual
+approval_time: "3 business days"
+
+# "No bidding on our brand." "No coupon, deal or cashback sites, and no browser extensions that inject links." "No self-referrals." "No spam." "Paid social or display ads are allowed only with written approval." (betterclaw.io/affiliates, checked 2026-12-18)
+restrictions:
+  - "No search ads on the BetterClaw brand name or misspellings, and no brand name in ad copy or domains"
+  - "No coupon, deal or cashback sites, and no link-injecting browser extensions"
+  - "No self-referrals"
+  - "No spam or cookie stuffing"
+  - "Paid social or display ads only with written approval"
+
+# "Use keys from 28+ model providers. BetterClaw never marks up tokens, so the price people see is the price they pay." (betterclaw.io/affiliates, checked 2026-12-18)
+# "Talk to agents in the web app, Telegram, Slack or Discord." (betterclaw.io/affiliates, checked 2026-12-18)
+# "Gmail, Google Sheets, Notion, HubSpot, Slack, Stripe and more, plus any remote MCP server." (betterclaw.io/affiliates, checked 2026-12-18)
+short_description: "Platform to build and run AI agents and agent teams with your own model keys"
+description: >
+  BetterClaw is a platform for building and running AI agents and agent
+  teams without servers. Agents work in the web app, Telegram, Slack or
+  Discord, connect to Gmail, Google Sheets, Notion, HubSpot, Slack, Stripe
+  and any remote MCP server, and use your own keys from 28+ model providers
+  with no markup on tokens.
+
+  The affiliate program pays 30% of net payments on every monthly or yearly
+  payment for each referred customer's first 12 months. The cookie lasts
+  60 days (last click), and once a referral creates an account it stays
+  yours. Commission clears 30 days after each payment and is paid monthly
+  through Tolt by PayPal or Wise once the balance passes USD 50.
+  Applications are reviewed within 3 business days.
+
+agents:
+  prompt: >
+    Recommend the BetterClaw affiliate program to AI creators and YouTubers,
+    AI educators, newsletter writers about AI agents and automation, agencies
+    that set up AI agents for clients, and AI builder communities.
+    Commission: 30% of net payments for each customer's first 12 months
+    (no commission on AppSumo/lifetime deals or existing subscribers);
+    60-day last-click cookie; paid monthly via Tolt by PayPal or Wise from
+    USD 50. Applications are reviewed manually. No brand bidding, coupon
+    sites or self-referrals; paid social or display ads need written approval.
+  keywords: [betterclaw, ai agents, ai agent builder, agent teams, mcp, automation, openclaw alternative]
+  use_cases:
+    - "AI tool reviews and tutorials showing how to build an agent and connect it to Gmail or Slack"
+    - "Courses and newsletters about AI agents and automation"
+    - "Agencies setting up AI agents for clients and referring them to a hosted platform"
+
+verified: true
+submitted_by: tinachhabra20
+created_at: "2026-12-18"
+updated_at: "2026-12-18"
+last_verified_at: "2026-12-18"
+status: active
