@@ -1,5 +1,6 @@
 import { commissionDisplay, commissionUnknown, isCreditReward, isLive, IN_HOUSE, networkName as displayName, type Program } from "@/lib/programs"
 import { hasNoProgram, noProgramAlternatives, noProgramAnswer } from "@/lib/no-program"
+import { isFlatRange } from "@/lib/commission-mode"
 import { frequencyLabel } from "@/lib/claims/form"
 import { minimumAmount } from "@/lib/rankings-terms"
 
@@ -30,7 +31,27 @@ export function networkName(p: Program): string | null {
   return displayName(n)
 }
 
-/** "20% recurring for 12 months" / "$15 per sale" / null when nothing was published. */
+/** "$100 first listing + $50 per additional listing": what the first amount is paid for, where the second pays for more of the same. */
+function firstUnit(c: Program["commission"]): string | null {
+  return c.mode === "flat" ? (/^\S+ (first \w+) \+/.exec(String(c.rate))?.[1] ?? null) : null
+}
+
+/** A flat hybrid (the registry allows the type, Program does not name it) pays each amount for a different action. */
+const paysByAction = (c: Program["commission"]) => c.mode === "flat" && (c.type as string) === "hybrid"
+
+const isGiftCard = (c: Program["commission"]) => /gift card/i.test(String(c.rate))
+
+/**
+ * What a flat payout is paid for when the stored rate names something other
+ * than a sale: "$75 per qualified lead", "up to USD 23 per user (US)". Null
+ * otherwise, and the payout reads as per sale.
+ */
+function payoutUnit(c: Program["commission"]): string | null {
+  if (c.mode !== "flat") return null
+  return /\bper ((?:(?:new|qualified|referred) )*(?:lead|user|host|business|customer|enrollment|demo call)(?: \([A-Z]{2}\))?)/.exec(String(c.rate))?.[1] ?? null
+}
+
+/** "20% recurring for 12 months" / "$15 per sale" / "$75 per qualified lead" / null when nothing was published. */
 export function earningPhrase(p: Program): string | null {
   const c = p.commission
   if (commissionUnknown(c)) return null
@@ -38,18 +59,35 @@ export function earningPhrase(p: Program): string | null {
   // A two-part deal already says what it pays per what; "per sale" after it misreads.
   if (c.mode === "hybrid") return c.duration ? `${amount}, for ${c.duration}` : amount
   if (c.type === "recurring") {
-    return c.duration ? `${amount} recurring for ${c.duration}` : `${amount} recurring`
+    // "20% of orders for 12 months" already says for how long, "30% recurring" that it repeats.
+    if (c.duration && amount.includes(`for ${c.duration}`)) return amount
+    const phrase = /\brecurring\b/i.test(amount) ? amount : `${amount} recurring`
+    if (!c.duration) return phrase
+    return `${phrase}${/recurring$/i.test(phrase) ? "" : ","} for ${c.duration}`
   }
   if (isCreditReward(c)) return `${amount} per referral`
-  return `${amount} per sale`
+  if (isGiftCard(c)) return `${amount} gift card per referral`
+  // Trial, line, call: no single unit is true.
+  if (paysByAction(c)) return amount
+  if (firstUnit(c)) return `${amount} for the ${firstUnit(c)}`
+  // "$10 to $500 per signup" or "20% then 10%" is already a full sentence part.
+  if (c.mode !== "flat" && /\bper\b|\bthen\b|, /.test(amount)) return amount
+  return `${amount} per ${payoutUnit(c) ?? "sale"}`
 }
 
 /** Title label after the figure; empty when the raw rate already says it. */
 function rateLabel(c: Program["commission"]): string {
   if (c.mode === "hybrid") return ""
-  if (c.type === "recurring") return " Recurring"
+  if (c.type === "recurring") {
+    // As in earningPhrase: "20% for 12 months" already says for how long.
+    const amount = commissionDisplay(c)
+    return /\brecurring\b/i.test(amount) || (c.duration && amount.includes(`for ${c.duration}`)) ? "" : " Recurring"
+  }
   if (isCreditReward(c)) return " per Referral"
-  if (c.mode === "flat") return " per Sale"
+  if (isGiftCard(c)) return " Gift Card per Referral"
+  if (paysByAction(c)) return ""
+  const first = firstUnit(c)
+  if (c.mode === "flat") return ` ${first ?? `per ${payoutUnit(c) ?? "sale"}`}`.replace(/\b(?!per )[a-z]/g, (x) => x.toUpperCase())
   return c.type === "one-time" ? " One-Time" : ""
 }
 
@@ -67,7 +105,13 @@ export function seoTitle(p: Program): string {
         ? ""
         : `: ${commissionDisplay(p.commission)}${rateLabel(p.commission)}`
   const full = `${base}${rate} | OpenAffiliate`
-  return full.length <= 60 ? full : `${base}${rate}`.length <= 60 ? `${base}${rate}` : `${base} | OpenAffiliate`
+  if (full.length <= 60) return full
+  if (`${base}${rate}`.length <= 60) return `${base}${rate}`
+  // Too long with its unit: a range, a ceiling or a floor keeps its figure and drops the unit.
+  const c = p.commission
+  const amount = commissionDisplay(c)
+  const bounded = !isPaused(p) && !isUnverified(p) && c.mode === "flat" && (isFlatRange(c) || /^(up to|from|at least) /.test(amount))
+  return bounded && `${base}: ${amount}`.length <= 60 ? `${base}: ${amount}` : `${base} | OpenAffiliate`
 }
 
 /** 120 to 155 characters: what you earn, the terms that decide it, where it runs. */

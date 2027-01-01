@@ -743,8 +743,8 @@ for (const [rows, want] of [
   const shown = listCommissionText({ commission, kind: "referral" });
   if (shown !== rate) fail(`a referral reward shows ${JSON.stringify(shown)} instead of its own wording`);
   if (listScore({ commission, kind: "referral" }) !== 0) fail("a referral reward has a commission score");
-  if (listCommissionText({ commission, kind: "affiliate" }) !== "$200") {
-    fail("an affiliate flat payout no longer shows its figure");
+  if (listCommissionText({ commission, kind: "affiliate" }) !== "$100 to $200") {
+    fail("an affiliate flat payout no longer shows its whole range");
   }
 }
 

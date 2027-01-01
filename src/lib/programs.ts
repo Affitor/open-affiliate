@@ -271,19 +271,19 @@ export function isCreditReward(c: Program["commission"]): boolean {
 
 export { commissionUnknown, compareCommission }
 
-/**
- * Format a commission figure for display: `flat` for a US-dollar amount
- * ("$150", "$1.5k"), otherwise a percentage ("30%", "12.5%"). Callers pass a
- * figure from rankedCommission, so the unit is known, never guessed.
- */
-export function formatCommissionDisplay(value: number, flat: boolean): string {
+/** A percentage a group of programs is summed up by: "30%", "12.5%". */
+export function formatRate(value: number): string {
   if (!isFinite(value) || value <= 0) return "—"
-  if (flat) {
-    return value >= 1000
-      ? `$${(value / 1000).toFixed(value % 1000 === 0 ? 0 : 1)}k`
-      : `$${value.toLocaleString()}`
-  }
   return `${value % 1 === 0 ? value : value.toFixed(1)}%`
+}
+
+/**
+ * The figure of a group's top program. A flat payout is chosen by its stored
+ * value and shown as everywhere else ("$3.60 to $108", "up to $300"), since the
+ * value alone would state one end of it.
+ */
+export function topFigure({ value, program }: PaidBy): string {
+  return program.commission.mode === "flat" ? commissionDisplay(program.commission) : formatRate(value)
 }
 
 /**
@@ -628,10 +628,10 @@ export interface GroupRow {
 }
 
 export function groupRow(name: string, programCount: number, s: CommissionStats): GroupRow {
-  const figure = (x: PaidBy | null, flat: boolean): PaidFigure | null =>
+  const figure = (x: PaidBy | null): PaidFigure | null =>
     x
       ? {
-          display: formatCommissionDisplay(x.value, flat),
+          display: topFigure(x),
           slug: x.program.slug,
           name: x.program.name,
           unconfirmed: !termsConfirmed(x.program),
@@ -642,8 +642,8 @@ export function groupRow(name: string, programCount: number, s: CommissionStats)
     programCount,
     avgRate: s.avgRate != null ? `${s.avgRate.toFixed(1)}%` : "—",
     avgBasis: s.avgRate != null ? rateBasis(s) : null,
-    topRate: figure(s.topRate, false),
-    topFlatUsd: figure(s.topFlatUsd, true),
+    topRate: figure(s.topRate),
+    topFlatUsd: figure(s.topFlatUsd),
   }
 }
 

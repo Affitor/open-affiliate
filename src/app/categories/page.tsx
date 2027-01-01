@@ -3,7 +3,7 @@ import Link from "next/link";
 import { TrackPageView } from "@/components/track-page-view";
 import { ArrowRight } from "lucide-react";
 import { ProgramLogo } from "@/components/program-logo";
-import { getCategoryStats, categoryToSlug, formatCommissionDisplay, rateBasis, termsConfirmed, UNCONFIRMED } from "@/lib/programs";
+import { getCategoryStats, categoryToSlug, formatRate, rateBasis, termsConfirmed, UNCONFIRMED } from "@/lib/programs";
 
 export const metadata: Metadata = {
   title: "Affiliate Program Categories",
@@ -51,7 +51,7 @@ export default function CategoriesPage() {
               <dl className="mt-2 grid grid-cols-2 gap-3">
                 <div>
                   <dt className="oa-label">Highest rate</dt>
-                  <dd className="font-mono text-lg font-medium tabular-nums">{cat.topRate ? formatCommissionDisplay(cat.topRate.value, false) : "—"}</dd>
+                  <dd className="font-mono text-lg font-medium tabular-nums">{cat.topRate ? formatRate(cat.topRate.value) : "—"}</dd>
                 </div>
                 <div>
                   <dt className="oa-label">Average rate</dt>

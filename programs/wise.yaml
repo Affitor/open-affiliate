@@ -7,7 +7,7 @@ tags: [money-transfer, international-payments, multi-currency-account, debit-car
 commission:
   type: one-time
   # "Our CPA rates start at £10 for every conversion." (wise.com/gb/affiliate-program, checked 2026-10-13)
-  rate: "from £10"
+  rate: "from £10 per new user"
   mode: flat
   value: 10
   currency: GBP

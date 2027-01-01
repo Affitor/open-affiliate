@@ -1,4 +1,5 @@
 import { IN_HOUSE, NOT_ON_RECORD, networkName as displayName, commissionDisplay, commissionUnknown, isCreditReward, type Program } from "@/lib/programs"
+import { isFlatRange, withoutCustomerUnit } from "@/lib/commission-mode"
 import { namesTerm, proseSentences, statesTerms, termsConfirmed } from "@/lib/confirmed-terms"
 import { hasNoProgram } from "@/lib/no-program"
 import { frequencyLabel } from "@/lib/claims/form"
@@ -60,12 +61,12 @@ export function commissionFigure(p: Program): Figure | null {
   const recurring = c.type === "recurring"
   const stored = String(c.rate ?? "").trim()
   const display = commissionDisplay(c)
-  const numericFigure = c.mode === "percentage" && c.value != null ? `${c.value}%` : display
+  const numericFigure = c.mode === "percentage" && c.value != null ? `${c.value}%` : c.mode === "flat" ? display.replace(/^(up to|from|at least) /, "") : display
   const saysDuration = SAYS_DURATION.test(stored)
   const duration = c.duration && !saysDuration ? durationWords(String(c.duration)) : ""
   // The stored rate qualifies the figure ("up to 30%", "$15 to $1,000", "25% of net revenue",
   // "$75 per qualified lead"): show it as written. A bare number ("25") says less than the figure.
-  if (stored && !/^\d+(\.\d+)?$/.test(stored) && sameFigure(stored, numericFigure) === false && !bareAmount(stored, c)) {
+  if (stored && !/^\d+(\.\d+)?$/.test(stored) && (isFlatRange(c) || sameFigure(stored, numericFigure) === false) && !bareAmount(stored, c)) {
     const rest = recurring
       ? (saysDuration ? "" : duration ? `recurring ${duration}` : /recurr/i.test(stored) ? "" : "recurring")
       : isCreditReward(c) && !/\bper\b/i.test(stored) ? "per referral" : ""
@@ -274,7 +275,7 @@ function plainRate(c: Program["commission"]): boolean {
   const norm = (s: string) => s.replace(/[\s,]/g, "").toLowerCase()
   const usd = c.mode === "flat" ? c.currency?.toUpperCase() === "USD" : (c.currency ?? "USD").toUpperCase() === "USD"
   const numericFigure = c.mode === "percentage" ? `${c.value}%` : `$${c.value?.toLocaleString()}`
-  return usd && norm(String(c.rate)) === norm(numericFigure)
+  return usd && norm(withoutCustomerUnit(String(c.rate))) === norm(numericFigure)
 }
 
 /**
