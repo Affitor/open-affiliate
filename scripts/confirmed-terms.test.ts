@@ -658,6 +658,10 @@ test("program page: earnings estimate only where the duration reads as a span", 
 test("program page: stored earning event kept, estimate only on a plain USD figure, approval time alone shown", () => {
   assert.deepEqual(page.commissionFigure(withCommission({ type: "one-time", mode: "flat", value: 75, rate: "$75 per qualified lead", currency: "USD" })), { big: "$75 per qualified lead", rest: "", kind: "text" })
   assert.equal(page.estimateInput(withCommission({ type: "one-time", mode: "flat", value: 500, rate: "$20–$500", currency: "USD" })), null, "a range is not a fixed amount")
+  const perCustomer = (rate: string) => page.estimateInput(withCommission({ type: "one-time", mode: "flat", value: 200, rate, currency: "USD" }))
+  assert.equal(perCustomer("$200 per qualified host")?.value, 200, "paid for each referred customer")
+  assert.equal(perCustomer("$200 per qualified lead"), null, "a lead is not a customer")
+  assert.equal(perCustomer("up to $200 per customer"), null, "a ceiling is not a fixed amount")
   assert.equal(page.estimateInput(withCommission({ type: "one-time", mode: "flat", value: 10, rate: "£10", currency: "GBP" })), null, "not US dollars")
   assert.equal(page.estimateInput(withCommission({ type: "one-time", mode: "flat", value: 100, rate: "$100 Amazon gift card", currency: "USD" })), null, "a gift card is not cash")
   assert.ok(page.estimateInput(withCommission({ type: "one-time", mode: "flat", value: 1000, rate: "$1,000", currency: "USD" })), "a plain amount with a thousands separator")
@@ -780,6 +784,8 @@ test("a flat payout for a lead, user or host is never called per sale in the tit
     [flat("up to USD 23 per user (US)", 23), ": up to $23 per User (US)", "Earn up to $23 per user (US) promoting Acme."],
     [flat("from £10 per new user", 10, "GBP"), ": from £10 per New User", "Earn from £10 per new user promoting Acme."],
     [flat("$25", 25), ": $25 per Sale", "Earn $25 per sale promoting Acme."],
+    [flat("up to $100 per qualified enrollment", 100), ": up to $100 per Qualified Enrollment", "Earn up to $100 per qualified enrollment promoting Acme."],
+    [flat("$100 first listing + $50 per additional listing", 100), ": $100 First Listing", "Earn $100 for the first listing promoting Acme."],
     [flat("$20 per paid account", 20), ": $20 per Sale", "Earn $20 per sale promoting Acme."],
   ] as const) {
     assert.ok(seoTitle(program).includes(title), seoTitle(program))
@@ -789,8 +795,17 @@ test("a flat payout for a lead, user or host is never called per sale in the tit
   assert.ok(seoDescription(banded).startsWith("Earn $10 to $500 per signup promoting Acme."), seoDescription(banded))
   const capped = withCommission({ type: "one-time", mode: "percentage", rate: "50% (up to $2,000)", value: 50, duration: null }, { name: "Acme" })
   assert.ok(seoDescription(capped).startsWith("Earn 50% (up to $2,000) per sale promoting Acme."), seoDescription(capped))
+  // A rate that is already a whole sentence part gets no "per sale" after it.
+  for (const rate of ["20% then 10%", "55% on the first sale, 45% on upgrades"]) {
+    const staged = withCommission({ type: "one-time", mode: "percentage", rate, value: 20, duration: null }, { name: "Acme" })
+    assert.ok(seoDescription(staged).startsWith(`Earn ${rate} promoting Acme.`), seoDescription(staged))
+  }
+  // The programs whose own terms name who is paid for.
+  for (const [slug, unit] of [["hospitable", "per qualified host"], ["melio", "per referred business"], ["wise", "per new user"], ["identityiq", "per qualified enrollment"]] as const) {
+    assert.ok(seoDescription(getProgram(slug)!).includes(` ${unit} promoting `), slug)
+  }
   // The registry: no verified program paid per lead, user, host or demo call is sold as per sale.
-  const wrong = livePrograms.filter((p) => p.verified && p.commission.mode === "flat" && /\bper (new |qualified |referred )*(lead|user|host|business|demo call)\b/.test(String(p.commission.rate)) && /per sale/i.test(seoTitle(p) + seoDescription(p)))
+  const wrong = livePrograms.filter((p) => p.verified && p.commission.mode === "flat" && /\bper (new |qualified |referred )*(lead|user|host|business|enrollment|demo call)\b/.test(String(p.commission.rate)) && /per sale/i.test(seoTitle(p) + seoDescription(p)))
   assert.deepEqual(wrong.map((p) => p.slug), [])
 })
 
@@ -807,7 +822,8 @@ test("titles and descriptions state the whole range of a flat payout, never one 
     [flat("$5-$10 per paid month", 10, { type: "recurring" }), ": $5 to $10 Recurring", "Earn $5 to $10 recurring promoting"],
     [flat("$10 to $300", 300, { type: "hybrid" as "one-time" }), ": $10 to $300 | OpenAffiliate", "Earn $10 to $300 promoting"],
     [flat("$100-$200 Amazon gift card per referral", 200), ": $100 to $200 Gift Card per Referral", "Earn $100 to $200 gift card per referral promoting"],
-    // The unit goes before the range does.
+    // The unit goes before the range, the ceiling or the floor does.
+    [flat("up to $300 per paid account", 300, {}, "Acme Mail - CRM for Gmail"), "Acme Mail - CRM for Gmail Affiliate Program: up to $300", "Earn up to $300 per sale promoting"],
     [flat("$100-$500 per qualified lead", 100, {}, "Acme Payroll Company"), "Acme Payroll Company Affiliate Program: $100 to $500", "Earn $100 to $500 per qualified lead promoting"],
   ] as const) {
     assert.ok(seoTitle(program).includes(title), seoTitle(program))
@@ -822,10 +838,37 @@ test("titles and descriptions state the whole range of a flat payout, never one 
   assert.ok(seoTitle(withCommission({ type: "one-time", mode: "percentage", rate: "20%", value: 20, duration: null }, { name: "Acme" })).includes(": 20% One-Time"))
 })
 
+test("a recurring rate says recurring and its length once", async () => {
+  const { seoTitle, seoDescription } = await import("../src/lib/program-seo")
+  const { livePrograms } = await import("../src/lib/programs")
+  const rate = (rate: string, duration: string | null) => withCommission({ type: "recurring", mode: "percentage", rate, value: 30, duration }, { name: "Acme" })
+  for (const [program, title, earn] of [
+    [rate("30%", "12 months"), ": 30% Recurring", "Earn 30% recurring for 12 months promoting"],
+    [rate("30% recurring", "12 months"), ": 30% recurring |", "Earn 30% recurring for 12 months promoting"],
+    [rate("30% recurring", null), ": 30% recurring |", "Earn 30% recurring promoting"],
+    [rate("30% recurring for 12 months", "12 months"), ": 30% recurring for 12 months", "Earn 30% recurring for 12 months promoting"],
+    [rate("20% of orders for 12 months", "12 months"), "Acme", "Earn 20% of orders for 12 months promoting"],
+    [rate("30% recurring + 5% bonus", "lifetime"), "Acme", "Earn 30% recurring + 5% bonus, for lifetime promoting"],
+  ] as const) {
+    assert.ok(seoTitle(program).includes(title), seoTitle(program))
+    assert.ok(seoDescription(program).startsWith(earn), seoDescription(program))
+  }
+  for (const p of livePrograms.filter((p) => p.verified)) assert.doesNotMatch(seoTitle(p) + " " + seoDescription(p), /recurring recurring|for \d+ months recurring/i, p.slug)
+})
+
 test("a flat commission reads in the program's own currency, and with none the rate as the source wrote it", () => {
   const entry = registry.programs.find((p) => p.slug === "planday")! as Parameters<typeof programMd>[0]
   const cases: [{ rate: string; value: number; currency: string | null }, string][] = [
-    [{ rate: "€20 to €250", value: 250, currency: "EUR" }, "€250"],
+    // Every surface states both ends of a range, in the program's currency; the stored value only sorts.
+    [{ rate: "€20 to €250", value: 250, currency: "EUR" }, "€20 to €250"],
+    [{ rate: "$15 to $1,000", value: 1000, currency: "USD" }, "$15 to $1,000"],
+    [{ rate: "$100-$500 per qualified lead", value: 100, currency: "USD" }, "$100 to $500"],
+    [{ rate: "$50 or $150", value: 150, currency: "USD" }, "$50 or $150"],
+    [{ rate: "$100 to $200+", value: 200, currency: "USD" }, "$100 to $200+"],
+    [{ rate: "from $50 to $100", value: 100, currency: "USD" }, "$50 to $100"],
+    [{ rate: "$50 to $100", value: 100, currency: "AUD" }, "A$50 to A$100"],
+    [{ rate: "$20 to $100 per month in account credits", value: 100, currency: "USD" }, "$20 to $100 in credits"],
+    [{ rate: "$100 first listing + $50 per additional listing", value: 100, currency: "USD" }, "$100"],
     // A ceiling or a floor is part of the figure: "$350" alone would promise the maximum.
     [{ rate: "from £10", value: 10, currency: "GBP" }, "from £10"],
     [{ rate: "up to $350", value: 350, currency: "USD" }, "up to $350"],
@@ -845,6 +888,8 @@ test("a flat commission reads in the program's own currency, and with none the r
     assert.equal(commissionChip(commission), `${want} one-time`, label)
     assert.ok(programMd({ ...entry, commission }).split("\n").includes(`Commission: ${want} one-time`), label)
   }
+  // The program page shows a range as its source wrote it, and never adds "per sale".
+  assert.deepEqual(page.commissionFigure(withCommission({ type: "one-time", mode: "flat", rate: "$15 to $1,000", value: 1000, currency: "USD" })), { big: "$15 to $1,000", rest: "", kind: "text" })
   // Only a flat amount's qualifier is set aside: a tiered "up to 60%" keeps its number style and its answer sentence.
   const tiered = page.commissionFigure(withCommission({ type: "one-time", mode: "tiered", rate: "up to 60%", value: 60, duration: null }))
   assert.deepEqual(tiered, { big: "up to 60%", rest: "per sale", kind: "number" })
