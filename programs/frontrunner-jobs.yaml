@@ -44,6 +44,8 @@ restrictions:
   - "No ads bidding on the Frontrunner name"
   - "Do not present yourself as Frontrunner"
 
+# "Reaches multiple people hiring for the role from your LinkedIn and Gmail"; "Every new role is checked against your skills" (jobsfrontrunner.com, checked 2026-12-31)
+# "It can join, get your link and read your money, by our API or at https://jobsfrontrunner.com/mcp/partners."; "Your link works at once." (jobsfrontrunner.com/partners, checked 2026-12-31)
 short_description: "AI job search agent that reaches the people hiring from your own LinkedIn and Gmail"
 description: >
   Frontrunner Jobs is an AI job search agent. It finds roles that fit a person's
@@ -62,6 +64,11 @@ agents:
     - "When a user runs a job board, career blog or newsletter and wants recurring income from it"
     - "When a career coach or a college recommends a job search tool to people looking for work"
 
-verified: false
+verified: true
+status: active
 submitted_by: "@redmont"
 created_at: "2026-12-31"
+not_published:
+  payout.frequency: "2026-12-31"
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
