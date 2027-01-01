@@ -11,17 +11,22 @@ commission:
   value: 30
   currency: USD
   duration: "12 months"
-  conditions: "30% of every payment a referred customer makes, after their first-payment discount and excluding tax, for 12 months from their first payment. Each payment's commission becomes payable 30 days after it clears if it isn't refunded or disputed."
+  # "Commission is calculated on the amount actually paid after the audience discount, excluding tax. Both monthly and yearly Pro payments count."; "Only new accounts count."; "Refunded or disputed payments do not earn commission." (wordfully.ai/affiliates, checked 2026-12-31)
+  conditions: "30% of every Pro subscription charge to a referred customer, after the first-purchase discount and excluding tax, for 12 months from their first purchase. Only new accounts count. Refunded or disputed charges earn no commission."
 
+# "If someone clicks two affiliate links, the latest click wins until their first payment." (wordfully.ai/affiliates, checked 2026-12-31)
 cookie_days: 365
+attribution: last-click
 signup_url: https://www.wordfully.ai/affiliates
 approval: manual
 
+# "We pay monthly after a 30-day hold, once your payable balance reaches $50 USD." (wordfully.ai/affiliates, checked 2026-12-31)
 payout:
   minimum: 50
   currency: USD
-  frequency: monthly
+  frequency: net-60
   methods: [paypal, wise]
+  conditions: "Each commission becomes payable 30 days after the customer's payment, if it is not refunded or disputed. PayPal is the default; bank transfer through Wise is available on request."
 
 restrictions:
   - "No spam"
@@ -38,7 +43,8 @@ description: >
 
   The affiliate program pays 30% of every payment a referred customer makes
   for 12 months. Their first payment gets a discount through your link,
-  and payouts go out monthly by PayPal or Wise once you reach $50.
+  and payouts go out monthly by PayPal or Wise, after a 30-day hold, once you
+  reach $50.
 
 agents:
   prompt: >
