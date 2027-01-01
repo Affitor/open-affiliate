@@ -25,7 +25,8 @@ tracking_method: cookie
 payout:
   currency: USD
   frequency: monthly
-  conditions: Payments are verified and paid-out the month after your commission is earned. Commission is earned once your lead has been on the platform for over 30 days.
+  # "Leads will go into a pending status for 3 business days" / "If a lead is in the status ‘Bad Contact Info’ at the time of payment (after 3 business days), it won’t be eligible for payment" (housecallpro.com/paid-affiliates, checked 2026-12-31)
+  conditions: Payments are verified and paid-out the month after your commission is earned. Commission is earned once your lead has been on the platform for over 30 days. A lead stays pending for 3 business days and is not paid if it is then marked bad contact info.
 signup_url: https://www.housecallpro.com/paid-affiliates/
 approval: manual
 # "Our team will reach out within a few days." (housecallpro.com/paid-affiliates, checked 2026-12-29)
@@ -80,7 +81,7 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-12-29"
+updated_at: "2026-12-31"
 last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api
