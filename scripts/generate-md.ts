@@ -43,7 +43,8 @@ import {
   programs as sitePrograms,
   byOas,
   commissionDisplay,
-  formatCommissionDisplay,
+  formatRate,
+  topFigure,
   getCategoryStats,
   getNetworkStats,
   liveNetworks,
@@ -1137,14 +1138,14 @@ export function rankingsMd(): string {
   // Rates and flat payouts stay apart, as on the HTML tabs (commissionStats).
   // Unconfirmed figures count, so each line says which: the average with how
   // many of its rates are unconfirmed, a named program with "unconfirmed".
-  const paidBy = (label: string, x: PaidBy | null, flat: boolean) =>
+  const paidBy = (label: string, x: PaidBy | null) =>
     x
-      ? [`${label} ${formatCommissionDisplay(x.value, flat)} ([${mdEscape(x.program.name)}](${BASE}/programs/${x.program.slug}.md)${termsConfirmed(x.program) ? "" : ", unconfirmed"})`]
+      ? [`${label} ${topFigure(x)} ([${mdEscape(x.program.name)}](${BASE}/programs/${x.program.slug}.md)${termsConfirmed(x.program) ? "" : ", unconfirmed"})`]
       : []
   const groupFigures = (s: CommissionStats) => [
-    ...(s.avgRate != null ? [`average rate ${formatCommissionDisplay(s.avgRate, false)} across ${rateBasis(s)}`] : []),
-    ...paidBy("top rate", s.topRate, false),
-    ...paidBy("top flat payout", s.topFlatUsd, true),
+    ...(s.avgRate != null ? [`average rate ${formatRate(s.avgRate)} across ${rateBasis(s)}`] : []),
+    ...paidBy("top rate", s.topRate),
+    ...paidBy("top flat payout", s.topFlatUsd),
   ]
   const networkLines = getNetworkStats()
     .map(n => `- [${mdEscape(networkName(n.network))}](${BASE}/networks/${networkToSlug(n.network)}.md) — ${[programCount(n.programCount), ...groupFigures(n)].join(", ")}`)

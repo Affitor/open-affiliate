@@ -78,7 +78,7 @@ type FlatCommission = { mode?: string | null; rate?: string | number | null; val
 
 /** The two ends of a flat rate that states a range or a choice: "$15 to $1,000", "$50 or $150", "$100 to $200+". */
 function rangeEnds(rate: FlatCommission["rate"]): { low: string; word: "to" | "or"; high: string } | null {
-  const m = /^\s*(?:from\s+)?[$€£]?(\d(?:[\d,.]*\d)?)\s*(to|or|-|–)\s*[$€£]?(\d(?:[\d,.]*\d)?\+?)(?!\s*%)/i.exec(String(rate ?? ""))
+  const m = /^\s*(?:from\s+)?[$€£]?(\d(?:[\d,.]*\d)?)\s*(to|or|-|–)\s*[$€£]?(\d(?:[\d,.]*\d)?\+?)(?![\d,.]*\s*%)/i.exec(String(rate ?? ""))
   return m && { low: m[1], word: m[2].toLowerCase() === "or" ? "or" : "to", high: m[3] }
 }
 

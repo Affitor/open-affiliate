@@ -866,6 +866,9 @@ test("a flat commission reads in the program's own currency, and with none the r
     [{ rate: "$50 or $150", value: 150, currency: "USD" }, "$50 or $150"],
     [{ rate: "$100 to $200+", value: 200, currency: "USD" }, "$100 to $200+"],
     [{ rate: "from $50 to $100", value: 100, currency: "USD" }, "$50 to $100"],
+    // A dollar amount beside a percentage is two deals, not a range of dollars.
+    [{ rate: "$20 or 30%", value: 20, currency: "USD" }, "$20"],
+    [{ rate: "$20 or 7.5 %", value: 20, currency: "USD" }, "$20"],
     [{ rate: "$50 to $100", value: 100, currency: "AUD" }, "A$50 to A$100"],
     [{ rate: "$20 to $100 per month in account credits", value: 100, currency: "USD" }, "$20 to $100 in credits"],
     [{ rate: "$100 first listing + $50 per additional listing", value: 100, currency: "USD" }, "$100"],

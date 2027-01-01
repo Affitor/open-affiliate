@@ -17,7 +17,8 @@ import { test } from "node:test"
 import {
   categoryToSlug,
   commissionStats,
-  formatCommissionDisplay,
+  commissionDisplay,
+  formatRate,
   getCategoryStats,
   getNetworkStats,
   groupRow,
@@ -71,6 +72,24 @@ test("an unverified top program is labelled, and an average says how many of its
   assert.equal(allVerified.topRate?.unconfirmed, false)
   // No rate: no average and no basis.
   assert.equal(groupRow("Group", 1, commissionStats([flat])).avgBasis, null)
+})
+
+test("a group's top flat payout is picked by value and shown with its whole range or its ceiling", () => {
+  const small = program("Small", { mode: "flat", value: 50, currency: "USD", rate: "$50" })
+  for (const [rate, value, want] of [["$3.60 to $108", 108, "$3.60 to $108"], ["up to $300", 300, "up to $300"], ["$5,000", 5000, "$5,000"]] as const) {
+    const top = program("Top", { mode: "flat", value, currency: "USD", rate }, { verified: true })
+    const figure = groupRow("Group", 2, commissionStats([small, top])).topFlatUsd
+    assert.deepEqual([figure?.slug, figure?.display], ["top", want])
+  }
+  // The registry: a network or category never shows less than its top program's own page does.
+  let bounded = 0
+  for (const { label, stats } of [...networkGroups, ...categoryGroups]) {
+    const x = stats.topFlatUsd
+    if (!x) continue
+    assert.equal(groupRow(label, 1, stats).topFlatUsd?.display, commissionDisplay(x.program.commission), label)
+    if (/^up to| to | or /.test(commissionDisplay(x.program.commission))) bounded++
+  }
+  assert.ok(bounded > 0, "no group's top flat payout is a range or a ceiling")
 })
 
 const EXCLUDED = [
@@ -176,11 +195,12 @@ test("rankings.md marks every unconfirmed figure it names and says how many rate
       // drops the count fails this check too. The figure ends the clause.
       const n = stats.rateCount
       const u = stats.unconfirmedRates
-      const average = `average rate ${formatCommissionDisplay(stats.avgRate, false)} across ${n} ${n === 1 ? "rate" : "rates"}${u > 0 ? ` (${u} unconfirmed)` : ""}`
+      const average = `average rate ${formatRate(stats.avgRate)} across ${n} ${n === 1 ? "rate" : "rates"}${u > 0 ? ` (${u} unconfirmed)` : ""}`
       const at = line.indexOf(average)
       assert.ok(at >= 0 && [",", undefined].includes(line[at + average.length]), `${label}: ${line}`)
       if (u > 0) countedUnconfirmed++
     }
+    if (stats.topFlatUsd) assert.ok(line.includes(`top flat payout ${commissionDisplay(stats.topFlatUsd.program.commission)} ([`), `${label}: ${line}`)
     for (const x of [stats.topRate, stats.topFlatUsd]) {
       if (!x) continue
       const confirmed = termsConfirmed(x.program)
