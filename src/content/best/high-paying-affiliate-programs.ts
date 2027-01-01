@@ -15,7 +15,7 @@ export const post: BestPost = {
   description:
     "Compare the highest paying affiliate programs by flat payout, share of sale and recurring commission, with terms checked on each brand's own page.",
   intro:
-    "The highest paying affiliate program depends on how you want to be paid. Guesty states the highest maximum per customer, for clients with many rental listings, and DreamHost the highest among web hosts. Recurring programs pay a share of each payment for a year or for as long as the customer stays, sometimes up to a cap. Terms come from each brand's own page.",
+    "The highest paying affiliate program depends on how you want to be paid. Guesty states the highest maximum per customer, for clients with many rental listings, and DreamHost the highest among web hosts. Recurring programs pay a share of each payment for a year or for as long as the customer stays, sometimes up to a cap.",
   lookFor: {
     heading: "How to choose a high-paying affiliate program",
     intro: "A big headline figure is only part of the deal. Check these before you apply:",
