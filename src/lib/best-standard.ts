@@ -1,4 +1,4 @@
-import { BEST_LISTS, bestPath, buildBestList, getBestList, updatedText, BEST_INDEX, otherLists, type BestList } from "./best-lists"
+import { BEST_LISTS, bestListCopy, bestPath, buildBestList, getBestList, nounOf, updatedText, BEST_INDEX, otherLists, type BestList } from "./best-lists"
 import { GUIDES, guidePath, guideTitle, type GuidePost } from "./guides"
 import { FRESHNESS_RULE, NOT_STATED, checkedRange, earnText, payoutText, type BestPost, type PostSelection } from "./best-posts"
 
@@ -273,7 +273,9 @@ export function standardFaq(post: BestPost, selection: PostSelection, split: Typ
   const faq: Faq[] = []
   const name = (p: Program) => esc(p.name)
   // "web hosting affiliate programs": the list's query names the niche in every question.
-  const niche = (getBestList(post.slug)?.query ?? "affiliate programs").toLowerCase()
+  const list = post.rankedList ? getBestList(post.slug) : undefined
+  // Beside the list's own answers, the niche is written as they write it ("SEO affiliate programs").
+  const niche = list ? nounOf(list.query) : (getBestList(post.slug)?.query ?? "affiliate programs").toLowerCase()
 
   const recurring = shown.filter((p) => p.commission.type === "recurring" || Boolean(p.commission.duration))
   const rest = shown.filter((p) => !recurring.includes(p))
@@ -364,7 +366,9 @@ export function standardFaq(post: BestPost, selection: PostSelection, split: Typ
       a: `Each program's terms were checked on its own affiliate page ${range[0] === range[1] ? `on ${dateText(range[0])}` : `between ${dateText(range[0])} and ${dateText(range[1])}`}. ${FRESHNESS_RULE}`,
     })
   }
-  return [...faq, ...(post.faq ?? [])]
+  // A post that keeps its list keeps the list's answers about all of it.
+  const listFaq = list ? bestListCopy(buildBestList(list), esc).faq.filter((f) => /pay the most\?$|^How much do /.test(f.q)) : []
+  return [...listFaq, ...faq, ...(post.faq ?? [])]
 }
 
 /**
@@ -380,13 +384,13 @@ export const AFFITOR_LINE = {
   after: " lets you apply to many affiliate programs from one partner account.",
 } as const
 
-/** Over a post's full list: what the table holds, counted by the list's own builder. */
-export function fullListText(list: BestList): { heading: string; intro: string } {
+/** Over a post's ranked table: what it holds, counted by the list's own builder. */
+export function rankedListText(list: BestList): { heading: string; intro: string } {
   const { rows, total, verified } = buildBestList(list)
-  const shown = rows.length < total ? `The first ${rows.length} of ${total}` : `All ${total}`
+  const cut = rows.length < total
   return {
-    heading: `All ${list.query}`,
-    intro: `${shown} programs in the registry for this list, ${verified.length} of them verified on the brand's own page. Verified programs come first, then the commission decides. Tiered or mixed deals come after single rates.`,
+    heading: `${cut ? `Top ${rows.length}` : "All"} ${list.query}`,
+    intro: `${cut ? `The top ${rows.length} of the ${total}` : `All ${total}`} live programs on this list, ranked by commission. Of the ${total}, ${verified.length} are verified on the brand's own page, and those come first. Deals recorded as tiered or hybrid come after single rates.`,
   }
 }
 

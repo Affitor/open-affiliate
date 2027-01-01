@@ -3,7 +3,7 @@ import { getBestList } from "@/lib/best-lists"
 
 /**
  * Editorial copy for /best/seo-affiliate-programs, on the standard "best X"
- * layout, with the list's full table kept under the reviews. No figures in
+ * layout, with the list's ranked table kept under the reviews. No figures in
  * here: every number on the page is read from the registry at build, and
  * scripts/best-posts.test.ts fails on a digit or a spelled-out number in copy.
  * In each `why`, the words in {braces} become the link to the brand's
@@ -13,12 +13,12 @@ export const post: BestPost = {
   slug: "seo-affiliate-programs",
   checked: "2026-12-31",
   layout: "standard",
-  fullList: true,
+  rankedList: true,
   title: (n, year) => `${n} Best SEO Affiliate Programs in ${year}`,
   description:
-    "The best SEO affiliate programs for bloggers, agencies and tool reviewers, with commission and cookie terms, and a clear mark on those we have verified.",
+    "The best SEO affiliate programs for bloggers, agencies and tool reviewers, with commission, cookie and payout terms checked on each brand's own page.",
   intro:
-    "The best SEO affiliate program depends on what your readers do: research keywords, track rankings or write content. Every program reviewed here pays a share of subscription payments, some for a customer's first year and some for as long as they stay. The full list follows the reviews.",
+    "The best SEO affiliate program depends on what your readers do: research keywords, track rankings or write content. Every program reviewed here pays a recurring share; check each section for how long it lasts. A longer ranked list follows the reviews.",
   lookFor: {
     heading: "How to choose an SEO affiliate program",
     intro: "SEO tools sell to people who compare before they buy. Check these before you apply:",
@@ -58,20 +58,20 @@ export const post: BestPost = {
     {
       slug: "seobility",
       bestFor: "Best for small business sites",
-      verdict: "An easy first SEO program: you get in on signup, and it keeps paying while the customer does.",
+      verdict: "Easy to join: you get in on signup, and it keeps paying while the customer does.",
       why: "Seobility audits websites, tracks rankings and monitors backlinks for agencies, freelancers and small businesses. Its {affiliate program} pays a share of what referred users pay for as long as they stay, and someone who drops to the free plan and later pays again still earns you commission.",
     },
     {
       slug: "frase-io",
       bestFor: "Best for content teams",
-      verdict: "A good match for content marketing sites, once you have more than one active customer.",
+      verdict: "A good match for content marketing sites, once you have more than one active referred customer.",
       why: "Frase researches search results, builds briefs and writes articles for content marketing teams. Its {affiliate program} pays for each customer's first year, renewals and upgrades included, and releases commission only when you have more than one active referred customer.",
     },
     {
       slug: "se-ranking",
       bestFor: "Best for agencies",
       verdict: "A long cookie and frequent payouts for agency content, as long as you do not run paid ads.",
-      why: "SE Ranking covers rank tracking, keyword research, site audits, backlink checks and white-label reports, plus visibility in AI answers. Its {affiliate program} pays a share of each subscription sale, is open to free accounts, and lets you share links anywhere except in paid ads.",
+      why: "SE Ranking covers rank tracking, keyword research, site audits, backlink checks and white-label reports, plus visibility in AI answers. Its {affiliate program} pays a share of each subscription sale, is open to free accounts, and lets you share links anywhere except in paid ads. A sale counts only when the customer is logged in to their SE Ranking account while paying.",
     },
     {
       slug: "lowfruits",
@@ -93,6 +93,6 @@ export const post: BestPost = {
     { label: "Best for content teams", slug: "frase-io" },
   ],
   howWeChose:
-    "We started from the programs whose registry tags or keywords name SEO and whose terms we verified in the last few months. Our editors picked tools for keyword research, audits, rank tracking and content, and ordered them by commission as the registry records it. Deals of different lengths sit side by side here, so check how long each one pays. Well-known tools can be missing from the reviews when we could not check their terms recently.",
+    "We started from the programs whose registry tags or keywords name SEO and whose terms we verified in the last few months. Our editors picked tools for keyword research, audits, rank tracking and content, and ordered them by commission as the registry records it. Deals of different lengths sit side by side here, so check how long each one pays. A program can be in the ranked table without a review here; some of those we could not check again for this post.",
   related: ["marketing-affiliate-programs", "ai-affiliate-programs", "recurring-affiliate-programs"],
 }

@@ -8,7 +8,7 @@ import { IN_HOUSE, networkName, termsConfirmed, type Program } from "@/lib/progr
 
 const th = "py-2.5 px-3 text-left oa-label font-medium";
 
-/** A ranked list's table: on a list page, and under the reviews of a post that keeps its full list. */
+/** A ranked list's table: on a list page, and under the reviews of a post that keeps its ranked list. */
 export function RankedTable({ list, rows }: { list: BestList; rows: Program[] }) {
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card">

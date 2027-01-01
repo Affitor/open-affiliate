@@ -73,7 +73,7 @@ test("every /best title fits, leads with its query and states the page's own cou
     assert.ok(title.startsWith(list.query), `${list.slug}: "${title}" does not lead with "${list.query}"`)
     const counts = titleCounts(title)
     if (!counts) continue
-    if (ready && !ready.post.fullList) {
+    if (ready && !ready.post.rankedList) {
       // A post states its blocks, all verified.
       const n = ready.selection.shown.length
       assert.deepEqual(counts, [n, n], `${list.slug}: "${title}" does not count its ${n} blocks`)

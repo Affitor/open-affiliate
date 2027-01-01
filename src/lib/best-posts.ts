@@ -83,7 +83,7 @@ export interface BestPost {
    */
   considered?: (p: Program) => boolean
   /** Standard layout: keep the list's ranked table, under the reviews. The <title> then states the list's counts. */
-  fullList?: boolean
+  rankedList?: boolean
 }
 
 export const POSTS: BestPost[] = [
@@ -196,11 +196,11 @@ export function postTitle(post: BestPost, selection: PostSelection, asOf: Date =
  * The post's <title>: its list's query, the programs shown (every one is
  * verified, selectPrograms requires it) and the month of the newest check
  * among them. "Recurring Affiliate Programs: 11 Verified (Oct 2026)". A post
- * that keeps its full list states the list's counts.
+ * that keeps its ranked list states the list's counts.
  */
 export function postPageTitle(post: BestPost, selection: PostSelection): string {
   const list = postList(post)
-  if (post.fullList && list) return listPageTitle(list)
+  if (post.rankedList && list) return listPageTitle(list)
   const n = selection.shown.length
   return countTitle(list?.query ?? postTitle(post, selection), n, n, checkedRange(selection)?.[1] ?? null)
 }

@@ -99,7 +99,7 @@ import {
   type PostSelection,
 } from "../src/lib/best-posts"
 
-import { AFFITOR_LINE, earnShown, fullListText, guideReadMoreLinks, picksSentence, programDetails, prosCons, readMoreLinks, standardFaq, tableRow, typeSplit, listCampaign, listReadMoreLinks } from "../src/lib/best-standard"
+import { AFFITOR_LINE, earnShown, rankedListText, guideReadMoreLinks, picksSentence, programDetails, prosCons, readMoreLinks, standardFaq, tableRow, typeSplit, listCampaign, listReadMoreLinks } from "../src/lib/best-standard"
 import { AFFITOR_MARKETPLACE, affitorUrl } from "../src/lib/affitor-link"
 import { outboundUrl } from "../src/lib/outbound-link"
 
@@ -1335,7 +1335,7 @@ function bestPostMd(post: BestPost, selection: PostSelection, path: string): str
 function standardPostMd(post: BestPost, selection: PostSelection, path: string): string {
   const range = checkedRange(selection)
   const lede = picksSentence(post, selection)
-  const full = post.fullList ? postList(post) : undefined
+  const full = post.rankedList ? postList(post) : undefined
   const table = [
     "| Program | Commission | Cookie | Payout |",
     "|---|---|---|---|",
@@ -1375,7 +1375,7 @@ function standardPostMd(post: BestPost, selection: PostSelection, path: string):
     post.lookFor && howToChoose ? section(mdEscape(post.lookFor.heading), howToChoose) : null,
     section("Programs", programsMd),
     // Bullets, in the page's order: numbered items are the reviewed programs.
-    full ? section(fullListText(full).heading, [fullListText(full).intro, buildBestList(full).rows.map((p) => `- ${listRowMd(full, p)}`).join("\n")].join("\n\n")) : null,
+    full ? section(rankedListText(full).heading, [rankedListText(full).intro, buildBestList(full).rows.map((p) => `- ${listRowMd(full, p)}`).join("\n")].join("\n\n")) : null,
     section("How we chose", `${mdEscapeProse(post.howWeChose)} ${FRESHNESS_RULE} Rankings are never paid for.`),
     `${AFFITOR_LINE.before}${AFFITOR_LINE.anchor}${AFFITOR_LINE.after} ${mdUrl(affitorUrl("blog", post.slug, AFFITOR_MARKETPLACE))}`,
     section("Read more", readMoreLinks(post).map((l) => `- [${mdEscape(l.label)}](${BASE}${l.href}.md)`).join("\n")),

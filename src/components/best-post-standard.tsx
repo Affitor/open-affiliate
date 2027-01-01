@@ -9,7 +9,7 @@ import { type Program } from "@/lib/programs";
 import { blogApplyHref } from "@/lib/apply-cta";
 import { buildBestList, type BestList } from "@/lib/best-lists";
 import { FRESHNESS_RULE, checkedRange, postTitle, type BestPost, type PostProgram, type PostSelection } from "@/lib/best-posts";
-import { AFFITOR_LINE, dateText, fullListText, picksSentence, programDetails, prosCons, readMoreLinks, splitLink, standardFaq, tableRow, typeSplit } from "@/lib/best-standard";
+import { AFFITOR_LINE, dateText, rankedListText, picksSentence, programDetails, prosCons, readMoreLinks, splitLink, standardFaq, tableRow, typeSplit } from "@/lib/best-standard";
 import { CAPTURES } from "@/lib/best-captures";
 import { AffitorLink } from "@/components/affitor-link";
 import { AFFITOR_MARKETPLACE, affitorUrl } from "@/lib/affitor-link";
@@ -289,10 +289,10 @@ export function BestPostStandard({
             <ProgramSection key={program.slug} program={program} copy={copy} index={i} campaign={post.slug} />
           ))}
 
-          {post.fullList && (
-            <section id="all-programs" data-full-list className="scroll-mt-20 pt-12">
-              <h2 className="text-subtitle font-semibold tracking-[-0.02em]">{fullListText(list).heading}</h2>
-              <p className={`${prose} mt-4 mb-5`}>{fullListText(list).intro}</p>
+          {post.rankedList && (
+            <section id="all-programs" data-ranked-list className="scroll-mt-20 pt-12">
+              <h2 className="text-subtitle font-semibold tracking-[-0.02em]">{rankedListText(list).heading}</h2>
+              <p className={`${prose} mt-4 mb-5`}>{rankedListText(list).intro}</p>
               <RankedTable list={list} rows={buildBestList(list).rows} />
             </section>
           )}
