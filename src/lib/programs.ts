@@ -1,4 +1,4 @@
-import { everyWordMatcher } from "./query-match"
+import { matchQuery, type SearchFields } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
 import { NOT_COMPARED, networkKind, networkName } from "./network-meta"
@@ -310,10 +310,10 @@ export function byOas(a: Program, b: Program): number {
   return compareByOas(a, b, programOas, commissionRank)
 }
 
-const searchTexts = new Map<string, string[]>()
+const searchTexts = new Map<string, SearchFields>()
 
-/** A program's text as a reader sees it, for a search by words: an unconfirmed term is not in it. Kept, since filtering is slow. */
-export function searchText(p: Program, withDescription = false): string[] {
+/** A program's text as a reader sees it: what we hide as unconfirmed, no search finds. Kept, since filtering is slow. */
+function searchText(p: Program, withDescription = false): SearchFields {
   const key = `${withDescription} ${p.slug}`
   let text = searchTexts.get(key)
   if (!text) {
@@ -349,26 +349,8 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
     results = results.filter((p) => p.verified)
   }
 
-  // Programs with the query in them as one string: in relevance order, ahead of those with only its words.
-  const asTyped = new Set<string>()
-  if (opts.query) {
-    const q = opts.query.toLowerCase()
-    const everyWord = everyWordMatcher(opts.query)
-    for (const p of results) {
-      if (
-        p.name.toLowerCase().includes(q) ||
-        p.shortDescription.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.includes(q)) ||
-        p.category.toLowerCase().includes(q) ||
-        (opts.includeDescription && p.description.toLowerCase().includes(q))
-      ) asTyped.add(p.slug)
-    }
-    results = results.filter(
-      (p) =>
-        asTyped.has(p.slug) ||
-        everyWord(() => searchText(p, opts.includeDescription))
-    )
-  }
+  const match = matchQuery(results, opts.query, (p) => searchText(p, opts.includeDescription))
+  results = match.results
 
   const sort = opts.sort ?? "relevance"
   switch (sort) {
@@ -422,16 +404,7 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
       break
     case "relevance":
     default:
-      if (opts.query) {
-        const q = opts.query.toLowerCase()
-        results.sort((a, b) => {
-          const aName = a.name.toLowerCase().includes(q) ? 1 : 0
-          const bName = b.name.toLowerCase().includes(q) ? 1 : 0
-          return bName - aName || Number(asTyped.has(b.slug)) - Number(asTyped.has(a.slug)) || byOas(a, b)
-        })
-      } else {
-        results.sort(byOas)
-      }
+      results.sort((a, b) => match.rank(a) - match.rank(b) || byOas(a, b))
       break
   }
 

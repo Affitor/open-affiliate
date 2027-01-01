@@ -30,7 +30,8 @@ import {
 } from "@modelcontextprotocol/sdk/types.js"
 import { AjvJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/ajv"
 import { clientAddress, createMcpRoute, registerTools, withinLimit } from "../src/lib/mcp-route"
-import { categories, livePrograms, programs, termsConfirmed } from "../src/lib/programs"
+import { categories, livePrograms, programs, searchPrograms as searchServer, termsConfirmed } from "../src/lib/programs"
+import { searchPrograms as searchPage } from "../src/lib/client-programs"
 import { apiProgram } from "../src/lib/no-program"
 import { programMd } from "./generate-md"
 import { restGetProgram } from "./surface-test-helpers"
@@ -235,6 +236,17 @@ for (const base of ["", "/api"]) {
     assert.match(slugDescription, /slug.*search_programs/)
     assert.match(slugDescription, /program URL/)
     assert.match(slugDescription, /[Aa]liases resolve/)
+  })
+
+  test(`${base}/mcp search returns what the API and the page return, in the same order`, async () => {
+    const rpc = rpcClient(base)
+    for (const query of [undefined, "php", "AI video tools", "AI code", "Windows apps", "video 30% commission", "90 day cookie", "90-day cookie"]) {
+      const result = await rpc("tools/call", { name: "search_programs", arguments: { query } }, CallToolResultSchema)
+      const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+      const found = slugs(result.structuredContent!.programs as { slug: string }[])
+      assert.ok(found === slugs(searchServer({ query })), `${query}: MCP and API`)
+      assert.ok(found === slugs(searchPage({ query })), `${query}: MCP and page`)
+    }
   })
 
   test(`${base}/mcp describes every output-schema property, including nested terms and alternatives`, async () => {

@@ -1,4 +1,4 @@
-import { everyWordMatcher } from "./query-match"
+import { matchQuery } from "./query-match"
 import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
 import { compareCommission, compareText } from "./commission-order"
@@ -143,25 +143,9 @@ export function searchPrograms(
   if (options.longCookie) {
     results = results.filter((program) => (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
   }
-  // As in programs.ts: matches of the query as one string rank ahead of those with only its words.
-  const asTyped = new Set<string>()
-  if (options.query) {
-    const query = options.query.toLowerCase()
-    const everyWord = everyWordMatcher(options.query)
-    for (const program of results) {
-      if (
-        program.name.toLowerCase().includes(query) ||
-        program.shortDescription.toLowerCase().includes(query) ||
-        program.tags.some((tag) => tag.includes(query)) ||
-        program.category.toLowerCase().includes(query)
-      ) asTyped.add(program.slug)
-    }
-    results = results.filter(
-      (program) =>
-        asTyped.has(program.slug) ||
-        everyWord(() => [program.name, program.shortDescription, program.category, ...program.tags])
-    )
-  }
+  // The server's search, over the same text: shortDescription is already the one a reader sees.
+  const match = matchQuery(results, options.query, (program) => [program.name, program.shortDescription, program.category, ...program.tags])
+  results = match.results
 
   switch (options.sort ?? "relevance") {
     case "az":
@@ -197,19 +181,7 @@ export function searchPrograms(
       )
     }
     default:
-      if (!options.query) {
-        return results.sort(byOas)
-      }
-      {
-        const query = options.query.toLowerCase()
-        return results.sort(
-          (a, b) =>
-            Number(b.name.toLowerCase().includes(query)) -
-              Number(a.name.toLowerCase().includes(query)) ||
-            Number(asTyped.has(b.slug)) - Number(asTyped.has(a.slug)) ||
-            byOas(a, b)
-        )
-      }
+      return results.sort((a, b) => match.rank(a) - match.rank(b) || byOas(a, b))
   }
 }
 

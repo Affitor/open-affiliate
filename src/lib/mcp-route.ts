@@ -1,8 +1,7 @@
 import { createMcpHandler } from "mcp-handler";
 import type { Implementation } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { livePrograms, categories, confirmedPitch, searchText, termsConfirmed } from "@/lib/programs";
-import { everyWordMatcher } from "@/lib/query-match";
+import { livePrograms, categories, confirmedPitch, searchPrograms, termsConfirmed } from "@/lib/programs";
 import { resolveProgram } from "@/lib/program-aliases";
 import { apiProgram } from "@/lib/no-program";
 import { liveSubmissionDeps } from "@/lib/submissions/live";
@@ -392,31 +391,12 @@ export function registerTools(server: Parameters<Parameters<typeof createMcpHand
     },
     async (params) => {
       // Paused, discontinued and no_program entries stay reachable through get_program, which carries their status.
-      let results = livePrograms;
-
-      if (params.category) {
-        results = results.filter((p) => p.category === params.category);
-      }
-      if (params.commission_type) {
-        results = results.filter(
-          (p) => p.commission.type === params.commission_type
-        );
-      }
-      if (params.verified_only) {
-        results = results.filter((p) => p.verified);
-      }
-      if (params.query) {
-        const q = params.query.toLowerCase();
-        const everyWord = everyWordMatcher(params.query);
-        results = results.filter(
-          (p) =>
-            p.name.toLowerCase().includes(q) ||
-            p.shortDescription.toLowerCase().includes(q) ||
-            p.tags.some((t) => t.toLowerCase().includes(q)) ||
-            p.category.toLowerCase().includes(q) ||
-            everyWord(() => searchText(p))
-        );
-      }
+      const results = searchPrograms({
+        query: params.query,
+        category: params.category,
+        commissionType: params.commission_type,
+        verified: params.verified_only,
+      });
 
       const summaries = results.map((p) => ({
         slug: p.slug,
