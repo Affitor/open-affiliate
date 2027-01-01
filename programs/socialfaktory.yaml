@@ -14,20 +14,21 @@ commission:
   # "Commission duration | For as long as the referred customer keeps paying, with no end date"
   duration: "lifetime"
   # "The one-time starter pack, sold without a plan, pays no commission." (socialfaktory.com/affiliates.md, checked 2026-12-31)
-  conditions: "Paid on a referred customer's monthly plans, yearly plans and credit top-ups, all at the same 30%. The one-time starter pack, sold without a plan, pays no commission."
+  conditions: "30% of each monthly plan, yearly plan and credit top-up a referred customer buys. The one-time starter pack, sold without a plan, earns no commission."
 
 # "Cookie duration | 90 days, last link clicked, saved once at signup"
 cookie_days: 90
 attribution: last-click
 
-# "Minimum payout | $10 payable balance"; "Payout method | Bank transfer to a verified payout account"; "Payout schedule | Monthly, after a 30 day hold and once the customer's payments cover the cost of the credits they use"
+# "Minimum payout | $10 payable balance"; "Payout method | Bank transfer to a verified payout account"; "Payout schedule | Monthly, after a 30 day hold and once the customer's payments cover the cost of the credits they use" (socialfaktory.com/affiliates.md, checked 2026-12-31)
+# "With a yearly customer it takes longer, because their credits arrive month by month."; "anything below that carries to the next month" (socialfaktory.com/affiliates.md, checked 2026-12-31)
 # "Commission is paid by bank transfer wherever payouts are supported, and converted to credits at 150% of face value where they aren't." (socialfaktory.com/affiliates.md, checked 2026-12-31)
 payout:
   minimum: 10
   currency: USD
   frequency: net-60
   methods: [bank]
-  conditions: "Payouts run monthly. Each commission is released after a 30 day hold and once the referred customer's payments cover the cost of the credits they use, which takes longer on yearly plans. Where bank transfer is not supported, commission is converted to credits at 150% of face value. A balance under $10 carries to the next month."
+  conditions: "Payouts run monthly. Each commission is released after a 30 day hold and once the referred customer's payments cover the cost of the credits they use, which takes longer on yearly plans. Bank transfers go to a verified payout account; where they are not supported, commission is converted to credits at 150% of face value. A balance under $10 carries to the next month."
 
 signup_url: https://www.socialfaktory.com/affiliates
 # "Approval | None. Every account gets a referral link, with no application and no paid plan needed"
@@ -44,8 +45,7 @@ restrictions:
 description: >
   SocialFaktory makes a brand's social media content and publishes it: AI
   video, images, carousels and written posts, scheduled to TikTok, Instagram,
-  YouTube, X, LinkedIn, Facebook, Pinterest and Threads, with the results
-  measured in one place.
+  YouTube, X, LinkedIn, Facebook, Pinterest and Threads.
 
   The affiliate program pays 30% of a referred customer's monthly plans, yearly
   plans and credit top-ups, for as long as they keep paying; the one-time
