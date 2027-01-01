@@ -88,7 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const networkPages: MetadataRoute.Sitemap = liveNetworks.map((network) => {
     const items = programs.filter(
-      (program) => (program.network ?? "in-house") === network
+      (program) => program.network === network
     );
     return {
       url: `${BASE_URL}/networks/${networkToSlug(network)}`,

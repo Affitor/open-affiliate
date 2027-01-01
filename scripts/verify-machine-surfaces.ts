@@ -1151,7 +1151,7 @@ for (const network of liveNetworks) {
   // The rows, not only the shell around them: a table with no rows, an
   // ItemList with no items or a twin holding only its H1 kept a correct title
   // and H1, and every check above passed. Expected sets come from the registry.
-  const inNetwork = (p: { network?: string | null }) => (p.network ?? IN_HOUSE) === network;
+  const inNetwork = (p: { network?: string | null }) => p.network === network;
   const want = programs.filter((p) => inNetwork(p) && isLive(p)).map((p) => p.slug);
   const tbody = /<tbody>([\s\S]*?)<\/tbody>/.exec(html)?.[1] ?? "";
   const htmlRows = [...tbody.matchAll(/href="\/programs\/([a-z0-9-]+)"/g)].map((m) => m[1]);
@@ -1227,7 +1227,7 @@ if (htmlH1(networksIndex) !== "Affiliate Networks") {
 const liveList = programs.filter(isLive);
 const networkRows = liveNetworks
   .map((network) => {
-    const list = liveList.filter((p) => (p.network ?? IN_HOUSE) === network);
+    const list = liveList.filter((p) => p.network === network);
     return { network, count: list.length, verified: list.filter((p) => p.verified).length };
   })
   .sort((a, b) => b.count - a.count || a.network.localeCompare(b.network));
@@ -1277,7 +1277,7 @@ const anchors = [...cardsHtml.matchAll(/<a [^>]*href="\/networks\/([a-z0-9-]+)"[
 sameRows(
   "networks.html cards",
   anchors.map((m) => m[1]),
-  [...cardRows.map((row) => networkToSlug(row.network)), ...(inHouseCount + unknownCount > 0 ? [networkToSlug(IN_HOUSE)] : [])]
+  [...cardRows.map((row) => networkToSlug(row.network)), ...(inHouseCount > 0 ? [networkToSlug(IN_HOUSE)] : [])]
 );
 cardRows.forEach((row, i) => {
   const want = `${plural(row.count)} · ${row.verified} verified`;

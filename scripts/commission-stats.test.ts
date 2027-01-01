@@ -15,7 +15,6 @@ import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
 import {
-  IN_HOUSE,
   categoryToSlug,
   commissionStats,
   formatCommissionDisplay,
@@ -121,7 +120,7 @@ const REWORDINGS = ["varies", "$99,999 per sale", "500%", "up to $150", "€50",
 const networkGroups = getNetworkStats().map((n) => ({
   label: `network ${n.network}`,
   stats: n,
-  members: livePrograms.filter((p) => (p.network ?? IN_HOUSE) === n.network),
+  members: livePrograms.filter((p) => p.network === n.network),
 }))
 const categoryGroups = getCategoryStats().map((c) => ({
   label: `category ${c.category}`,

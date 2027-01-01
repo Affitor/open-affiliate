@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { ProgramLogo } from "@/components/program-logo";
 import { PostApplyLink } from "@/components/post-apply-link";
-import { networkName, IN_HOUSE, type Program } from "@/lib/programs";
+import { networkName, IN_HOUSE, NOT_ON_RECORD, type Program } from "@/lib/programs";
 import { applyButton, blogApplyHref } from "@/lib/apply-cta";
 import { checkedText, cookieText, earnText, payoutText, type PostProgram } from "@/lib/best-posts";
 
@@ -25,7 +25,7 @@ export function PostProgramBlock({ program, copy, index, campaign }: { program: 
           ["You earn", earnText(program)],
           ["Cookie", cookieText(program)],
           ["Payout", payoutText(program)],
-          ["Runs on", program.network && program.network !== IN_HOUSE ? networkName(program.network) : "Its own program"],
+          ["Runs on", program.network === IN_HOUSE ? "Its own program" : networkName(program.network ?? NOT_ON_RECORD)],
         ].map(([dt, dd]) => (
           <div key={dt} className="border-border px-3 py-2.5 [&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-t-0 even:border-l sm:border-l sm:first:border-l-0">
             <dt className="oa-label">{dt}</dt>

@@ -1,11 +1,11 @@
 import { matchQuery, wordsOnly } from "./query-match"
+import { NOT_ON_RECORD } from "./network-meta"
 import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
 import { compareCommission, compareText } from "./commission-order"
 import { compareByOas, shownOas, type OasCell } from "./oas-shown"
 import { LONG_COOKIE_DAYS, paysBy, type PayoutMethodFilter } from "./payout-filters"
 
-export const IN_HOUSE = "in-house"
 
 export { commissionChip, commissionDisplay, commissionLabel, cookieChip } from "./program-chips"
 
@@ -126,7 +126,7 @@ export function searchPrograms(
   }
   if (options.network) {
     results = results.filter(
-      (program) => (program.network ?? IN_HOUSE) === options.network
+      (program) => (program.network ?? NOT_ON_RECORD) === options.network
     )
   }
   if (options.verified) {
@@ -207,13 +207,13 @@ export const categoryCounts = Object.fromEntries(
   ])
 )
 export const networks = [
-  ...new Set(programs.map((program) => program.network ?? IN_HOUSE)),
+  ...new Set(programs.map((program) => program.network ?? NOT_ON_RECORD)),
 ].sort()
 export const networkCounts = Object.fromEntries(
   networks.map((network) => [
     network,
     programs.filter(
-      (program) => (program.network ?? IN_HOUSE) === network
+      (program) => (program.network ?? NOT_ON_RECORD) === network
     ).length,
   ])
 )

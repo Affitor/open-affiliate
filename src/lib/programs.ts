@@ -1,7 +1,7 @@
 import { matchQuery, type SearchFields, wordsOnly } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
-import { NOT_COMPARED, networkKind, networkName } from "./network-meta"
+import { NOT_COMPARED, NOT_ON_RECORD, networkKind, networkName } from "./network-meta"
 import { commissionUnknown, compareCommission, compareText } from "./commission-order"
 import { programOas } from "./oas"
 import { compareByOas } from "./oas-shown"
@@ -349,7 +349,7 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
   }
 
   if (opts.network) {
-    results = results.filter((p) => (p.network ?? IN_HOUSE) === opts.network)
+    results = results.filter((p) => (p.network ?? NOT_ON_RECORD) === opts.network)
   }
 
   if (opts.verified) {
@@ -451,18 +451,19 @@ export const categoryCounts: Record<string, number> = programs.reduce(
   {} as Record<string, number>
 )
 
-export const networks = [...new Set(programs.map((p) => p.network ?? IN_HOUSE))].sort() as string[]
+export const networks = [...new Set(programs.map((p) => p.network ?? NOT_ON_RECORD))].sort() as string[]
 
 /**
  * Networks with at least one live program: the only ones that get a page, a
  * Markdown twin or a sitemap entry. A network whose programs are all paused or
- * discontinued would otherwise publish an empty page.
+ * discontinued would otherwise publish an empty page. A program with no
+ * network on record is on none of them.
  */
-export const liveNetworks = [...new Set(livePrograms.map((p) => p.network ?? IN_HOUSE))].sort() as string[]
+export const liveNetworks = [...new Set(livePrograms.flatMap((p) => p.network ?? []))].sort() as string[]
 
 export const networkCounts: Record<string, number> = programs.reduce(
   (acc, p) => {
-    const net = p.network ?? IN_HOUSE
+    const net = p.network ?? NOT_ON_RECORD
     acc[net] = (acc[net] || 0) + 1
     return acc
   },
@@ -481,6 +482,7 @@ export {
   NETWORK_META,
   NETWORK_KIND_LABEL,
   NOT_COMPARED,
+  NOT_ON_RECORD,
   networkHeading,
   networkKind,
   networkName,
@@ -656,7 +658,7 @@ export interface NetworkStats extends CommissionStats {
  */
 export function networksByProgramCount(): { network: string; programs: Program[] }[] {
   return liveNetworks
-    .map((network) => ({ network, programs: livePrograms.filter((p) => (p.network ?? IN_HOUSE) === network) }))
+    .map((network) => ({ network, programs: livePrograms.filter((p) => p.network === network) }))
     .sort((a, b) =>
       Number(a.network === IN_HOUSE) - Number(b.network === IN_HOUSE) ||
       b.programs.length - a.programs.length ||
@@ -677,7 +679,8 @@ export function networksByName(): { network: string; programs: Program[] }[] {
 export function getNetworkStats(): NetworkStats[] {
   const networkMap = new Map<string, Program[]>()
   for (const p of livePrograms) {
-    const net = p.network ?? IN_HOUSE
+    const net = p.network
+    if (!net) continue
     if (!networkMap.has(net)) networkMap.set(net, [])
     networkMap.get(net)!.push(p)
   }
