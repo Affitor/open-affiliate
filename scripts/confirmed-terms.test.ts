@@ -847,7 +847,8 @@ test("a recurring rate says recurring and its length once", async () => {
     [rate("30% recurring", "12 months"), ": 30% recurring |", "Earn 30% recurring for 12 months promoting"],
     [rate("30% recurring", null), ": 30% recurring |", "Earn 30% recurring promoting"],
     [rate("30% recurring for 12 months", "12 months"), ": 30% recurring for 12 months", "Earn 30% recurring for 12 months promoting"],
-    [rate("20% of orders for 12 months", "12 months"), "Acme", "Earn 20% of orders for 12 months promoting"],
+    [rate("20% of orders for 12 months", "12 months"), ": 20% of orders for 12 months", "Earn 20% of orders for 12 months promoting"],
+    [rate("20% for 12 months", "12 months"), ": 20% for 12 months |", "Earn 20% for 12 months promoting"],
     [rate("30% recurring + 5% bonus", "lifetime"), "Acme", "Earn 30% recurring + 5% bonus, for lifetime promoting"],
   ] as const) {
     assert.ok(seoTitle(program).includes(title), seoTitle(program))

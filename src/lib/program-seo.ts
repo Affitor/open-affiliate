@@ -78,7 +78,11 @@ export function earningPhrase(p: Program): string | null {
 /** Title label after the figure; empty when the raw rate already says it. */
 function rateLabel(c: Program["commission"]): string {
   if (c.mode === "hybrid") return ""
-  if (c.type === "recurring") return /\brecurring\b/i.test(commissionDisplay(c)) ? "" : " Recurring"
+  if (c.type === "recurring") {
+    // As in earningPhrase: "20% for 12 months" already says for how long.
+    const amount = commissionDisplay(c)
+    return /\brecurring\b/i.test(amount) || (c.duration && amount.includes(`for ${c.duration}`)) ? "" : " Recurring"
+  }
   if (isCreditReward(c)) return " per Referral"
   if (isGiftCard(c)) return " Gift Card per Referral"
   if (paysByAction(c)) return ""
