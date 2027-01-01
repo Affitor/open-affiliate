@@ -1246,6 +1246,9 @@ const compareRows = ["marketplace", "software"].flatMap((kind) =>
 );
 const compareLinks = [...compareTable.matchAll(/href="\/networks\/([a-z0-9-]+)"/g)].map((m) => m[1]);
 sameRows("networks.html comparison", compareLinks, compareRows.map((row) => networkToSlug(row.network)));
+const compareOrder = [...compareTable.matchAll(/scope="rowgroup"[^>]*>([^<]+)<|href="\/networks\/([a-z0-9-]+)"/g)].map((m) => m[1] ?? m[2]);
+const slugsOf = (kind: string) => compareRows.filter((row) => networkKind(row.network) === kind).map((row) => networkToSlug(row.network));
+sameRows("networks.html comparison groups", compareOrder, ["Affiliate networks", ...slugsOf("marketplace"), "Affiliate software", ...slugsOf("software")]);
 const compareCells = compareTable
   .split("<tr")
   .filter((tr) => tr.includes('href="/networks/'))

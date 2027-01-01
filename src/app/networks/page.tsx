@@ -86,7 +86,7 @@ function networksData() {
   if (total > 0) {
     faq.push({
       q: "Do you need an affiliate network to join a program?",
-      a: `No. ${inHouse} of the ${total} programs here (${Math.round((inHouse / total) * 100)}%) are run in-house: you apply on the brand's own site, with no network account.`,
+      a: `No. ${inHouse} of the ${total} programs here (${Math.round((inHouse / total) * 100)}%) are listed as in-house, not under a network. Each program's page links to where you apply.`,
     });
   }
 
@@ -208,9 +208,9 @@ export default function NetworksPage() {
           <h2 id="networks-choose-h" className="text-lg font-semibold">How to choose an affiliate network</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-foreground/80">
             <li><strong className="font-semibold text-foreground">Start with your audience.</strong> Open a network and look for programs your readers would buy from. A long list does not help if none of it fits them.</li>
-            <li><strong className="font-semibold text-foreground">Check whether commission repeats.</strong> Some networks list mostly recurring programs and others list few. Check how long it lasts on the program&apos;s page; not every program states it.</li>
+            <li><strong className="font-semibold text-foreground">Check whether commission repeats.</strong> Some networks list mostly recurring programs and others list few. Check how long the commission lasts on the program&apos;s page; not every program states it.</li>
             <li><strong className="font-semibold text-foreground">Read the program&apos;s own terms.</strong> Two programs on the same network can differ in commission, cookie window and payout rules.</li>
-            <li><strong className="font-semibold text-foreground">Look beyond networks.</strong> {`${inHouse} of the ${total} programs listed here are on no network or affiliate software that we know of.`}</li>
+            <li><strong className="font-semibold text-foreground">Look beyond networks.</strong> {`We list ${inHouse} of the ${total} programs here as in-house, not under a network or affiliate software.`}</li>
           </ul>
         </div>
       </section>
@@ -249,7 +249,7 @@ export default function NetworksPage() {
             href={`/networks/${networkToSlug(IN_HOUSE)}`}
             className="mt-4 inline-flex items-center gap-1.5 text-sm underline decoration-line-strong underline-offset-4 hover:decoration-current"
           >
-            {`${inHouse} ${inHouse === 1 ? "program runs" : "programs run"} in-house, with no network`}{" "}
+            {`${inHouse} ${inHouse === 1 ? "program" : "programs"} listed as in-house`}{" "}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         )}
