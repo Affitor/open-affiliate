@@ -247,6 +247,10 @@ export function BestNetworksPost({ path }: { path: string }) {
               {post.howWeChose} Rankings are never paid for.{" "}
               <Link href="/networks" prefetch={false} className={linkClass}>See every network</Link>.
             </p>
+            <p data-left-out className={`${prose} mt-4`}>
+              {post.leftOut.text}{" "}
+              <a href={post.leftOut.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{post.leftOut.anchor}</a>.
+            </p>
           </section>
 
           <p data-affitor-line className={`${prose} mt-10 border-t border-border pt-6`}>

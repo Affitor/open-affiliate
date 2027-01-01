@@ -99,7 +99,7 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
     name: "Lemon Squeezy",
     kind: "marketplace",
     description:
-      "Merchant of record for software and digital products, with an Affiliate Hub where affiliates browse and join store programs.",
+      "Shutting down: closed to new store sign-ups, and stops processing payments on March 31, 2027. A merchant of record with an Affiliate Hub.",
     website: "https://www.lemonsqueezy.com",
     logo: "/logos/lemon-squeezy.jpg",
   },

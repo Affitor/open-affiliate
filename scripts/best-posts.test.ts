@@ -757,6 +757,9 @@ test("the networks post page: one tracked link per network, example programs tra
   const faq = networksFaq(entries)
   assert.deepEqual(ld["@graph"].find((n: { "@type": string }) => n["@type"] === "FAQPage").mainEntity.map((q: { name: string }) => q.name), faq.map((f) => f.q))
   assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), />[^<]*\b(undefined|NaN|null)\b[^<]*</)
+  // A network left out is not among the entries, and the page links the notice that says why.
+  assert.ok(!entries.some((e) => NETWORKS_POST.leftOut.text.startsWith(e.name)))
+  assert.ok(html.includes(NETWORKS_POST.leftOut.text) && html.includes(`href="${NETWORKS_POST.leftOut.href}"`))
   // In the blog index and the sitemap.
   assert.ok(blogEntries().posts.some((e) => e.href === NETWORKS_POST_PATH))
   assert.ok(sitemap().some((e) => e.url === `https://openaffiliate.dev${NETWORKS_POST_PATH}`))

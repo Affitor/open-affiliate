@@ -38,6 +38,8 @@ export interface NetworksPost {
   softwareHeading: string
   softwareText: string
   howWeChose: string
+  /** A network the registry still holds but the post leaves out, with the page that says why. */
+  leftOut: { text: string; anchor: string; href: string }
   /** BestList slugs, then guide slugs, for "Read more". */
   related: string[]
   guides: string[]
@@ -116,7 +118,13 @@ export const NETWORKS_POST: NetworksPost = {
   softwareText:
     "Affiliate software is not a network. A brand runs its own program on it, approves you and pays you itself, so there is no network account to open and no marketplace to browse. These programs in our registry run on affiliate software:",
   howWeChose:
-    "We listed every affiliate network in the OpenAffiliate registry that runs a marketplace partners join and pays partners itself, ordered by how many live programs we list on each. How each one pays and how you join come from its own public pages, which we quote and date in our data; a network whose terms bar automated reading is shown without them. Lemon Squeezy is left out because it has announced that it is shutting down. The example programs are the highest-scoring verified programs on each network.",
+    "We listed every affiliate network in the OpenAffiliate registry that runs a marketplace partners join and pays partners itself, ordered by how many live programs we list on each. How each one pays and how you join come from its own public pages, which we quote and date in our data; a network whose terms bar automated reading is shown without them. The example programs are the highest-scoring verified programs on each network.",
+  // Read 2026-12-31: "we've closed new store sign-ups, and Lemon Squeezy will stop processing payments on March 31, 2027."
+  leftOut: {
+    text: "Lemon Squeezy is left out: it has closed new store sign-ups and stops processing payments on March 31, 2027.",
+    anchor: "Read its announcement",
+    href: "https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy",
+  },
   related: ["saas-affiliate-programs", "recurring-affiliate-programs", "rewardful-affiliate-programs"],
   guides: ["what-is-affiliate-marketing", "how-to-start-affiliate-marketing"],
 }
