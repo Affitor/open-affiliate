@@ -1,4 +1,4 @@
-import { matchQuery, type SearchFields } from "./query-match"
+import { matchQuery, searchFields, type SearchFields } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
 import { NOT_COMPARED, networkKind, networkName } from "./network-meta"
@@ -317,7 +317,13 @@ function searchText(p: Program, withDescription = false): SearchFields {
   const key = `${withDescription} ${p.slug}`
   let text = searchTexts.get(key)
   if (!text) {
-    text = [p.name, confirmedPitch(p, p.shortDescription), p.category, ...p.tags, ...(withDescription ? [confirmedPitch(p, p.description)] : [])]
+    text = searchFields(p, confirmedPitch(p, p.shortDescription))
+    if (withDescription) {
+      const shown = confirmedPitch(p, p.description)
+      text.push(shown)
+      // A sentence with a cookie window in it is hidden whole; the commission it also states still shows.
+      if (shown !== p.description) text.push(String(p.commission.rate))
+    }
     searchTexts.set(key, text)
   }
   return text

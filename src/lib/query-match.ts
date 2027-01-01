@@ -1,3 +1,5 @@
+import { pitchFallback } from "./confirmed-terms"
+
 /**
  * Words whose plural means the same thing in a search. A fixed list, because a
  * final "s" often changes the meaning: Windows and a cookie window, iOS and io,
@@ -11,15 +13,8 @@ function singularOrPlural(word: string): string {
   return PLURALS.has(singular) ? `${singular}s?` : word
 }
 
-/** An amount of money or a percentage, kept whole: "$20" is not "20%", and "30%" is not "30 days". */
-const AMOUNT = "[$€£]\\p{N}+(?:[.,]\\p{N}+)*|\\p{N}+(?:[.,]\\p{N}+)*%"
-const WORDS = new RegExp(`${AMOUNT}|[\\p{L}\\p{N}]+`, "gu")
-
 /** A pattern that finds one word of a query in lowercase text, whole. */
 function wordPattern(word: string, next: string | undefined): RegExp {
-  if (/[$€£%]/.test(word)) {
-    return new RegExp(`(?<!\\p{N}|\\p{N}[.,])${word.replace(/[$.]/g, "\\$&")}(?![\\p{L}\\p{N}%]|[.,]\\p{N})`, "u")
-  }
   // "ad free" as typed also finds "ad-free"; "ads free" does not.
   const forms = `${singularOrPlural(word)}(?!-free)${next === "free" ? `|${word}` : ""}`
   return new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${forms})(?:$|[^\\p{L}\\p{N}])`, "u")
@@ -27,6 +22,14 @@ function wordPattern(word: string, next: string | undefined): RegExp {
 
 /** The text one search reads: the name first, then the other fields, as a reader sees them. */
 export type SearchFields = [name: string, ...others: string[]]
+
+/** A program's text, from the pitch its readers see. A pitch that only says the category has lost its commission, which still shows beside it. */
+export function searchFields(
+  p: { name: string; category: string; tags: string[]; commission: { rate: string | number } },
+  pitch: string,
+): SearchFields {
+  return [p.name, pitch, p.category, ...p.tags, ...(pitch === pitchFallback(p) ? [String(p.commission.rate)] : [])]
+}
 
 /**
  * The one match every search shares: the REST API, the hosted MCP server and
@@ -40,11 +43,14 @@ export type SearchFields = [name: string, ...others: string[]]
  * Rank 2 needs a query of several words; "copy.ai" and "developer-tools" are
  * one. Words match whole, the plurals above aside, so "ai" does not find
  * "email". A word before "-free" means the opposite: "ads" does not find
- * "ad-free" unless the query says "ad free". "$20" and "20%" are words too.
+ * "ad-free" unless the query says "ad free".
+ *
+ * A query with a number in it has no rank 2: as loose words, "$20" would find
+ * "20%" and "30 days" would find "30%". The filters are for numbers.
  */
 export function queryRanker(query: string): (fields: SearchFields) => 0 | 1 | 2 | null {
   const q = query.toLowerCase()
-  const split = /\s/.test(q.trim()) ? q.match(WORDS) ?? [] : []
+  const split = /\s/.test(q.trim()) && !/\p{N}/u.test(q) ? q.split(/[^\p{L}\p{N}]+/u).filter(Boolean) : []
   const words = split.length > 1 ? split : []
   const patterns = words.map((word, i) => wordPattern(word, words[i + 1]))
   return (fields) => {

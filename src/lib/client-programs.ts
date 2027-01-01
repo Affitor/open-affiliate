@@ -1,4 +1,4 @@
-import { matchQuery } from "./query-match"
+import { matchQuery, searchFields } from "./query-match"
 import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
 import { compareCommission, compareText } from "./commission-order"
@@ -144,7 +144,7 @@ export function searchPrograms(
     results = results.filter((program) => (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
   }
   // The server's search, over the same text: shortDescription is already the one a reader sees.
-  const match = matchQuery(results, options.query, (program) => [program.name, program.shortDescription, program.category, ...program.tags])
+  const match = matchQuery(results, options.query, (program) => searchFields(program, program.shortDescription))
   results = match.results
 
   switch (options.sort ?? "relevance") {
