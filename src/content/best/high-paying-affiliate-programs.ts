@@ -15,7 +15,7 @@ export const post: BestPost = {
   description:
     "Compare the highest paying affiliate programs by flat payout, share of sale and recurring commission, with terms checked on each brand's own page.",
   intro:
-    "The highest paying affiliate program depends on how you want to be paid. Some brands pay a large flat amount per customer. Recurring programs start smaller and keep paying while the customer stays. The table shows both, with terms from each brand's own page.",
+    "The highest paying affiliate program depends on how you want to be paid. For the largest payout per sale, start with the web hosts at the top of the table. Recurring programs pay a share of each payment, some for a year and others for as long as the customer stays. Terms come from each brand's own page.",
   lookFor: {
     heading: "How to choose a high-paying affiliate program",
     intro: "A big headline figure is only part of the deal. Check these before you apply:",
@@ -61,19 +61,19 @@ export const post: BestPost = {
       slug: "housecall-pro",
       bestFor: "Best for home service audiences",
       verdict: "A narrow fit: the referral must be a home service business in the US or Canada.",
-      why: "Housecall Pro is a platform that helps home service professionals manage their business. Its {affiliate program} pays for each qualified lead and more when the lead enrolls, with the amount set by industry.",
-    },
-    {
-      slug: "wp-engine",
-      bestFor: "Best for WordPress and agency audiences",
-      verdict: "A long cookie and a strong fit for WordPress and agency audiences, with links on domains you own only.",
-      why: "WP Engine is managed WordPress hosting for small businesses, agencies and enterprises, with a WooCommerce solution and a headless platform. Its {affiliate program} pays once per new hosting plan: a fixed amount for the Lite plan and, for every other plan, a fixed amount or the first month's payment, whichever is higher.",
+      why: "Housecall Pro is a platform that helps home service professionals manage their business. Its {affiliate program} pays for each qualified lead, and pays more when that lead becomes a customer. The amount depends on the industry.",
     },
     {
       slug: "hospitable",
       bestFor: "Best for vacation rental hosts",
       verdict: "A simple flat payout, earned once the host qualifies and stays through a minimum period.",
       why: "Hospitable automates guest messaging, pricing and calendars for short-term rental hosts and property managers, and lists properties on several booking channels. Its {affiliate program} pays a flat amount per qualified host, free plan included, and there is no approval step.",
+    },
+    {
+      slug: "wp-engine",
+      bestFor: "Best for WordPress and agency audiences",
+      verdict: "A long cookie and a strong fit for WordPress and agency audiences, with links on domains you own only.",
+      why: "WP Engine is managed WordPress hosting for small businesses, agencies and enterprises, with a WooCommerce solution and a headless platform. Its {affiliate program} pays once per new hosting plan: a fixed amount for the Lite plan and, for every other plan, a fixed amount or the first month's payment, whichever is higher.",
     },
     {
       slug: "shopify",
@@ -100,28 +100,28 @@ export const post: BestPost = {
       why: "StoryChief is a content marketing platform for teams and agencies, with strategy, an AI marketing agent, SEO articles, approvals, a calendar and multi-channel publishing. Its {agency partnership program} pays a large share of a referred client's first invoice and a smaller share of every invoice after it, for as long as the client stays, while StoryChief runs the demo and onboarding.",
     },
     {
+      slug: "zyte",
+      bestFor: "Best for web scraping audiences",
+      verdict: "Strong recurring terms for a technical audience; pay-per-click ads need prior consent.",
+      why: "Zyte sells a web scraping API, hosting for spiders and managed data extraction, from the creators of Scrapy. Its {affiliate program} gives affiliates a recurring share of each new customer's payments until they unsubscribe, up to a cap per client.",
+    },
+    {
       slug: "omniseo",
       bestFor: "Best for AI search content",
       verdict: "A large share of a customer's first year, a fit for SEO and AI search audiences.",
       why: "OmniSEO shows brands where they appear in AI answers from ChatGPT, Google AI Overviews and Perplexity. Its {affiliate program}, run on PartnerStack, pays a share of every payment a referral makes in their first year, not only the first one.",
     },
     {
-      slug: "webflow",
-      bestFor: "Best for web design creators",
-      verdict: "For creators with an audience; agencies that build client sites belong in the partner program.",
-      why: "Webflow is a visual platform for building, managing and hosting websites without writing code. Its {affiliate program} pays a share of a new customer's first subscription during the first year, whether the customer pays monthly or buys an annual plan.",
-    },
-    {
-      slug: "zyte",
-      bestFor: "Best for web scraping audiences",
-      verdict: "Strong recurring terms for a technical audience; pay-per-click ads need prior consent.",
-      why: "Zyte sells a web scraping API, hosting for spiders and managed data extraction, from the creators of Scrapy. Its {affiliate program} pays a recurring share of what each new customer pays until they unsubscribe, up to a cap per client.",
-    },
-    {
       slug: "oxylabs",
       bestFor: "Best for developer and data audiences",
       verdict: "A large share of a customer's purchase, up to a cap per client, without pay-per-click ads.",
       why: "Oxylabs sells proxies and web data tools, including scraping and search APIs and ready-made datasets, for teams that collect public web data. Its {affiliate program} pays a share of each referred customer's purchase up to a cap per client, and recurring deals can be arranged with an account manager.",
+    },
+    {
+      slug: "webflow",
+      bestFor: "Best for web design creators",
+      verdict: "For creators with an audience; agencies that build client sites belong in the partner program.",
+      why: "Webflow is a visual platform for building, managing and hosting websites without writing code. Its {affiliate program} pays a share of a new customer's first subscription during the first year, whether the customer pays monthly or buys an annual plan.",
     },
     {
       slug: "surfshark",
@@ -138,6 +138,6 @@ export const post: BestPost = {
     { label: "Best for privacy content", slug: "surfshark" },
   ],
   howWeChose:
-    "We picked from the programs in our registry that pay a single high rate or a large flat amount, kept those whose terms we verified on the brand's own page in the last few months, and ordered them by commission as the registry records it. Programs that mix a bonus with a recurring share, or pay by sales volume, are not ranked here.",
+    "We picked from the programs our registry records with a single high rate or a large flat amount, including amounts a brand quotes as its top figure. We kept those whose terms we verified on the brand's own page in the last few months, and ordered them by commission as the registry records it. StoryChief is ranked on the share it pays on a client's first invoice. Programs recorded as tiered or hybrid, where the figure depends on plan, volume, partner level or a mix of payments, are not ranked here.",
   related: ["recurring-affiliate-programs", "saas-affiliate-programs", "hosting-affiliate-programs"],
 }
