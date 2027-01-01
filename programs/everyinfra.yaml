@@ -36,19 +36,22 @@ approval_time: "within 2 business days"
 # "Referring yourself or accounts related to you" / "Bidding on EveryInfra brand terms in search ads." (everyinfra.com/en/legal/affiliate-terms §6, checked 2026-12-31)
 # "Placing your referral link directly in paid search or other paid ads without our written consent." (same, §6, checked 2026-12-31)
 # "Posting your referral link or code on coupon or discount-code sites." / "Sharing your referral link through spam email, mass direct messages or flooding." (same, §6, checked 2026-12-31)
+# "You can resell or refer, not both. An account that has given customer keys to its own customers can't apply directly." (same, §1, checked 2026-12-31)
 restrictions:
   - "No commission if you refer yourself or a related account"
   - "Bidding on EveryInfra brand terms in ads is not allowed"
   - "Placing the referral link directly in paid ads needs written consent"
   - "Posting the link on coupon sites is not allowed"
   - "No spam email, mass direct messages or flooding"
+  - "Resell or refer, not both: an account that has given customer keys to its own customers cannot apply"
 
-# "Collect content, comments, and products from supported platforms, run AI searches, and check search rankings, backlinks, and what AI says about you." / "All listed prices are in USD." (everyinfra.com/en, checked 2026-12-31)
+# "Collect content, comments, and products from supported platforms, run AI searches, and check search rankings, backlinks, and what AI says about you." / "All listed prices are in USD." / "Per request or item From $0.56 per 1K Data APIs" (everyinfra.com/en, checked 2026-12-31)
 description: >
   EveryInfra is an infrastructure platform for AI applications. One API key
   covers structured public data from social media, e-commerce, search and SEO,
   leads, video, travel, finance and maps, plus AI models, proxies and email
-  sending, with MCP setup for AI agents. Prices are per call, in USD.
+  sending, with MCP setup for AI agents. Data calls are billed per
+  request or item, in USD.
 
   The affiliate program pays 25% of the paid balance each referred customer
   uses for 12 months, with no cap per customer. Sign-ups within 60 days of a click are
