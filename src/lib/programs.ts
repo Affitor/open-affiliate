@@ -310,20 +310,24 @@ export function byOas(a: Program, b: Program): number {
   return compareByOas(a, b, programOas, commissionRank)
 }
 
-const searchTexts = new Map<string, SearchFields>()
+type SearchTexts = { short: SearchFields; full: SearchFields }
 
-/** A program's text as a reader sees it: what we hide as unconfirmed, no search finds. Kept, since filtering is slow. */
-function searchText(p: Program, withDescription = false): SearchFields {
-  const key = `${withDescription} ${p.slug}`
-  let text = searchTexts.get(key)
-  if (!text) {
-    text = {
-      labels: [p.name, p.category, ...p.tags],
-      sentences: [confirmedPitch(p, p.shortDescription), ...(withDescription ? [confirmedPitch(p, p.description)] : [])],
-    }
-    searchTexts.set(key, text)
-  }
-  return text
+/** A program's text as a reader sees it: what we hide as unconfirmed, no search finds. */
+function readableTexts(p: Program): SearchTexts {
+  const labels: SearchFields["labels"] = [p.name, p.category, ...p.tags]
+  const pitch = confirmedPitch(p, p.shortDescription)
+  return { short: { labels, sentences: [pitch] }, full: { labels, sentences: [pitch, confirmedPitch(p, p.description)] } }
+}
+
+let searchTexts: Map<string, SearchTexts> | undefined
+
+/**
+ * Filtering is slow, so the first search by words prepares every program, with
+ * and without its description, whatever its other filters leave. No later
+ * search pays for it.
+ */
+function preparedTexts(): Map<string, SearchTexts> {
+  return (searchTexts ??= new Map(livePrograms.map((p) => [p.slug, readableTexts(p)])))
 }
 
 export function searchPrograms(query: string, category?: string): Program[]
@@ -365,7 +369,12 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
     )
     rank = (p) => (p.name.toLowerCase().includes(q) ? 0 : 1)
   } else {
-    ({ results, rank } = matchQuery(results, opts.query, (p) => searchText(p, opts.includeDescription)))
+    const texts = opts.query ? preparedTexts() : new Map<string, SearchTexts>();
+    ({ results, rank } = matchQuery(results, opts.query, (p) => {
+      let text = texts.get(p.slug)
+      if (!text) texts.set(p.slug, (text = readableTexts(p)))
+      return opts.includeDescription ? text.full : text.short
+    }))
   }
 
   const sort = opts.sort ?? "relevance"
