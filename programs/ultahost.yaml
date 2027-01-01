@@ -19,7 +19,7 @@ commission:
   duration: null
   # "we do not pay commission for hosting renewals or upgrades"; "we do not pay commission for additional services like domains, Cloudflare protection, SSL certificates or other" (ultahost.com/affiliates, checked 2027-01-01)
   # "If a referred customer receives a refund or initiates a chargeback, the corresponding commission will be reversed or deducted from future commission payouts." (ultahost.com/affiliate-program-agreement, last revised 2026-12-30, checked 2027-01-01)
-  conditions: "One commission per new customer, on the first purchase of a hosting package, monthly or yearly. The affiliate page sets the share at 40%, while the Affiliate Program Agreement sets 60%. Renewals, upgrades, domains, SSL certificates, taxes and other add-ons earn nothing, and a refund or chargeback takes the commission back."
+  conditions: "One commission per new customer, on the first purchase of any hosting package. The affiliate page sets the share at 40%, while the Affiliate Program Agreement sets 60%. Renewals, upgrades, domains, SSL certificates, taxes and other add-ons earn nothing, and a refund or chargeback takes the commission back."
 # "Tracking cookies are stored for up to 90 days" (ultahost.com/affiliate-program-agreement, last revised 2026-12-30, checked 2027-01-01)
 cookie_days: 90
 attribution: last-click
