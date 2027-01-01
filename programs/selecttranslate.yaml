@@ -21,7 +21,7 @@ cookie_days: 365
 payout:
   minimum: 20
   currency: "USD"
-  frequency: "monthly"
+  frequency: "net-60"
   methods: ["paypal", "wise"]
   conditions: "Paid on the 25th of each month for the previous month's commissions, by PayPal, Wise or Alipay. A balance under $20 rolls over."
 

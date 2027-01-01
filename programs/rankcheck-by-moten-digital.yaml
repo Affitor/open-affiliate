@@ -23,7 +23,7 @@ attribution: "last-click"
 # "Transfer fees may be deducted. Tax forms (W-9/W-8BEN or local equivalent) may be required before payout" (same, checked 2026-12-31)
 payout:
   minimum: 25
-  frequency: "monthly"
+  frequency: "net-60"
   methods: ["wise", "paypal"]
   conditions: "Commissions clear 21 days after the sale and are paid monthly by the 15th. A balance under $25 rolls over, and transfer fees may be deducted."
 
