@@ -8,7 +8,8 @@ source: community
 
 # "Earn 20% on every payment you refer" "excluding tax" (www.piloterr.com/affiliates, checked 2026-12-06)
 # "From the first payment of a customer you refer, 20% of every payment is yours for 12 months." "Subscriptions and credit purchases both count." (same, checked 2026-12-06)
-# commission.currency: plans are priced in USD on the page ($49 to $799 a month)
+# commission.currency: "Plan prices in USD per month, excluding tax."; "Starter · $15", "Enterprise · $799" (www.piloterr.com/affiliates, checked 2026-12-31)
+# "A refund or dispute cancels the matching commission. If it was already paid, it is deducted from your next statement." (www.piloterr.com/affiliates, checked 2026-12-31)
 commission:
   type: recurring
   rate: "20%"
@@ -16,7 +17,7 @@ commission:
   value: 20
   currency: USD
   duration: "12 months"
-  conditions: "20% of each payment excluding tax, subscriptions and credit purchases, for 12 months from the referred customer's first payment. The rate is locked in when the customer signs up. A refund cancels its commission."
+  conditions: "20% of each charge excluding tax, subscriptions and credit purchases, for 12 months from the referred customer's first purchase. The rate is locked in when the customer signs up. A refund or dispute cancels the commission on that charge, and it is deducted from later earnings if you already received it."
 
 # "A click counts for 90 days." "The last link they clicked wins." (www.piloterr.com/affiliates, checked 2026-12-06)
 cookie_days: 90
@@ -27,7 +28,7 @@ attribution: last-click
 payout:
   minimum: 50
   currency: USD
-  frequency: monthly
+  frequency: net-60
   methods: [bank, paypal, wise]
   conditions: "Each commission is approved after a 30-day refund window, then paid in the statement of the 1st of the next month once the balance reaches $50; below that it rolls over."
 
@@ -41,19 +42,21 @@ network: in-house
 # "Spam, cookie stuffing or paying people to click your link."
 # "Presenting yourself as our team or our official support."
 # "Say clearly that you earn a commission from your link."
+# "Use our name, logo and icon only to promote Piloterr, with the official files from your affiliate area."
 restrictions:
   - "No referring yourself or accounts you control"
   - "No promising features, prices or discounts that are not on the Piloterr website"
   - "No spam, cookie stuffing or paying people to click your link"
   - "No presenting yourself as the Piloterr team or its official support"
   - "Say clearly that you earn a commission from your link"
+  - "Use the name, logo and icon only to promote Piloterr, with the official files"
 
 short_description: "Web scraping API with hundreds of endpoints, a headless browser and anti-bot bypass"
 description: >
   Piloterr is a web scraping API. It gives developers hundreds of ready-made
   scraping endpoints for websites and data sources, a headless browser for
   JavaScript pages and an anti-bot bypass, all behind one API key. Paid plans
-  run from $49 to $799 a month, and credits can also be bought separately.
+  run from $15 to $799 a month, and credits can also be bought separately.
 
   The affiliate program pays 20% of each payment, plans and credit purchases,
   for 12 months from the referred customer's first payment, with a 90-day

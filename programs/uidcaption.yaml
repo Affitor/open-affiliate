@@ -10,20 +10,29 @@ commission:
   mode: "percentage"
   value: 35
   currency: "USD"
+  # "You get 35% of the amount the customer actually paid, excluding VAT. Gumroad keeps its processing fee proportionally, from our share and yours."; "If someone buys through your link and is later refunded, the commission for that sale is deducted from your Gumroad balance." (uidcaption.com/affiliates, checked 2026-12-31)
+  conditions: "35% of what the customer spent after any discount, excluding VAT, less a proportional share of Gumroad's processing fee. Buyers have a money-back guarantee, and the commission on a refunded sale is taken back."
+# "If they also click another affiliate’s link in the meantime, the sale goes to the last link they clicked." (uidcaption.com/affiliates, checked 2026-12-31)
 cookie_days: 30
+attribution: "last-click"
+# "A sale becomes payable 7 days after the purchase, and once your balance reaches $100, Gumroad sends it to you with its regular weekly payouts." (uidcaption.com/affiliates, checked 2026-12-31)
 payout:
   minimum: 100
   currency: "USD"
   frequency: "weekly"
   methods: [bank, paypal]
+  conditions: "A sale becomes payable 7 days after the purchase. Gumroad pays weekly once the balance reaches $100, by bank transfer or PayPal depending on your country."
 
 signup_url: "https://uidcaption.com/affiliates/"
 approval: "manual"
 
+# "Say clearly, next to the link, that it’s an affiliate recommendation."; "No spam: don’t mass-send the link or drop it in comments where it doesn’t belong."; "Present the app as it is, with no made-up discounts and no features it doesn’t have."; "Don’t present yourself as UIDCaption and don’t buy ads on searches for the name “UIDCaption”." (uidcaption.com/affiliates, checked 2026-12-31)
 restrictions:
-  - "Affiliate link disclosure required"
-  - "No spam"
-  - "No ads targeting UIDCaption branded searches"
+  - "Say clearly, next to the link, that it is an affiliate recommendation"
+  - "No spam: no mass-sending the link or dropping it in comments where it does not belong"
+  - "No made-up discounts or features the app does not have"
+  - "No presenting yourself as UIDCaption"
+  - "No ads on searches for the name UIDCaption"
 marketing_materials: true
 
 short_description: "Windows app that adds animated captions to any video, fully offline"
