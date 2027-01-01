@@ -319,6 +319,12 @@ test("affitor is a marketplace named Affitor that you join once, then per progra
   assert.match(networkHowToJoin("affitor"), /one partner account, then apply to each program/)
 })
 
+test("reditus is a marketplace, with no claim that one application covers it", () => {
+  assert.equal(networkKind("reditus"), "marketplace")
+  assert.match(networkHowToJoin("reditus"), /sign up for a program through Reditus/)
+  assert.doesNotMatch(networkHowToJoin("reditus"), /apply once/)
+})
+
 test("one run: take-over, create, conflict, slug-collision, skip and pause", async () => {
   const dir = registry()
   const before = snapshot(dir)

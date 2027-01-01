@@ -53,7 +53,7 @@ marketing_materials: true
 # "A dedicated partner success manager will be available to help with any questions or requests you have along the way" (authoredup.com/affiliate-program, checked 2026-11-03)
 dedicated_manager: true
 dashboard_url: null
-# "Join now" links to app.getreditus.com/affiliate/sign_up/authoredup (Reditus, not a schema network); one copy of the FAQ names Reditus as the tracking tool and another names Rewardful (authoredup.com/affiliate-program, checked 2026-11-03)
+# "Join now" links to app.getreditus.com/affiliate/sign_up/authoredup (Reditus); one copy of the FAQ names Reditus as the tracking tool and another names Rewardful (authoredup.com/affiliate-program, checked 2026-11-03)
 network: null
 program_age: null
 
