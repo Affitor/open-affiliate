@@ -85,7 +85,7 @@ export function formatFlat(c: { rate?: string | number | null; value?: number | 
   if (!code) return String(c.rate ?? "").trim() || "Not published"
   const credits = /credit/i.test(String(c.rate)) ? " in credits" : ""
   // "up to $350" is a ceiling, "from £10" a floor: the figure alone would promise more or less than the source.
-  const qualifier = String(c.rate ?? "").match(/^\s*(up to|from|at least)\b/i)?.[1]
+  const qualifier = String(c.rate ?? "").match(/^\s*(up to|from|at least)\b/i)?.[1].toLowerCase()
   const q = qualifier ? `${qualifier} ` : ""
   if (code === "USD") return `${q}$${c.value.toLocaleString()}${credits}`
   try {

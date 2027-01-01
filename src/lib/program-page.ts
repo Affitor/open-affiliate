@@ -60,7 +60,7 @@ export function commissionFigure(p: Program): Figure | null {
   const recurring = c.type === "recurring"
   const stored = String(c.rate ?? "").trim()
   const display = commissionDisplay(c)
-  const numericFigure = c.mode === "percentage" && c.value != null ? `${c.value}%` : display.replace(/^(up to|from|at least) /i, "")
+  const numericFigure = c.mode === "percentage" && c.value != null ? `${c.value}%` : c.mode === "flat" ? display.replace(/^(up to|from|at least) /, "") : display
   const saysDuration = SAYS_DURATION.test(stored)
   const duration = c.duration && !saysDuration ? durationWords(String(c.duration)) : ""
   // The stored rate qualifies the figure ("up to 30%", "$15 to $1,000", "25% of net revenue",

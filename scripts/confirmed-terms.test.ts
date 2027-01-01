@@ -778,7 +778,7 @@ test("a flat commission reads in the program's own currency, and with none the r
     // A ceiling or a floor is part of the figure: "$350" alone would promise the maximum.
     [{ rate: "from £10", value: 10, currency: "GBP" }, "from £10"],
     [{ rate: "up to $350", value: 350, currency: "USD" }, "up to $350"],
-    [{ rate: "Up to €200 per sale", value: 200, currency: "EUR" }, "Up to €200"],
+    [{ rate: "Up to €200 per sale", value: 200, currency: "EUR" }, "up to €200"],
     [{ rate: "$100", value: 100, currency: "AUD" }, "A$100"],
     [{ rate: "$25", value: 25, currency: "USD" }, "$25"],
     [{ rate: "$1,500", value: 1500, currency: "USD" }, "$1,500"],
@@ -794,6 +794,9 @@ test("a flat commission reads in the program's own currency, and with none the r
     assert.equal(commissionChip(commission), `${want} one-time`, label)
     assert.ok(programMd({ ...entry, commission }).split("\n").includes(`Commission: ${want} one-time`), label)
   }
+  // Only a flat amount's qualifier is set aside: a tiered "up to 60%" keeps its number style and its answer sentence.
+  const tiered = page.commissionFigure(withCommission({ type: "one-time", mode: "tiered", rate: "up to 60%", value: 60, duration: null }))
+  assert.deepEqual(tiered, { big: "up to 60%", rest: "per sale", kind: "number" })
   // A stored "€250" is the figure in euros, not a qualifier beside a dollar figure.
   assert.deepEqual(page.commissionFigure(withCommission({ type: "one-time", mode: "flat", rate: "€250", value: 250, currency: "EUR" })), { big: "€250", rest: "per sale", kind: "number" })
   // A bare amount under another mark is the figure in the program's currency; a qualifier stays as written.
