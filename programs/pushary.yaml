@@ -12,13 +12,13 @@ commission:
   currency: USD
   duration: "12 months"
   conditions: >-
-    30% of each payment on monthly plans bought on pushary.com with the
-    creator's code, up to 12 payments per customer. When the customer pays for
-    a second month, the creator also gets the rest of the first payment, so the
-    whole first payment is theirs. If the renewal is smaller than the first
-    payment, the first payment counts only up to the renewal amount. Before
-    tax. Yearly plans and purchases inside the phone app do not count. Refunded
-    payments are taken off. A creator also gets 10% of the sales of creators
+    30% of each charge on monthly plans bought on pushary.com with the
+    creator's code, up to 12 charges per customer. When the customer renews for
+    a second month, the creator also gets the rest of the first charge, so the
+    whole first charge is theirs. If the renewal is smaller than the first
+    charge, the first charge counts only up to the renewal amount. Before tax.
+    Yearly plans and purchases inside the phone app do not count. Refunded
+    charges are taken off. A creator also gets 10% of the sales of creators
     they invite, for 12 months.
 
 cookie_days: 60
