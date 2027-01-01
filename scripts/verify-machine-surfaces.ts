@@ -15,6 +15,7 @@ import {
   bestPath,
   bestListCopy,
   buildBestList,
+  getBestList,
   categoryList,
   listScore,
   listCommissionText,
@@ -620,6 +621,12 @@ function checkPostPage(post: BestPost, selection: PostSelection, path: string): 
   if (!md.startsWith(`# ${title}\n`)) fail(`${mdFile} does not start with the post title`);
   const twinOrder = [...md.matchAll(/^\d+\. \[[^\]\n]*\]\(https:\/\/openaffiliate\.dev\/programs\/([a-z0-9-]+)\.md\)/gm)].map((m) => m[1]);
   if (twinOrder.join() !== want.join()) fail(`${mdFile} lists ${JSON.stringify(twinOrder)}, not postSelection's ${JSON.stringify(want)}`);
+  if (post.rankedList) {
+    const rows = buildBestList(getBestList(post.slug)!).rows.map((p) => p.slug);
+    const table = html.slice(html.indexOf("data-ranked-list"));
+    sameRows(`${htmlFile} ranked list`, [...table.slice(table.indexOf("<tbody>"), table.indexOf("</tbody>")).matchAll(/href="\/programs\/([a-z0-9-]+)"/g)].map((m) => m[1]), rows);
+    sameRows(`${mdFile} ranked list`, [...md.matchAll(/^- \[[^\]\n]*\]\(https:\/\/openaffiliate\.dev\/programs\/([a-z0-9-]+)\.md\) —/gm)].map((m) => m[1]), rows);
+  }
   for (const { program } of selection.shown) {
     const autolink = `<${blogApplyHref(program, post.slug).replace(/[\s<>[\]\\`]/g, encodeURIComponent)}>`;
     if (!md.includes(`/programs/${program.slug}.md)`) || !md.includes(autolink)) fail(`${mdFile} is missing ${program.slug} or its Apply link`);

@@ -146,6 +146,8 @@ export const CAPTURE_SKIPPED: Record<string, string> = {
   // Added to the high-paying post 2026-12-31 without a capture.
   hospitable: "we have not captured this page yet, so we show the logo",
   zyte: "we have not captured this page yet, so we show the logo",
+  // Added to the SEO post 2026-12-31 without a capture.
+  writesonic: "we have not captured this page yet, so we show the logo",
   // Read again 2026-12-29: the old capture shows a flat reward that no longer applies.
   "bunny-net": "the page changed since our capture, so we show the logo until a new one is taken",
   // 2026-10-21: robots.txt and the affiliate page both answered 403 to an automated client.
