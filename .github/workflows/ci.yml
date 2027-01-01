@@ -60,6 +60,7 @@ jobs:
       - run: npx tsx --test --test-force-exit scripts/confirmed-terms.test.ts
       - run: npx tsx --test --test-force-exit scripts/freshness.test.ts
       - run: npx tsx --test scripts/affitor-links.test.ts
+      - run: npx tsx --test scripts/docs-og.test.ts
       - run: npx tsx --test scripts/programs-directory.test.ts
       - run: npx tsx --test --test-force-exit scripts/best-posts.test.ts
       - run: npx tsx --test --test-force-exit scripts/best-titles.test.ts
