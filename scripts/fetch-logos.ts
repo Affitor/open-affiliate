@@ -12,9 +12,12 @@
  *
  *   1. affitor       — the logo on the program's own Affitor listing
  *   2. declared-icon — the icon the brand's homepage declares in its HTML.
- *                      Only for hosts named in --ok-hosts, and only where
- *                      robots.txt allows it.
+ *                      Only where robots.txt allows it.
  *   3. duckduckgo    — last resort, real but often too small to use
+ *
+ * No host is requested unless it is one of SERVICE_HOSTS or named in
+ * --ok-hosts: homepage, icon and every redirect hop alike. A host that answers
+ * 429 is not asked again in the same run.
  *
  * Usage:
  *   npx tsx scripts/fetch-logos.ts              # only programs with no logo
@@ -28,6 +31,7 @@ import { createHash } from "node:crypto"
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
+import { inflateSync } from "node:zlib"
 import { parse } from "yaml"
 
 import { blockedReason, REDIRECTS } from "./blocked-hosts"
@@ -50,6 +54,15 @@ export function programsWithoutLogo(root: string, only?: string[]): Program[] {
     .filter(p => (only ? only.includes(p.slug) : !have.has(p.slug)))
 }
 
+/** The two logo services' own hosts: Affitor's API and logo bucket, and DuckDuckGo. */
+const SERVICE_HOSTS = ["api.affitor.com", "strapi-affiliate.s3.us-east-1.amazonaws.com", "icons.duckduckgo.com"]
+
+/** Every host this run may request: the services, plus what --ok-hosts names. */
+const okHosts = new Set(SERVICE_HOSTS)
+
+/** Hosts that answered 429: not asked again in this run. */
+const limited = new Set<string>()
+
 /** Bare host, no www, no path — what DuckDuckGo and --ok-hosts key on. */
 function host(url: string): string | null {
   try {
@@ -64,8 +77,8 @@ type Candidate = { url: string; source: string }
 /** Affitor listing slug -> logo URL, from the same public list sync-affitor.ts reads. */
 async function affitorLogos(): Promise<Map<string, string>> {
   try {
-    const res = await fetch(config.list_url, { signal: AbortSignal.timeout(30_000) })
-    const body = (await res.json()) as { data: { slug: string; brand_logo?: { url?: string } | null }[] }
+    const res = await get(config.list_url, false, 20 * 1024 * 1024)
+    const body = JSON.parse(res!.body.toString("utf8")) as { data: { slug: string; brand_logo?: { url?: string } | null }[] }
     return new Map(body.data.flatMap(p => (p.brand_logo?.url ? [[p.slug, p.brand_logo.url] as const] : [])))
   } catch {
     return new Map()
@@ -117,47 +130,77 @@ const robots = new Map<string, string | null>()
 async function allowedByRobots(url: string): Promise<boolean> {
   const { origin, pathname, search } = new URL(url)
   if (!robots.has(origin)) {
-    const res = await get(`${origin}/robots.txt`, false)
-    robots.set(origin, !res ? null : res.ok ? await res.text() : res.status === 404 || res.status === 410 ? "" : null)
+    const res = await get(`${origin}/robots.txt`, false, MAX_TEXT)
+    const text = res && res.body.length <= MAX_TEXT ? res.body.toString("utf8") : null
+    robots.set(origin, !res ? null : res.ok ? text : res.status === 404 || res.status === 410 ? "" : null)
   }
   const rules = robots.get(origin)
   return rules != null && robotsAllows(rules, pathname + search)
 }
 
-/** GET with redirects by hand: no hop may reach a blocked host or, when asked, a path robots.txt refuses. */
-async function get(url: string, obeyRobots: boolean): Promise<Response | null> {
+/** Most we read of a homepage or a robots.txt. */
+const MAX_TEXT = 1024 * 1024
+
+type Fetched = { ok: boolean; status: number; type: string; url: string; body: Buffer }
+
+/**
+ * GET with redirects by hand: every hop must be a host in okHosts that is not
+ * blocked, has not answered 429 and, when asked, whose robots.txt allows the
+ * path. Reading stops once the body passes `max` bytes, so a longer body
+ * comes back longer than `max` but cut. Null when refused or when any part of
+ * the exchange, body included, fails.
+ */
+async function get(url: string, obeyRobots: boolean, max: number): Promise<Fetched | null> {
+  const asked: string[] = []
   try {
     for (let hop = 0, current = url; hop <= 5; hop++) {
-      if (blockedReason(current)) return null
+      const h = host(current)
+      if (!h || !okHosts.has(h) || limited.has(h) || blockedReason(current)) return null
       if (obeyRobots && !(await allowedByRobots(current))) return null
+      asked.push(h)
       const res = await fetch(current, {
         redirect: "manual",
         headers: { "User-Agent": "Mozilla/5.0 (compatible; OpenAffiliate/1.0; +https://openaffiliate.dev)" },
         signal: AbortSignal.timeout(15_000),
       })
+      if (res.status === 429) {
+        // The hosts that redirected here would only send the next listing to the same limit.
+        for (const a of asked) limited.add(a)
+        await res.body?.cancel()
+        return null
+      }
       const location = res.headers.get("location")
-      if (!REDIRECTS.has(res.status) || !location) return res
+      if (!REDIRECTS.has(res.status) || !location) {
+        const chunks: Uint8Array[] = []
+        const reader = res.body?.getReader()
+        for (let size = 0; reader && size <= max; ) {
+          const { done, value } = await reader.read()
+          if (done) break
+          chunks.push(value)
+          size += value.byteLength
+        }
+        await reader?.cancel()
+        return { ok: res.ok, status: res.status, type: res.headers.get("content-type") ?? "", url: current, body: Buffer.concat(chunks) }
+      }
       await res.body?.cancel()
       current = new URL(location, current).href
     }
   } catch {
-    // network error or timeout: no logo from this source
+    // network error, timeout or a body cut short: no logo from this source
   }
   return null
 }
 
-async function candidates(p: Program, affitor: Map<string, string>, okHosts: Set<string>): Promise<Candidate[]> {
+async function candidates(p: Program, affitor: Map<string, string>): Promise<Candidate[]> {
   const h = host(p.url)
   if (!h || blockedReason(p.url)) return []
   const out: Candidate[] = []
   const listing = p.signup_url?.match(/^https:\/\/affitor\.com\/marketplace\/([^/?#]+)/)?.[1]
   const logo = listing && affitor.get(listing)
   if (logo) out.push({ source: "affitor", url: logo })
-  if (okHosts.has(h)) {
-    const page = await get(p.url, true)
-    const icon = page?.ok && declaredIcons(await page.text(), page.url || p.url)[0]
-    if (icon) out.push({ source: "declared-icon", url: icon })
-  }
+  const page = await get(p.url, true, MAX_TEXT)
+  const icon = page?.ok && declaredIcons(page.body.toString("utf8"), page.url)[0]
+  if (icon) out.push({ source: "declared-icon", url: icon })
   out.push({ source: "duckduckgo", url: `https://icons.duckduckgo.com/ip3/${h}.ico` })
   return out
 }
@@ -168,15 +211,10 @@ async function candidates(p: Program, affitor: Map<string, string>, okHosts: Set
  * an image at all — check both rather than trusting the status code.
  */
 async function tryFetch(c: Candidate): Promise<Buffer | null> {
-  const res = await get(c.url, c.source === "declared-icon")
-  if (!res?.ok || !/image|octet-stream/i.test(res.headers.get("content-type") ?? "")) return null
-  try {
-    const buf = Buffer.from(await res.arrayBuffer())
-    // A real SVG mark can be a few hundred bytes; a raster that small is a pixel.
-    return buf.length < 1024 && extFor(buf) !== "svg" ? null : buf
-  } catch {
-    return null
-  }
+  const res = await get(c.url, c.source === "declared-icon", MAX_BYTES)
+  if (!res?.ok || !/image|octet-stream/i.test(res.type)) return null
+  // A real SVG mark can be a few hundred bytes; a raster that small is a pixel.
+  return res.body.length < 1024 && extFor(res.body) !== "svg" ? null : res.body
 }
 
 /**
@@ -194,7 +232,7 @@ const MIN_EDGE = 64
 
 /** PNG dimensions live in the IHDR chunk at a fixed offset. */
 function pngSize(buf: Buffer): { w: number; h: number } | null {
-  if (buf.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a") return null
+  if (buf.length < 24 || buf.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a") return null
   return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) }
 }
 
@@ -214,6 +252,56 @@ function icoSize(buf: Buffer): { w: number; h: number } | null {
     best = Math.max(best, Math.min(w, h))
   }
   return best ? { w: best, h: best } : null
+}
+
+/** Samples per pixel of each PNG colour type. */
+const PNG_CHANNELS: Record<number, number> = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }
+
+/** Every chunk up to IEND is there and the pixel data inflates (checksum included) to a full image. */
+function pngComplete(buf: Buffer): boolean {
+  const { w, h } = pngSize(buf)!
+  const data: Buffer[] = []
+  for (let off = 8; off + 12 <= buf.length; ) {
+    const end = off + 8 + buf.readUInt32BE(off)
+    const type = buf.toString("latin1", off + 4, off + 8)
+    if (end + 4 > buf.length) return false
+    if (type === "IDAT") data.push(buf.subarray(off + 8, end))
+    if (type === "IEND") {
+      const bits = buf[24] * PNG_CHANNELS[buf[25]]
+      // One filter byte a row at least; an interlaced image has more rows, never fewer.
+      return inflateSync(Buffer.concat(data), { maxOutputLength: 2 ** 27 }).length >= h + (w * h * bits) / 8
+    }
+    off = end + 4
+  }
+  return false
+}
+
+/** Every image the directory lists is inside the file and holds all its pixels. */
+function icoComplete(buf: Buffer): boolean {
+  for (let i = 0; i < buf.readUInt16LE(4); i++) {
+    const size = buf.readUInt32LE(6 + i * 16 + 8)
+    const start = buf.readUInt32LE(6 + i * 16 + 12)
+    const image = buf.subarray(start, start + size)
+    if (image.length < size) return false
+    if (pngSize(image)) {
+      if (!pngComplete(image)) return false
+      continue
+    }
+    // A bitmap: 40-byte header, then the pixels. Its height counts the mask too, hence the half.
+    const pixels = (image.readInt32LE(4) * (image.readInt32LE(8) / 2) * image.readUInt16LE(14)) / 8
+    if (!(pixels > 0) || size < 40 + pixels) return false
+  }
+  return true
+}
+
+/** True when the file ends before its image does, or cannot be decoded. */
+function damaged(buf: Buffer, ext: "png" | "ico" | "svg"): boolean {
+  try {
+    if (ext === "svg") return !/<\/svg\s*>/i.test(buf.toString("utf8"))
+    return !(ext === "png" ? pngComplete(buf) : icoComplete(buf))
+  } catch {
+    return true
+  }
 }
 
 /** Served as is on list pages that show dozens of logos, so each stays small. */
@@ -239,11 +327,12 @@ export function logoProblem(buf: Buffer): string | null {
   if (template) return `the default ${template} icon, not the brand's`
   const ext = extFor(buf)
   if (!ext) return "not a PNG, ICO or SVG"
+  if (buf.length > MAX_BYTES) return `over ${MAX_BYTES / 1024}KB, too large: resize by hand`
   if (ext === "svg" && !safeSvg(buf.toString("utf8"))) return "SVG with script or external references"
   const size = pngSize(buf) ?? icoSize(buf)
   const edge = size && Math.min(size.w, size.h)
   if (ext !== "svg" && edge! < MIN_EDGE) return `${edge}px, too small`
-  return buf.length > MAX_BYTES ? `${Math.round(buf.length / 1024)}KB, too large: resize by hand` : null
+  return damaged(buf, ext) ? "damaged or cut short" : null
 }
 
 async function main(): Promise<void> {
@@ -258,13 +347,13 @@ async function main(): Promise<void> {
   console.log(`${targets.length} program(s) to fetch a logo for\n`)
 
   const okFile = option("ok-hosts")
-  const okHosts = new Set(okFile ? readFileSync(okFile, "utf8").split(/\s+/).filter(Boolean) : [])
+  if (okFile) for (const h of readFileSync(okFile, "utf8").split(/\s+/).filter(Boolean)) okHosts.add(h)
   const affitor = await affitorLogos()
 
   let found = 0
   for (const p of targets) {
     let done = false
-    for (const c of await candidates(p, affitor, okHosts)) {
+    for (const c of await candidates(p, affitor)) {
       const buf = await tryFetch(c)
       if (!buf) continue
       const problem = logoProblem(buf)
