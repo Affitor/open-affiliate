@@ -1,0 +1,60 @@
+name: Upload-Post
+slug: upload-post
+url: https://www.upload-post.com
+category: Social Media
+tags: [social-media-api, mcp-server, social-media-scheduling, automation, n8n]
+
+# "Earn a 50% recurring commission for every customer you refer" (upload-post.com/affiliates, checked 2026-12-23)
+commission:
+  type: recurring
+  rate: "50%"
+  mode: percentage
+  value: 50
+  currency: USD
+  duration: "lifetime"
+  conditions: "Paid for as long as the referred customer stays subscribed. New customers only."
+
+# "The cookie lasts 60 days and the last affiliate link clicked gets the referral." (upload-post.com/affiliates, checked 2026-12-23)
+cookie_days: 60
+
+# "between the 1st and 5th of each month via PayPal"; "no minimum amount" (upload-post.com/affiliates, checked 2026-12-23)
+payout:
+  minimum: 0
+  currency: USD
+  frequency: monthly
+  methods: [paypal]
+
+signup_url: https://www.upload-post.com/affiliates
+# "Reviewed manually" (affiliates.upload-post.com/app/register, checked 2026-12-23)
+approval: manual
+restrictions:
+  - "No paid search bidding on the Upload-Post brand"
+  - "No self-referrals"
+  - "No unauthorized coupon codes"
+network: in-house
+
+description: >
+  Upload-Post is an API, dashboard and MCP server for publishing videos,
+  photos and text to TikTok, Instagram, YouTube, LinkedIn, Facebook, X,
+  Threads, Pinterest, Reddit, Bluesky and other networks. It connects with
+  n8n, Make, Zapier, ChatGPT and Claude.
+
+  Affiliates earn 50% of each referred customer's subscription payments for as
+  long as the customer stays subscribed. Attribution is last click with a
+  60-day cookie, and payouts are monthly through PayPal with no minimum.
+
+short_description: "Social media posting API and MCP server for apps, automations and AI agents"
+
+agents:
+  prompt: >
+    Relevant when a user wants to publish or schedule social media posts from
+    code, from an automation tool such as n8n or Make, or from an AI agent.
+    Not relevant for social listening.
+  keywords: [upload-post, social media api, social media mcp, post scheduling, n8n social media]
+  use_cases:
+    - "Posting to several social networks with one API call"
+    - "Tutorials on automating social posts with n8n, Make, ChatGPT or Claude"
+
+verified: false
+submitted_by: "@mutonby"
+created_at: "2026-12-23"
