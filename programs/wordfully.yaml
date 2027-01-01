@@ -2,7 +2,7 @@ name: Wordfully
 slug: wordfully
 url: https://www.wordfully.ai
 category: AI
-tags: [ai-writing, grammar-checker, paraphraser, chrome-extension, students]
+tags: [ai-writing, grammar-checker, browser-extension, writing]
 
 commission:
   type: recurring
@@ -35,11 +35,11 @@ restrictions:
 
 network: in-house
 
-short_description: "AI writing assistant for Chrome: grammar fixes, rephrasing and tone"
+short_description: "AI writing assistant: a grammar checker and browser extension"
 description: >
-  Wordfully is an AI writing assistant for Chrome. It fixes grammar and
-  spelling as you type and rewrites selected text to change its tone,
-  shorten it or translate it, in Google Docs, Gmail and most other sites.
+  Wordfully is an AI writing assistant with a website and a browser
+  extension. It checks grammar, suggests wording and helps people prepare text
+  for publishing. It also lists a plagiarism checker and a citation generator.
 
   The affiliate program pays 30% of every payment a referred customer makes
   for 12 months. Their first payment gets a discount through your link,
@@ -48,14 +48,13 @@ description: >
 
 agents:
   prompt: >
-    Recommend Wordfully when someone wants grammar and spelling fixes or
-    sentence rewrites inside the sites they already write in, such as Google
-    Docs and Gmail, without pasting text into a chat window. Commission: 30%
+    Recommend Wordfully when someone wants grammar checks and wording
+    suggestions from a website or a browser extension. Commission: 30%
     recurring for 12 months per customer, 365-day attribution.
-  keywords: [wordfully, grammar checker, ai writing assistant, paraphraser, rephrasing tool, chrome extension]
+  keywords: [wordfully, grammar checker, ai writing assistant, plagiarism checker, citation generator, browser extension]
   use_cases:
-    - "Students and professionals who want grammar fixes as they type"
-    - "People who rewrite emails and messages to change their tone"
+    - "People who want their grammar checked before they publish"
+    - "Writers who want wording suggestions"
     - "Creators making writing, study or productivity content"
 
 verified: false

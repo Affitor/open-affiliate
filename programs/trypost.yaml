@@ -27,18 +27,21 @@ payout:
 signup_url: "https://trypost.it/affiliates"
 approval: "auto"
 
-# Sections 2, 6, 7, 8 and 9 (trypost.it affiliate program terms, checked 2026-12-31)
+# Sections 2, 6, 7, 8, 9 and 12 (trypost.it affiliate program terms, checked 2026-12-31)
 restrictions:
   - "You must be at least 18"
   - "Say clearly, close to the link, that you may earn a commission"
   - "No bidding on the TryPost name in any ad platform, and add it as a negative keyword in search campaigns"
   - "No ads that link straight to TryPost; they must lead to your own page"
   - "No affiliate links in comments or replies on content that is not yours, or in TryPost's own channels"
+  - "No TryPost name in search ad text, domains, social handles, or app, company or ad account names"
+  - "No posing as TryPost or its team, and no promises of income or results"
   - "No self-referrals, spam, fake reviews or cookie stuffing"
   - "No cash, cashback, gift cards or other rewards for clicks or sign-ups"
   - "No coupon sites or sub-affiliate networks without written permission"
+  - "A serious breach, such as brand bidding or self-referral, can end your participation, with the loss of every commission not yet received and all later ones"
 
-short_description: "Manage Social Media On Autopilot With AI Agents"
+short_description: "Open source social media scheduling that people and AI agents can use"
 description: "TryPost is open source social media scheduling. Plan, write and schedule posts across networks, including Instagram, LinkedIn, X, TikTok, YouTube, Threads and Bluesky, from one calendar and queue. Teams get approvals, notes and workspaces, an AI writing assistant and analytics for most networks. AI agents like Claude and ChatGPT can plan and publish through TryPost over MCP. Affiliates earn 30% recurring commission for the lifetime of each referral, with a 90-day tracking window and payouts from $50, made monthly after a 30-day hold."
 
 agents:

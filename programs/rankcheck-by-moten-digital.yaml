@@ -10,7 +10,8 @@ commission:
   mode: "percentage"
   value: 50
   # "Commission: 50% of the $19 report price = $9.50 per qualifying sale, in the currency of sale"; "No commission on taxes, refunds, chargebacks, free checks, or other products unless added in writing." (motendigital.com/partners, checked 2026-12-31)
-  conditions: "50% of the $19 report price, in the currency of the sale. Taxes, refunds, chargebacks, free checks and other products earn no commission."
+  # "Clawback: refunds, chargebacks, fraud, or terms breaches reverse commissions, deducted from future payouts; overpayments are repayable on demand." (motendigital.com/partners, checked 2026-12-31)
+  conditions: "50% of the $19 report price, in the currency of the sale. Taxes, refunds, chargebacks, free checks and other products earn no commission. Refunds, chargebacks, fraud and rule breaches reverse a commission, taken from later ones; an overpayment must be returned on request."
 # "sets a 30-day cookie; last click wins" (motendigital.com/partners, checked 2026-12-31)
 cookie_days: 30
 attribution: "last-click"
