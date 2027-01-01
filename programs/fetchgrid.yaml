@@ -15,7 +15,7 @@ commission:
   value: 25
   currency: USD
   duration: "12 months"
-  conditions: "On net prepaid credit top-ups for 12 months from the referred customer's first purchase, with no cap. Refunds and chargebacks are deducted. Self-referrals, brand-keyword search ads, deceptive coupon sites or bulk spam void partner eligibility at once."
+  conditions: "On net prepaid credit top-ups for 12 months from the referred customer's first purchase, with no cap. A referral is credited when your ref parameter is captured at trial key signup or at a prepaid order. Refunds and chargebacks are deducted. Self-referrals, brand-keyword search ads, deceptive coupon sites or bulk spam void partner eligibility at once."
 
 # "Referrals are attributed via ?ref=<partner_id>&sub=<sub_id> parameters captured at trial key signup or prepaid order submission." (api.fetchgrid.cc/terms section 5, checked 2027-01-01)
 # No attribution window is stated, so cookie_days is left out.
