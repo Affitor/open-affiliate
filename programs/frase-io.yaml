@@ -33,7 +33,7 @@ payout:
 signup_url: https://www.frase.io/partners/affiliates
 approval: manual
 approval_time: "2-3 business days"
-# "Bidding on Frase's brand name via Search Engine Ads is not allowed." (affiliates.frase.io, read 2026-10-18; the page refused our request on 2026-12-31, so last_verified_at stays at 2026-12-29)
+# "Bidding on Frase's brand name via Search Engine Ads is not allowed." (affiliates.frase.io, read 2026-10-18; robots.txt there answered 403 on 2026-12-31, so the page was not read and last_verified_at stays at 2026-12-29)
 restrictions:
   - "No bidding on Frase's brand name via search engine ads"
 marketing_materials: true

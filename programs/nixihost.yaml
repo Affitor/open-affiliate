@@ -12,8 +12,8 @@ commission:
   mode: tiered
   value: 500
   currency: USD
-  conditions: "Each qualifying customer earns a single amount from $10 to $500; bigger hosting plans pay more, and the page gives no per-plan figures. Qualifying sales are first-time customers of shared, semi-dedicated or reseller plans billed on any term except monthly. Monthly billing, domains, VPS and dedicated servers pay no commission. Payment becomes due after the referred account stays active for 60 days. Open to NixiHost customers worldwide; if you are not a customer, contact NixiHost with your proposal."
-  # "NixiHost customers, worldwide." / "If you're not yet a customer but have an affiliate or promotional proposal, contact us" (nixihost.com/affiliates, checked 2026-12-31)
+  conditions: "Each qualifying customer earns a single amount from $10 to $500; bigger hosting plans pay more, and the page gives no per-plan figures. Qualifying sales are first-time customers of shared, semi-dedicated or reseller plans billed on any term except monthly. Monthly billing, domains, VPS and dedicated servers pay no commission. Payment becomes due after the referred account stays active for 60 days. Open to NixiHost customers and eligible publishers worldwide; the FAQ names customers only and asks anyone else with a proposal to contact NixiHost."
+  # "open to any NixiHost customer or eligible publisher worldwide" / "NixiHost customers, worldwide." / "If you're not yet a customer but have an affiliate or promotional proposal, contact us" (nixihost.com/affiliates, checked 2026-12-31)
 
 # "Cookie duration 14 days" (nixihost.com/affiliates, checked 2026-12-31)
 cookie_days: 14

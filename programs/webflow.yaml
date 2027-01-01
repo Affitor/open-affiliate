@@ -27,6 +27,7 @@ payout:
 
 # "Publish a piece of content within 30 days" / "Subaffiliate networks" / "Media buyers (unless pre-approved). Ads must direct to your own website, not a Webflow domain" (webflow.com/affiliates, checked 2026-12-31)
 # "Create, publish, distribute, or print any written material that makes reference to the Affiliate Program without our prior written consent." (webflow.com/legal/affiliate-terms §4.4.15, checked 2026-12-31)
+# "You may not use the Affiliate Program as a means to self-refer, including for any entity you own, are employed at, contract with, or control, to receive Commission." (webflow.com/legal/affiliate-terms 3.2.1, checked 2026-12-31)
 signup_url: https://webflow.com/affiliates
 approval: manual
 approval_time: "Typically within 10 business days"
@@ -34,6 +35,7 @@ restrictions:
   - "No brand bidding on 'Webflow' keywords in paid search"
   - "No loyalty/incentivized or coupon/deal sites, and no sub-affiliate networks"
   - "Ads must direct to your own website, not a Webflow domain; media buyers need pre-approval"
+  - "No self-referrals, including entities you own, work at, contract with or control, and no commission on purchases by your staff or with your email or card; breaking this ends participation and forfeits unpaid commission"
   - "No written material that mentions the affiliate program without Webflow's prior written consent"
   - "Publish a piece of content within 30 days of joining"
   - "Affiliates must be content creators, influencers or bloggers; freelancers and agencies building Webflow sites for clients apply to the Partner Program instead"

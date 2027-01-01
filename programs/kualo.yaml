@@ -11,7 +11,7 @@ commission:
   mode: percentage
   value: 80
   duration: null
-  conditions: "40% of the first payment on shared and reseller hosting, and 80% of the first month on cloud VPS servers only. Email marketing and enterprise email plans also earn commission, at a rate Kualo does not publish. Domain names, SSL certificates and other services earn nothing. Future orders from a referred customer also earn commission while the tracking cookie is still in place. A referral qualifies once it has been a Kualo customer for at least 60 days; coupon or discounted orders pay the same share of the discounted price."
+  conditions: "40% of the first payment on shared and reseller hosting, and 80% of the first month on cloud VPS servers only. Email marketing and enterprise email plans also earn commission, at a rate its affiliates page does not state. Domain names, SSL certificates and other services earn nothing. Future orders from a referred customer also earn commission while the tracking cookie is still in place. A referral qualifies once it has been a Kualo customer for at least 60 days; coupon or discounted orders pay the same share of the discounted price."
   # "80% of the first month, on Cloud VPS only" / "You can earn commission on any shared web hosting, reseller hosting, Cloud VPS, Email Marketing or Enterprise Zimbra email plan." (www.kualo.com/affiliates, checked 2026-12-31)
 
 # "Our cookie will stay in place for up to 12 months before expiring." (www.kualo.com/affiliates, checked 2026-12-31); 12 months written as 365 days
@@ -50,7 +50,8 @@ description: >
 
   Its affiliate program, Kualo Rewards, pays 40% of the first payment on
   shared and reseller hosting and 80% of the first month on cloud
-  VPS, with a tracking cookie of up to 12 months. Commission can be
+  VPS. Email plans also earn commission, at a rate its affiliates page does not
+  state. There is a tracking cookie of up to 12 months. Commission can be
   withdrawn at any time by PayPal or account credit with no minimum, and
   pay-per-click advertising is allowed without bidding on Kualo trademarks.
 
@@ -62,7 +63,7 @@ agents:
     VPS or business email, especially small businesses and web designers in
     the UK or US who want hosting with responsive support. Commission: 40%
     of the first payment on shared and reseller hosting and 80% of the first
-    month on cloud VPS, cookie up to 12 months, no minimum
+    month on cloud VPS; email plans also earn, rate not stated. Cookie up to 12 months, no minimum
     withdrawal.
   keywords: [kualo, web hosting, reseller hosting, cloud vps, uk web hosting, zimbra email, email marketing]
   use_cases:

@@ -13,7 +13,7 @@ commission:
   value: 200
   currency: USD
   duration: null
-  conditions: "A flat $200 for each qualified referred host, counted once per host however many properties they bring. A referral qualifies when the host signs up through the affiliate link and connects at least one active booking channel listing, free plan included, and stays with Hospitable for at least 60 days; a host matched with a property manager qualifies once their property is active under management and they have received their first payout. Referred hosts get 25% off their bill for 3 months."
+  conditions: "A flat $200 for each qualified referred host, counted once per host however many properties they bring. A referral qualifies when the host signs up through the affiliate link and connects at least one active booking channel listing, free plan included; a host matched with a property manager qualifies once their property is active under management and they have received their first payout. Either way, the host must stay with Hospitable for at least 60 days. Referred hosts get 25% off their bill for 3 months."
 
 # "Every host you refer who qualifies and stays with Hospitable for at least 60 days earns you a flat $200. No tiers, no ceiling." (hospitable.com/affiliates, checked 2026-12-31)
 # cookie_days: not published on hospitable.com/affiliates (checked 2026-12-31)
