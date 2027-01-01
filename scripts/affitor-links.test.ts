@@ -209,10 +209,10 @@ test("every computed anchor href is tracked or reviewed as not Affitor", () => {
   for (const file of files) {
     const text = readFileSync(file, "utf8")
     const rel = relative(root, file)
-    // A hard-coded affitor.com page link skips affitorUrl(); data (network-meta, and network-terms'
-    // citations of each network's own pages, never rendered as links) and mailto: are not links.
+    // A hard-coded affitor.com page link skips affitorUrl(); data (network-meta's
+    // website field) and mailto: are not links.
     for (const m of text.matchAll(/https:\/\/(?:[\w-]+\.)?affitor\.com[^\s"'`]*/g)) {
-      assert.ok(rel === "src/lib/network-meta.ts" || rel === "src/lib/network-terms.ts", `${rel}: hard-coded ${m[0]}; use affitorUrl() and AffitorLink`)
+      assert.ok(rel === "src/lib/network-meta.ts", `${rel}: hard-coded ${m[0]}; use affitorUrl() and AffitorLink`)
     }
     for (const m of text.matchAll(/<a\s[^>]*?href=\{((?:[^{}]|\{[^{}]*\})*)\}/g)) {
       const key = `${rel} | ${m[1].trim()}`

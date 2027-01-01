@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ProgramLogo } from "@/components/program-logo";
@@ -9,11 +8,13 @@ import { serializeJsonLd } from "@/lib/json-ld";
 import { blogApplyHref } from "@/lib/apply-cta";
 import { outboundUrl } from "@/lib/outbound-link";
 import { AFFITOR_MARKETPLACE, affitorUrl } from "@/lib/affitor-link";
-import { NETWORK_META } from "@/lib/network-meta";
-import { NETWORK_CAPTURES } from "@/lib/best-captures";
+import { NETWORK_KIND_LABEL, NETWORK_META, networkKind } from "@/lib/network-meta";
 
-import { AFFITOR_LINE, dateText, earnShown, splitLink } from "@/lib/best-standard";
+import { AFFITOR_LINE, earnShown, splitLink } from "@/lib/best-standard";
 import { NETWORKS_POST, networkEntries, networkPath, networkPostTitle, networkReadMoreLinks, networksFaq, softwareEntries, type NetworkEntry } from "@/lib/networks-post";
+
+/** "Marketplace": the same label /networks uses. */
+const typeOf = (e: NetworkEntry) => NETWORK_KIND_LABEL[networkKind(e.network)];
 
 const SITE = "https://openaffiliate.dev";
 const h2 = "text-subtitle font-semibold tracking-[-0.02em]";
@@ -24,7 +25,6 @@ export function networkHref(e: NetworkEntry, post: string): string {
 }
 
 function NetworkSection({ entry: e, index, post }: { entry: NetworkEntry; index: number; post: string }) {
-  const capture = NETWORK_CAPTURES[e.network];
   const parts = splitLink(e.copy.why);
   const link = (text: string) => (
     // "network:<key>", so apply_click never counts a network as a program.
@@ -32,29 +32,15 @@ function NetworkSection({ entry: e, index, post }: { entry: NetworkEntry; index:
       {text}
     </PostApplyLink>
   );
-  const notRead = "Not read: its pages are off limits to our checks, so each program's own terms apply";
   return (
     <section id={e.network} data-post-network={e.network} className="scroll-mt-20 pt-10">
       <h2 className={h2}>
         {index + 1}. {e.name}
       </h2>
-      {capture ? (
-        <Image
-          src={capture.src}
-          width={capture.width}
-          height={capture.height}
-          alt={`${e.name} page for partners, captured ${dateText(capture.captured)}`}
-          title={`${e.name} page for partners, captured ${dateText(capture.captured)}`}
-          loading="lazy"
-          sizes="(max-width: 760px) 100vw, 760px"
-          className="mt-5 h-auto w-full rounded-lg border border-border"
-        />
-      ) : (
-        <div data-capture-fallback className="mt-5 flex items-center gap-4 rounded-lg border border-border bg-sunk px-5 py-6">
-          <ProgramLogo slug={e.network} name={e.name} src={NETWORK_META[e.network]?.logo ?? null} size={48} className="shrink-0" />
-          <span className="text-lg font-semibold">{e.name}</span>
-        </div>
-      )}
+      <div data-capture-fallback className="mt-5 flex items-center gap-4 rounded-lg border border-border bg-sunk px-5 py-6">
+        <ProgramLogo slug={e.network} name={e.name} src={NETWORK_META[e.network]?.logo ?? null} size={48} className="shrink-0" />
+        <span className="text-lg font-semibold">{e.name}</span>
+      </div>
       <p className={`${prose} mt-5`}>
         {parts ? (
           <>
@@ -70,14 +56,11 @@ function NetworkSection({ entry: e, index, post }: { entry: NetworkEntry; index:
       <p className={`${prose} mt-4`}>Network details:</p>
       <ul data-details className={`${prose} mt-2 list-disc space-y-1.5 pl-5`}>
         <li>
+          <strong className="font-semibold text-foreground">Type:</strong> {typeOf(e)}
+        </li>
+        <li>
           <strong className="font-semibold text-foreground">Programs in OpenAffiliate:</strong> {e.programs} live, {e.verified} verified.{" "}
           <Link href={networkPath(e.network)} className={linkClass}>See them all</Link>
-        </li>
-        <li>
-          <strong className="font-semibold text-foreground">How partners get paid:</strong> {e.terms ? e.terms.paid.text : notRead}
-        </li>
-        <li>
-          <strong className="font-semibold text-foreground">Joining:</strong> {e.terms ? e.terms.join.text : notRead}
         </li>
       </ul>
       {e.examples.length > 0 && (
@@ -110,7 +93,6 @@ export function BestNetworksPost({ path }: { path: string }) {
   const url = `${SITE}${path}`;
   const th = "border border-border bg-sunk px-3 py-2.5 text-left text-sm font-semibold";
   const td = "border border-border px-3 py-2.5 text-sm text-foreground/80 align-top";
-  const paidCell = (e: NetworkEntry) => (e.terms ? e.terms.paid.text : "Each program's own terms");
 
   return (
     <article className="oa-frame" data-post-layout="networks">
@@ -173,7 +155,7 @@ export function BestNetworksPost({ path }: { path: string }) {
           <table data-terms-table className="hidden w-full border-collapse sm:table">
             <thead>
               <tr>
-                {["Network", "Programs here", "How partners get paid"].map((h) => (
+                {["Network", "Type", "Programs here", "Verified"].map((h) => (
                   <th key={h} scope="col" className={th}>{h}</th>
                 ))}
               </tr>
@@ -187,8 +169,9 @@ export function BestNetworksPost({ path }: { path: string }) {
                       {e.name}
                     </a>
                   </th>
+                  <td className={td}>{typeOf(e)}</td>
                   <td className={td}>{e.programs}</td>
-                  <td className={td}>{paidCell(e)}</td>
+                  <td className={td}>{e.verified}</td>
                 </tr>
               ))}
             </tbody>
@@ -200,8 +183,7 @@ export function BestNetworksPost({ path }: { path: string }) {
                   <ProgramLogo slug={e.network} name={e.name} src={NETWORK_META[e.network]?.logo ?? null} size={24} className="shrink-0" />
                   {e.name}
                 </a>
-                <p className="mt-1 text-foreground/80">{e.programs} programs here</p>
-                <p className="text-muted-foreground">{paidCell(e)}</p>
+                <p className="mt-1 text-foreground/80">{typeOf(e)}, {e.programs} programs here, {e.verified} verified</p>
               </li>
             ))}
           </ul>

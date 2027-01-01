@@ -73,8 +73,8 @@ import {
 import { hasNoProgram, noProgramAlternatives, noProgramAnswer } from "../src/lib/no-program"
 import { blogEntries, type BlogEntry } from "../src/lib/blog"
 import { DISCLOSURE_SOURCE, GUIDES, guidePath, guideSelection, guideTitle, registryFacts, type GuidePost } from "../src/lib/guides"
+import { NETWORK_KIND_LABEL, networkKind } from "../src/lib/network-meta"
 import { NETWORKS_POST, NETWORKS_POST_PATH, networkEntries, networkPath, networkPostTitle, networkReadMoreLinks, networksFaq, softwareEntries } from "../src/lib/networks-post"
-import type { NetworkClaim } from "../src/lib/network-terms"
 import { directoryGroups } from "../src/lib/programs-directory"
 import { buildBoard, oasGrade, oasScores, oasSummary, TEAM_DISCLOSURE, TIE_ORDER, UNRANKED_TEXT } from "../src/lib/oas"
 import { machineChecks, provenanceOf } from "../src/lib/oas-machine"
@@ -1389,11 +1389,10 @@ function networksPostMd(): string {
   const post = NETWORKS_POST
   const entries = networkEntries(post)
   const table = [
-    "| Network | Programs here | How partners get paid |",
-    "|---|---|---|",
-    ...entries.map((e) => `| [${mdEscape(e.name)}](${BASE}${networkPath(e.network)}.md) | ${e.programs} | ${mdEscape(e.terms ? e.terms.paid.text : "Each program's own terms")} |`),
+    "| Network | Type | Programs here | Verified |",
+    "|---|---|---|---|",
+    ...entries.map((e) => `| [${mdEscape(e.name)}](${BASE}${networkPath(e.network)}.md) | ${NETWORK_KIND_LABEL[networkKind(e.network)]} | ${e.programs} | ${e.verified} |`),
   ].join("\n")
-  const claim = (label: string, c: NetworkClaim) => `- **${label}:** ${mdEscape(c.text)} Source: "${mdEscape(c.quote)}" (${c.source}, read ${c.checked})`
   const sections = entries
     .map((e, i) =>
       [
@@ -1401,9 +1400,8 @@ function networksPostMd(): string {
         `${mdEscapeProse(e.copy.why.replace(/[{}]/g, ""))} Page for partners: ${mdUrl(e.network === "affitor" ? affitorUrl("blog", post.slug, AFFITOR_MARKETPLACE) : outboundUrl(e.copy.partnerUrl, "blog", post.slug, e.network))}`,
         mdEscapeProse(e.copy.verdict),
         [
+          `- **Type:** ${NETWORK_KIND_LABEL[networkKind(e.network)]}`,
           `- **Programs in OpenAffiliate:** ${e.programs} live, ${e.verified} verified`,
-          e.terms ? claim("How partners get paid", e.terms.paid) : "- **How partners get paid:** not read; each program's own terms apply",
-          e.terms ? claim("Joining", e.terms.join) : "- **Joining:** not read; each program's own terms apply",
         ].join("\n"),
         e.examples.length ? `Example programs:\n\n${e.examples.map((p) => `- [${mdEscape(p.name)}](${BASE}/programs/${p.slug}.md): ${mdEscape(earnShown(p))}, affiliate page: ${mdUrl(blogApplyHref(p, post.slug))}`).join("\n")}` : null,
       ]
