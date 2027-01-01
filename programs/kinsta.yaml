@@ -12,7 +12,7 @@ commission:
   value: 10
   currency: USD
   duration: lifetime
-  conditions: "A one-time bonus of $50 to $500 based on the plan, plus 10% of the plan's monthly fee (discounts applied, add-ons excluded) for the lifetime of the customer. Kinsta states this commission for referrals of Managed Hosting for WordPress, and only when the customer has never been a Kinsta customer before. The bonus is approved after a 2-month qualification period, then the recurring commission starts. Higher tiers by active referrals or MRR unlock extras such as a dedicated affiliate manager. When the affiliate agreement ends, pending and earlier earned commission is no longer paid."
+  conditions: "A one-time bonus of $50 to $500 based on the plan, plus 10% of the plan's monthly fee (discounts applied, add-ons excluded) for the lifetime of the customer. Kinsta states this commission for referrals of Managed Hosting for WordPress, and pays it only when the customer has never been a Kinsta customer before. The bonus is approved after a 2-month qualification period, then the recurring commission starts. Higher tiers by active referrals or MRR unlock extras such as a dedicated affiliate manager. When the affiliate agreement ends, pending and earlier earned commission is no longer paid."
   # "For every referral of Managed hosting for WordPress, you earn both:" (kinsta.com/affiliates/faq); "Referred Customer has never previously been a customer of Kinsta;" / "Kinsta shall have no further obligations to Affiliate under this Agreement, including the payment of any pending or prior earned Commissions." (kinsta.com/legal/affiliate-terms) — checked 2026-12-31
 
 # "Benefit from a 60-day tracking cookie and last-touch attribution" (kinsta.com/affiliates, checked 2026-12-31)
@@ -41,7 +41,7 @@ restrictions:
   - "Paid ads: Kinsta's terms bar PPC advertising, while its FAQ allows ads without Kinsta branded terms that lead to your own page; confirm with Kinsta first"
   - "No cashback, rewards, discounts or other incentives to attract customers"
   - "No affiliate links placed directly on social networks or content platforms, except video platforms and open-source code repositories"
-  - "No 'Kinsta' in domain names, social profiles or site names"
+  - "No 'Kinsta' in domain or subdomain names, social profiles, or the name or description of any other online or offline presence"
   - "Not open to anyone located in, controlled by, or a national or resident of a country under a US embargo, or anyone under US, EU, UK, UN or other government sanctions"
 
 marketing_materials: true
