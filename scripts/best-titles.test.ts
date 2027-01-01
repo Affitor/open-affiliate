@@ -73,12 +73,12 @@ test("every /best title fits, leads with its query and states the page's own cou
     assert.ok(title.startsWith(list.query), `${list.slug}: "${title}" does not lead with "${list.query}"`)
     const counts = titleCounts(title)
     if (!counts) continue
-    if (ready) {
+    if (ready && !ready.post.fullList) {
       // A post states its blocks, all verified.
       const n = ready.selection.shown.length
       assert.deepEqual(counts, [n, n], `${list.slug}: "${title}" does not count its ${n} blocks`)
     } else {
-      // A list states its header stats: Programs (total) and Verified.
+      // A list, or a post that keeps its list, states the list's Programs (total) and Verified.
       const { total, verified } = buildBestList(list)
       assert.equal(counts[0], total, `${list.slug}: "${title}" does not match the Programs stat ${total}`)
       if (counts[1] !== -1) assert.equal(counts[1], verified.length, `${list.slug}: "${title}" does not match the Verified stat ${verified.length}`)

@@ -1,5 +1,5 @@
 import type { AffitorNote } from "@/lib/affitor-link"
-import { countTitle, getBestList, listCommissionText, type BestList } from "./best-lists"
+import { countTitle, getBestList, listCommissionText, listPageTitle, type BestList } from "./best-lists"
 import { commissionUnknown, getProgram, isLive, type Program } from "./programs"
 import { hasNoProgram } from "./no-program"
 import { frequencyLabel } from "./claims/form"
@@ -17,6 +17,7 @@ import { post as designAffiliatePrograms } from "../content/best/design-affiliat
 import { post as salesAffiliatePrograms } from "../content/best/sales-affiliate-programs"
 import { post as hostingAffiliatePrograms } from "../content/best/hosting-affiliate-programs"
 import { post as rewardfulAffiliatePrograms } from "../content/best/rewardful-affiliate-programs"
+import { post as seoAffiliatePrograms } from "../content/best/seo-affiliate-programs"
 
 /**
  * Editorial posts on /best/<slug>. A post is a BestList (its filter, page URL,
@@ -81,6 +82,8 @@ export interface BestPost {
    * counts.
    */
   considered?: (p: Program) => boolean
+  /** Standard layout: keep the list's ranked table, under the reviews. The <title> then states the list's counts. */
+  fullList?: boolean
 }
 
 export const POSTS: BestPost[] = [
@@ -96,6 +99,7 @@ export const POSTS: BestPost[] = [
   salesAffiliatePrograms,
   hostingAffiliatePrograms,
   rewardfulAffiliatePrograms,
+  seoAffiliatePrograms,
 ]
 
 /** Terms older than this at build time keep a program out of a post until it is re-checked. */
@@ -191,11 +195,14 @@ export function postTitle(post: BestPost, selection: PostSelection, asOf: Date =
 /**
  * The post's <title>: its list's query, the programs shown (every one is
  * verified, selectPrograms requires it) and the month of the newest check
- * among them. "Recurring Affiliate Programs: 11 Verified (Oct 2026)".
+ * among them. "Recurring Affiliate Programs: 11 Verified (Oct 2026)". A post
+ * that keeps its full list states the list's counts.
  */
 export function postPageTitle(post: BestPost, selection: PostSelection): string {
+  const list = postList(post)
+  if (post.fullList && list) return listPageTitle(list)
   const n = selection.shown.length
-  return countTitle(postList(post)?.query ?? postTitle(post, selection), n, n, checkedRange(selection)?.[1] ?? null)
+  return countTitle(list?.query ?? postTitle(post, selection), n, n, checkedRange(selection)?.[1] ?? null)
 }
 
 /**

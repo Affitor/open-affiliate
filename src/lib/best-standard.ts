@@ -1,4 +1,4 @@
-import { BEST_LISTS, bestPath, getBestList, updatedText, BEST_INDEX, otherLists, type BestList } from "./best-lists"
+import { BEST_LISTS, bestPath, buildBestList, getBestList, updatedText, BEST_INDEX, otherLists, type BestList } from "./best-lists"
 import { GUIDES, guidePath, guideTitle, type GuidePost } from "./guides"
 import { FRESHNESS_RULE, NOT_STATED, checkedRange, earnText, payoutText, type BestPost, type PostSelection } from "./best-posts"
 
@@ -379,6 +379,16 @@ export const AFFITOR_LINE = {
   anchor: "Affitor marketplace",
   after: " lets you apply to many affiliate programs from one partner account.",
 } as const
+
+/** Over a post's full list: what the table holds, counted by the list's own builder. */
+export function fullListText(list: BestList): { heading: string; intro: string } {
+  const { rows, total, verified } = buildBestList(list)
+  const shown = rows.length < total ? `The first ${rows.length} of ${total}` : `All ${total}`
+  return {
+    heading: `All ${list.query}`,
+    intro: `${shown} programs in the registry for this list, ${verified.length} of them verified on the brand's own page. Verified programs come first, then the commission decides. Tiered or mixed deals come after single rates.`,
+  }
+}
 
 /** How many posts the "Read more" box at the end lists. */
 export const READ_MORE_COUNT = 5

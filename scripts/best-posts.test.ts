@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { BEST_INDEX, BEST_LISTS, HUB_MIN_INDEXED, NO_PROGRAM_SECTION, listCommissionText, bestPath, buildBestList, categoryList, getBestList, indexable, isAiAgentProgram, AI_AGENT_EXCLUDED, noProgramRows, otherLists } from "../src/lib/best-lists"
+import { BEST_INDEX, BEST_LISTS, HUB_MIN_INDEXED, NO_PROGRAM_SECTION, listCommissionText, bestPath, buildBestList, categoryList, getBestList, indexable, listPageTitle, isAiAgentProgram, AI_AGENT_EXCLUDED, noProgramRows, otherLists } from "../src/lib/best-lists"
 import { commissionUnknown, livePrograms } from "../src/lib/programs"
 import sitemap from "../src/app/sitemap"
 import { blogApplyHref } from "../src/lib/apply-cta"
@@ -36,6 +36,7 @@ import {
   earnText,
   postFaq,
   postList,
+  postPageTitle,
   postSelection,
   postTitle,
   readyPost,
@@ -680,6 +681,24 @@ test("a standard post's intro, with its computed picks sentence, stays within ei
     const words = `${post.intro} ${picksSentence(post, selection) ?? ""}`.split(/\s+/).filter(Boolean).length
     assert.ok(words <= 80, `${post.slug}: intro is ${words} words`)
   }
+})
+
+test("a post that keeps its full list shows every row of the list, in its order, and its title states the list's counts", () => {
+  const full = POSTS.filter((p) => p.fullList)
+  assert.deepEqual(full.map((p) => p.slug), ["seo-affiliate-programs"])
+  for (const post of full) {
+    assert.equal(post.layout, "standard")
+    const { html, selection } = renderStandard(post)
+    const list = postList(post)!
+    const { rows, total, verified } = buildBestList(list)
+    const section = html.match(/<section[^>]*data-full-list[\s\S]*?<\/section>/)![0]
+    const body = section.slice(section.indexOf("<tbody>"))
+    assert.deepEqual([...body.matchAll(/href="\/programs\/([a-z0-9-]+)"/g)].map((m) => m[1]), rows.map((p) => p.slug))
+    assert.ok(section.includes(`The first ${rows.length} of ${total}`) && section.includes(`${verified.length} of them verified`))
+    assert.ok(html.indexOf("data-full-list") > html.lastIndexOf("data-post-program="), "the list follows the reviews")
+    assert.equal(postPageTitle(post, selection), listPageTitle(list))
+  }
+  for (const post of STANDARD.filter((p) => !p.fullList)) assert.doesNotMatch(renderStandard(post).html, /data-full-list/, post.slug)
 })
 
 test("only the posts that opt in render the standard layout", () => {
