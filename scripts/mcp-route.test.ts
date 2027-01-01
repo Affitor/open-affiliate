@@ -252,16 +252,25 @@ for (const base of ["", "/api"]) {
     }
   })
 
-  test(`${base}/mcp search with a number matches only as typed, in registry order`, async () => {
+  test(`${base}/mcp search with a number or a sign matches only as typed, in registry order, without sorting`, async (t) => {
     const rpc = rpcClient(base)
     const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
-    for (const query of ["20% to 25%", "20%", "10", "video 30% commission", "90-day cookie"]) {
+    let sorted = 0
+    // The results keep registry order, so putting every program in score order first would be wasted work.
+    const sort = Array.prototype.sort
+    t.after(() => { Array.prototype.sort = sort })
+    Array.prototype.sort = function (this: unknown[], compare) {
+      if (this.length > 100 && (this[0] as { slug?: string } | null)?.slug) sorted++
+      return sort.call(this, compare)
+    } as typeof sort
+    for (const query of ["20% to 25%", "20%", "10", "video 30% commission", "90-day cookie", "ai-free tools", "c++ platform", "c# platform", "ai-platform"]) {
       for (const verified of [undefined, true]) {
         const result = await rpc("tools/call", { name: "search_programs", arguments: { query, verified_only: verified } }, CallToolResultSchema)
-        const want = livePrograms.filter((p) => (!verified || p.verified) && [p.name, p.shortDescription, p.category, ...p.tags].some((t) => t.toLowerCase().includes(query)))
+        const want = livePrograms.filter((p) => (!verified || p.verified) && [p.name, p.shortDescription, p.category, ...p.tags].some((text) => text.toLowerCase().includes(query)))
         assert.ok(slugs(result.structuredContent!.programs as { slug: string }[]) === slugs(want), `${query}${verified ? ", verified only" : ""}`)
       }
     }
+    assert.equal(sorted, 0)
   })
 
   test(`${base}/mcp describes every output-schema property, including nested terms and alternatives`, async () => {

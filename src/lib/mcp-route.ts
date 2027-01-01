@@ -2,7 +2,7 @@ import { createMcpHandler } from "mcp-handler";
 import type { Implementation } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { livePrograms, categories, confirmedPitch, searchPrograms, termsConfirmed } from "@/lib/programs";
-import { hasNumber } from "@/lib/query-match";
+import { wordsOnly } from "@/lib/query-match";
 import { resolveProgram } from "@/lib/program-aliases";
 import { apiProgram } from "@/lib/no-program";
 import { liveSubmissionDeps } from "@/lib/submissions/live";
@@ -393,7 +393,7 @@ export function registerTools(server: Parameters<Parameters<typeof createMcpHand
     async (params) => {
       // Paused, discontinued and no_program entries stay reachable through get_program, which carries their status.
       let results = livePrograms;
-      if (params.query && hasNumber(params.query)) {
+      if (params.query && !wordsOnly(params.query)) {
         const q = params.query.toLowerCase();
         if (params.category) results = results.filter((p) => p.category === params.category);
         if (params.commission_type) results = results.filter((p) => p.commission.type === params.commission_type);

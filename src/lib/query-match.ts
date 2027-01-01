@@ -22,17 +22,17 @@ function wordPattern(word: string, next: string | undefined): RegExp {
 export type SearchFields = [name: string, ...others: string[]]
 
 /**
- * A query with a number in it is not matched by words: as loose words, "$20"
- * would find "20%" and "30 days" would find "30%". Each search keeps its plain
- * match for one (the filters are for numbers); any other query goes through
- * matchQuery.
+ * Words only: letters and spaces. Any other character can carry the meaning
+ * ("20%", "C++", "AI-free"), and as loose words "$20" would find "20%". Each
+ * search keeps its plain match, the query as typed, for a query that is not
+ * words only; the others go through matchQuery.
  */
-export function hasNumber(query: string): boolean {
-  return /\p{N}/u.test(query)
+export function wordsOnly(query: string): boolean {
+  return /^\p{L}[\p{L}\s]*$/u.test(query.trim())
 }
 
 /**
- * The one match every search shares: the REST API, the hosted MCP server and
+ * The one match every search shares for a wordsOnly query: the REST API, the hosted MCP server and
  * the /programs page. It gives a program's rank for a query, or null for no match:
  *
  *   0  the query, as one string, is in the name
@@ -40,14 +40,13 @@ export function hasNumber(query: string): boolean {
  *   2  every word of it is in the text, in any order and any field, so
  *      "AI video tools" finds a program tagged "video" in the AI category
  *
- * Rank 2 needs a query of several words; "copy.ai" and "developer-tools" are
- * one. Words match whole, the plurals above aside, so "ai" does not find
- * "email". A word before "-free" means the opposite: "ads" does not find
+ * Rank 2 needs a query of several words. Words match whole, the plurals above
+ * aside, so "ai" does not find "email". A word before "-free" means the opposite: "ads" does not find
  * "ad-free" unless the query says "ad free".
  */
 export function queryRanker(query: string): (fields: SearchFields) => 0 | 1 | 2 | null {
   const q = query.toLowerCase()
-  const split = /\s/.test(q.trim()) ? q.split(/[^\p{L}\p{N}]+/u).filter(Boolean) : []
+  const split = q.trim().split(/\s+/)
   const words = split.length > 1 ? split : []
   const patterns = words.map((word, i) => wordPattern(word, words[i + 1]))
   return (fields) => {

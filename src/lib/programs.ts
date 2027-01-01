@@ -1,4 +1,4 @@
-import { hasNumber, matchQuery, type SearchFields } from "./query-match"
+import { matchQuery, type SearchFields, wordsOnly } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
 import { NOT_COMPARED, networkKind, networkName } from "./network-meta"
@@ -350,7 +350,7 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
   }
 
   let rank: (p: Program) => number
-  if (opts.query && hasNumber(opts.query)) {
+  if (opts.query && !wordsOnly(opts.query)) {
     const q = opts.query.toLowerCase()
     results = results.filter(
       (p) =>

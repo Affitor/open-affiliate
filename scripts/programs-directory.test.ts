@@ -438,7 +438,7 @@ test("search: the API and the page find the same programs in the same order, on 
   const word = (w: string) => new RegExp(`(^|[^a-z0-9])${w}($|[^a-z0-9])`)
   const queries: [string, RegExp[]][] = [
     // One word, as typed: no matching by words.
-    ["ai", []], ["php", []], ["saas", []], ["ai-platform", []], ["copy.ai", []], ["developer-tools", []],
+    ["ai", []], ["php", []], ["saas", []],
     ["AI video tools", [word("ai"), word("videos?"), word("tools?")]],
     ["AI code", [word("ai"), word("code")]],
     ["Windows apps", [word("windows"), word("apps?")]],
@@ -465,10 +465,10 @@ test("search: the API and the page find the same programs in the same order, on 
   assert.ok(searchServer({ query: "AI video tools" }).length > 0)
 })
 
-test("search with a number: matched only as typed, on the listing's own text, in each sort's order", async () => {
+test("search with a number or a sign: matched only as typed, on the listing's own text, in each sort's order", async () => {
   const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
   const clientText = new Map(searchPrograms({}).map((p) => [p.slug, p.shortDescription]))
-  for (const q of ["20% to 25%", "20%", "30%", "10", "10%", "$20 commission", "5% commission", "5% one-time", "30 days", "90 day cookie", "90-day cookie", "video 30% commission"]) {
+  for (const q of ["20% to 25%", "20%", "30%", "10", "10%", "$20 commission", "5% commission", "5% one-time", "30 days", "90 day cookie", "90-day cookie", "video 30% commission", "AI-free tools", "C++ platform", "C# platform", "c++", "ai-platform", "copy.ai", "developer-tools", "e-commerce tools", "A/B testing", "R&D"].map((t) => t.toLowerCase())) {
     for (const sort of ["relevance", "az", "za", "commission_desc", "newest"] as const) {
       // The order without a query, then names with the query in them first.
       const want = (pitches: (p: Program) => string[]) => {

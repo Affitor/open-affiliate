@@ -1,4 +1,4 @@
-import { hasNumber, matchQuery } from "./query-match"
+import { matchQuery, wordsOnly } from "./query-match"
 import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
 import { compareCommission, compareText } from "./commission-order"
@@ -145,7 +145,7 @@ export function searchPrograms(
   }
   // The server's search, over the same text: shortDescription is already the one a reader sees.
   let rank: (program: ClientProgram) => number
-  if (options.query && hasNumber(options.query)) {
+  if (options.query && !wordsOnly(options.query)) {
     const query = options.query.toLowerCase()
     results = results.filter(
       (program) =>
