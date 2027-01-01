@@ -30,6 +30,22 @@ export function networkName(p: Program): string | null {
   return displayName(n)
 }
 
+/** "$15 to $1,000", "$50 or $150", "$100 to $200+": the whole range a flat rate states, where the stored value holds one end of it. */
+function payoutRange(c: Program["commission"]): string | null {
+  const m = c.mode === "flat" ? /^\s*([$€£])(\d[\d,.]*)\s*(to|or|-|–)\s*[$€£]?(\d[\d,.]*\+?)/.exec(String(c.rate)) : null
+  return m && `${m[1]}${m[2]} ${m[3] === "or" ? "or" : "to"} ${m[1]}${m[4]}${isCreditReward(c) ? " in credits" : ""}`
+}
+
+/** The commission as the title and description state it. */
+function seoAmount(c: Program["commission"]): string {
+  return payoutRange(c) ?? commissionDisplay(c)
+}
+
+/** A flat hybrid (the registry allows the type, Program does not name it) pays each amount for a different action. */
+const paysByAction = (c: Program["commission"]) => c.mode === "flat" && (c.type as string) === "hybrid"
+
+const isGiftCard = (c: Program["commission"]) => /gift card/i.test(String(c.rate))
+
 /**
  * What a flat payout is paid for when the stored rate names something other
  * than a sale: "$75 per qualified lead", "up to USD 23 per user (US)". Null
@@ -44,13 +60,16 @@ function payoutUnit(c: Program["commission"]): string | null {
 export function earningPhrase(p: Program): string | null {
   const c = p.commission
   if (commissionUnknown(c)) return null
-  const amount = commissionDisplay(c)
+  const amount = seoAmount(c)
   // A two-part deal already says what it pays per what; "per sale" after it misreads.
   if (c.mode === "hybrid") return c.duration ? `${amount}, for ${c.duration}` : amount
   if (c.type === "recurring") {
     return c.duration ? `${amount} recurring for ${c.duration}` : `${amount} recurring`
   }
   if (isCreditReward(c)) return `${amount} per referral`
+  if (isGiftCard(c)) return `${amount} gift card per referral`
+  // Trial, line, call: no single unit is true.
+  if (paysByAction(c)) return amount
   // "$10 to $500 per signup" or "20% then 10%" is already a full sentence part.
   if (c.mode !== "flat" && /\bper\b|\bthen\b|, /.test(amount)) return amount
   return `${amount} per ${payoutUnit(c) ?? "sale"}`
@@ -61,6 +80,8 @@ function rateLabel(c: Program["commission"]): string {
   if (c.mode === "hybrid") return ""
   if (c.type === "recurring") return " Recurring"
   if (isCreditReward(c)) return " per Referral"
+  if (isGiftCard(c)) return " Gift Card per Referral"
+  if (paysByAction(c)) return ""
   if (c.mode === "flat") return ` per ${(payoutUnit(c) ?? "sale").replace(/\b[a-z]/g, (x) => x.toUpperCase())}`
   return c.type === "one-time" ? " One-Time" : ""
 }
@@ -77,9 +98,13 @@ export function seoTitle(p: Program): string {
       ? ": Terms and How to Join"
       : commissionUnknown(p.commission)
         ? ""
-        : `: ${commissionDisplay(p.commission)}${rateLabel(p.commission)}`
+        : `: ${seoAmount(p.commission)}${rateLabel(p.commission)}`
   const full = `${base}${rate} | OpenAffiliate`
-  return full.length <= 60 ? full : `${base}${rate}`.length <= 60 ? `${base}${rate}` : `${base} | OpenAffiliate`
+  if (full.length <= 60) return full
+  if (`${base}${rate}`.length <= 60) return `${base}${rate}`
+  // Too long with its unit: a range keeps its two ends and drops the unit.
+  const range = rate.startsWith(": ") && !isPaused(p) && !isUnverified(p) ? payoutRange(p.commission) : null
+  return range && `${base}: ${range}`.length <= 60 ? `${base}: ${range}` : `${base} | OpenAffiliate`
 }
 
 /** 120 to 155 characters: what you earn, the terms that decide it, where it runs. */

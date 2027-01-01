@@ -794,6 +794,34 @@ test("a flat payout for a lead, user or host is never called per sale in the tit
   assert.deepEqual(wrong.map((p) => p.slug), [])
 })
 
+test("titles and descriptions state the whole range of a flat payout, never one end", async () => {
+  const { seoTitle, seoDescription } = await import("../src/lib/program-seo")
+  const { livePrograms } = await import("../src/lib/programs")
+  const flat = (rate: string, value: number, extra: Partial<Program["commission"]> = {}, name = "Acme") => withCommission({ type: "one-time", mode: "flat", rate, value, currency: "USD", duration: null, ...extra }, { name })
+  for (const [program, title, earn] of [
+    [flat("$15 to $1,000", 1000), ": $15 to $1,000 per Sale", "Earn $15 to $1,000 per sale promoting"],
+    [flat("€20 to €250", 250, { currency: "EUR" }), ": €20 to €250 per Sale", "Earn €20 to €250 per sale promoting"],
+    [flat("$50 or $150", 150), ": $50 or $150 per Sale", "Earn $50 or $150 per sale promoting"],
+    [flat("$100 to $200+", 200), ": $100 to $200+ per Sale", "Earn $100 to $200+ per sale promoting"],
+    [flat("$100-$500 per qualified lead", 100), ": $100 to $500 per Qualified Lead", "Earn $100 to $500 per qualified lead promoting"],
+    [flat("$5-$10 per paid month", 10, { type: "recurring" }), ": $5 to $10 Recurring", "Earn $5 to $10 recurring promoting"],
+    [flat("$10 to $300", 300, { type: "hybrid" as "one-time" }), ": $10 to $300 | OpenAffiliate", "Earn $10 to $300 promoting"],
+    [flat("$100-$200 Amazon gift card per referral", 200), ": $100 to $200 Gift Card per Referral", "Earn $100 to $200 gift card per referral promoting"],
+    // The unit goes before the range does.
+    [flat("$100-$500 per qualified lead", 100, {}, "Acme Payroll Company"), "Acme Payroll Company Affiliate Program: $100 to $500", "Earn $100 to $500 per qualified lead promoting"],
+  ] as const) {
+    assert.ok(seoTitle(program).includes(title), seoTitle(program))
+    assert.ok(seoTitle(program).length <= 60, seoTitle(program))
+    assert.ok(seoDescription(program).startsWith(earn), seoDescription(program))
+  }
+  // The registry: both ends of every stored range, and a percentage is worded as it was.
+  for (const p of livePrograms.filter((p) => p.verified && p.commission.mode === "flat")) {
+    const ends = /^\D?([\d,.]+) ?(?:to|or|-|–) ?\D?([\d,.]+)/.exec(String(p.commission.rate))
+    if (ends) for (const end of ends.slice(1)) assert.ok(seoTitle(p).includes(end) && seoDescription(p).includes(end), `${p.slug}: ${seoTitle(p)}`)
+  }
+  assert.ok(seoTitle(withCommission({ type: "one-time", mode: "percentage", rate: "20%", value: 20, duration: null }, { name: "Acme" })).includes(": 20% One-Time"))
+})
+
 test("a flat commission reads in the program's own currency, and with none the rate as the source wrote it", () => {
   const entry = registry.programs.find((p) => p.slug === "planday")! as Parameters<typeof programMd>[0]
   const cases: [{ rate: string; value: number; currency: string | null }, string][] = [
