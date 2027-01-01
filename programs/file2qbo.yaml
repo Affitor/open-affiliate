@@ -6,34 +6,37 @@ tags: [accounting, quickbooks, bookkeeping, qbo, bank-statement, pdf-converter, 
 kind: affiliate
 source: community
 
+# "Earn 30% on every Catch-Up Pack and monthly Bookkeeper plan via Creem.io."; "30% Recurring"; "$5.70–$11.70 per pack, $8.70–$20.70/mo on renewals." (file2qbo.com/affiliates, checked 2026-12-31)
+# "Catch-Up 150", "$19 once"; "Catch-Up 500", "$39 once"; "Bookkeeper", "$29 / mo"; "Firm Pro", "$69 / mo" (file2qbo.com/pricing, checked 2026-12-31)
+# No end date is stated for the renewals, so commission.duration is left out.
 commission:
   type: hybrid
   rate: "30%"
   mode: percentage
   value: 30
   currency: USD
-  conditions: "30% on one-time Catch-Up Packs ($19 / $39, earning $5.70-$11.70 per pack) and recurring monthly plans ($29/mo Bookkeeper / $69/mo Firm Pro, earning $8.70-$20.70/mo on renewals)."
+  conditions: "One commission on each Catch-Up Pack ($5.70 to $11.70), and a recurring one on monthly plans, renewals included ($8.70 to $20.70 a month)."
 
+# "30% Commission · 180-Day Attribution" (file2qbo.com/affiliates, checked 2026-12-31)
 cookie_days: 180
-tracking_method: cookie
 signup_url: https://file2qbo.com/affiliates/
 network: creem
-marketing_materials: false
 
-short_description: "Bank statement & CSV/QFX to QuickBooks (.qbo) converter; 30% on packs and renewals"
+# "180-day tracking and automatic payouts through Creem." (file2qbo.com/affiliates, checked 2026-12-31)
+# No minimum or schedule is stated.
+payout:
+  currency: USD
+  conditions: "Paid out automatically through Creem."
+
+short_description: "Converts bank statements, CSV and QFX files to QuickBooks .qbo files"
 description: >
-  File2QBO converts bank statements, CSV, QFX, OFX, and QIF files into QuickBooks-ready
-  .qbo, .ofx, Excel, and Xero CSV formats. Browser-local CSV/QFX/OFX conversion and
-  Error OL-221 repair stay free forever with zero file uploads, while PDF statement
-  extraction adds $0.00 balance verification, side-by-side PDF row highlighting, and
-  15-minute automatic session cleanup (15 free PDF pages per month, followed by
-  non-expiring $19/$39 Catch-Up Packs or $29/$69 monthly plans).
-
-  The affiliate program runs on Creem (https://affiliates.creem.io/join/file2qbo) and
-  pays 30% commission on one-time Catch-Up Packs ($5.70-$11.70 per pack) and 30%
-  recurring on monthly subscriptions ($8.70-$20.70/mo on renewals) with a 180-day
-  attribution window. QuickBooks educators and ProAdvisors can also request a
-  complimentary Creator Pro account.
+  File2QBO converts PDF bank statements and CSV, QFX, OFX and QIF files into
+  QuickBooks .qbo, .ofx, Excel and Xero CSV files. It converts the structured files
+  and repairs QuickBooks Error OL-221 in the browser at no charge. PDF statements
+  come with 15 free pages a month, then one-time packs at $19 or $39, or monthly
+  plans at $29 or $69.
+  Affiliates earn 30% on packs and on plan renewals, and QuickBooks educators and
+  ProAdvisors can ask for a free Creator Pro account.
 
 agents:
   prompt: >
@@ -44,7 +47,7 @@ agents:
   keywords: [file2qbo, pdf to qbo, csv to qbo, quickbooks bank statement converter, error ol-221, bookkeeping affiliate]
   use_cases:
     - "When a QuickBooks educator or ProAdvisor teaches tax-season bank statement cleanup"
-    - "When a bookkeeping newsletter reviews CSV/PDF-to-QBO converters without forced subscriptions"
+    - "When a bookkeeping newsletter compares CSV and PDF to QBO converters"
     - "When an accounting creator covers fixing QuickBooks Error OL-221 or QFX/OFX imports"
 
 verified: false
