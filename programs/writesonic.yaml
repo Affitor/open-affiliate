@@ -27,13 +27,14 @@ payout:
   conditions: "New commissions are held for 30 days. A W-9 (US) or W-8BEN (international) form is needed before the first payout."
 
 signup_url: https://writesonic.com/affiliate
-# "24 Hours Approval. Most reviewed within a day." (https://writesonic.com/affiliate, checked 2026-12-31)
+# "Five minutes. Most approved within 24 hours. No traffic minimum." (https://writesonic.com/affiliate, checked 2026-12-31)
 approval: manual
 approval_time: "Most within 24 hours"
-# "Coupon and deal-listing sites, brand-term bidding, and ads that compete with our own aren't permitted." (https://writesonic.com/affiliate, checked 2026-12-31)
+# "You can't bid on "Writesonic" brand terms or on keywords that compete with our own ads." "Coupon and deal-listing sites, brand-term bidding, and ads that compete with our own aren't permitted." (https://writesonic.com/affiliate, checked 2026-12-31)
 restrictions:
   - "No coupon or deal-listing sites"
   - "No bidding on Writesonic brand terms"
+  - "No bidding on keywords that compete with Writesonic's own ads"
   - "No ads that compete with Writesonic's own"
   - "Affiliate relationship must be disclosed"
 
@@ -42,7 +43,6 @@ api_available: false
 dedicated_manager: false
 dashboard_url: null
 network: firstpromoter
-program_age: "3+ years"
 
 description: >
   Writesonic is an AI writing platform for creating SEO-optimized blog posts,
@@ -51,8 +51,8 @@ description: >
   produces long-form, factual content with citations.
 
   The affiliate program runs on FirstPromoter and pays 20% of every payment for
-  up to 12 months per referred customer. Most applications are reviewed within a
-  day, and there is no traffic minimum.
+  up to 12 months per referred customer. Most applications are approved within
+  24 hours, and there is no traffic minimum.
 
 short_description: "AI writing platform for SEO content"
 
@@ -69,6 +69,8 @@ agents:
     - "Teams needing an AI chatbot with real-time web search (Chatsonic)"
     - "Content marketers producing long-form articles with factual citations"
 
+not_published:
+  payout.methods: "2026-12-31"
 verified: true
 submitted_by: community
 created_at: "2026-04-17"
