@@ -15,7 +15,7 @@ export const post: BestPost = {
   description:
     "Compare the highest paying affiliate programs by flat payout, share of sale and recurring commission, with terms checked on each brand's own page.",
   intro:
-    "The highest paying affiliate program depends on how you want to be paid. For the largest payout per sale, start with the web hosts at the top of the table. Recurring programs pay a share of each payment, some for a year and others for as long as the customer stays. Terms come from each brand's own page.",
+    "The highest paying affiliate program depends on how you want to be paid. Guesty states the highest maximum per customer, for clients with many rental listings, and DreamHost the highest among web hosts. Recurring programs pay a share of each payment for a year or for as long as the customer stays, sometimes up to a cap. Terms come from each brand's own page.",
   lookFor: {
     heading: "How to choose a high-paying affiliate program",
     intro: "A big headline figure is only part of the deal. Check these before you apply:",
@@ -103,7 +103,7 @@ export const post: BestPost = {
       slug: "zyte",
       bestFor: "Best for web scraping audiences",
       verdict: "Strong recurring terms for a technical audience; pay-per-click ads need prior consent.",
-      why: "Zyte sells a web scraping API, hosting for spiders and managed data extraction, from the creators of Scrapy. Its {affiliate program} gives affiliates a recurring share of each new customer's payments until they unsubscribe, up to a cap per client.",
+      why: "Zyte sells a web scraping API, hosting for spiders and managed data extraction, from the creators of Scrapy. Its {affiliate program} pays a recurring share of each new customer's payments until they unsubscribe, up to a cap per client.",
     },
     {
       slug: "omniseo",
@@ -138,6 +138,6 @@ export const post: BestPost = {
     { label: "Best for privacy content", slug: "surfshark" },
   ],
   howWeChose:
-    "We picked from the programs our registry records with a single high rate or a large flat amount, including amounts a brand quotes as its top figure. We kept those whose terms we verified on the brand's own page in the last few months, and ordered them by commission as the registry records it. StoryChief is ranked on the share it pays on a client's first invoice. Programs recorded as tiered or hybrid, where the figure depends on plan, volume, partner level or a mix of payments, are not ranked here.",
+    "We picked from the programs our registry records with a single high rate or a large flat amount, including amounts a brand quotes as its top figure. We kept those whose terms we verified on the brand's own page in the last few months, and ordered them by commission as the registry records it. StoryChief is ranked on the share it pays on a client's first invoice. Programs recorded as tiered or hybrid are not ranked here.",
   related: ["recurring-affiliate-programs", "saas-affiliate-programs", "hosting-affiliate-programs"],
 }
