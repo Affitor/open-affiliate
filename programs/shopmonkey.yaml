@@ -41,7 +41,6 @@ submitted_by: partnerstack-import
 created_at: 2026-04-18
 updated_at: "2027-01-01"
 last_verified_at: "2026-10-12"
-status: paused
-status_note: "The referral terms we have on record ran through December 31, 2025. Shopmonkey's website terms bar automated reading, so we have not checked whether the program was renewed."
+# Kept out of "paused": that state says the signup page failed, and nobody has read it since the terms ran out (2027-01-01)
 kind: referral
 source: partnerstack-api

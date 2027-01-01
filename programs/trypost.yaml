@@ -14,7 +14,8 @@ commission:
   currency: "USD"
   duration: "lifetime"
   # "The Commission is calculated on the amount the customer actually pays, after discounts and before taxes."; what does not earn: "Amounts added to a customer's Balance, whether by hand or by automatic top-up, and usage-based charges such as the use of X.", "Other one-time payments, unless we say in writing that they are included.", "Taxes, refunds, chargebacks and payments that fail.", "The self-hosted version of TryPost." (trypost.it affiliate program terms, checked 2026-12-31)
-  conditions: "30% of each subscription charge, after discounts and before taxes. Top-ups, usage charges, other one-time purchases, refunds, chargebacks and the self-hosted version earn no commission. Only new customers count. A commission on a charge that is later refunded or charged back is taken back."
+  # "We cannot credit a sale that was not tracked, for example because the customer blocked or cleared cookies"; "We may change the Commission rate with 30 days' notice."; "Customers you referred before it keep the previous rate." (same, checked 2026-12-31)
+  conditions: "30% of each subscription charge, after discounts and before taxes. Top-ups, usage charges, other one-time purchases, refunds, chargebacks and the self-hosted version earn no commission. Only new customers count, and a sale is not credited if the customer blocks or clears cookies. The rate can change with 30 days' notice, for customers referred later only. A commission on a charge that is later refunded or charged back is taken back."
 # "A new customer is credited to you if they click your Affiliate Link and subscribe within 90 days."; "the last link clicked before subscribing gets the credit" (trypost.it affiliate program terms, checked 2026-12-31)
 cookie_days: 90
 attribution: "last-click"
@@ -32,7 +33,7 @@ signup_url: "https://trypost.it/affiliates"
 approval: "auto"
 # The program runs on Affonso ("the third-party service we use to run the Program, currently Affonso"), which the network field has no value for (same, checked 2026-12-31)
 
-# Sections 2, 6, 7, 8, 9 and 12 (trypost.it affiliate program terms, checked 2026-12-31)
+# Sections 2, 5, 6, 7, 8, 9 and 12 (trypost.it affiliate program terms, checked 2026-12-31)
 restrictions:
   - "You must be at least 18, and TryPost may refuse an application"
   - "Say clearly, close to the link, that you may earn a commission"
@@ -41,6 +42,10 @@ restrictions:
   - "No affiliate links in comments or replies on content that is not yours, or in TryPost's own channels"
   - "No TryPost name in search ad text, domains, social handles, or app, company or ad account names"
   - "No posing as TryPost or its team, and no promises of income or results"
+  - "In communities run by others, share your link only where their rules allow affiliate links"
+  - "No ads aimed at TryPost's audience, and no copying its ads"
+  - "No adding your link to TryPost's listings, using another affiliate's audience, or moving customers to your link"
+  - "No promotion next to illegal, explicit, hateful, violent or misleading content, or malware"
   - "No self-referrals, spam, fake reviews or cookie stuffing"
   - "No cash, cashback, gift cards or other rewards for clicks or sign-ups"
   - "No coupon sites or sub-affiliate networks without written permission"
