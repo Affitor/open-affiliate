@@ -20,7 +20,8 @@ marketing_materials: true
 api_available: false
 dedicated_manager: false
 dashboard_url: null
-network: in-house
+# Shopmonkey's terms bar scraping its sites, so its page was not read (2027-01-01); the old in-house value had no source
+network: null
 program_age: null
 description: 'Shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all aspects of a shop''s operations. Referral program: $500 gift card when a referred shop attends a demo.'
 short_description: Shopmonkey is an all-in-one cloud-based shop management system used to organize  and operate all asp

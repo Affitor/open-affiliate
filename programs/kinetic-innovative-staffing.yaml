@@ -25,7 +25,8 @@ marketing_materials: true
 api_available: false
 dedicated_manager: false
 dashboard_url: null
-network: in-house
+# no website terms were found, so the page was not read again (2027-01-01); the old in-house value had no source
+network: null
 program_age: null
 description: "Partner with Kinetic Innovative Staffing and earn $500 for the first referred client hire, $50 for every completed demo call, and $100 in recurring monthly commissions per client.  We connect businesses with top Filipino remote talent and handle everything from sourcing and hiring to payroll. Backed by 13 years of trusted success. Help companies scale smarter while earning from every qualified referral. Affiliate program: Earn $500 for your first referred client hire, $50 for every completed demo call, and $100 in recurring monthly commissions per client."
 short_description: Partner with Kinetic Innovative Staffing and earn $500 for the first referred client hire, $50 for e
