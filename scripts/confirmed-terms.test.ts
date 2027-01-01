@@ -775,7 +775,10 @@ test("a flat commission reads in the program's own currency, and with none the r
   const entry = registry.programs.find((p) => p.slug === "planday")! as Parameters<typeof programMd>[0]
   const cases: [{ rate: string; value: number; currency: string | null }, string][] = [
     [{ rate: "€20 to €250", value: 250, currency: "EUR" }, "€250"],
-    [{ rate: "from £10", value: 10, currency: "GBP" }, "£10"],
+    // A ceiling or a floor is part of the figure: "$350" alone would promise the maximum.
+    [{ rate: "from £10", value: 10, currency: "GBP" }, "from £10"],
+    [{ rate: "up to $350", value: 350, currency: "USD" }, "up to $350"],
+    [{ rate: "Up to €200 per sale", value: 200, currency: "EUR" }, "Up to €200"],
     [{ rate: "$100", value: 100, currency: "AUD" }, "A$100"],
     [{ rate: "$25", value: 25, currency: "USD" }, "$25"],
     [{ rate: "$1,500", value: 1500, currency: "USD" }, "$1,500"],

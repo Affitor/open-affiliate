@@ -84,11 +84,14 @@ export function formatFlat(c: { rate?: string | number | null; value?: number | 
   const code = c.currency?.trim().toUpperCase()
   if (!code) return String(c.rate ?? "").trim() || "Not published"
   const credits = /credit/i.test(String(c.rate)) ? " in credits" : ""
-  if (code === "USD") return `$${c.value.toLocaleString()}${credits}`
+  // "up to $350" is a ceiling, "from £10" a floor: the figure alone would promise more or less than the source.
+  const qualifier = String(c.rate ?? "").match(/^\s*(up to|from|at least)\b/i)?.[1]
+  const q = qualifier ? `${qualifier} ` : ""
+  if (code === "USD") return `${q}$${c.value.toLocaleString()}${credits}`
   try {
     const amount = new Intl.NumberFormat("en-US", { style: "currency", currency: code, minimumFractionDigits: 0, maximumFractionDigits: 3 }).format(c.value)
-    return `${amount.replace(/ /g, " ")}${credits}`
+    return `${q}${amount.replace(/ /g, " ")}${credits}`
   } catch {
-    return `${c.value.toLocaleString()} ${code}${credits}`
+    return `${q}${c.value.toLocaleString()} ${code}${credits}`
   }
 }
