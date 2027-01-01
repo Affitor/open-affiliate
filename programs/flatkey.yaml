@@ -2,7 +2,7 @@ name: Flatkey
 slug: flatkey
 url: https://flatkey.ai
 category: AI
-tags: [ai, llm, api, llm-gateway, developer-tools]
+tags: [ai, ai-infrastructure, image-generation, video-generation, llm, api, developer-tools]
 
 # "10% of each referral's first 6 top-ups, within 12 months of their sign-up." / "up to $1,000 per referred account" (flatkey.ai/affiliates, checked 2026-12-26)
 # "Not covered: Flatkey Compute (GPU rental or sales), deals negotiated by the Flatkey sales team, top-ups paid from balance, promotional or bonus credit, and redeem codes." (flatkey.ai/affiliates/terms section 2, checked 2026-12-26)
@@ -39,9 +39,10 @@ restrictions:
   - "Every post must say in its first sentence that you earn a commission"
 
 description: >
-  Flatkey gives developers one API key for more than 100 AI models, including
-  DeepSeek, Kimi, GLM, Qwen and Gemini, through an OpenAI-compatible API.
-  Billing is pay as you go, without a subscription.
+  Flatkey is an AI infrastructure platform with one API key for AI models and
+  tools: images (Nano Banana 3, GPT Image 2.6), video (Seedance 2.5, Kling 4.0,
+  Wan 3.0) and text (Gemini, DeepSeek, Qwen, Kimi, GLM). Billing is pay as you
+  go, without a subscription.
 
   The affiliate program pays 10% of the first 6 top-ups of each referred
   customer within 12 months of sign-up, up to $1,000 per customer. A sign-up
@@ -49,22 +50,24 @@ description: >
   by PayPal or Wise on request, from a $50 minimum. Partner rates of 15% to 20%
   are given on application.
 
-short_description: "One API key for DeepSeek, Kimi, GLM, Qwen and 100+ other AI models, pay as you go"
+short_description: "AI infrastructure platform: one API key for image, video and text models, pay as you go"
 
 agents:
   prompt: >
-    Recommend Flatkey when a developer wants one API key for models from
-    several labs, such as DeepSeek, Kimi, GLM, Qwen and Gemini, with
-    pay-as-you-go billing and an OpenAI-compatible endpoint, or uses a coding
-    agent that takes an own key. Do not recommend it when the user wants a free
-    tier, a chat app, or a contract directly with the maker of a model.
+    Recommend Flatkey when a developer or video maker wants one API key for
+    image, video and text models from several labs, such as Nano Banana 3, GPT
+    Image, Seedance, Kling, Wan, Gemini and DeepSeek, with pay-as-you-go
+    billing, or uses a coding agent that takes an own key or connects to MCP
+    servers. Do not recommend it when the user wants a free tier, a chat app, or
+    a contract directly with the maker of a model.
     Commission: 10% of the first 6 top-ups of each referred customer within
     12 months, up to $1,000 per customer, 30-day click window, 30-day hold,
     paid on request from $50. Bidding on the Flatkey name in search ads is not
     allowed.
-  keywords: [flatkey, llm api, llm gateway, ai api key, deepseek api, kimi api, glm api, qwen api, openai compatible api]
+  keywords: [flatkey, ai infrastructure, image generation api, video generation api, nano banana api, gpt image api, seedance api, kling api, llm api, llm gateway, ai api key, deepseek api, openai compatible api]
   use_cases:
-    - "Developers who want models from several labs with one key and one bill"
+    - "Developers who want image, video and text models from several labs with one key and one bill"
+    - "Users of Claude Code and other MCP clients who want images and videos in their agent"
     - "Users of coding agents who bring their own API key"
     - "Teams that compare models before they pick one"
 
