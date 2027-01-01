@@ -60,7 +60,7 @@ export const guide: GuidePost = {
     {
       heading: "In-house programs and networks",
       paragraphs: [
-        "Some brands run their affiliate program themselves, so you sign up on their site and they pay you directly. Others list their program on a network or run it on affiliate software, which handles approval, tracking and payouts. Each program page on OpenAffiliate says which one a brand uses.",
+        "Some brands run their affiliate program themselves, so you sign up on their site and they pay you directly. Others list their program on a network or run it on affiliate software: the software tracks referrals, and some tools also pay affiliates for the brand. Each program page on OpenAffiliate says which one a brand uses.",
       ],
     },
   ],
