@@ -428,9 +428,14 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
       }
       break
     case "relevance":
-    default:
-      results.sort((a, b) => rank(a) - rank(b) || byOas(a, b))
+    default: {
+      // The byOas order, with each score read once: a sort asks for it many times.
+      const today = new Date()
+      const scores = new Map(results.map((p) => [p, programOas(p, today)]))
+      const score = (p: Program) => scores.get(p) ?? null
+      results.sort((a, b) => rank(a) - rank(b) || compareByOas(a, b, score, commissionRank))
       break
+    }
   }
 
   return results
