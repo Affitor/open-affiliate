@@ -275,6 +275,9 @@ for (const base of ["", "/api"]) {
       const want = livePrograms.filter((p) => p.commission.type === "recurring" && [p.name, p.shortDescription, p.category, ...p.tags].some((text) => text.toLowerCase().includes(query)))
       assert.ok(slugs(typed.structuredContent!.programs as { slug: string }[]) === slugs(want), `${query}, recurring only`)
     }
+    const inAi = await rpc("tools/call", { name: "search_programs", arguments: { query: "20%", category: "AI" } }, CallToolResultSchema)
+    const wantAi = livePrograms.filter((p) => p.category === "AI" && [p.name, p.shortDescription, ...p.tags].some((text) => text.includes("20%")))
+    assert.ok(wantAi.length > 0 && slugs(inAi.structuredContent!.programs as { slug: string }[]) === slugs(wantAi), "20%, AI only")
     assert.equal(sorted, 0)
   })
 
