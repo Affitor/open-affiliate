@@ -15,7 +15,7 @@ commission:
   value: 30
   currency: USD
   duration: lifetime
-  conditions: "Share of every charge before tax, renewals included, for as long as the person keeps paying. For a purchase in the iPhone app, the share is of what Frontrunner receives from Apple. A refund or dispute takes the share back. Frontrunner may change the terms for later charges after it gives notice."
+  conditions: "Share of every charge before tax, renewals included, for as long as the person keeps paying. Only a person who makes their first Frontrunner account in the same browser that opened your link counts. For a purchase in the iPhone app, the share is of what Frontrunner receives from Apple. A refund or dispute takes the share back. Frontrunner may change the terms for later charges after it gives notice, and can close a partner account that breaks them."
 
 # "A person is yours when they open your link and make their first Frontrunner account in the same browser within 60 days. If they opened several partners' links, the last one counts." (jobsfrontrunner.com/partners, checked 2026-12-31)
 cookie_days: 60
