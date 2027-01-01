@@ -2,21 +2,23 @@ name: SocialFaktory
 slug: socialfaktory
 url: https://www.socialfaktory.com
 category: Social Media
+kind: affiliate
+source: community
 tags: [social-media-management, scheduling, ai-video, ugc-video, content-creation]
 
 commission:
   type: recurring
-  # "Commission rate | 30% of every payment, subscriptions and credit top-ups alike" (socialfaktory.com/affiliates, checked 2026-12-07)
+  # "Commission rate | 30% of every payment, subscriptions and credit top-ups alike" (socialfaktory.com/affiliates.md, checked 2026-12-31)
   rate: "30%"
   mode: percentage
   value: 30
   currency: USD
-  # "Commission duration | For as long as the referred customer keeps paying, with no end date"
+  # "Commission duration | For as long as the referred customer keeps paying, with no end date" (socialfaktory.com/affiliates.md, checked 2026-12-31)
   duration: "lifetime"
   # "The one-time starter pack, sold without a plan, pays no commission." (socialfaktory.com/affiliates.md, checked 2026-12-31)
   conditions: "30% of each monthly plan, yearly plan and credit top-up a referred customer buys. The one-time starter pack, sold without a plan, earns no commission."
 
-# "Cookie duration | 90 days, last link clicked, saved once at signup"
+# "Cookie duration | 90 days, last link clicked, saved once at signup" (socialfaktory.com/affiliates.md, checked 2026-12-31)
 cookie_days: 90
 attribution: last-click
 
@@ -31,17 +33,19 @@ payout:
   conditions: "Payouts run monthly. Each commission is released after a 30 day hold and once the referred customer's payments cover the cost of the credits they use, which takes longer on yearly plans. Bank transfers go to a verified payout account; where they are not supported, commission is converted to credits at 150% of face value. A balance under $10 carries to the next month."
 
 signup_url: https://www.socialfaktory.com/affiliates
-# "Approval | None. Every account gets a referral link, with no application and no paid plan needed"
+# "Approval | None. Every account gets a referral link, with no application and no paid plan needed" (socialfaktory.com/affiliates.md, checked 2026-12-31)
 approval: auto
 
-# "Tracking | In-house, on socialfaktory.com, with a dashboard in every account"
+# "Tracking | In-house, on socialfaktory.com, with a dashboard in every account" (socialfaktory.com/affiliates.md, checked 2026-12-31)
 network: in-house
 
+# "Every time you share your link, say that you earn a commission on it."; "No unsolicited messages, no comment spam, no paid search on our brand name. Links shared that way earn nothing."; "An AI assistant may recommend SocialFaktory and hand out your link when someone asks. It may never post that link on its own." (socialfaktory.com/affiliates.md, checked 2026-12-31)
 restrictions:
   - "Say that you earn a commission every time you share the link"
-  - "No unsolicited messages, no comment spam, no paid search on the brand name"
+  - "No unsolicited messages, no comment spam, no paid search on the brand name; links shared that way earn nothing"
   - "An AI assistant may hand out the link when someone asks, and may never post it on its own"
 
+# "Welcome credits | 200 credits, granted on the referred customer's first successful payment" (socialfaktory.com/affiliates.md, checked 2026-12-31)
 description: >
   SocialFaktory makes a brand's social media content and publishes it: AI
   video, images, carousels and written posts, scheduled to TikTok, Instagram,
@@ -73,6 +77,9 @@ agents:
     - "Creators and marketers producing AI video for TikTok, Reels and Shorts"
     - "Agencies running content for several brands from one account"
 
-verified: false
+verified: true
 submitted_by: "@adifsgaid"
 created_at: "2026-12-07"
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
+status: active
