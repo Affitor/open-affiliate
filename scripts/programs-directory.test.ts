@@ -13,6 +13,8 @@ import { buildBoard, oasScores } from "../src/lib/oas"
 import { verifiedDate } from "../src/lib/best-lists"
 import type { OasScore } from "../src/lib/oas"
 import { commissionDisplay as commissionDisplayServer, commissionUnknown, confirmedTerms, getProgram, IN_HOUSE, isLive, liveNetworks, livePrograms, networkName, networksByName, networkToSlug, programs, type Program } from "../src/lib/programs"
+import { searchPrograms as searchServer } from "../src/lib/programs"
+import { queryMatcher } from "../src/lib/query-match"
 import { commissionFigure } from "../src/lib/program-page"
 import { hasNoProgram } from "../src/lib/no-program"
 import { commissionChip, cookieChip, programs as clientPrograms, searchPrograms } from "../src/lib/client-programs"
@@ -419,4 +421,26 @@ test("/programs hub: counts and date computed, rows in leaderboard order, FAQ fr
   else assert.equal(easiest, undefined)
   // With no scores the hub still renders, with no rows.
   assert.deepEqual(programsHub(programs, [], today).top, [])
+})
+
+// "AI video tools" found nothing while "AI video" found dozens: a query was matched as one string.
+test("a search of several words matches every word in any field, and one word matches as before", () => {
+  // Each registry against its own text: the client one carries a pitch without its unconfirmed terms.
+  type Searched = { slug: string; name: string; shortDescription: string; category: string; tags: string[] }
+  const text = (p: Searched) => [p.name, p.shortDescription, p.category, ...p.tags].map((t) => t.toLowerCase())
+  for (const q of ["ai", "video", "email", "seo", "AI video", "email marketing"]) {
+    for (const [all, search] of [[programs.filter(isLive), searchServer], [clientPrograms, searchPrograms]] as [Searched[], (o: { query: string }) => Searched[]][]) {
+      const phrase = all.filter((p) => text(p).some((t) => t.includes(q.toLowerCase()))).map((p) => p.slug).sort()
+      const now = search({ query: q }).map((p) => p.slug).sort()
+      if (!q.includes(" ")) assert.deepEqual(now, phrase, `${q}: unchanged`)
+      else assert.ok(phrase.every((slug) => now.includes(slug)), `${q}: nothing lost`)
+    }
+  }
+  const found = searchServer({ query: "AI video tools" })
+  assert.ok(found.length > 0)
+  for (const p of found) assert.match(text(p).join(" "), /\bvideos?\b/, p.slug)
+  assert.equal(queryMatcher("ai tools")(["Email tool"]), false, "ai is not found inside email")
+  assert.equal(queryMatcher("video ai")(["AI", "video-generation"]), true, "any order, any field")
+  assert.equal(queryMatcher("zzz ai")(["AI"]), false, "every word is needed")
+  assert.equal(queryMatcher("c++")(["C++ hosting"]), true)
 })

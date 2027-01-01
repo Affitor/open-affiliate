@@ -2,6 +2,7 @@ import { createMcpHandler } from "mcp-handler";
 import type { Implementation } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { livePrograms, categories, confirmedPitch, termsConfirmed } from "@/lib/programs";
+import { queryMatcher } from "@/lib/query-match";
 import { resolveProgram } from "@/lib/program-aliases";
 import { apiProgram } from "@/lib/no-program";
 import { liveSubmissionDeps } from "@/lib/submissions/live";
@@ -405,14 +406,8 @@ export function registerTools(server: Parameters<Parameters<typeof createMcpHand
         results = results.filter((p) => p.verified);
       }
       if (params.query) {
-        const q = params.query.toLowerCase();
-        results = results.filter(
-          (p) =>
-            p.name.toLowerCase().includes(q) ||
-            p.shortDescription.toLowerCase().includes(q) ||
-            p.tags.some((t) => t.toLowerCase().includes(q)) ||
-            p.category.toLowerCase().includes(q)
-        );
+        const matches = queryMatcher(params.query);
+        results = results.filter((p) => matches([p.name, p.shortDescription, p.category, ...p.tags]));
       }
 
       const summaries = results.map((p) => ({

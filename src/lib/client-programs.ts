@@ -1,3 +1,4 @@
+import { queryMatcher } from "./query-match"
 import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
 import { compareCommission, compareText } from "./commission-order"
@@ -143,13 +144,9 @@ export function searchPrograms(
     results = results.filter((program) => (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
   }
   if (options.query) {
-    const query = options.query.toLowerCase()
-    results = results.filter(
-      (program) =>
-        program.name.toLowerCase().includes(query) ||
-        program.shortDescription.toLowerCase().includes(query) ||
-        program.tags.some((tag) => tag.includes(query)) ||
-        program.category.toLowerCase().includes(query)
+    const matches = queryMatcher(options.query)
+    results = results.filter((program) =>
+      matches([program.name, program.shortDescription, program.category, ...program.tags])
     )
   }
 
