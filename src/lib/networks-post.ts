@@ -79,7 +79,7 @@ export const NETWORKS_POST: NetworksPost = {
       network: "partnerstack",
       partnerUrl: "https://partnerstack.com",
       why: "PartnerStack is a partner platform for B2B SaaS, with a {marketplace} where partners apply to software companies' affiliate and referral programs. It carries the most programs in our registry, across marketing, sales, finance and developer tools.",
-      verdict: "The widest choice of software programs. Its platform terms bar automated access, so we do not read its pages; the payout and approval terms that apply are each program's own.",
+      verdict: "The widest choice of software programs in our registry.",
     },
     {
       network: "impact",
@@ -97,7 +97,7 @@ export const NETWORKS_POST: NetworksPost = {
       network: "dub",
       partnerUrl: "https://dub.co",
       why: "Dub is a link attribution platform for short links and affiliate programs, with a {partner marketplace} where partners discover the programs that run on it.",
-      verdict: "Our lanes never fetch Dub's network pages, so the payout and approval terms shown are each program's own.",
+      verdict: "Look through its programs before you join, to see whether it carries brands your audience buys from.",
     },
     {
       network: "awin",

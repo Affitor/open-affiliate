@@ -749,7 +749,7 @@ test("the networks post page: one tracked link per network, example programs tra
   const labels = entries.map((e) => [...html.slice(html.indexOf(`data-post-network="${e.network}"`)).split("data-post-network=")[1].split('id="networks-and-software"')[0].matchAll(/<strong[^>]*>([^<]+:)<\/strong>/g)].map((m) => m[1]))
   for (const l of labels) assert.deepEqual(l, ["Type:", "Programs in OpenAffiliate:"])
   assert.equal(html.split("data-capture-fallback").length - 1, entries.length)
-  assert.doesNotMatch(html, /How partners get paid|currencies|deposit|media\/best\/networks/)
+  assert.doesNotMatch(html, /How partners get paid|deposit|not read|media\/best\/networks/)
   // In the blog index and the sitemap.
   assert.ok(blogEntries().posts.some((e) => e.href === NETWORKS_POST_PATH))
   assert.ok(sitemap().some((e) => e.url === `https://openaffiliate.dev${NETWORKS_POST_PATH}`))
