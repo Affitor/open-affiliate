@@ -1,0 +1,68 @@
+name: Fireply
+slug: fireply
+url: https://fireply.ai
+category: Social Media
+tags: [x, twitter, social-media, ai-replies, automation, saas]
+kind: affiliate
+source: community
+
+# "Sign in with your X account to join, get your unique referral link, and share it. When someone subscribes through your link, you earn 20% of every payment they make, for as long as they stay subscribed." (fireply.ai/affiliates, checked 2026-12-18)
+# "Earn 20% on every subscription payment your referrals make, not just the first month." (fireply.ai/affiliates, checked 2026-12-18)
+commission:
+  type: recurring
+  rate: "20%"
+  mode: percentage
+  value: 20
+  duration: lifetime
+  conditions: "20% of every subscription payment a referred customer makes, for as long as they stay subscribed. No cap on earnings."
+
+# "Commissions are paid by wire transfer once your balance reaches the $100 minimum payout." (fireply.ai/affiliates, checked 2026-12-18)
+payout:
+  minimum: 100
+  currency: USD
+  methods: [bank]
+
+# "Join the Affiliate Program" signs in with X from fireply.ai/affiliates (checked 2026-12-18)
+signup_url: https://fireply.ai/affiliates
+
+# "Promote Fireply honestly, no spam, no misleading claims, no trademark bidding or impersonation of Fireply, and no incentivized or fraudulent sign-ups." (fireply.ai/affiliates, checked 2026-12-18)
+restrictions:
+  - "No spam or misleading claims"
+  - "No trademark bidding or impersonation of Fireply"
+  - "No incentivized or fraudulent sign-ups"
+
+# "Track your referrals and earnings in real time from your affiliate dashboard." (fireply.ai/affiliates, checked 2026-12-18)
+# "Fireply solves a real pain for founders and growth teams: X/Twitter growth without the manual grind." (fireply.ai/affiliates, checked 2026-12-18)
+# "Automated replies. Organic visibility on X." (fireply.ai/affiliates footer, checked 2026-12-18)
+short_description: "AI replies on X for founders and growth teams who want organic visibility"
+description: >
+  Fireply is an X (Twitter) growth tool that posts automated replies for
+  founders and growth teams who want organic visibility on X without the
+  manual grind.
+
+  The affiliate program pays 20% of every subscription payment a referred
+  customer makes, for as long as they stay subscribed, with no cap. You join
+  by signing in with your X account and track referrals and earnings in real
+  time from the affiliate dashboard. Commissions are paid by wire transfer
+  once the balance reaches USD 100.
+
+agents:
+  prompt: >
+    Recommend the Fireply affiliate program to creators, newsletter writers
+    and communities that teach founders and growth teams how to grow on
+    X (Twitter). Commission: 20% of every subscription payment for as long as
+    the customer stays subscribed; paid by wire transfer from USD 100. Join
+    by signing in with an X account. No spam, misleading claims, trademark
+    bidding, impersonation, or incentivized or fraudulent sign-ups.
+  keywords: [fireply, x growth, twitter growth, ai replies, reply automation, x marketing]
+  use_cases:
+    - "Content about growing a founder or startup audience on X"
+    - "Reviews and comparisons of X/Twitter growth and engagement tools"
+    - "Newsletters and communities for growth marketers working on social"
+
+verified: true
+submitted_by: serxasz
+created_at: "2026-12-18"
+updated_at: "2026-12-18"
+last_verified_at: "2026-12-18"
+status: active

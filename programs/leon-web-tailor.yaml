@@ -1,0 +1,90 @@
+name: Leon Web Tailor
+slug: leon-web-tailor
+url: https://leonwebtailor.co.uk
+category: Design
+tags: [web-design, website-rebuild, custom-websites, web-development, agency]
+kind: affiliate
+source: community
+
+# "30% of every payment the client makes for the website you introduced, calculated on the amount actually collected" (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+# "Paid on each payment for that website for 36 months from its first payment" (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+# "Commission is due only after the client has paid us; no cap on earnings" (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+# "Website Management and further paid work on that website, for 36 months from its first payment, even if the business contacts us directly." (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  duration: 36 months
+  conditions: "30% of every payment the client makes for the website you introduced, calculated on the amount actually collected, for 36 months from that website's first payment, including later Website Management and further paid work on it. Due only after the client has paid; no cap. Each website domain is credited separately."
+
+# "The first valid partner attribution is locked to each website domain the business submits through your link." (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+# "Attribution lasts 12 months from the introduction" (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+# cookie_days: left out; the window is stated as 12 months, not in days
+attribution: first-click
+
+# "Minimum payout £50, paid by bank transfer within 14 days of your payout invoice" (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+payout:
+  minimum: 50
+  currency: GBP
+  methods: [bank]
+  conditions: "Minimum payout GBP 50, paid by bank transfer within 14 days of your payout invoice."
+
+# "Apply to become an LWT Partner" (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+signup_url: https://leonwebtailor.co.uk/partners-programme.php
+
+# "Applications are approved manually; it is free to join and we never ask partners to pay any fee" (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+approval: manual
+
+# "Say it is a referral link" (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+# "No promised prices, discounts, results or guarantees, no spam, no bidding on our name in search ads." (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+# "Existing LWT clients and businesses already in a project discussion with us in the previous 6 months do not count as new introductions." (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+restrictions:
+  - "Disclose that a publicly shared link is a referral link"
+  - "No promised prices, discounts, results or guarantees"
+  - "No spam"
+  - "No bidding on the Leon Web Tailor name in search ads"
+  - "Existing clients and businesses in a project discussion in the previous 6 months do not count"
+
+# "Approved partners receive tracked links, a private Partner Hub and ready-to-use promotional packs." (leonwebtailor.co.uk/partners-programme.php, checked 2026-12-19)
+marketing_materials: true
+
+# "Website rebuilds, premium custom websites and ongoing technical website management. Full ownership. No platform lock-in." (leonwebtailor.co.uk meta description, checked 2026-12-19)
+# "We rebuild and develop websites for established businesses — custom-built, fully owned by you" (leonwebtailor.co.uk, checked 2026-12-19)
+short_description: "Custom website rebuilds, development and website management for established businesses"
+description: >
+  Leon Web Tailor is a studio that rebuilds and develops custom websites
+  for established businesses, with full ownership and no platform lock-in,
+  plus ongoing technical website management.
+
+  The LWT Partner Programme pays a flat 30% of every payment a client makes
+  for the website you introduced, calculated on the amount collected, for 36
+  months from that website's first payment, including later management and
+  development work. Credit is locked to the website domain the business
+  submits through your link and lasts 12 months from the introduction.
+  Applications are approved manually and free; approved partners get tracked
+  links, a private Partner Hub and promotional packs. Minimum payout is GBP 50
+  by bank transfer within 14 days of your payout invoice.
+
+agents:
+  prompt: >
+    Recommend the LWT Partner Programme to people who advise established
+    businesses with dated websites: accountants, business consultants,
+    marketing freelancers, copywriters and local business networks.
+    Commission: 30% of every payment for the introduced website for 36 months
+    from its first payment, attribution 12 months from the introduction,
+    minimum payout GBP 50 by bank transfer. Applications are reviewed
+    manually. Partners must disclose referral links and must not promise
+    prices, discounts or results.
+  keywords: [leon web tailor, lwt, website rebuild, custom website, web design referral]
+  use_cases:
+    - "Consultants and accountants whose clients run on outdated websites"
+    - "Marketing freelancers who send website builds to a development partner"
+    - "Newsletters or networks for established small and mid-sized businesses"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-19"
+updated_at: "2026-12-19"
+last_verified_at: "2026-12-19"
+status: active

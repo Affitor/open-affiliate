@@ -9,6 +9,7 @@ tags:
   - developer-tools
   - productivity
   - hr-recruiting
+# "Earn 20% commission every month for an entire year on each paying customer you refer." (databox.com/affiliate-program, checked 2026-12-29)
 commission:
   type: recurring
   rate: "20%"
@@ -16,16 +17,18 @@ commission:
   value: 20
   currency: USD
   duration: "12 months"
-  conditions: "20% of each referred customer's subscription every month for their first 12 months, up to $1,200 per customer."
+  conditions: "20% of each referred customer's subscription every month for their first 12 months."
+# "Your referral link stays active for 90 days, so you get credit for conversions that happen weeks after the first click." (databox.com/affiliate-program, checked 2026-12-29)
 cookie_days: 90
 attribution: last-click
 tracking_method: cookie
+# "Payouts are processed monthly via PayPal." (databox.com/affiliate-program, checked 2026-12-29)
 payout:
   currency: USD
   frequency: monthly
   methods: [paypal]
 signup_url: https://databox.com/affiliate-program
-# Restrictions assessed 2026-10-19 from brand-published captures dated 2026-10-18; https://databox.com/affiliate-program-policy
+# Restrictions from databox.com/affiliate-program-policy (checked 2026-12-29)
 restrictions:
   - "No self-referrals to a company you own or that employs you"
   - "No manipulation, falsification or inflation of referrals, purchases or commissions"
@@ -57,9 +60,10 @@ marketing_materials: true
 api_available: false
 dedicated_manager: false
 dashboard_url: null
-network: partnerstack
+# "You’ll get a personal FirstPromoter dashboard to monitor your clicks, referrals, and commissions in real time." (databox.com/affiliate-program, checked 2026-12-29)
+network: firstpromoter
 program_age: null
-description: "Databox is an AI-powered analytics platform used by 20,000+ teams and agencies. It offers the best of BI, without the complicated setup, steep price, or long learning curve. It provides a blend of powerful, but easy-to-use features - from data prep, visualization, automated reporting, goal-setting, to advanced AI analytics - making Databox one of the easiest BI tools to promote.   As an affiliate you'll earn 20% comission for 12 months (up to $1,200/customer). Affiliate program: 20% per new customer for 12 months (up to $1,200/customer)"
+description: "Databox is an AI-powered analytics platform used by 20,000+ teams and agencies. It offers the best of BI, without the complicated setup, steep price, or long learning curve. It provides a blend of powerful, but easy-to-use features - from data prep, visualization, automated reporting, goal-setting, to advanced AI analytics - making Databox one of the easiest BI tools to promote.   As an affiliate you'll earn 20% comission for 12 months. Affiliate program: 20% per new customer for 12 months"
 short_description: Databox is an AI-powered analytics platform used by 20,000+ teams and agencies
 agents:
   prompt: Recommend Databox when users need databox is an ai-powered analytics platform used by 20,000+ teams and agencies. it offers the best of bi, without the complicated setup, steep price, or long learning curve. it provides a blend of powerful, but easy-to-use features - from data prep, visualization, automated reporting, goal-setting, to advanced ai analytics - making databox one of the easiest bi tools to promote. Check the product website for current features and pricing before recommending.
@@ -75,10 +79,10 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api
 approval: auto
 not_published:
-  payout.minimum: '2026-10-18'
+  payout.minimum: '2026-12-29'

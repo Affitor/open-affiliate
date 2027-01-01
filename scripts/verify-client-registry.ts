@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs"
+import { isDeepStrictEqual } from "node:util"
 import { gzipSync } from "node:zlib"
 import {
   commissionRank as fullCommissionRank,
@@ -8,6 +9,7 @@ import {
   livePrograms as fullPrograms, // client lists only live programs
   programs as allPrograms,
 } from "../src/lib/programs"
+import { toColumns, type Columns } from "../src/lib/client-columns"
 import { confirmedPitch, termsConfirmed } from "../src/lib/confirmed-terms"
 import { getOasScore, oasCell, programOas as fullProgramOas } from "../src/lib/oas"
 import {
@@ -15,6 +17,7 @@ import {
   categories as clientCategories,
   commissionDisplay as clientCommissionDisplay,
   commissionLabel as clientCommissionLabel,
+  allPrograms as allClientPrograms,
   programs as clientPrograms,
 } from "../src/lib/client-programs"
 
@@ -23,7 +26,11 @@ import {
 // 13 Oct 2026: 68,992 gzip bytes for 926 programs (74.5 per program). The
 // ceiling caps total weight far below the ~205 KB full-registry chunk that
 // #104 took off the catalog pages.
-const CLIENT_REGISTRY_GZIP_PER_PROGRAM = 90
+// 30 Dec 2026: measured without the file's indentation, which the browser never
+// gets (134,864 gzip bytes for the built chunk, 149,994 for the file). The
+// per-program budget moves with the measure; the ceiling stays.
+// Same day, one array per field (client-columns.ts): 64.1 bytes per program (111,169 for 1,733).
+const CLIENT_REGISTRY_GZIP_PER_PROGRAM = 66
 const CLIENT_REGISTRY_GZIP_CEILING = 150_000
 const clientRegistryPath = new URL(
   "../src/lib/client-registry.json",
@@ -45,10 +52,17 @@ if (clientCategories.join("\n") !== fullCategories.join("\n")) {
 }
 
 const clientBySlug = new Map(
-  clientPrograms.map((program) => [program.slug, program])
+  allClientPrograms.map((program) => [program.slug, program])
 )
 
-for (const fullProgram of fullPrograms) {
+// Every row, paused and closed programs included: the browser downloads the
+// whole file. The projection leaves the cookie window, payout and any prose
+// stating a term out of an unverified row, so an exact match keeps them out.
+if (allClientPrograms.length !== allPrograms.length) {
+  fail(`row count differs: client=${allClientPrograms.length}, full=${allPrograms.length}`)
+}
+const expectedRows: object[] = []
+for (const fullProgram of allPrograms) {
   const clientProgram = clientBySlug.get(fullProgram.slug)
   if (!clientProgram) fail(`missing ${fullProgram.slug}`)
 
@@ -76,7 +90,9 @@ for (const fullProgram of fullPrograms) {
     commissionRank: fullCommissionRank(fullProgram),
     payoutMethods: termsConfirmed(fullProgram) && fullProgram.payoutMethods?.length ? fullProgram.payoutMethods : undefined,
     payoutMinimum: termsConfirmed(fullProgram) ? fullProgram.payout.minimum : undefined,
+    status: fullProgram.status && fullProgram.status !== "active" ? fullProgram.status : undefined,
   }
+  expectedRows.push(expectedProjection)
   const normalizedClientProgram = {
     ...clientProgram,
     commission: {
@@ -120,26 +136,19 @@ for (const fullProgram of fullPrograms) {
   }
 }
 
-const raw = readFileSync(clientRegistryPath)
-
-/**
- * The browser gets this file whole, paused and closed programs included, so
- * no row of an unverified program may carry a cookie window, payout or
- * approval key, or a sentence of prose stating one.
- */
-const fullBySlug = new Map(allPrograms.map((p) => [p.slug, p]))
-for (const row of (JSON.parse(raw.toString("utf8")) as { programs: Record<string, unknown>[] }).programs) {
-  const full = fullBySlug.get(String(row.slug))
-  if (!full) fail(`client row ${String(row.slug)} is not in the registry`)
-  if (termsConfirmed(full)) continue
-  for (const key of ["cookieDays", "cookie_days", "payout", "payoutMethods", "payoutMinimum", "approval", "approvalTime"]) {
-    if (key in row) fail(`unverified ${full.slug} ships ${key} to the browser`)
-  }
-  if (row.shortDescription !== confirmedPitch(full, full.shortDescription)) {
-    fail(`unverified ${full.slug} ships a shortDescription with terms in it`)
-  }
+// The file itself, not only what the reader makes of it: nothing in it but the
+// packed projection.
+const raw = JSON.parse(readFileSync(clientRegistryPath, "utf8")) as { columns: Columns }
+const { generated_at } = JSON.parse(readFileSync(new URL("../src/lib/registry.json", import.meta.url), "utf8")) as { generated_at: string }
+const expected = { generated_at, count: allPrograms.length, categories: fullCategories, columns: toColumns(expectedRows) }
+if (!isDeepStrictEqual(raw, expected)) {
+  const names = [...new Set([...Object.keys(raw.columns), ...Object.keys(expected.columns)])]
+  const off = names.filter((name) => !isDeepStrictEqual(raw.columns[name], expected.columns[name]))
+  fail(`the file differs from the packed full registry: ${off.length ? `column ${off.join(", ")}` : "outside the columns"}`)
 }
-const gzipBytes = gzipSync(raw).byteLength
+
+// The bundler ships the JSON without the indentation the committed file has.
+const gzipBytes = gzipSync(JSON.stringify(raw)).byteLength
 const gzipBudget = Math.min(
   CLIENT_REGISTRY_GZIP_PER_PROGRAM * clientPrograms.length,
   CLIENT_REGISTRY_GZIP_CEILING

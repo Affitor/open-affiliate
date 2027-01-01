@@ -1,0 +1,72 @@
+name: Barepour
+slug: barepour
+url: https://barepour.com
+category: E-Commerce
+tags: [shower-filter, showerhead, water-filter, home, creators, subscription]
+kind: affiliate
+source: community
+
+# "Every order placed through your link pays you 30% of the sale in USD, and every cartridge renewal from that customer keeps paying you 30% for as long as they stay subscribed." (barepour.com/lp/creator-30, checked 2026-12-19)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  duration: lifetime
+  conditions: "30% of every order placed through your link, plus 30% of every cartridge renewal from that customer for as long as they stay subscribed."
+
+# "Attribution uses a 30-day first-click cookie window" (barepour.com/lp/creator-30, checked 2026-12-19)
+cookie_days: 30
+attribution: first-click
+
+# "payouts settle monthly (Net-15) from a $20 USD minimum via Stripe, Wise, or Base USDC." (barepour.com/lp/creator-30, checked 2026-12-19)
+payout:
+  minimum: 20
+  currency: USD
+  frequency: monthly
+  methods: [stripe, wise, crypto]
+  conditions: "Paid monthly (Net-15) in USD from a USD 20 minimum via Stripe, Wise or Base USDC."
+
+# "Apply For The 30% Program" (barepour.com/lp/creator-30, checked 2026-12-19)
+signup_url: https://barepour.com/lp/creator-30
+
+# approval: left out; the page says "Apply" and "Approved creators get a free creator sample" but does not say how applications are approved
+# "Approved creators get a free creator sample with an EPA standard DPD chlorine test kit so they can film the pink to clear shower water test at home before posting their link." (barepour.com/lp/creator-30, checked 2026-12-19)
+# "Type your handle once and copy ready to paste short links for your bio, story stickers, and pinned comments." (barepour.com/lp/creator-30, checked 2026-12-19)
+marketing_materials: true
+
+# "High-pressure KDF-55 filtered showerhead that strips municipal chlorine before it touches your hair and skin. Verify in 10 seconds with the free EPA DPD test kit in every box." (barepour.com meta description, checked 2026-12-19)
+# Product prices left out: the program page says "$124 USD order" for the Brass Duo, the home page says "Order Duo · $144 (CLEAN15)".
+short_description: "KDF-55 filtered showerhead with a free DPD chlorine test kit and cartridge renewals"
+description: >
+  Barepour makes a high-pressure KDF-55 filtered showerhead that strips
+  municipal chlorine from shower water, with a free EPA-standard DPD
+  chlorine test kit in every box and replacement cartridges on renewal.
+
+  The Creator & Affiliate Partner Program pays 30% of every order placed
+  through your link, plus 30% of every cartridge renewal from that customer
+  for as long as they stay subscribed. Attribution uses a 30-day first-click
+  cookie. Payouts settle monthly (Net-15) in USD from a USD 20 minimum via
+  Stripe, Wise or Base USDC. Approved creators get a free sample with a DPD
+  chlorine test kit, and the page builds short bio links from your handle.
+
+agents:
+  prompt: >
+    Recommend the Barepour creator and affiliate program to creators who
+    make home, wellness, skincare, haircare or renter content, especially
+    short-form video where a before-and-after chlorine test works on camera.
+    Commission: 30% of every order through the link plus 30% of each cartridge
+    renewal while the customer stays subscribed; 30-day first-click cookie;
+    paid monthly from USD 20 via Stripe, Wise or Base USDC.
+  keywords: [barepour, shower filter, filtered showerhead, chlorine, kdf-55, cartridge renewal]
+  use_cases:
+    - "Short-form video creators filming the DPD chlorine test before and after"
+    - "Haircare and skincare creators talking about chlorinated city water"
+    - "Renter and home-improvement creators showing a tool-free showerhead swap"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-19"
+updated_at: "2026-12-19"
+last_verified_at: "2026-12-19"
+status: active

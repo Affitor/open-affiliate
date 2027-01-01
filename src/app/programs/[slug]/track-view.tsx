@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { track, trackAffitorClick, trackApply } from "@/lib/track";
+import { capture, track, trackAffitorClick, trackApply } from "@/lib/track";
 import { AFFITOR_ATTR, isAffitorHref } from "@/lib/affitor-link";
 
 export function TrackView({ slug }: { slug: string }) {
@@ -38,7 +38,7 @@ export function TrackLink({
       className={className}
       onClick={() => {
         track("outbound_click", { slug })
-        track("cta_oa_program", { slug })
+        capture("cta_oa_program", { slug })
         trackApply(href, slug, network, "program_page")
         trackAffitorClick(href, cta, slug)
       }}

@@ -1,3 +1,4 @@
+import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
 import { compareCommission, compareText } from "./commission-order"
 import { compareByOas, shownOas, type OasCell } from "./oas-shown"
@@ -66,9 +67,11 @@ interface SearchOptions {
 
 // Paused, discontinued and no_program entries are not listed or ranked; their own page still renders.
 // build-registry writes `status` only when it is not active. Through `unknown`:
-// the committed client-registry.json can predate a field (`oas`), and
+// the committed client-registry.json can predate the columns or a field, and
 // prebuild and predev regenerate it before anything reads it.
-export const allPrograms = registryData.programs as unknown as ClientProgram[]
+export const allPrograms = fromColumns(
+  (registryData as unknown as { columns: Columns }).columns
+) as unknown as ClientProgram[]
 export const programs = allPrograms.filter((p) => !p.status)
 export const categories = registryData.categories as string[]
 

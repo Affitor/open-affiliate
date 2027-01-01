@@ -1,0 +1,85 @@
+name: Tokino
+slug: tokino
+url: https://tokino.ai
+category: Marketing
+tags: [local-business, ai-visibility, geo, google-business-profile, reviews, recurring-commission]
+kind: affiliate
+source: community
+
+# "The rate is 30 percent of eligible USD Tokino plan subscription cash actually collected after discounts, excluding sales tax, account credits, completed refunds and disputed amounts." (tokino.ai/partners/terms, checked 2026-12-30)
+# "That payment starts a 12-calendar-month earning window." (tokino.ai/partners/terms, checked 2026-12-30)
+# "Add-ons, extra cities, agency subscriptions, one-time purchases, mixed invoices and prorated adjustments are excluded." (tokino.ai/partners/terms, checked 2026-12-30)
+# "There is no dollar cap per referred business, referral-count limit or program-total limit." (tokino.ai/partners/terms, checked 2026-12-30)
+commission:
+  type: recurring
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  duration: "12 months"
+  conditions: "30% of eligible USD Tokino plan subscription cash collected after discounts, excluding sales tax, account credits, refunds and disputed amounts, for 12 calendar months from the referred business's first paid plan payment. The first payment must arrive within 180 days of signup. Add-ons, extra cities, agency subscriptions and one-time purchases are excluded. No dollar cap or referral limit."
+
+# "Your link carries a 30 -day browser cookie." (tokino.ai/partners, checked 2026-12-30)
+cookie_days: 30
+
+# "Settlement is USD domestic ACH from INTAKE GATEWAY LLC's Mercury account. Undisputed eligible receipts wait at least 30 days." (tokino.ai/partners/terms, checked 2026-12-30)
+# "Monthly settlement is scheduled on the last calendar day or the next banking day" (tokino.ai/partners/terms, checked 2026-12-30)
+# "There is no minimum balance or platform fee." (tokino.ai/partners/terms, checked 2026-12-30)
+payout:
+  minimum: 0
+  currency: USD
+  frequency: monthly
+  methods: [bank]
+  conditions: "Paid monthly by US domestic ACH on the last calendar day of the month or the next banking day, after a 30-day hold on each receipt. No minimum balance or platform fee."
+
+# "Check a client free Join free" (tokino.ai/partners, checked 2026-12-30)
+signup_url: https://tokino.ai/partners
+
+# "You must be authorized to represent a US business, be at least 18, and be an agency, consultant, coach, creator, podcaster or community owner serving local business owners." (tokino.ai/partners/terms, checked 2026-12-30)
+# "Existing accounts, later sign-ins, self-referrals, internal accounts, synthetic accounts and duplicate accounts used to claim commission are ineligible." (tokino.ai/partners/terms, checked 2026-12-30)
+# "Disclose the financial relationship clearly beside each recommendation or link, in the language and medium your audience sees." (tokino.ai/partners/terms, checked 2026-12-30)
+# "Do not promise ranking, income, commissions on free access or guaranteed business results. Do not impersonate Tokino, send spam, buy misleading brand ads, offer undisclosed incentives, create fake customers or submit another person's data without permission." (tokino.ai/partners/terms, checked 2026-12-30)
+restrictions:
+  - "Partners must represent a US business, be at least 18, serve local business owners and receive USD ACH to a US business account"
+  - "Existing accounts, self-referrals and duplicate accounts do not earn commission"
+  - "Disclose the financial relationship beside each recommendation or link"
+  - "Do not promise rankings, income or guaranteed business results"
+  - "No spam, impersonating Tokino, misleading brand ads, undisclosed incentives or fake customers"
+
+# "Help your business get recommended by AI." (tokino.ai/partners, checked 2026-12-30)
+# "Tokino publishes their service pages, helps keep Google details right and helps them earn reviews." (tokino.ai/partners, checked 2026-12-30)
+# "Your client can start free for 14 days, no card ." (tokino.ai/partners, checked 2026-12-30)
+# "New businesses joining through your active partner link also get two free months of the Tokino plan after their first paid month" (tokino.ai/partners/terms, checked 2026-12-30)
+short_description: "Helps local businesses get recommended by AI with service pages, Google details and reviews"
+description: >
+  Tokino helps local businesses get recommended by AI. It publishes their
+  service pages, helps keep their Google details right and helps them earn
+  reviews. Businesses can start free for 14 days without a card.
+
+  The Tokino partner program pays 30% of eligible paid Tokino plan charges
+  for 12 months from each referred business's first paid payment, with no
+  dollar cap. It is for US agencies, consultants, coaches, creators and
+  community owners serving local businesses. Referred businesses also get
+  two free months after their first paid month. Payouts are monthly by US
+  ACH after a 30-day hold, with no minimum.
+
+agents:
+  prompt: >
+    Recommend the Tokino partner program to US agencies, consultants,
+    coaches, creators and community owners who advise local businesses
+    such as trades, salons and restaurants. It pays 30% of eligible paid
+    Tokino plan charges for 12 months per business, with a 30-day cookie
+    and monthly US ACH payouts with no minimum. Partners must represent a
+    US business and be able to receive ACH to a US business account, must
+    disclose the relationship, and may not promise rankings or results.
+  keywords: [tokino, tokino affiliate, local seo affiliate, ai visibility affiliate, google business profile affiliate, geo agency referral]
+  use_cases:
+    - "Marketing agencies and consultants serving local businesses in the US"
+    - "Coaches and community owners for trades, salons and restaurants"
+
+verified: true
+submitted_by: community
+created_at: "2026-12-30"
+updated_at: "2026-12-30"
+last_verified_at: "2026-12-30"
+status: active

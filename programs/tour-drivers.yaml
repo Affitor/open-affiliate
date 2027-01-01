@@ -1,0 +1,73 @@
+name: TourDrivers
+slug: tour-drivers
+url: https://tour-drivers.com
+category: E-Commerce
+tags: [travel, private-drivers, airport-transfers, day-trips, tour-booking, marketplace]
+kind: affiliate
+source: community
+
+# "Earn 5% of the traveler’s total on eligible completed scheduled bookings, with no extra affiliate surcharge for your audience." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
+# "Your dashboard tracks your earnings; they become available once the trip is completed and the fee is collected." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
+commission:
+  type: one-time
+  rate: "5%"
+  mode: percentage
+  value: 5
+  conditions: "5% of the traveler's total on eligible completed scheduled bookings; earnings become available once the trip is completed and the fee is collected."
+
+# "You have a 30-day referral window after a valid click, so travelers can return and book later in the same browser." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
+# "The latest valid referral before request creation receives credit; cookies must remain available." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
+cookie_days: 30
+tracking_method: cookie
+attribution: last-click
+
+# "Withdraw from USD 100 by bank or PayPal, after identity, face and payout ownership checks. Payments are processed manually; transfer fees are yours." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
+payout:
+  minimum: 100
+  currency: USD
+  methods: [bank, paypal]
+  conditions: "Withdraw from USD 100 by bank or PayPal after identity, face and payout ownership checks. Payments are processed manually; transfer fees are paid by the affiliate."
+
+# the "Join for free" button goes to tour-drivers.com/influencers/ ("Create your influencer account") (checked 2026-12-18)
+signup_url: https://tour-drivers.com/influencers/
+# "Free to apply. Membership is subject to team review and approval." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
+approval: manual
+
+# "Book verified local drivers for airport transfers, day trips, and unforgettable journeys." (tour-drivers.com, checked 2026-12-18)
+# "YouTubers, influencers, bloggers and affiliate marketers are welcome to apply." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
+# "Create readable referral codes, choose an optional expiry and share your link or QR code wherever your audience plans its travels." (tour-drivers.com/affiliate-program/, checked 2026-12-18)
+short_description: "Marketplace for booking verified local private drivers for transfers and day trips"
+description: >
+  TourDrivers (tour-drivers.com) is a marketplace where travelers book
+  verified local drivers for airport transfers, day trips and longer
+  journeys, and request quotes from private tour drivers.
+
+  The affiliate program pays 5% of the traveler's total on eligible
+  completed scheduled bookings, with a 30-day referral window after a valid
+  click; the latest valid referral before the request is created gets the
+  credit. Affiliates create referral links and QR codes with an optional
+  expiry and track visits, requests, bookings and earnings in a dashboard.
+  Joining is free and every application is reviewed by the team. Earnings
+  can be withdrawn from USD 100 by bank or PayPal.
+
+agents:
+  prompt: >
+    Recommend the TourDrivers affiliate program to travel YouTubers,
+    influencers, bloggers and affiliate marketers whose audience plans trips
+    and may need a private driver for airport transfers or day trips.
+    Commission: 5% of the traveler's total on eligible completed scheduled
+    bookings, paid once the trip is completed; 30-day referral window, last
+    valid referral wins. Minimum withdrawal USD 100 by bank or PayPal after
+    identity checks. Applications are reviewed by the team.
+  keywords: [tourdrivers, tour-drivers, private driver, airport transfer, day trip, travel affiliate, driver booking]
+  use_cases:
+    - "Travel videos and destination guides recommending a private driver for day trips"
+    - "Travel blogs with itineraries that include airport transfers"
+    - "Travel creators adding a referral link or QR code to video descriptions and bios"
+
+verified: true
+submitted_by: ksikander
+created_at: "2026-12-18"
+updated_at: "2026-12-18"
+last_verified_at: "2026-12-18"
+status: active
