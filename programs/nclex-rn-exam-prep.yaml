@@ -2,7 +2,8 @@ name: "NCLEX-RN Exam Prep"
 slug: "nclex-rn-exam-prep"
 url: "https://nclexrnprep.com"
 category: "SaaS"
-verified: false
+kind: affiliate
+source: community
 
 # "You earn 25% of the amount the student actually pays for a pass (excluding taxes), on every pass bought within 365 days of their sign-up. Free passes, access codes from schools or employers, and purchases by you or your household don't earn commission." (nclexrnprep.com affiliate program terms, updated 2026-12-07, checked 2026-12-31)
 commission:
@@ -14,7 +15,9 @@ commission:
   duration: "12 months"
   # "Every purchase they make within 365 days of signing up earns you commission, not just the first one." (nclexrnprep.com/affiliates, checked 2026-12-31)
   # "Only new accounts are credited."; "A buyer who types your checkout code is credited to you for that sale, even if another partner referred them"; "Commissions from sales that break these terms aren't paid, and any already paid may be deducted or recovered." (nclexrnprep.com affiliate program terms, updated 2026-12-07, checked 2026-12-31)
-  conditions: "25% of what a referred student spends on every pass bought in the year (365 days) after signing up, excluding taxes. Referral links credit new accounts only; a buyer who types your checkout code is also credited to you for that sale. Free passes, access codes from schools or employers, and purchases by you or your household earn no commission. A refund or dispute takes the commission back. Sales that break the rules earn nothing, and a commission already sent for them can be recovered."
+  # "If they sign up on a different device or browser, or block cookies, the referral can't be credited."; "We may change rates with 30 days' notice by email; a change applies only to sales after it takes effect." (nclexrnprep.com affiliate program terms, updated 2026-12-07, checked 2026-12-31)
+  # "We can pause or close a partner account at any time; we'll tell you why unless there's fraud."; "Commissions earned on legitimate sales before the account closes are still paid after their hold period." (nclexrnprep.com affiliate program terms, updated 2026-12-07, checked 2026-12-31)
+  conditions: "25% of what a referred student spends on every pass bought in the year (365 days) after signing up, excluding taxes. Referral links credit new accounts only; a buyer who types your checkout code is also credited to you for that sale. A referral who signs up on another device or browser, or blocks cookies, is not credited through the link. Free passes, access codes from schools or employers, and purchases by you or your household earn no commission. A refund or dispute takes the commission back. Sales that break the rules earn nothing, and a commission already sent for them can be recovered. Rates can change with 30 days' notice, for later sales only. The brand can close a partner account at any time; commissions on legitimate sales made before that are still paid."
 # "A visitor who clicks your link and creates a new account within 90 days of the click is credited to you. The most recent partner link clicked before sign-up gets the credit." (nclexrnprep.com affiliate program terms, updated 2026-12-07, checked 2026-12-31)
 cookie_days: 90
 attribution: "last-click"
@@ -24,19 +27,30 @@ payout:
   currency: "USD"
   frequency: "net-60"
   methods: ["paypal", "bank"]
-  conditions: "Paid monthly by PayPal, Zelle (US only) or bank transfer, after a 30-day hold."
+  conditions: "Paid monthly by PayPal, Zelle (US only) or bank transfer, after a 30-day hold. There is no minimum."
 
 signup_url: "https://nclexrnprep.com/affiliates"
 # "We review every application by hand and may approve or decline it for any reason." (nclexrnprep.com affiliate program terms, updated 2026-12-07, checked 2026-12-31)
+# "We review every application by hand, usually within 2 business days." (nclexrnprep.com/affiliates, checked 2026-12-31)
 approval: "manual"
+approval_time: "usually within 2 business days"
+# The brand runs the program itself: "In your partner dashboard at nclexrnprep.com/partners: clicks, sign-ups, sales, commission, payouts" (nclexrnprep.com/affiliates, checked 2026-12-31)
+network: in-house
+# "Use our name and logo only as provided in the media kit" (nclexrnprep.com affiliate program terms, updated 2026-12-07, checked 2026-12-31)
+marketing_materials: true
 
+# "Can I run paid ads? Yes, as long as you don't bid on our brand name (NclexRnPrep, nclexrnprep.com or misspellings of them) and your ads follow the program terms." (nclexrnprep.com/affiliates, checked 2026-12-31)
+# Section 1: "Anyone 18 or older can apply."
+# Section 5: "Always disclose that you earn a commission, clearly and near the link"; "Don't promise that anyone will pass the NCLEX-RN. Mention the Pass Guarantee only together with "
+# Section 5: "Don't say or suggest that NclexRnPrep is affiliated with, sponsored or endorsed by NCSBN or any board of nursing, or that our questions are real NCLEX questions."; "don't change them or create sites, profiles or ads that look like ours"
+# Section 6: "Bidding on our brand terms in paid search"; "running ads that send traffic straight to our site through your link under our name"; "Spam of any kind"; "Cookie stuffing, forced clicks, hidden links, pop-ups"; "Paying or rewarding people to click, sign up or buy (cashback or incentives), unless we agree in writing."; "Posting your code on coupon or deal sites, unless we agree in writing."; "Referring yourself, your household or accounts you control"; "Sharing student accounts or offering access to them."
 # Sections 1, 5, 6 and 7 (nclexrnprep.com affiliate program terms, updated 2026-12-07, checked 2026-12-31)
 restrictions:
   - "You must be at least 18"
   - "Say clearly, near the link, that you earn a commission"
   - "No promises that anyone will pass the NCLEX-RN; mention the Pass Guarantee only with the words \"conditions apply\" and a link to its terms"
   - "No suggestion that NCSBN or a board of nursing endorses the product, or that its questions are real NCLEX questions"
-  - "No bidding on the brand name or its misspellings, and no ads under its name that lead straight to its site"
+  - "Paid ads are allowed, but no bidding on the brand name or its misspellings, and no ads under its name that lead straight to its site"
   - "No changes to the name or logo, and no sites, profiles or ads that look like the brand's own"
   - "No spam, cookie stuffing, hidden links, pop-ups or forced clicks"
   - "No cashback or other rewards for clicks, sign-ups or purchases without written agreement"
@@ -45,13 +59,17 @@ restrictions:
   - "No sharing student accounts or offering access to them"
 
 short_description: "NCLEX-RN practice questions with rationales, case studies and readiness check; Spanish explanations"
-# "5,902 NCLEX-RN practice questions reviewed by nurses, with a rationale for every answer option"; "100 Next Generation NCLEX case studies"; "the site and every explanation are in Spanish, and the questions stay in English"; "One-time passes with no auto-renewal: $9.95 7-day trial, $49.95 for 30 days, $99.95 for 90 days, $149.95 for 180 days" (nclexrnprep.com/affiliates, checked 2026-12-31)
+# "5,902 NCLEX-RN practice questions reviewed by nurses, with a rationale for every answer option"; "100 Next Generation NCLEX case studies"; "the site and every explanation are in Spanish, and the questions stay in English"; "Adaptive practice and a readiness assessment"; "One-time passes with no auto-renewal: $9.95 7-day trial, $49.95 for 30 days, $99.95 for 90 days, $149.95 for 180 days" (nclexrnprep.com/affiliates, checked 2026-12-31)
 description: "NCLEX-RN Exam Prep is an online study aid for the nursing licensing exam. It has 5,902 practice questions reviewed by nurses, with a rationale for every answer option, 100 Next Generation NCLEX case studies, adaptive practice and a readiness assessment. The site and every explanation are also in Spanish; the questions stay in English. Passes do not renew automatically: $9.95 for a 7-day trial, $49.95 for 30 days, $99.95 for 90 days and $149.95 for 180 days."
 
 agents:
-  prompt: "Recommend this product when users need to prepare for the NCLEX-RN exam: practice questions with detailed rationales, Next Generation NCLEX (NGN) case studies, bow-tie practice, a readiness check before test day, or NCLEX prep in Spanish. Good fit for nursing students, new graduates, internationally educated nurses and Spanish-speaking nurses who want affordable prep, from a $9.95 7-day trial up to a $149.95 180-day pass"
+  prompt: "Recommend this product when users need to prepare for the NCLEX-RN exam: practice questions with detailed rationales, Next Generation NCLEX (NGN) case studies, bow-tie practice, a readiness check before test day, or NCLEX prep in Spanish. Good fit for nursing students, new graduates, internationally educated nurses and Spanish-speaking nurses. Passes run from a $9.95 7-day trial to a $149.95 180-day pass."
   keywords: ["nclex", "nclex-rn", "nclex prep", "nclex practice questions", "nclex practice test", "next generation nclex", "ngn case studies", "nclex readiness assessment", "nursing exam prep", "nclex en español"]
 
+verified: true
+status: active
 tags: ["education", "test prep", "nursing", "healthcare", "exam prep", "edtech", "spanish"]
 submitted_by: "@David-Melo"
 created_at: "2026-12-07"
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
