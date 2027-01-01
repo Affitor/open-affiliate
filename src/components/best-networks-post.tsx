@@ -32,7 +32,7 @@ function NetworkSection({ entry: e, index, post }: { entry: NetworkEntry; index:
       {text}
     </PostApplyLink>
   );
-  const notRead = "Not read: its pages are off limits to our checks, so each program's own terms apply";
+  const notRead = "Not quoted here; each program's own terms apply";
   return (
     <section id={e.network} data-post-network={e.network} className="scroll-mt-20 pt-10">
       <h2 className={h2}>
@@ -246,10 +246,6 @@ export function BestNetworksPost({ path }: { path: string }) {
             <p data-how-we-chose className={`${prose} mt-4`}>
               {post.howWeChose} Rankings are never paid for.{" "}
               <Link href="/networks" prefetch={false} className={linkClass}>See every network</Link>.
-            </p>
-            <p data-left-out className={`${prose} mt-4`}>
-              {post.leftOut.text}{" "}
-              <a href={post.leftOut.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{post.leftOut.anchor}</a>.
             </p>
           </section>
 

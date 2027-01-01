@@ -27,6 +27,7 @@ import { NETWORKS_POST, NETWORKS_POST_PATH, networkEntries, networkReadMoreLinks
 import { BestNetworksPost, networkHref } from "../src/components/best-networks-post"
 import { parseNotes, termNotes } from "../src/lib/term-notes"
 import { NETWORK_META } from "../src/lib/network-meta"
+import { NETWORK_TERMS, NETWORK_TERMS_SKIPPED } from "../src/lib/network-terms"
 import { programs as allPrograms } from "../src/lib/programs"
 import { blockedReason } from "./blocked-hosts"
 import {
@@ -704,7 +705,8 @@ test("the networks post lists only networks that pay partners, with terms quoted
   for (const e of entries) {
     const website = NETWORK_META[e.network].website!
     // A network's terms are read only when its host is not blocked, and every blocked one says so.
-    assert.equal(e.terms === null, blockedReason(website) !== null, `${e.network}: terms ${e.terms ? "read" : "missing"} but host ${blockedReason(website) ? "blocked" : "allowed"}`)
+    const unread = blockedReason(website) ?? NETWORK_TERMS_SKIPPED[e.network] ?? null
+    assert.equal(e.terms === null, unread !== null, `${e.network}: terms ${e.terms ? "read" : "missing"}, reason not to read: ${unread ?? "none"}`)
     for (const c of e.terms ? [e.terms.join, e.terms.paid] : []) {
       assert.equal(blockedReason(c.source), null, `${e.network}: ${c.source} is blocked`)
       assert.match(c.checked, /^\d{4}-\d{2}-\d{2}$/)
@@ -757,9 +759,9 @@ test("the networks post page: one tracked link per network, example programs tra
   const faq = networksFaq(entries)
   assert.deepEqual(ld["@graph"].find((n: { "@type": string }) => n["@type"] === "FAQPage").mainEntity.map((q: { name: string }) => q.name), faq.map((f) => f.q))
   assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), />[^<]*\b(undefined|NaN|null)\b[^<]*</)
-  // A network left out is not among the entries, and the page links the notice that says why.
-  assert.ok(!entries.some((e) => NETWORKS_POST.leftOut.text.startsWith(e.name)))
-  assert.ok(html.includes(NETWORKS_POST.leftOut.text) && html.includes(`href="${NETWORKS_POST.leftOut.href}"`))
+  // Shutting down, so not listed; no claim rests on a page we do not read.
+  assert.ok(!entries.some((e) => e.network === "lemonsqueezy"))
+  for (const key of Object.keys(NETWORK_TERMS_SKIPPED)) assert.ok(!(key in NETWORK_TERMS) && !(key in NETWORK_CAPTURES), `${key}: a claim or capture from a page we do not read`)
   // In the blog index and the sitemap.
   assert.ok(blogEntries().posts.some((e) => e.href === NETWORKS_POST_PATH))
   assert.ok(sitemap().some((e) => e.url === `https://openaffiliate.dev${NETWORKS_POST_PATH}`))

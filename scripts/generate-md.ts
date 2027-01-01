@@ -1422,7 +1422,7 @@ function networksPostMd(): string {
     section(mdEscape(post.lookFor.heading), [mdEscapeProse(post.lookFor.intro), post.lookFor.criteria.map((c) => `- **${mdEscape(c.name)}:** ${mdEscapeProse(c.text)}${c.link ? ` ${mdEscape(c.link.label)}: ${BASE}${c.link.href}` : ""}`).join("\n")].join("\n\n")),
     section("Networks", sections),
     section(mdEscape(post.softwareHeading), [mdEscapeProse(post.softwareText), softwareEntries().map((s) => `- [${mdEscape(s.name)}](${BASE}${networkPath(s.network)}.md): ${s.programs} programs`).join("\n")].join("\n\n")),
-    section("How we chose", `${mdEscapeProse(post.howWeChose)} Rankings are never paid for.\n\n${mdEscapeProse(post.leftOut.text)} ${mdEscape(post.leftOut.anchor)}: ${post.leftOut.href}`),
+    section("How we chose", `${mdEscapeProse(post.howWeChose)} Rankings are never paid for.`),
     `${AFFITOR_LINE.before}${AFFITOR_LINE.anchor}${AFFITOR_LINE.after} ${mdUrl(affitorUrl("blog", post.slug, AFFITOR_MARKETPLACE))}`,
     section("Read more", networkReadMoreLinks().map((l) => `- [${mdEscape(l.label)}](${BASE}${l.href}.md)`).join("\n")),
     section("FAQ", faq.map((f) => `### ${f.q.replace(/#/g, "\\#")}\n\n${f.a}`).join("\n\n")),

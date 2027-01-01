@@ -99,7 +99,7 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
     name: "Lemon Squeezy",
     kind: "marketplace",
     description:
-      "Shutting down: closed to new store sign-ups, and stops processing payments on March 31, 2027. A merchant of record with an Affiliate Hub.",
+      "Merchant of record for software and digital products, with an Affiliate Hub where affiliates browse and join store programs.",
     website: "https://www.lemonsqueezy.com",
     logo: "/logos/lemon-squeezy.jpg",
   },
@@ -114,7 +114,7 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
   awin: {
     name: "Awin",
     kind: "marketplace",
-    description: "Global affiliate network where publishers join advertisers' programs from one account; ShareASale has closed and its accounts moved to Awin.",
+    description: "Global affiliate network where publishers join advertisers' programs from one account; Awin also owns ShareASale.",
     website: "https://www.awin.com",
     logo: "/logos/networks/awin.png",
   },

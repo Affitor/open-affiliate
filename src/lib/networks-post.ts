@@ -38,8 +38,6 @@ export interface NetworksPost {
   softwareHeading: string
   softwareText: string
   howWeChose: string
-  /** A network the registry still holds but the post leaves out, with the page that says why. */
-  leftOut: { text: string; anchor: string; href: string }
   /** BestList slugs, then guide slugs, for "Read more". */
   related: string[]
   guides: string[]
@@ -50,9 +48,9 @@ export const NETWORKS_POST: NetworksPost = {
   checked: "2026-12-31",
   title: (n, year) => `${n} Best Affiliate Networks in ${year}`,
   description:
-    "The best affiliate networks for partners, from PartnerStack and Impact to CJ and Awin: how each pays, how you join, and real programs on each one.",
+    "The best affiliate networks for partners, from PartnerStack and Impact to CJ and Awin: how many programs each one carries, what to check, and examples.",
   intro:
-    "An affiliate network gives you one partner account for many brands' programs and pays you on their behalf. These are the networks in our registry that do both, with how each pays and how you join, from their own pages.",
+    "An affiliate network gives you one partner account for many brands' programs and pays you on their behalf. These are the networks in our registry that do both, with how many programs we list on each and examples you can join.",
   lookFor: {
     heading: "How to choose an affiliate network",
     intro: "Networks differ less in their pitch than in their terms. Check these before you open an account:",
@@ -68,7 +66,7 @@ export const NETWORKS_POST: NetworksPost = {
       },
       {
         name: "How you join",
-        text: "Some networks vet every applicant or ask for a deposit, and each brand on a network can still review you before you get a link.",
+        text: "A network can review you before it opens your account, and each brand on it can still review you before you get a link.",
       },
       {
         name: "Network or software",
@@ -86,8 +84,8 @@ export const NETWORKS_POST: NetworksPost = {
     {
       network: "impact",
       partnerUrl: "https://impact.com/partners/affiliate-partners/",
-      why: "Impact (impact.com) is a partnership platform whose {affiliate marketplace} connects publishers with brands across many categories, and tracks and pays partners for them.",
-      verdict: "A fit for publishers who want many large brands under one account.",
+      why: "Impact (impact.com) is a partnership platform with an {affiliate marketplace}, where you apply to each brand's program.",
+      verdict: "Payout and approval terms differ by brand here, so open a program below and check its own.",
     },
     {
       network: "affitor",
@@ -104,27 +102,21 @@ export const NETWORKS_POST: NetworksPost = {
     {
       network: "awin",
       partnerUrl: "https://www.awin.com/us/publishers/content-creator-influencer",
-      why: "Awin is a global affiliate network, now also home to former ShareASale accounts, where {publishers} join advertisers' programs from one account, from websites to social channels.",
-      verdict: "A fit for content creators, including those without a website.",
+      why: "Awin is an affiliate network where {publishers} join advertisers' programs from one account.",
+      verdict: "Read Awin's own sign-up and payment pages before you join; we do not quote them.",
     },
     {
       network: "cj-affiliate",
       partnerUrl: "https://www.cj.com/publisher",
-      why: "CJ Affiliate, formerly Commission Junction, is an affiliate network where {publishers} apply to advertisers' programs from one account.",
-      verdict: "A fit for publishers working with established brands, with payouts in many currencies.",
+      why: "CJ Affiliate is an affiliate network where {publishers} apply to advertisers' programs from one account.",
+      verdict: "Read CJ's own payment page before you join; we do not quote it.",
     },
   ],
   softwareHeading: "Affiliate networks and affiliate software",
   softwareText:
     "Affiliate software is not a network. A brand runs its own program on it, approves you and pays you itself, so there is no network account to open and no marketplace to browse. These programs in our registry run on affiliate software:",
   howWeChose:
-    "We listed every affiliate network in the OpenAffiliate registry that runs a marketplace partners join and pays partners itself, ordered by how many live programs we list on each. How each one pays and how you join come from its own public pages, which we quote and date in our data; a network whose terms bar automated reading is shown without them. The example programs are the highest-scoring verified programs on each network.",
-  // Read 2026-12-31: "we've closed new store sign-ups, and Lemon Squeezy will stop processing payments on March 31, 2027."
-  leftOut: {
-    text: "Lemon Squeezy is left out: it has closed new store sign-ups and stops processing payments on March 31, 2027.",
-    anchor: "Read its announcement",
-    href: "https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy",
-  },
+    "We listed the affiliate networks in the OpenAffiliate registry that run a marketplace partners join and pay partners themselves, ordered by how many live programs we list on each. Lemon Squeezy is not included. We show how a network pays and how you join only where its pages can be read by our checks; for the others, go by each program's own terms. The example programs are the highest-scoring verified programs on each network.",
   related: ["saas-affiliate-programs", "recurring-affiliate-programs", "rewardful-affiliate-programs"],
   guides: ["what-is-affiliate-marketing", "how-to-start-affiliate-marketing"],
 }
@@ -136,7 +128,7 @@ export interface NetworkEntry {
   /** Live programs on the network in the registry, and how many are verified. */
   programs: number
   verified: number
-  /** What the network's own pages say; null when we do not read them (its host is on schema/blocked-hosts.json). */
+  /** What the network's own pages say; null when we do not read them (see network-terms.ts). */
   terms: NetworkTerms | null
   /** Up to EXAMPLES verified programs with fresh terms, in byOas order (OAS, then commission). */
   examples: Program[]
@@ -204,17 +196,10 @@ export function networksFaq(entries: NetworkEntry[], esc: (t: string) => string 
       a: `Each network sets its own schedule and methods. ${paid.map((e) => `${esc(e.name)}: ${esc(e.terms!.paid.text.replace(/\.$/, ""))}.`).join(" ")}${notRead.length ? ` We do not read ${andList(notRead)}'s pages, so their programs' own terms apply.` : ""}`,
     })
   }
-  const awin = entries.find((e) => e.network === "awin")
   faq.push({
     q: "Do affiliate networks charge partners?",
-    a: `Some do. ${awin?.terms ? "Awin asks for a small deposit to join, refunded at your first payment threshold. " : ""}${entries.some((e) => e.network === "affitor" && e.terms) ? "Affitor can take a fee on a withdrawal, shown before you confirm it. " : ""}Read each network's payout page before you count on a figure.`,
+    a: `Some do. ${entries.some((e) => e.network === "affitor" && e.terms) ? "Affitor can take a fee on a withdrawal, shown before you confirm it. " : ""}Read each network's payout page before you count on a figure.`,
   })
-  if (awin?.terms) {
-    faq.push({
-      q: "Can I join an affiliate network without a website?",
-      a: "Awin says a website is not required and accepts social channels. On other networks, check the sign-up rules and each program's own terms, which can ban some channels.",
-    })
-  }
   return faq
 }
 

@@ -1,3 +1,4 @@
+import { NETWORK_TERMS_SKIPPED } from "./network-terms"
 import { AFFITOR_MARKETPLACE } from "./affitor-link"
 
 /**
@@ -175,14 +176,11 @@ const network = (key: string, url: string): Capture => ({
 })
 
 export const NETWORK_CAPTURES: Record<string, Capture> = {
-  impact: network("impact", "https://impact.com/partners/affiliate-partners/"),
-  "cj-affiliate": network("cj-affiliate", "https://www.cj.com/publisher"),
-  awin: network("awin", "https://www.awin.com/us/publishers/content-creator-influencer"),
-  lemonsqueezy: network("lemonsqueezy", "https://docs.lemonsqueezy.com/help/affiliates/becoming-an-affiliate"),
   affitor: network("affitor", `${AFFITOR_MARKETPLACE}`),
 }
 
 export const NETWORK_CAPTURE_SKIPPED: Record<string, string> = {
+  ...NETWORK_TERMS_SKIPPED,
   partnerstack: "partnerstack.com is on our blocked-hosts list (its platform terms bar automated access)",
   dub: "dub.co is on our blocked-hosts list (Dub network listings are never fetched by our lanes)",
 }
