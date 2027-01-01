@@ -28,6 +28,8 @@ payout:
   currency: USD
   conditions: "Paid out automatically through Creem."
 
+# "Browser CSV / QFX / OFX and Error OL-221 repair are free forever."; "15 Free PDF Pages / Mo" (file2qbo.com/pricing, checked 2026-12-31)
+# "Complimentary Pro account for QuickBooks educators & ProAdvisors." (file2qbo.com/affiliates, checked 2026-12-31)
 short_description: "Converts bank statements, CSV and QFX files to QuickBooks .qbo files"
 description: >
   File2QBO converts PDF bank statements and CSV, QFX, OFX and QIF files into
@@ -50,7 +52,16 @@ agents:
     - "When a bookkeeping newsletter compares CSV and PDF to QBO converters"
     - "When an accounting creator covers fixing QuickBooks Error OL-221 or QFX/OFX imports"
 
-verified: false
+verified: true
 submitted_by: "@BriskyGates"
 created_at: "2027-01-01"
+not_published:
+  commission.duration: "2026-12-31"
+  payout.minimum: "2026-12-31"
+  payout.methods: "2026-12-31"
+  payout.frequency: "2026-12-31"
+  approval: "2026-12-31"
+  restrictions: "2026-12-31"
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
 status: active

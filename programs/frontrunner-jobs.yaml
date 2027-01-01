@@ -28,12 +28,13 @@ network: in-house
 
 # "Each share is held for 30 days. If the payment is refunded or disputed, its share is taken back."; "Smaller amounts carry over." (jobsfrontrunner.com/partners, checked 2026-12-31)
 # "Once $25 is ready it is sent to you by itself, by bank transfer, PayPal or Wise." (same, checked 2026-12-31)
+# "You type one code from your email and say where your money goes." (same, checked 2026-12-31)
 # No fixed schedule is stated, so payout.frequency is left out.
 payout:
   minimum: 25
   currency: USD
   methods: [bank, paypal, wise]
-  conditions: "Each share is held for 30 days, and is taken back if the payment is refunded or disputed. It is sent automatically once $25 is ready; smaller amounts carry over."
+  conditions: "Each share is held for 30 days, and is taken back if the payment is refunded or disputed. It is sent automatically once $25 is ready; smaller amounts carry over. Before the first payout you confirm your email with a code and add your bank, PayPal or Wise details."
 
 # "You cannot earn on your own payments, or on accounts you made yourself." (jobsfrontrunner.com/partners, checked 2026-12-31)
 # "Tell your readers that you may earn from the link. Do not send spam, bid on our name in ads, or present yourself as Frontrunner." (same, checked 2026-12-31)
@@ -44,11 +45,14 @@ restrictions:
   - "No ads bidding on the Frontrunner name"
   - "Do not present yourself as Frontrunner"
 
-short_description: "AI job search agent that reaches the people hiring from your own LinkedIn and Gmail"
+# "the service suggests people who may be relevant to it and drafts a LinkedIn message, an email or both for each of them" (jobsfrontrunner.com/terms, checked 2026-12-31)
+# "Reaches multiple people hiring for the role from your LinkedIn and Gmail"; "Every new role is checked against your skills" (jobsfrontrunner.com, checked 2026-12-31)
+# "It can join, get your link and read your money, by our API or at https://jobsfrontrunner.com/mcp/partners."; "Your link works at once." (jobsfrontrunner.com/partners, checked 2026-12-31)
+short_description: "AI job search agent that contacts people about a job from your own LinkedIn and Gmail"
 description: >
   Frontrunner Jobs is an AI job search agent. It finds roles that fit a person's
-  resume and reaches the hiring manager and recruiter from the person's own
-  LinkedIn and Gmail. Partners earn 30% of every charge to the people they refer,
+  resume, then suggests people who may be relevant to a job and drafts messages
+  to them that go out from the person's own LinkedIn and Gmail. Partners earn 30% of every charge to the people they refer,
   renewals included. A partner joins on the web page, by API or by MCP, and gets
   the link at once.
 
@@ -62,6 +66,11 @@ agents:
     - "When a user runs a job board, career blog or newsletter and wants recurring income from it"
     - "When a career coach or a college recommends a job search tool to people looking for work"
 
-verified: false
+verified: true
+status: active
 submitted_by: "@redmont"
 created_at: "2026-12-31"
+not_published:
+  payout.frequency: "2026-12-31"
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"

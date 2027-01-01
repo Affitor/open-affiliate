@@ -2,8 +2,11 @@ name: Wordfully
 slug: wordfully
 url: https://www.wordfully.ai
 category: AI
+kind: affiliate
+source: community
 tags: [ai-writing, grammar-checker, browser-extension, writing]
 
+# "You earn 30% of every payment a referred customer makes for 12 months from their first payment." (wordfully.ai/affiliates, checked 2026-12-31)
 commission:
   type: recurring
   rate: "30%"
@@ -12,15 +15,18 @@ commission:
   currency: USD
   duration: "12 months"
   # "Commission is calculated on the amount actually paid after the audience discount, excluding tax. Both monthly and yearly Pro payments count."; "Only new accounts count."; "Refunded or disputed payments do not earn commission." (wordfully.ai/affiliates, checked 2026-12-31)
-  conditions: "30% of every Pro subscription charge to a referred customer, after the first-purchase discount and excluding tax, for 12 months from their first purchase. Only new accounts count. Refunded or disputed charges earn no commission."
+  # "A renewal exactly 12 months after the first payment is outside that period." (wordfully.ai/affiliates, checked 2026-12-31)
+  conditions: "30% of every Pro subscription charge to a referred customer, after the first-purchase discount and excluding tax, for 12 months from their first purchase; a yearly renewal at 12 months falls outside that period. Only new accounts count. Refunded or disputed charges earn no commission."
 
+# "Attribution uses a 365-day cookie." (wordfully.ai/affiliates, checked 2026-12-31)
 # "If someone clicks two affiliate links, the latest click wins until their first payment." (wordfully.ai/affiliates, checked 2026-12-31)
 cookie_days: 365
 attribution: last-click
 signup_url: https://www.wordfully.ai/affiliates
+# "Approval is manual."; "We review applications by hand and reply by email." (wordfully.ai/affiliates, checked 2026-12-31)
 approval: manual
 
-# "We pay monthly after a 30-day hold, once your payable balance reaches $50 USD." (wordfully.ai/affiliates, checked 2026-12-31)
+# "We pay monthly after a 30-day hold, once your payable balance reaches $50 USD."; "PayPal is the default; bank transfer via Wise is available on request." (wordfully.ai/affiliates, checked 2026-12-31)
 payout:
   minimum: 50
   currency: USD
@@ -28,14 +34,18 @@ payout:
   methods: [paypal, wise]
   conditions: "Each commission becomes payable 30 days after the customer's payment, if it is not refunded or disputed. PayPal is the default; bank transfer through Wise is available on request."
 
+# "No spam or self-referrals. Your payout email must differ from the customer’s email. Disclose your affiliate links." (wordfully.ai/affiliates, checked 2026-12-31)
 restrictions:
   - "No spam"
   - "No self-referrals"
+  - "Your payout email must differ from the customer's email"
   - "Disclose affiliate links"
 
+# The brand takes applications and pays partners itself: "you receive a referral link in this format: https://www.wordfully.ai/c/<code>"; "You receive a monthly statement with each payout." (wordfully.ai/affiliates, checked 2026-12-31)
 network: in-house
 
 short_description: "AI writing assistant: a grammar checker and browser extension"
+# "Wordfully checks grammar, suggests wording and helps you prepare text for publishing." (wordfully.ai/terms, checked 2026-12-31)
 description: >
   Wordfully is an AI writing assistant with a website and a browser
   extension. It checks grammar, suggests wording and helps people prepare text
@@ -57,6 +67,9 @@ agents:
     - "Writers who want wording suggestions"
     - "Creators making writing, study or productivity content"
 
-verified: false
+verified: true
 submitted_by: "@vlbaluk"
 created_at: "2026-11-15"
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
+status: active
