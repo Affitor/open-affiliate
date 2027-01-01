@@ -22,12 +22,11 @@ import { AFFITOR_ATTR, AFFITOR_MARKETPLACE, affitorUrl } from "../src/lib/affito
 
 const blogAffitorHref = (slug: string) => affitorUrl("blog", slug, AFFITOR_MARKETPLACE)
 import { requires, AFFITOR_LINE, guideReadMoreLinks, NOT_RECORDED, NOT_STATED, PROS_CONS_MAX, READ_MORE_COUNT, STATED_TWO_WAYS, picksSentence, readMoreLinks, requirementsText, twoValueText, programDetails, prosCons, splitLink, standardFaq, tableRow, typeSplit, listCampaign, listReadMoreLinks } from "../src/lib/best-standard"
-import { CAPTURES, CAPTURE_SKIPPED, NETWORK_CAPTURES, NETWORK_CAPTURE_SKIPPED } from "../src/lib/best-captures"
+import { CAPTURES, CAPTURE_SKIPPED } from "../src/lib/best-captures"
 import { NETWORKS_POST, NETWORKS_POST_PATH, networkEntries, networkReadMoreLinks, networksFaq } from "../src/lib/networks-post"
 import { BestNetworksPost, networkHref } from "../src/components/best-networks-post"
 import { parseNotes, termNotes } from "../src/lib/term-notes"
 import { NETWORK_META } from "../src/lib/network-meta"
-import { NETWORK_TERMS, NETWORK_TERMS_SKIPPED } from "../src/lib/network-terms"
 import { programs as allPrograms } from "../src/lib/programs"
 import { blockedReason } from "./blocked-hosts"
 import {
@@ -693,7 +692,7 @@ test("only the posts that opt in render the standard layout", () => {
 
 // ---------- /best/affiliate-networks -----------------------------------------
 
-test("the networks post lists only networks that pay partners, with terms quoted from their own unblocked pages", () => {
+test("the networks post lists only networks that pay partners, and states the same registry facts for each", () => {
   const entries = networkEntries()
   assert.ok(entries.length >= 5, `${entries.length} networks`)
   const keys = entries.map((e) => e.network)
@@ -703,21 +702,6 @@ test("the networks post lists only networks that pay partners, with terms quoted
   // Most live programs first.
   for (let i = 1; i < entries.length; i++) assert.ok(entries[i - 1].programs >= entries[i].programs)
   for (const e of entries) {
-    const website = NETWORK_META[e.network].website!
-    // A network's terms are read only when its host is not blocked, and every blocked one says so.
-    const unread = blockedReason(website) ?? NETWORK_TERMS_SKIPPED[e.network] ?? null
-    assert.equal(e.terms === null, unread !== null, `${e.network}: terms ${e.terms ? "read" : "missing"}, reason not to read: ${unread ?? "none"}`)
-    for (const c of e.terms ? [e.terms.join, e.terms.paid] : []) {
-      assert.equal(blockedReason(c.source), null, `${e.network}: ${c.source} is blocked`)
-      assert.match(c.checked, /^\d{4}-\d{2}-\d{2}$/)
-      assert.ok(Date.parse(NETWORKS_POST.checked) - Date.parse(c.checked) <= 90 * 86_400_000, `${e.network}: terms read ${c.checked}`)
-      assert.ok(c.quote.length > 10 && c.text.length > 10)
-    }
-    const capture = NETWORK_CAPTURES[e.network]
-    if (capture) {
-      assert.equal(blockedReason(capture.url), null, `${e.network}: captured a blocked host`)
-      assert.ok(existsSync(join(process.cwd(), "public", capture.src)), `${e.network}: ${capture.src} missing`)
-    } else assert.ok(NETWORK_CAPTURE_SKIPPED[e.network], `${e.network}: no capture and no recorded reason`)
     for (const p of e.examples) assert.ok(p.verified && p.network === e.network)
   }
   const NUMBER_WORDS = /\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|half|dozen)\b/i
@@ -759,9 +743,13 @@ test("the networks post page: one tracked link per network, example programs tra
   const faq = networksFaq(entries)
   assert.deepEqual(ld["@graph"].find((n: { "@type": string }) => n["@type"] === "FAQPage").mainEntity.map((q: { name: string }) => q.name), faq.map((f) => f.q))
   assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), />[^<]*\b(undefined|NaN|null)\b[^<]*</)
-  // Shutting down, so not listed; no claim rests on a page we do not read.
+  // Shutting down, so not listed.
   assert.ok(!entries.some((e) => e.network === "lemonsqueezy"))
-  for (const key of Object.keys(NETWORK_TERMS_SKIPPED)) assert.ok(!(key in NETWORK_TERMS) && !(key in NETWORK_CAPTURES), `${key}: a claim or capture from a page we do not read`)
+  // One set of facts for every network, Affitor included: no payout or joining line, no capture of anyone's page.
+  const labels = entries.map((e) => [...html.slice(html.indexOf(`data-post-network="${e.network}"`)).split("data-post-network=")[1].split('id="networks-and-software"')[0].matchAll(/<strong[^>]*>([^<]+:)<\/strong>/g)].map((m) => m[1]))
+  for (const l of labels) assert.deepEqual(l, ["Type:", "Programs in OpenAffiliate:"])
+  assert.equal(html.split("data-capture-fallback").length - 1, entries.length)
+  assert.doesNotMatch(html, /How partners get paid|currencies|deposit|media\/best\/networks/)
   // In the blog index and the sitemap.
   assert.ok(blogEntries().posts.some((e) => e.href === NETWORKS_POST_PATH))
   assert.ok(sitemap().some((e) => e.url === `https://openaffiliate.dev${NETWORKS_POST_PATH}`))

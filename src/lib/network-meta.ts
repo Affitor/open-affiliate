@@ -114,7 +114,7 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
   awin: {
     name: "Awin",
     kind: "marketplace",
-    description: "Global affiliate network where publishers join advertisers' programs from one account; Awin also owns ShareASale.",
+    description: "Global affiliate network where publishers join advertisers' programs from one account.",
     website: "https://www.awin.com",
     logo: "/logos/networks/awin.png",
   },
