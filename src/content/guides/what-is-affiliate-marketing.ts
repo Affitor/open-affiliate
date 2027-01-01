@@ -23,7 +23,7 @@ export const guide: GuidePost = {
     {
       heading: "Who is involved",
       paragraphs: [
-        "Every sale involves the brand that sells the product, the affiliate who recommends it, and the customer who buys. Many programs add an affiliate network or tracking platform that records clicks and sales and pays affiliates on the brand's behalf; others run the program themselves.",
+        "Every sale involves the brand that sells the product, the affiliate who recommends it, and the customer who buys. Many programs add an affiliate network or tracking platform that records clicks and sales, and some of them also pay affiliates on the brand's behalf; others run the program themselves.",
         "A tracking link carries your ID. When a reader clicks it, the brand records the visit, often with a cookie, and a purchase within the cookie window is credited to you. A longer window gives a reader more time to decide while the sale still counts as yours.",
       ],
     },
@@ -60,7 +60,7 @@ export const guide: GuidePost = {
     {
       heading: "In-house programs and networks",
       paragraphs: [
-        "Some brands run their affiliate program themselves, so you sign up on their site and they pay you directly. Others list their program on a network or run it on affiliate software, which handles approval, tracking and payouts. Each program page on OpenAffiliate says which one a brand uses.",
+        "Some brands run their affiliate program themselves, so you sign up on their site and they pay you directly. Others list their program on a network or run it on affiliate software: the software tracks referrals, and some tools also pay affiliates for the brand. Program pages on OpenAffiliate show the network or software where we have it on record; check the brand's own terms to confirm.",
       ],
     },
   ],
@@ -127,7 +127,7 @@ export const guide: GuidePost = {
     },
     {
       q: "What is the difference between an affiliate program and an affiliate network?",
-      a: "A program is one brand's offer: its commission, cookie and rules. A network or affiliate platform hosts many brands' programs and handles tracking and payouts for them. Some brands run their program themselves instead.",
+      a: "A program is one brand's offer: its commission, cookie and rules. A network or affiliate platform hosts many brands' programs and tracks their referrals; some also pay affiliates for the brand. Some brands run their program themselves instead.",
     },
     {
       q: "Is a recurring commission better than a one-time one?",
