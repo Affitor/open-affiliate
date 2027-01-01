@@ -191,6 +191,7 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   "pineapple-builder": "10% is the customer's discount",
   plansom: "30% is an invitation-only Elite rate",
   "press-mage": "25% and 30% are invitation-only levels",
+  pushary: "10% is on the sales of creators they invite",
   reelscut: "15% is the customer's discount",
   scalenut: "30%-50% headline and 40% Premium tier, not a step",
   seedprod: "20% is for RafflePress, a different product",
