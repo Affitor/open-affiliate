@@ -4,10 +4,24 @@ import { livePrograms } from "@/lib/programs";
 import { DocsHeader } from "@/components/docs-header";
 import { DocsPagination } from "@/components/docs-pagination";
 
+const title = "Features — Docs | OpenAffiliate";
+const description =
+  "What the OpenAffiliate affiliate program directory does: search and filter programs, OAS rankings, community votes, side-by-side compare and integrations.";
+
+// Nested openGraph and twitter objects replace the layout's whole, so the card
+// type and the root image are named here; without them a share shows the home page.
 export const metadata: Metadata = {
   title: "Features",
-  description:
-    "What the OpenAffiliate affiliate program directory does: search and filter programs, OAS rankings, community votes, side-by-side compare and integrations.",
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "https://openaffiliate.dev/docs/features",
+    siteName: "OpenAffiliate",
+    type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: { card: "summary", title, description, images: ["/opengraph-image"] },
 };
 
 export default function FeaturesPage() {
