@@ -51,10 +51,8 @@ export const CAPTURES: Record<string, Capture> = {
   "123formbuilder": program("123formbuilder", "https://www.123formbuilder.com/affiliate-program/"),
   clickmagick: program("clickmagick", "https://www.clickmagick.com/referral-program/"),
   fliki: program("fliki", "https://fliki.ai/affiliate-program"),
-  ghost: program("ghost", "https://ghost.org/referrals/"),
   helpcrunch: program("helpcrunch", "https://helpcrunch.com/affiliate-program.html"),
   mailerlite: program("mailerlite", "https://www.mailerlite.com/affiliate"),
-  "pabbly-connect": program("pabbly-connect", "https://www.pabbly.com/affiliates/"),
   idrive: program("idrive", "https://www.idrive.com/reseller/"),
   vwo: program("vwo", "https://wingify.com/partners/affiliate/"),
   cloudtalk: program("cloudtalk", "https://www.cloudtalk.io/affiliate-program/"),
@@ -75,7 +73,6 @@ export const CAPTURES: Record<string, Capture> = {
   heygen: program("heygen", "https://www.heygen.com/geniverse/social-creator-program"),
   adcreative: program("adcreative", "https://www.adcreative.ai/affiliate"),
   synthesia: program("synthesia", "https://www.synthesia.io/partners/affiliates"),
-  "opus-clip": program("opus-clip", "https://www.opus.pro/affiliate"),
   seobility: program("seobility", "https://www.seobility.net/en/affiliates/"),
   "frase-io": program("frase-io", "https://www.frase.io/partners/affiliates"),
   databox: program("databox", "https://databox.com/affiliate-program"),
@@ -159,6 +156,10 @@ export const CAPTURE_SKIPPED: Record<string, string> = {
   // 2026-12-29: the only affiliate page the brand publishes is its terms document.
   tubebuddy: "its only affiliate page is a terms document, so we show the logo instead",
   envato: "envato.com is on our blocked-hosts list (website terms restrict automated access)",
+  // Captures taken 2026-10-21, removed when the terms were read again on 2027-01-01.
+  ghost: "ghost.org is on our blocked-hosts list (website terms restrict automated access)",
+  "pabbly-connect": "pabbly.com is on our blocked-hosts list (website terms restrict automated access)",
+  "opus-clip": "opus.pro is on our blocked-hosts list (website terms restrict automated access)",
 }
 
 /** "kinsta.com/affiliates": the URL as a caption shows it. */
