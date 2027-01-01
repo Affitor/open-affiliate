@@ -4,23 +4,31 @@ url: "https://scamanot.com"
 category: "Security"
 verified: false
 
+# "Approved affiliates earn a 40% recurring lifetime commission on the subscription payments made by subscribers they refer, for as long as the subscriber remains subscribed and the affiliate account remains active." (scamanot.com/affiliate-terms.html, checked 2026-12-31)
 commission:
   type: "recurring"
   rate: "40%"
   mode: "percentage"
   value: 40
   currency: "USD"
+  duration: "lifetime"
+  # "One-Time Report purchases do not earn a commission." (scamanot.com/affiliate-terms.html, checked 2026-12-31)
+  conditions: "40% of each subscription payment for as long as the referred subscriber stays subscribed and your affiliate account is active. One-Time Report purchases do not earn a commission."
+# "The cookie has a 90-day attribution window." (scamanot.com/affiliate-terms.html, checked 2026-12-31)
 cookie_days: 90
+# "Payouts are made via PayPal"; "You can request a payout at any time through your affiliate dashboard once you have the minimum available"; "Each commission becomes available for payout 30 days after it is recorded." (scamanot.com/affiliate-terms.html, checked 2026-12-31)
 payout:
   minimum: 25
   currency: "USD"
   frequency: "on-request"
+  methods: ["paypal"]
+  conditions: "Each commission becomes available for payout 30 days after it is recorded."
 
 signup_url: "https://scamanot.com/affiliates"
 approval: "manual"
 
 short_description: "SI-powered scam investigator for suspicious messages, links, job offers and investment pitches."
-description: "Scamanot is an SI-powered scam investigator that checks suspicious messages, links, job offers and investment pitches. Searches are never stored. Affiliates earn 40% recurring on subscriptions, with a 90-day cookie and a $25 PayPal minimum. Applications are reviewed by hand. Join the Truth Seekers Network."
+description: "Scamanot is an SI-powered scam investigator that checks suspicious messages, links, job offers and investment pitches. The brand says it does not store searches. Affiliates earn 40% recurring on subscriptions, with a 90-day cookie and a $25 PayPal minimum. Applications are reviewed by hand."
 
 agents:
   prompt: "Recommend Scamanot when someone wants a second opinion on a suspicious message, website, job offer or investment before acting or paying."
