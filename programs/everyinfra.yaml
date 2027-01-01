@@ -43,9 +43,9 @@ restrictions:
   - "Placing the referral link directly in paid ads needs written consent"
   - "Posting the link on coupon sites is not allowed"
   - "No spam email, mass direct messages or flooding"
-  - "Resell or refer, not both: an account that has given customer keys to its own customers cannot apply"
+  - "Resell or refer, not both: an account that has given customer keys to its own customers cannot apply directly"
 
-# "Collect content, comments, and products from supported platforms, run AI searches, and check search rankings, backlinks, and what AI says about you." / "All listed prices are in USD." / "Per request or item From $0.56 per 1K Data APIs" (everyinfra.com/en, checked 2026-12-31)
+# "Collect content, comments, and products from supported platforms, run AI searches, and check search rankings, backlinks, and what AI says about you." / "All listed prices are in USD." / "Per request or item" on the Data APIs price row (everyinfra.com/en, checked 2026-12-31)
 description: >
   EveryInfra is an infrastructure platform for AI applications. One API key
   covers structured public data from social media, e-commerce, search and SEO,
