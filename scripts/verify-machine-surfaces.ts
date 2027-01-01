@@ -858,10 +858,12 @@ function networkLabelProblem(program: Program, html: string): string | null {
   // A badge is its own element; prose such as "the program runs on Affitor" states the network like any other.
   const label = html.match(/>\s*Runs on Affitor\s*<|maintains OpenAffiliate/);
   if (label) return `shows "${label[0]}"`;
-  const row = html.match(/data-term="network"[^>]*><dt[^>]*>Join through<\/dt><dd[^>]*>([^<]*)<\/dd>/);
+  const row = html.match(/data-term="network"[^>]*><dt[^>]*>([^<]*)<\/dt><dd[^>]*>([^<]*)<\/dd>/);
+  const term = program.network ? "Join through" : "Network";
   const expected = joinThrough(program, programNetworkName(program));
-  if (!row) return "has no Join through row";
-  return unescapeHtml(row[1]) === expected ? null : `shows Join through "${unescapeHtml(row[1])}", expected "${expected}"`;
+  if (!row) return "has no network row";
+  const shown = `${row[1]}: ${unescapeHtml(row[2])}`;
+  return shown === `${term}: ${expected}` ? null : `shows "${shown}", expected "${term}: ${expected}"`;
 }
 for (const program of termsPages) {
   const problem = alsoOnMdProblem(program, requireText(join("programs", `${program.slug}.md`)));
@@ -1173,10 +1175,10 @@ for (const network of liveNetworks) {
     htmlRows.slice(0, NETWORK_ITEMLIST_MAX).map((s) => `${BASE_URL}/programs/${s}`)
   );
   // Table order is the commission order every surface shares
-  // (commission-order.ts): exactly what the REST API's commission_desc returns
-  // for the same network, ties included.
+  // (commission-order.ts): exactly what searchPrograms returns for the same
+  // network, ties included.
   sameRows(
-    `${file} table order vs /api/programs?network=…&sort=commission_desc`,
+    `${file} table order vs searchPrograms by commission`,
     htmlRows,
     searchPrograms({ network, sort: "commission_desc" }).map((p) => p.slug)
   );

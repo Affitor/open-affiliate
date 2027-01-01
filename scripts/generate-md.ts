@@ -1250,7 +1250,7 @@ function listRowMd(list: BestList, p: BestListData["rows"][number]): string {
  * (/best, written to best.md) is the one llms.txt points at, and it links every
  * other list, so adding a list never grows the index.
  */
-function bestListMd(list: BestList, path: string): string {
+export function bestListMd(list: BestList, path: string): string {
   const ranked = !path.startsWith("/categories/")
   const data = buildBestList(list)
   const { intro, faq } = bestListCopy(data, mdEscape)
