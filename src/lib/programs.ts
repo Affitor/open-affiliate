@@ -1,3 +1,4 @@
+import { matchQuery, type SearchFields, wordsOnly } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
 import { NOT_COMPARED, networkKind, networkName } from "./network-meta"
@@ -309,6 +310,26 @@ export function byOas(a: Program, b: Program): number {
   return compareByOas(a, b, programOas, commissionRank)
 }
 
+type SearchTexts = { short: SearchFields; full: SearchFields }
+
+/** A program's text as a reader sees it: what we hide as unconfirmed, no search finds. */
+function readableTexts(p: Program): SearchTexts {
+  const labels: SearchFields["labels"] = [p.name, p.category, ...p.tags]
+  const pitch = confirmedPitch(p, p.shortDescription)
+  return { short: { labels, sentences: [pitch] }, full: { labels, sentences: [pitch, confirmedPitch(p, p.description)] } }
+}
+
+let searchTexts: Map<string, SearchTexts> | undefined
+
+/**
+ * Filtering is slow, so the first search by words prepares every program, with
+ * and without its description, whatever its other filters leave. No later
+ * search pays for it.
+ */
+function preparedTexts(): Map<string, SearchTexts> {
+  return (searchTexts ??= new Map(livePrograms.map((p) => [p.slug, readableTexts(p)])))
+}
+
 export function searchPrograms(query: string, category?: string): Program[]
 export function searchPrograms(options: SearchOptions): Program[]
 export function searchPrograms(queryOrOptions: string | SearchOptions, category?: string): Program[] {
@@ -335,7 +356,8 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
     results = results.filter((p) => p.verified)
   }
 
-  if (opts.query) {
+  let rank: (p: Program) => number
+  if (opts.query && !wordsOnly(opts.query)) {
     const q = opts.query.toLowerCase()
     results = results.filter(
       (p) =>
@@ -345,6 +367,14 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
         p.category.toLowerCase().includes(q) ||
         (opts.includeDescription && p.description.toLowerCase().includes(q))
     )
+    rank = (p) => (p.name.toLowerCase().includes(q) ? 0 : 1)
+  } else {
+    const texts = opts.query ? preparedTexts() : new Map<string, SearchTexts>();
+    ({ results, rank } = matchQuery(results, opts.query, (p) => {
+      let text = texts.get(p.slug)
+      if (!text) texts.set(p.slug, (text = readableTexts(p)))
+      return opts.includeDescription ? text.full : text.short
+    }))
   }
 
   const sort = opts.sort ?? "relevance"
@@ -398,18 +428,14 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
       }
       break
     case "relevance":
-    default:
-      if (opts.query) {
-        const q = opts.query.toLowerCase()
-        results.sort((a, b) => {
-          const aName = a.name.toLowerCase().includes(q) ? 1 : 0
-          const bName = b.name.toLowerCase().includes(q) ? 1 : 0
-          return bName - aName || byOas(a, b)
-        })
-      } else {
-        results.sort(byOas)
-      }
+    default: {
+      // The byOas order, with each score read once: a sort asks for it many times.
+      const today = new Date()
+      const scores = new Map(results.map((p) => [p, programOas(p, today)]))
+      const score = (p: Program) => scores.get(p) ?? null
+      results.sort((a, b) => rank(a) - rank(b) || compareByOas(a, b, score, commissionRank))
       break
+    }
   }
 
   return results

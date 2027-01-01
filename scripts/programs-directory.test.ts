@@ -13,6 +13,10 @@ import { buildBoard, oasScores } from "../src/lib/oas"
 import { verifiedDate } from "../src/lib/best-lists"
 import type { OasScore } from "../src/lib/oas"
 import { commissionDisplay as commissionDisplayServer, commissionUnknown, confirmedTerms, getProgram, IN_HOUSE, isLive, liveNetworks, livePrograms, networkName, networksByName, networkToSlug, programs, type Program } from "../src/lib/programs"
+import { searchPrograms as searchServer } from "../src/lib/programs"
+import { restListPrograms } from "./surface-test-helpers"
+import { queryRanker, wordsOnly } from "../src/lib/query-match"
+import { confirmedPitch } from "../src/lib/confirmed-terms"
 import { commissionFigure } from "../src/lib/program-page"
 import { hasNoProgram } from "../src/lib/no-program"
 import { commissionChip, cookieChip, programs as clientPrograms, searchPrograms } from "../src/lib/client-programs"
@@ -419,4 +423,107 @@ test("/programs hub: counts and date computed, rows in leaderboard order, FAQ fr
   else assert.equal(easiest, undefined)
   // With no scores the hub still renders, with no rows.
   assert.deepEqual(programsHub(programs, [], today).top, [])
+})
+
+// "AI video tools" found nothing while "AI video" found dozens: a query was matched as one string.
+test("search: the API and the page find the same programs in the same order, on the text a reader sees", async () => {
+  // The rules written out a second time, from the registry: what each query must find, and its rank.
+  const expected = (q: string, words: RegExp[], withDescription: boolean) => (slug: string) => {
+    const p = getProgram(slug)!
+    const text = [p.name, confirmedPitch(p, p.shortDescription), p.category, ...p.tags, ...(withDescription ? [confirmedPitch(p, p.description)] : [])].map((t) => t.toLowerCase())
+    if (text[0].includes(q.toLowerCase())) return 0
+    if (text.some((t) => t.includes(q.toLowerCase()))) return 1
+    // Word by word, only the name, category and tags count: never a sentence, with descriptions or not.
+    const labels = [p.name, p.category, ...p.tags].join("\n").toLowerCase()
+    return words.length > 0 && words.every((w) => w.test(labels)) ? 2 : 3
+  }
+  const word = (w: string) => new RegExp(`(^|[^a-z0-9])${w}($|[^a-z0-9])`)
+  const queries: [string, RegExp[]][] = [
+    // One word, as typed: no matching by words.
+    ["ai", []], ["php", []], ["saas", []],
+    ["AI video tools", [word("ai"), word("videos?"), word("tools?")]],
+    ["AI code", [word("ai"), word("code")]],
+    ["Windows apps", [word("windows"), word("apps?")]],
+    ["AI video", [word("ai"), word("videos?")]],
+    ["AI writing tools", [word("ai"), word("writing"), word("tools?")]],
+    ["web hosting", [word("web"), word("hosting")]],
+    ["AI agents", [word("ai"), word("agents?")]],
+    ["free phone numbers", [word("free"), word("phone"), word("numbers")]],
+    // Words that sentences hold apart, or deny.
+    ["lifetime recurring SSH", [word("lifetime"), word("recurring"), word("ssh")]],
+    ["lifetime cookie", [word("lifetime"), word("cookie")]],
+    ["instant payout", [word("instant"), word("payout")]],
+    ["meeting bot", [word("meeting"), word("bot")]],
+    ["AI diagnostic agents", [word("ai"), word("diagnostic"), word("agents?")]],
+    ["AI subscription", [word("ai"), word("subscription")]],
+    ["no minimum payout", [word("no"), word("minimum"), word("payout")]],
+    ["no recurring commission", [word("no"), word("recurring"), word("commission")]],
+    ["email free", [word("email"), word("free")]],
+    ["C platform", [word("c"), word("platform")]],
+  ]
+  // Joined into one string: a failing diff of two lists of a thousand slugs takes minutes to print.
+  const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+  for (const [q, words] of queries) {
+    for (const sort of ["relevance", "az", "za", "commission_desc", "newest"] as const) {
+      for (const includeDescription of [false, true]) {
+        const rank = expected(q, words, includeDescription)
+        const all = searchServer({ sort }).map((p) => ({ slug: p.slug, rank: rank(p.slug) })).filter((p) => p.rank < 3)
+        const want = slugs(sort === "relevance" ? [0, 1, 2].flatMap((r) => all.filter((p) => p.rank === r)) : all)
+        const label = `${q}, ${sort}${includeDescription ? ", with descriptions" : ""}`
+        assert.ok(slugs(searchServer({ query: q, sort, includeDescription })) === want, `API: ${label}`)
+        if (!includeDescription) assert.ok(slugs(searchPrograms({ query: q, sort })) === want, `page: ${label}`)
+        const rest = await restListPrograms(new URLSearchParams({ q, sort, include_description: String(includeDescription) }).toString())
+        assert.ok(slugs(rest as { slug: string }[]) === want, `REST: ${label}`)
+      }
+    }
+    assert.ok(slugs(searchServer({ query: q.toUpperCase() })) === slugs(searchServer({ query: q.toLowerCase() })), `${q}: capitals change nothing`)
+  }
+  assert.ok(searchServer({ query: "AI video tools" }).length > 0)
+})
+
+test("search with a number or a sign: matched only as typed, on the listing's own text, in each sort's order", async () => {
+  const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+  const clientText = new Map(searchPrograms({}).map((p) => [p.slug, p.shortDescription]))
+  for (const q of ["20% to 25%", "20%", "30%", "10", "10%", "$20 commission", "5% commission", "5% one-time", "30 days", "90 day cookie", "90-day cookie", "video 30% commission", "AI-free tools", "C++ platform", "C# platform", "c++", "ai-platform", "copy.ai", "developer-tools", "e-commerce tools", "A/B testing", "R&D"].map((t) => t.toLowerCase())) {
+    for (const sort of ["relevance", "az", "za", "commission_desc", "newest"] as const) {
+      // The order without a query, then names with the query in them first.
+      const want = (pitches: (p: Program) => string[]) => {
+        const found = searchServer({ sort }).filter((p) => [p.name, p.category, ...pitches(p)].some((t) => t.toLowerCase().includes(q)) || p.tags.some((t) => t.includes(q)))
+        const named = (p: Program) => p.name.toLowerCase().includes(q)
+        return slugs(sort === "relevance" ? [...found.filter(named), ...found.filter((p) => !named(p))] : found)
+      }
+      const rest = async (include_description: string) =>
+        slugs((await restListPrograms(new URLSearchParams({ q, sort, include_description }).toString())) as { slug: string }[])
+      assert.ok((await rest("false")) === want((p) => [p.shortDescription]), `REST: ${q}, ${sort}`)
+      assert.ok((await rest("true")) === want((p) => [p.shortDescription, p.description]), `REST: ${q}, ${sort}, with descriptions`)
+      assert.ok(slugs(searchPrograms({ query: q, sort })) === want((p) => [clientText.get(p.slug)!]), `page: ${q}, ${sort}`)
+    }
+  }
+})
+
+test("search by words: whole words of the name, category and tags, and a fixed list of plurals", () => {
+  const rank = (q: string, labels: [string, ...string[]], ...sentences: string[]) => queryRanker(q)({ labels, sentences })
+  assert.equal(rank("ai tools", ["Email tool"]), null, "ai is not found inside email")
+  assert.equal(rank("video ai", ["AI", "video-generation"]), 2, "any order, any label")
+  assert.equal(rank("video ads", ["Video ad maker"]), 2, "a short plural")
+  assert.equal(rank("app builder", ["Builder for apps"]), 2)
+  assert.equal(rank("video news", ["New video editor"]), null, "news is not the plural of new")
+  assert.equal(rank("class business", ["Business classes"]), null, "classes is off the plural list")
+  assert.equal(rank("iOS software", ["SmartReach.io", "software"]), null, "iOS is not the plural of io")
+  assert.equal(rank("Windows tools", ["Window tool"]), null, "Windows is not the plural of window")
+  assert.equal(rank("Windows tools", ["Tool for Windows"]), 2)
+  assert.equal(rank("zzz ai", ["AI"]), null, "every word is needed")
+  // Sentences match as typed only: loose words would join what they keep apart or deny.
+  assert.equal(rank("lifetime cookie", ["Shop"], "Lifetime commission with a 90-day cookie"), null)
+  assert.equal(rank("meeting bot", ["Notes", "meeting"], "A no-bot recorder"), null, "one word in the labels is not enough")
+  assert.equal(rank("meeting recorder", ["Notes"], "The meeting recorder for teams"), 1)
+  assert.equal(rank("meeting recorder", ["Meeting Recorder"]), 0)
+})
+
+test("search by words: letters and spaces in any script, trimmed; anything else is matched as typed", () => {
+  for (const q of ["  Voilà\tAI  ", "ai", "học máy"]) assert.equal(wordsOnly(q), true, q)
+  for (const q of ["", "  ", "AI-free tools", "C++ platform", "20% tools", "copy.ai", "AI, video"]) assert.equal(wordsOnly(q), false, q)
+  const voila = searchServer({ query: "  Voilà\tAI  " }).map((p) => p.slug)
+  assert.deepEqual(voila, ["voila"])
+  assert.deepEqual(searchPrograms({ query: "  Voilà\tAI  " }).map((p) => p.slug), voila)
 })
