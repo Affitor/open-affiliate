@@ -51,7 +51,6 @@ export const CAPTURES: Record<string, Capture> = {
   "123formbuilder": program("123formbuilder", "https://www.123formbuilder.com/affiliate-program/"),
   clickmagick: program("clickmagick", "https://www.clickmagick.com/referral-program/"),
   fliki: program("fliki", "https://fliki.ai/affiliate-program"),
-  ghost: program("ghost", "https://ghost.org/referrals/"),
   helpcrunch: program("helpcrunch", "https://helpcrunch.com/affiliate-program.html"),
   mailerlite: program("mailerlite", "https://www.mailerlite.com/affiliate"),
   idrive: program("idrive", "https://www.idrive.com/reseller/"),
@@ -158,6 +157,7 @@ export const CAPTURE_SKIPPED: Record<string, string> = {
   tubebuddy: "its only affiliate page is a terms document, so we show the logo instead",
   envato: "envato.com is on our blocked-hosts list (website terms restrict automated access)",
   // Captures taken 2026-10-21, removed when the terms were read again on 2027-01-01.
+  ghost: "ghost.org is on our blocked-hosts list (website terms restrict automated access)",
   "pabbly-connect": "pabbly.com is on our blocked-hosts list (website terms restrict automated access)",
   "opus-clip": "opus.pro is on our blocked-hosts list (website terms restrict automated access)",
 }
