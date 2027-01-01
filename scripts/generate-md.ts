@@ -84,6 +84,7 @@ import { applyButton, blogApplyHref } from "../src/lib/apply-cta"
 import {
   DISCLOSURE,
   FRESHNESS_RULE,
+  freshnessRule,
   checkedRange,
   checkedText,
   cookieText,
@@ -1376,7 +1377,7 @@ function standardPostMd(post: BestPost, selection: PostSelection, path: string):
     section("Programs", programsMd),
     // Bullets, in the page's order: numbered items are the reviewed programs.
     full ? section(rankedListText(full).heading, [rankedListText(full).intro, buildBestList(full).rows.map((p) => `- ${listRowMd(full, p)}`).join("\n")].join("\n\n")) : null,
-    section("How we chose", `${mdEscapeProse(post.howWeChose)} ${FRESHNESS_RULE} Rankings are never paid for.`),
+    section("How we chose", `${mdEscapeProse(post.howWeChose)} ${freshnessRule(post)} Rankings are never paid for.`),
     `${AFFITOR_LINE.before}${AFFITOR_LINE.anchor}${AFFITOR_LINE.after} ${mdUrl(affitorUrl("blog", post.slug, AFFITOR_MARKETPLACE))}`,
     section("Read more", readMoreLinks(post).map((l) => `- [${mdEscape(l.label)}](${BASE}${l.href}.md)`).join("\n")),
     faq.length ? section("FAQ", faq.map(f => `### ${f.q.replace(/#/g, "\\#")}\n\n${f.a}`).join("\n\n")) : null,

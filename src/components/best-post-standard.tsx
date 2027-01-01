@@ -8,7 +8,7 @@ import { serializeJsonLd } from "@/lib/json-ld";
 import { type Program } from "@/lib/programs";
 import { blogApplyHref } from "@/lib/apply-cta";
 import { buildBestList, type BestList } from "@/lib/best-lists";
-import { FRESHNESS_RULE, checkedRange, postTitle, type BestPost, type PostProgram, type PostSelection } from "@/lib/best-posts";
+import { checkedRange, freshnessRule, postTitle, type BestPost, type PostProgram, type PostSelection } from "@/lib/best-posts";
 import { AFFITOR_LINE, dateText, rankedListText, picksSentence, programDetails, prosCons, readMoreLinks, splitLink, standardFaq, tableRow, typeSplit } from "@/lib/best-standard";
 import { CAPTURES } from "@/lib/best-captures";
 import { AffitorLink } from "@/components/affitor-link";
@@ -300,7 +300,7 @@ export function BestPostStandard({
           <section id="how-we-chose" className="scroll-mt-20 pt-12">
             <h2 className="text-subtitle font-semibold tracking-[-0.02em]">How we chose</h2>
             <p data-how-we-chose className={`${prose} mt-4`}>
-              {post.howWeChose} {FRESHNESS_RULE} Rankings are never paid for.{" "}
+              {post.howWeChose} {freshnessRule(post)} Rankings are never paid for.{" "}
               {list.filter && (
                 <Link href={`/programs?${list.filter}`} prefetch={false} className={linkClass}>See every program in this category</Link>
               )}

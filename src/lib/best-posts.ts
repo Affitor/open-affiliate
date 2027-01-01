@@ -271,6 +271,11 @@ export function checkedRange(selection: PostSelection): [string, string] | null 
 /** The sentence under "How we chose" that states the freshness rule, from the constant. */
 export const FRESHNESS_RULE = `Programs whose terms we have not re-checked in the last ${TERMS_MAX_AGE_DAYS} days are left out until we do.`
 
+/** The rule for one post: a ranked table kept under the reviews is a list, and keeps older checks. */
+export function freshnessRule(post: BestPost): string {
+  return post.rankedList ? FRESHNESS_RULE.replace("left out until we do", "left out of the reviews until we do") : FRESHNESS_RULE
+}
+
 function andList(items: string[]): string {
   return items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`
 }

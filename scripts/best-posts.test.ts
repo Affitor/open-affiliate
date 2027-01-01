@@ -699,6 +699,11 @@ test("a post that keeps its ranked list shows every row of it, in its order, say
     assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /full list|complete list/i)
     const qs = standardFaq(post, selection, typeSplit(post, selection)).map((f) => f.q)
     assert.ok(qs.some((q) => /pay the most\?$/.test(q)) && qs.some((q) => /^How much do /.test(q)), "the list's own answers stay")
+    // The table is on the page too: an answer about the reviews must say so.
+    const own = standardFaq(post, selection, typeSplit(post, selection)).filter((f) => !/pay the most\?$|^How much do /.test(f.q)).slice(0, 5)
+    for (const f of own) assert.match(f.a, /reviewed here|reviewed program/, f.q)
+    assert.doesNotMatch(own.map((f) => f.a).join(" "), /on this page|programs here|^Each program's/i)
+    assert.ok(html.includes("left out of the reviews until we do"))
     assert.ok(html.indexOf("data-ranked-list") > html.lastIndexOf("data-post-program="), "the list follows the reviews")
     assert.equal(postPageTitle(post, selection), listPageTitle(list))
   }

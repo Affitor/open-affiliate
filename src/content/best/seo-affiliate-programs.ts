@@ -16,7 +16,7 @@ export const post: BestPost = {
   rankedList: true,
   title: (n, year) => `${n} Best SEO Affiliate Programs in ${year}`,
   description:
-    "The best SEO affiliate programs for bloggers, agencies and tool reviewers, with commission, cookie and payout terms checked on each brand's own page.",
+    "The best SEO affiliate programs for bloggers, agencies and tool reviewers, with the terms of each reviewed program checked on the brand's own page.",
   intro:
     "The best SEO affiliate program depends on what your readers do: research keywords, track rankings or write content. Every program reviewed here pays a recurring share; check each section for how long it lasts. A longer ranked list follows the reviews.",
   lookFor: {
