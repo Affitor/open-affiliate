@@ -70,7 +70,7 @@ export const NETWORKS_POST: NetworksPost = {
       },
       {
         name: "Network or software",
-        text: "Tracking software runs a brand's own program, and the brand approves and pays you. Only a network gives you one account for many brands.",
+        text: "Tracking software runs a brand's own program, and you apply to that brand. Only a network gives you one account for many brands.",
       },
     ],
   },
