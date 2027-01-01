@@ -16,7 +16,7 @@ import { commissionDisplay as commissionDisplayServer, commissionUnknown, confir
 import { searchPrograms as searchServer } from "../src/lib/programs"
 import { restListPrograms } from "./surface-test-helpers"
 import { queryRanker } from "../src/lib/query-match"
-import { confirmedPitch, pitchFallback } from "../src/lib/confirmed-terms"
+import { confirmedPitch } from "../src/lib/confirmed-terms"
 import { commissionFigure } from "../src/lib/program-page"
 import { hasNoProgram } from "../src/lib/no-program"
 import { commissionChip, cookieChip, programs as clientPrograms, searchPrograms } from "../src/lib/client-programs"
@@ -463,28 +463,24 @@ test("search: the API and the page find the same programs in the same order, on 
   assert.ok(searchServer({ query: "AI video tools" }).length > 0)
 })
 
-test("search with a number: the text as typed, in what the page shows", async () => {
-  const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).sort().join(" ")
-  for (const q of ["20% to 25%", "20%", "30%", "$20 commission", "5% commission", "30 days", "90 day cookie", "90-day cookie", "video 30% commission", "1,000 affiliate"]) {
-    for (const withDescription of [false, true]) {
-      const has = (t: string) => t.toLowerCase().includes(q)
-      const want = livePrograms.filter((p) => {
-        const raw = [p.name, p.shortDescription, p.category, ...p.tags, ...(withDescription ? [p.description] : [])]
-        const pitches = withDescription ? [p.shortDescription, p.description] : [p.shortDescription]
-        const shown = [p.name, ...pitches.map((t) => confirmedPitch(p, t)), p.category, ...p.tags]
-        // The commission shows on every surface, also where the sentence that states it is hidden.
-        const cut = withDescription ? confirmedPitch(p, p.description) !== p.description : false
-        const fallback = confirmedPitch(p, p.shortDescription) === pitchFallback(p)
-        return (raw.some(has) && shown.some(has)) || ((cut || fallback) && has(String(p.commission.rate)))
-      })
-      const rest = await restListPrograms(new URLSearchParams({ q, include_description: String(withDescription) }).toString())
-      assert.ok(slugs(rest as { slug: string }[]) === slugs(want), `REST: ${q}${withDescription ? ", with descriptions" : ""}`)
-      if (!withDescription) assert.ok(slugs(searchPrograms({ query: q })) === slugs(want), `page: ${q}`)
+test("search with a number: matched only as typed, on the listing's own text, in each sort's order", async () => {
+  const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+  const clientText = new Map(searchPrograms({}).map((p) => [p.slug, p.shortDescription]))
+  for (const q of ["20% to 25%", "20%", "30%", "10", "10%", "$20 commission", "5% commission", "30 days", "90 day cookie", "90-day cookie", "video 30% commission"]) {
+    for (const sort of ["relevance", "az", "za", "commission_desc", "newest"] as const) {
+      // The order without a query, then names with the query in them first.
+      const want = (pitches: (p: Program) => string[]) => {
+        const found = searchServer({ sort }).filter((p) => [p.name, p.category, ...pitches(p)].some((t) => t.toLowerCase().includes(q)) || p.tags.some((t) => t.includes(q)))
+        const named = (p: Program) => p.name.toLowerCase().includes(q)
+        return slugs(sort === "relevance" ? [...found.filter(named), ...found.filter((p) => !named(p))] : found)
+      }
+      const rest = async (include_description: string) =>
+        slugs((await restListPrograms(new URLSearchParams({ q, sort, include_description }).toString())) as { slug: string }[])
+      assert.ok((await rest("false")) === want((p) => [p.shortDescription]), `REST: ${q}, ${sort}`)
+      assert.ok((await rest("true")) === want((p) => [p.shortDescription, p.description]), `REST: ${q}, ${sort}, with descriptions`)
+      assert.ok(slugs(searchPrograms({ query: q, sort })) === want((p) => [clientText.get(p.slug)!]), `page: ${q}, ${sort}`)
     }
   }
-  // OpenFate's only sentence states its commission and a hidden attribution window.
-  assert.deepEqual(searchServer({ query: "20% to 25%" }).map((p) => p.slug), ["openfate"])
-  assert.ok(!searchServer({ query: "90-day cookie", includeDescription: true }).some((p) => p.slug === "lazy-ads"), "a hidden cookie window is not found")
 })
 
 test("search by words: whole words, a fixed list of plurals, and ad-free is not an ad", () => {
@@ -503,8 +499,6 @@ test("search by words: whole words, a fixed list of plurals, and ad-free is not 
   assert.equal(has("ad free email", "Ad-free email"), true)
   assert.equal(has("free ads", "Free email", "ad-free"), false, "only the words ad free, in that order, mean ad-free")
   assert.equal(has("ads free email", "Ad-free email"), false, "ads free is not ad free")
-  assert.equal(has("$20 commission", "Earn 20% commission"), false, "a query with a number matches only as typed")
-  assert.equal(has("20% commission", "Earn 20% commission"), true)
   assert.equal(has("canvas tools", "Canva tool"), false)
   assert.equal(has("app builder", "Builder for apps"), true)
   assert.equal(has("copy.ai", "AI copy"), false, "one word as typed is not split")

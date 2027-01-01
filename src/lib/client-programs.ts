@@ -1,4 +1,4 @@
-import { matchQuery, searchFields } from "./query-match"
+import { hasNumber, matchQuery } from "./query-match"
 import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
 import { compareCommission, compareText } from "./commission-order"
@@ -144,8 +144,20 @@ export function searchPrograms(
     results = results.filter((program) => (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
   }
   // The server's search, over the same text: shortDescription is already the one a reader sees.
-  const match = matchQuery(results, options.query, (program) => searchFields(program, program.shortDescription))
-  results = match.results
+  let rank: (program: ClientProgram) => number
+  if (options.query && hasNumber(options.query)) {
+    const query = options.query.toLowerCase()
+    results = results.filter(
+      (program) =>
+        program.name.toLowerCase().includes(query) ||
+        program.shortDescription.toLowerCase().includes(query) ||
+        program.tags.some((tag) => tag.includes(query)) ||
+        program.category.toLowerCase().includes(query)
+    )
+    rank = (program) => (program.name.toLowerCase().includes(query) ? 0 : 1)
+  } else {
+    ({ results, rank } = matchQuery(results, options.query, (program) => [program.name, program.shortDescription, program.category, ...program.tags]))
+  }
 
   switch (options.sort ?? "relevance") {
     case "az":
@@ -181,7 +193,7 @@ export function searchPrograms(
       )
     }
     default:
-      return results.sort((a, b) => match.rank(a) - match.rank(b) || byOas(a, b))
+      return results.sort((a, b) => rank(a) - rank(b) || byOas(a, b))
   }
 }
 

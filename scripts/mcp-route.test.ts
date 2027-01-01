@@ -241,13 +241,25 @@ for (const base of ["", "/api"]) {
   test(`${base}/mcp search returns what the API and the page return, in the same order`, async () => {
     const rpc = rpcClient(base)
     const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
-    for (const query of [undefined, "php", "AI video tools", "AI code", "Windows apps", "video 30% commission", "$20 commission", "90 day cookie", "90-day cookie"]) {
+    for (const query of [undefined, "php", "AI video tools", "AI code", "Windows apps", "lifetime cookie"]) {
       for (const verified of [undefined, true]) {
         const result = await rpc("tools/call", { name: "search_programs", arguments: { query, verified_only: verified } }, CallToolResultSchema)
         const found = slugs(result.structuredContent!.programs as { slug: string }[])
         const label = `${query}${verified ? ", verified only" : ""}`
         assert.ok(found === slugs(searchServer({ query, verified })), `${label}: MCP and API`)
         assert.ok(found === slugs(searchPage({ query, verified })), `${label}: MCP and page`)
+      }
+    }
+  })
+
+  test(`${base}/mcp search with a number matches only as typed, in registry order`, async () => {
+    const rpc = rpcClient(base)
+    const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+    for (const query of ["20% to 25%", "20%", "10", "video 30% commission", "90-day cookie"]) {
+      for (const verified of [undefined, true]) {
+        const result = await rpc("tools/call", { name: "search_programs", arguments: { query, verified_only: verified } }, CallToolResultSchema)
+        const want = livePrograms.filter((p) => (!verified || p.verified) && [p.name, p.shortDescription, p.category, ...p.tags].some((t) => t.toLowerCase().includes(query)))
+        assert.ok(slugs(result.structuredContent!.programs as { slug: string }[]) === slugs(want), `${query}${verified ? ", verified only" : ""}`)
       }
     }
   })

@@ -1,5 +1,3 @@
-import { pitchFallback } from "./confirmed-terms"
-
 /**
  * Words whose plural means the same thing in a search. A fixed list, because a
  * final "s" often changes the meaning: Windows and a cookie window, iOS and io,
@@ -23,12 +21,14 @@ function wordPattern(word: string, next: string | undefined): RegExp {
 /** The text one search reads: the name first, then the other fields, as a reader sees them. */
 export type SearchFields = [name: string, ...others: string[]]
 
-/** A program's text, from the pitch its readers see. A pitch that only says the category has lost its commission, which still shows beside it. */
-export function searchFields(
-  p: { name: string; category: string; tags: string[]; commission: { rate: string | number } },
-  pitch: string,
-): SearchFields {
-  return [p.name, pitch, p.category, ...p.tags, ...(pitch === pitchFallback(p) ? [String(p.commission.rate)] : [])]
+/**
+ * A query with a number in it is not matched by words: as loose words, "$20"
+ * would find "20%" and "30 days" would find "30%". Each search keeps its plain
+ * match for one (the filters are for numbers); any other query goes through
+ * matchQuery.
+ */
+export function hasNumber(query: string): boolean {
+  return /\p{N}/u.test(query)
 }
 
 /**
@@ -44,13 +44,10 @@ export function searchFields(
  * one. Words match whole, the plurals above aside, so "ai" does not find
  * "email". A word before "-free" means the opposite: "ads" does not find
  * "ad-free" unless the query says "ad free".
- *
- * A query with a number in it has no rank 2: as loose words, "$20" would find
- * "20%" and "30 days" would find "30%". The filters are for numbers.
  */
 export function queryRanker(query: string): (fields: SearchFields) => 0 | 1 | 2 | null {
   const q = query.toLowerCase()
-  const split = /\s/.test(q.trim()) && !/\p{N}/u.test(q) ? q.split(/[^\p{L}\p{N}]+/u).filter(Boolean) : []
+  const split = /\s/.test(q.trim()) ? q.split(/[^\p{L}\p{N}]+/u).filter(Boolean) : []
   const words = split.length > 1 ? split : []
   const patterns = words.map((word, i) => wordPattern(word, words[i + 1]))
   return (fields) => {

@@ -1,4 +1,4 @@
-import { matchQuery, searchFields, type SearchFields } from "./query-match"
+import { hasNumber, matchQuery, type SearchFields } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
 import { NOT_COMPARED, networkKind, networkName } from "./network-meta"
@@ -317,13 +317,7 @@ function searchText(p: Program, withDescription = false): SearchFields {
   const key = `${withDescription} ${p.slug}`
   let text = searchTexts.get(key)
   if (!text) {
-    text = searchFields(p, confirmedPitch(p, p.shortDescription))
-    if (withDescription) {
-      const shown = confirmedPitch(p, p.description)
-      text.push(shown)
-      // A sentence with a cookie window in it is hidden whole; the commission it also states still shows.
-      if (shown !== p.description) text.push(String(p.commission.rate))
-    }
+    text = [p.name, confirmedPitch(p, p.shortDescription), p.category, ...p.tags, ...(withDescription ? [confirmedPitch(p, p.description)] : [])]
     searchTexts.set(key, text)
   }
   return text
@@ -355,8 +349,21 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
     results = results.filter((p) => p.verified)
   }
 
-  const match = matchQuery(results, opts.query, (p) => searchText(p, opts.includeDescription))
-  results = match.results
+  let rank: (p: Program) => number
+  if (opts.query && hasNumber(opts.query)) {
+    const q = opts.query.toLowerCase()
+    results = results.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.shortDescription.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.includes(q)) ||
+        p.category.toLowerCase().includes(q) ||
+        (opts.includeDescription && p.description.toLowerCase().includes(q))
+    )
+    rank = (p) => (p.name.toLowerCase().includes(q) ? 0 : 1)
+  } else {
+    ({ results, rank } = matchQuery(results, opts.query, (p) => searchText(p, opts.includeDescription)))
+  }
 
   const sort = opts.sort ?? "relevance"
   switch (sort) {
@@ -410,7 +417,7 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
       break
     case "relevance":
     default:
-      results.sort((a, b) => match.rank(a) - match.rank(b) || byOas(a, b))
+      results.sort((a, b) => rank(a) - rank(b) || byOas(a, b))
       break
   }
 

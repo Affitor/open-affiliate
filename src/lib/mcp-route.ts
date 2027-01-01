@@ -2,6 +2,7 @@ import { createMcpHandler } from "mcp-handler";
 import type { Implementation } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { livePrograms, categories, confirmedPitch, searchPrograms, termsConfirmed } from "@/lib/programs";
+import { hasNumber } from "@/lib/query-match";
 import { resolveProgram } from "@/lib/program-aliases";
 import { apiProgram } from "@/lib/no-program";
 import { liveSubmissionDeps } from "@/lib/submissions/live";
@@ -391,12 +392,22 @@ export function registerTools(server: Parameters<Parameters<typeof createMcpHand
     },
     async (params) => {
       // Paused, discontinued and no_program entries stay reachable through get_program, which carries their status.
-      const results = searchPrograms({
-        query: params.query,
-        category: params.category,
-        commissionType: params.commission_type,
-        verified: params.verified_only,
-      });
+      const filters = { category: params.category, commissionType: params.commission_type, verified: params.verified_only };
+      let results: typeof livePrograms;
+      if (params.query && hasNumber(params.query)) {
+        const q = params.query.toLowerCase();
+        const kept = new Set(searchPrograms(filters));
+        results = livePrograms.filter(
+          (p) =>
+            kept.has(p) &&
+            (p.name.toLowerCase().includes(q) ||
+              p.shortDescription.toLowerCase().includes(q) ||
+              p.tags.some((t) => t.toLowerCase().includes(q)) ||
+              p.category.toLowerCase().includes(q))
+        );
+      } else {
+        results = searchPrograms({ ...filters, query: params.query });
+      }
 
       const summaries = results.map((p) => ({
         slug: p.slug,
