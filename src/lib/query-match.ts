@@ -1,15 +1,14 @@
-/** Pairs a final "s" separates by meaning, not by number. */
-const NOT_PLURAL = new Set(["new", "news", "canva", "canvas", "short", "shorts"])
-
 /**
- * A pattern for a word and its plural: "tool" and "tools", "app" and "apps".
- * Very short words stay as typed, because "ios" is not two "io", nor "ats" an
- * "at"; "ad" and "ads" are the exception people search for.
+ * Words whose plural means the same thing in a search. A fixed list, because a
+ * final "s" often changes the meaning: Windows and a cookie window, iOS and io,
+ * Teams and a team, news and new. Any other word matches only as typed.
  */
+const PLURALS = new Set(["ad", "agent", "app", "brand", "creator", "developer", "llm", "tool", "video", "workflow"])
+
+/** A pattern for a word, and for its other number when it is in PLURALS. */
 function singularOrPlural(word: string): string {
-  if (word === "ad" || word === "ads") return "ads?"
-  if (NOT_PLURAL.has(word) || word.length < 3 || (word.length === 3 && word.endsWith("s"))) return word
-  return `${word.replace(/([^s])s$/, "$1")}s?`
+  const singular = word.replace(/s$/, "")
+  return PLURALS.has(singular) ? `${singular}s?` : word
 }
 
 /**
@@ -17,8 +16,8 @@ function singularOrPlural(word: string): string {
  * in any order and any field: "AI video tools" finds a program tagged "video"
  * in the AI category. Each caller adds this to its own match of the query as
  * one string, which stays as it was; a query of one word, "copy.ai" and
- * "developer-tools" included, never matches here. Words match whole, a plural
- * "s" aside, so "ai" does not find "email".
+ * "developer-tools" included, never matches here. Words match whole, the
+ * plurals above aside, so "ai" does not find "email".
  */
 export function everyWordMatcher(query: string): (fields: string[]) => boolean {
   const words = /\s/.test(query.trim()) ? query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean) : []

@@ -443,10 +443,11 @@ test("a search of several words also finds programs with every word; one word re
         assert.ok(slugs(search({ query: q, sort })) === slugs(ranked(all.filter(before(q)), q)), `${caller}, ${JSON.stringify(q)}: same programs, same order`)
       }
       for (const q of ["ai video", "email marketing", "ai video tools"]) {
-        const words = q.split(" ").map((w) => new RegExp(`(^|[^a-z0-9])${w.replace(/s$/, "")}s?($|[^a-z0-9])`))
+        const words = q.split(" ").map((w) => new RegExp(`(^|[^a-z0-9])${w === "tools" || w === "video" ? `${w.replace(/s$/, "")}s?` : w}($|[^a-z0-9])`))
         const text = (p: Searched) => [p.name, p.shortDescription, p.category, ...p.tags].join("\n").toLowerCase()
         const want = all.filter((p) => before(q)(p) || words.every((w) => w.test(text(p))))
         assert.ok(slugs(search({ query: q, sort })) === slugs(ranked(want, q)), `${caller}, ${q}: every program with all the words, in order`)
+        assert.ok(slugs(search({ query: q.toUpperCase(), sort })) === slugs(ranked(want, q)), `${caller}, ${q}: capitals change nothing`)
         assert.ok(want.length > 0, q)
       }
     }
@@ -459,6 +460,9 @@ test("a search of several words also finds programs with every word; one word re
   assert.equal(has("business class", "Business classes"), false)
   assert.equal(has("iOS software", "SmartReach.io", "Cold email software"), false, "iOS is not the plural of io")
   assert.equal(has("AI ATS", "AI applications at scale"), false, "ATS is not the plural of at")
+  assert.equal(has("Windows tools", "Window management tool", "90-day cookie window"), false, "Windows is not the plural of window")
+  assert.equal(has("Windows tools", "Tool for Windows"), true)
+  assert.equal(has("Teams app", "App for a team"), false, "a word off the list matches only as typed")
   assert.equal(has("canvas tools", "Canva tool"), false)
   assert.equal(has("app builder", "Builder for apps"), true)
   assert.equal(has("copy.ai", "AI copy"), false, "one word as typed is not split")
