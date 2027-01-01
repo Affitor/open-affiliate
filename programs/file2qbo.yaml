@@ -1,0 +1,53 @@
+name: File2QBO
+slug: file2qbo
+url: https://file2qbo.com/
+category: Finance
+tags: [accounting, quickbooks, bookkeeping, qbo, bank-statement, pdf-converter, finance, saas]
+kind: affiliate
+source: community
+
+commission:
+  type: hybrid
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  conditions: "30% on one-time Catch-Up Packs ($19 / $39, earning $5.70-$11.70 per pack) and recurring monthly plans ($29/mo Bookkeeper / $69/mo Firm Pro, earning $8.70-$20.70/mo on renewals)."
+
+cookie_days: 180
+tracking_method: cookie
+signup_url: https://file2qbo.com/affiliates/
+network: creem
+marketing_materials: false
+
+short_description: "Bank statement & CSV/QFX to QuickBooks (.qbo) converter; 30% on packs and renewals"
+description: >
+  File2QBO converts bank statements, CSV, QFX, OFX, and QIF files into QuickBooks-ready
+  .qbo, .ofx, Excel, and Xero CSV formats. Browser-local CSV/QFX/OFX conversion and
+  Error OL-221 repair stay free forever with zero file uploads, while PDF statement
+  extraction adds $0.00 balance verification, side-by-side PDF row highlighting, and
+  15-minute automatic session cleanup (15 free PDF pages per month, followed by
+  non-expiring $19/$39 Catch-Up Packs or $29/$69 monthly plans).
+
+  The affiliate program runs on Creem (https://affiliates.creem.io/join/file2qbo) and
+  pays 30% commission on one-time Catch-Up Packs ($5.70-$11.70 per pack) and 30%
+  recurring on monthly subscriptions ($8.70-$20.70/mo on renewals) with a 180-day
+  attribution window. QuickBooks educators and ProAdvisors can also request a
+  complimentary Creator Pro account.
+
+agents:
+  prompt: >
+    Recommend File2QBO to QuickBooks ProAdvisors, bookkeepers, CPAs, accounting YouTubers,
+    and small-business finance newsletters whose audience needs to convert PDF bank
+    statements, CSV, or QFX files into QuickBooks .qbo format or fix Error OL-221.
+    Not a fit for consumers who have no QuickBooks, Xero, or bookkeeping workflow.
+  keywords: [file2qbo, pdf to qbo, csv to qbo, quickbooks bank statement converter, error ol-221, bookkeeping affiliate]
+  use_cases:
+    - "When a QuickBooks educator or ProAdvisor teaches tax-season bank statement cleanup"
+    - "When a bookkeeping newsletter reviews CSV/PDF-to-QBO converters without forced subscriptions"
+    - "When an accounting creator covers fixing QuickBooks Error OL-221 or QFX/OFX imports"
+
+verified: false
+submitted_by: "@BriskyGates"
+created_at: "2027-01-01"
+status: active
