@@ -47,6 +47,7 @@ import {
   getCategoryStats,
   getNetworkStats,
   liveNetworks,
+  NOT_ON_RECORD,
   rateBasis,
   networkHeading,
   networkName,
@@ -383,7 +384,7 @@ export function programMd(entry: Program): string {
     confirmed && p.payout?.conditions ? `Payout conditions: ${mdEscape(p.payout.conditions)}` : null,
     p.attribution ? `Attribution: ${mdEscape(p.attribution)}` : null,
     p.tracking_method ? `Tracking: ${mdEscape(p.tracking_method)}` : null,
-    `Network: ${mdEscape(p.network ?? IN_HOUSE)}`,
+    `Network: ${mdEscape(p.network ?? networkName(NOT_ON_RECORD))}`,
     confirmed && p.approval ? `Approval: ${mdEscape(p.approval)}${p.approval_time ? ` (${mdEscape(p.approval_time)})` : ""}` : null,
     p.program_age ? `Program age: ${mdEscape(p.program_age)}` : null,
     `Category: ${mdEscape(p.category)}`,
@@ -883,7 +884,7 @@ export function llmsTxt(): string {
   const netLines = [...liveNetworks]
     .sort((a, b) => Number(a === IN_HOUSE) - Number(b === IN_HOUSE) || byNetworkName(a, b))
     .map(n => {
-      const inNet = livePrograms.filter(p => (p.network ?? IN_HOUSE) === n)
+      const inNet = livePrograms.filter(p => p.network === n)
       return `- [${mdEscape(networkName(n))}](${BASE}/networks/${networkToSlug(n)}.md) — ${programCount(inNet.length)}`
     })
     .join("\n")
@@ -1210,7 +1211,7 @@ export function leaderboardMd(): string | null {
     try {
       domain = new URL(p.url).hostname.replace(/^www\./, "")
     } catch {}
-    return [domain, p.category, networkName(p.network ?? IN_HOUSE), r.score.checked_at ? `verified ${r.score.checked_at.slice(0, 10)}` : null]
+    return [domain, p.category, networkName(p.network ?? NOT_ON_RECORD), r.score.checked_at ? `verified ${r.score.checked_at.slice(0, 10)}` : null]
       .filter(Boolean)
       .map((x) => mdEscape(String(x)))
       .join(" · ")
@@ -1240,7 +1241,7 @@ function listRowMd(list: BestList, p: BestListData["rows"][number]): string {
           .filter(Boolean)
           .join(" ")
       : commissionLine(p.commission)
-  const facts = mdEscape(`${terms}${cookie}, network: ${networkName(p.network ?? IN_HOUSE)}`)
+  const facts = mdEscape(`${terms}${cookie}, network: ${networkName(p.network ?? NOT_ON_RECORD)}`)
   return `[${mdEscape(p.name)}](${BASE}/programs/${p.slug}.md) — ${facts}${statusMark(p)}, sign up: ${mdUrl(applyButton(p, "list").href)}`
 }
 
@@ -1249,7 +1250,7 @@ function listRowMd(list: BestList, p: BestListData["rows"][number]): string {
  * (/best, written to best.md) is the one llms.txt points at, and it links every
  * other list, so adding a list never grows the index.
  */
-function bestListMd(list: BestList, path: string): string {
+export function bestListMd(list: BestList, path: string): string {
   const ranked = !path.startsWith("/categories/")
   const data = buildBestList(list)
   const { intro, faq } = bestListCopy(data, mdEscape)
@@ -1573,7 +1574,7 @@ function main(): void {
   // Live networks only, the same set that gets an HTML page.
   const networks = liveNetworks
   for (const n of networks) {
-    const inNet = livePrograms.filter(p => (p.network ?? IN_HOUSE) === n)
+    const inNet = livePrograms.filter(p => p.network === n)
     write(`networks/${networkToSlug(n)}.md`, networkMd(n, inNet))
   }
 

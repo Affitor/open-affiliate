@@ -1,4 +1,4 @@
-import { programs, isLive, confirmedTerms, commissionDisplay, networkName, IN_HOUSE, type Program } from "@/lib/programs";
+import { programs, isLive, confirmedTerms, commissionDisplay, networkName, IN_HOUSE, NOT_ON_RECORD, type Program } from "@/lib/programs";
 import { hasNoProgram, noProgramAnswer } from "@/lib/no-program";
 import { applyButton } from "@/lib/apply-cta";
 import { CompareView, type CompareProgram } from "./compare-view";
@@ -41,7 +41,7 @@ function toCompare(stored: Program): CompareProgram {
     payoutFrequency: p.payout.frequency,
     approval: p.approval,
     approvalTime: p.approvalTime,
-    network: networkName(p.network ?? IN_HOUSE),
+    network: networkName(p.network ?? NOT_ON_RECORD),
     networkKey: p.network ?? IN_HOUSE,
     marketingMaterials: p.marketingMaterials,
     apiAvailable: p.apiAvailable,

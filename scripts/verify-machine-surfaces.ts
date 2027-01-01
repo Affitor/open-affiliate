@@ -858,10 +858,12 @@ function networkLabelProblem(program: Program, html: string): string | null {
   // A badge is its own element; prose such as "the program runs on Affitor" states the network like any other.
   const label = html.match(/>\s*Runs on Affitor\s*<|maintains OpenAffiliate/);
   if (label) return `shows "${label[0]}"`;
-  const row = html.match(/data-term="network"[^>]*><dt[^>]*>Join through<\/dt><dd[^>]*>([^<]*)<\/dd>/);
+  const row = html.match(/data-term="network"[^>]*><dt[^>]*>([^<]*)<\/dt><dd[^>]*>([^<]*)<\/dd>/);
+  const term = program.network ? "Join through" : "Network";
   const expected = joinThrough(program, programNetworkName(program));
-  if (!row) return "has no Join through row";
-  return unescapeHtml(row[1]) === expected ? null : `shows Join through "${unescapeHtml(row[1])}", expected "${expected}"`;
+  if (!row) return "has no network row";
+  const shown = `${row[1]}: ${unescapeHtml(row[2])}`;
+  return shown === `${term}: ${expected}` ? null : `shows "${shown}", expected "${term}: ${expected}"`;
 }
 for (const program of termsPages) {
   const problem = alsoOnMdProblem(program, requireText(join("programs", `${program.slug}.md`)));
@@ -1151,7 +1153,7 @@ for (const network of liveNetworks) {
   // The rows, not only the shell around them: a table with no rows, an
   // ItemList with no items or a twin holding only its H1 kept a correct title
   // and H1, and every check above passed. Expected sets come from the registry.
-  const inNetwork = (p: { network?: string | null }) => (p.network ?? IN_HOUSE) === network;
+  const inNetwork = (p: { network?: string | null }) => p.network === network;
   const want = programs.filter((p) => inNetwork(p) && isLive(p)).map((p) => p.slug);
   const tbody = /<tbody>([\s\S]*?)<\/tbody>/.exec(html)?.[1] ?? "";
   const htmlRows = [...tbody.matchAll(/href="\/programs\/([a-z0-9-]+)"/g)].map((m) => m[1]);
@@ -1173,10 +1175,10 @@ for (const network of liveNetworks) {
     htmlRows.slice(0, NETWORK_ITEMLIST_MAX).map((s) => `${BASE_URL}/programs/${s}`)
   );
   // Table order is the commission order every surface shares
-  // (commission-order.ts): exactly what the REST API's commission_desc returns
-  // for the same network, ties included.
+  // (commission-order.ts): exactly what searchPrograms returns for the same
+  // network, ties included.
   sameRows(
-    `${file} table order vs /api/programs?network=…&sort=commission_desc`,
+    `${file} table order vs searchPrograms by commission`,
     htmlRows,
     searchPrograms({ network, sort: "commission_desc" }).map((p) => p.slug)
   );
@@ -1227,7 +1229,7 @@ if (htmlH1(networksIndex) !== "Affiliate Networks") {
 const liveList = programs.filter(isLive);
 const networkRows = liveNetworks
   .map((network) => {
-    const list = liveList.filter((p) => (p.network ?? IN_HOUSE) === network);
+    const list = liveList.filter((p) => p.network === network);
     return { network, count: list.length, verified: list.filter((p) => p.verified).length };
   })
   .sort((a, b) => b.count - a.count || a.network.localeCompare(b.network));
@@ -1277,7 +1279,7 @@ const anchors = [...cardsHtml.matchAll(/<a [^>]*href="\/networks\/([a-z0-9-]+)"[
 sameRows(
   "networks.html cards",
   anchors.map((m) => m[1]),
-  [...cardRows.map((row) => networkToSlug(row.network)), ...(inHouseCount + unknownCount > 0 ? [networkToSlug(IN_HOUSE)] : [])]
+  [...cardRows.map((row) => networkToSlug(row.network)), ...(inHouseCount > 0 ? [networkToSlug(IN_HOUSE)] : [])]
 );
 cardRows.forEach((row, i) => {
   const want = `${plural(row.count)} · ${row.verified} verified`;

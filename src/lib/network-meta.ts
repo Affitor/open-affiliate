@@ -150,8 +150,16 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
 /** Networks we cannot describe from a source we may read: listed with their programs, but not compared, and no word on how to join. */
 export const NOT_COMPARED: readonly string[] = ["lemonsqueezy"]
 
+/**
+ * What a program with no network in the registry reads as. The schema calls a
+ * null network unknown, so it is never shown or counted as in-house, and it
+ * has no network page.
+ */
+export const NOT_ON_RECORD = "not-on-record"
+
 /** Display name for a stored network value. Unknown values are title-cased. */
 export function networkName(network: string): string {
+  if (network === NOT_ON_RECORD) return "Not on record"
   const meta = NETWORK_META[network]
   if (meta) return meta.name
   return network

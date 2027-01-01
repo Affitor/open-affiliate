@@ -1,4 +1,4 @@
-import { categories, categoryToSlug, IN_HOUSE, livePrograms } from "@/lib/programs"
+import { categories, categoryToSlug, livePrograms, NOT_ON_RECORD } from "@/lib/programs"
 import { networkName } from "@/lib/network-meta"
 import { buildBoard, oasScores } from "@/lib/oas"
 import { domainOf } from "@/lib/score-index"
@@ -16,7 +16,7 @@ export function leaderRows(): { rows: LeaderRow[]; tabs: { name: string; slug: s
       domain: domainOf(p.url),
       category: p.category,
       categorySlug: categoryToSlug(p.category),
-      network: networkName(p.network ?? IN_HOUSE),
+      network: networkName(p.network ?? NOT_ON_RECORD),
       oas: r.oas,
       rank: r.rank,
       status: r.unranked,

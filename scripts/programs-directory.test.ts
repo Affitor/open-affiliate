@@ -91,7 +91,7 @@ test("homepage networks: every live network once, A to Z by display name ignorin
   const names = list.slice(0, -1).map((n) => networkName(n.network).toLowerCase())
   assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "en")))
   assert.equal(list[0].network, "affitor")
-  assert.equal(list.reduce((a, n) => a + n.programs.length, 0), programs.filter(isLive).length)
+  assert.equal(list.reduce((a, n) => a + n.programs.length, 0), programs.filter((p) => isLive(p) && p.network).length)
 })
 
 test("homepage Rankings: the OAS top 5 once scores exist, commission order before", () => {
@@ -314,7 +314,7 @@ test("networks keeps cards, in-house link and FAQ JSON-LD, without the visible i
   const unknown = livePrograms.filter((p) => !p.network).length
   assert.ok(inHouse > 0 && unknown > 0)
   const text = html.replace(/<!-- -->/g, "")
-  for (const said of [`${inHouse} programs in-house · ${unknown} with no network on record`, `We list ${inHouse} of the ${livePrograms.length} programs here as in-house. Another ${unknown} have no network on record.`, `${inHouse} are listed as in-house and ${unknown} have no network on record.`, `${inHouse} in-house programs, and ${unknown} with no network on record`]) {
+  for (const said of [`${inHouse} programs in-house · ${unknown} with no network on record`, `We list ${inHouse} of the ${livePrograms.length} programs here as in-house. Another ${unknown} have no network on record.`, `${inHouse} are listed as in-house and ${unknown} have no network on record.`, `${inHouse} programs listed as in-house`]) {
     assert.ok(text.includes(said), said)
   }
   assert.doesNotMatch(text, new RegExp(`\\b${inHouse + unknown}\\b`), "the sum is not on the page")

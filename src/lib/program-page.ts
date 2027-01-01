@@ -1,4 +1,4 @@
-import { IN_HOUSE, commissionDisplay, commissionUnknown, isCreditReward, type Program } from "@/lib/programs"
+import { IN_HOUSE, NOT_ON_RECORD, networkName as displayName, commissionDisplay, commissionUnknown, isCreditReward, type Program } from "@/lib/programs"
 import { namesTerm, proseSentences, statesTerms, termsConfirmed } from "@/lib/confirmed-terms"
 import { hasNoProgram } from "@/lib/no-program"
 import { frequencyLabel } from "@/lib/claims/form"
@@ -200,7 +200,8 @@ export function cookieText(p: Program): string | null {
 }
 
 export function joinThrough(p: Program, network: string | null): string {
-  return (p.network ?? IN_HOUSE) === IN_HOUSE || !network ? `${p.name} directly` : network
+  if (!p.network) return displayName(NOT_ON_RECORD)
+  return p.network === IN_HOUSE || !network ? `${p.name} directly` : network
 }
 
 /**

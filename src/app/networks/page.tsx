@@ -57,7 +57,7 @@ function networksData() {
   // A program with no network in the registry is unknown, not in-house: counted apart.
   const inHouse = livePrograms.filter((p) => p.network === IN_HOUSE).length;
   const unknown = livePrograms.filter((p) => !p.network).length;
-  const total = stats.reduce((sum, n) => sum + n.programCount, 0);
+  const total = livePrograms.length;
   const networked = total - inHouse - unknown;
   const byKind = (kind: string) => networks.filter((n) => networkKind(n.network) === kind && !NOT_COMPARED.includes(n.network)).map((n) => networkName(n.network));
   const [first, ...rest] = networks;
@@ -247,13 +247,12 @@ export default function NetworksPage() {
           })}
         </ul>
 
-        {inHouse + unknown > 0 && (
+        {inHouse > 0 && (
           <Link
             href={`/networks/${networkToSlug(IN_HOUSE)}`}
             className="mt-4 inline-flex items-center gap-1.5 text-sm underline decoration-line-strong underline-offset-4 hover:decoration-current"
           >
-            {/* That page still holds both groups. */}
-            {`${inHouse} in-house programs, and ${unknown} with no network on record`}{" "}
+            {`${inHouse} ${inHouse === 1 ? "program" : "programs"} listed as in-house`}{" "}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         )}

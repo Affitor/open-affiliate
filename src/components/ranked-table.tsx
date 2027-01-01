@@ -4,7 +4,7 @@ import { AffitorLink } from "@/components/affitor-link";
 import { ProgramLogo } from "@/components/program-logo";
 import { applyButton } from "@/lib/apply-cta";
 import { listCommissionText, type BestList } from "@/lib/best-lists";
-import { IN_HOUSE, networkName, termsConfirmed, type Program } from "@/lib/programs";
+import { IN_HOUSE, NOT_ON_RECORD, networkName, termsConfirmed, type Program } from "@/lib/programs";
 
 const th = "py-2.5 px-3 text-left oa-label font-medium";
 
@@ -54,7 +54,7 @@ export function RankedTable({ list, rows }: { list: BestList; rows: Program[] })
                   {termsConfirmed(program) && program.cookieDays != null ? `${program.cookieDays}d` : "—"}
                 </td>
                 <td className="py-2.5 px-3 hidden md:table-cell text-meta text-muted-foreground">
-                  {networkName(program.network ?? IN_HOUSE)}
+                  {networkName(program.network ?? NOT_ON_RECORD)}
                 </td>
                 <td className="py-2.5 px-3 text-meta">
                   {/* The program page's apply link with the list UTM, so both send readers to the same place. */}

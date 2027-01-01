@@ -182,7 +182,7 @@ export default async function ProgramPage({
   if (methods.length) facts.push({ term: "paid-by", label: "Paid by", value: methods.join(", ") });
   if (approval) facts.push({ term: "approval", label: "Approval", value: approval });
   if (cookie) facts.push({ term: "cookie", label: "Cookie", value: cookie });
-  if (!noProgram) facts.push({ term: "network", label: "Join through", value: joinThrough(program, network) });
+  if (!noProgram) facts.push({ term: "network", label: program.network ? "Join through" : "Network", value: joinThrough(program, network) });
   if (!noProgram && program.marketingMaterials === true) facts.push({ term: "marketing", label: "Marketing kit", value: "Provided" });
 
   // Step details that repeat a term carry data-term too, so the page check sees them (step-*).

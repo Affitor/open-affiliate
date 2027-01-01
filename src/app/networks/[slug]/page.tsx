@@ -23,7 +23,6 @@ import {
   networkHeading,
   livePrograms,
   liveNetworks,
-  IN_HOUSE,
   NETWORK_META,
   NETWORK_KIND_LABEL,
   confirmedTerms,
@@ -41,7 +40,7 @@ export function generateStaticParams() {
 }
 
 function liveOn(network: string): Program[] {
-  return livePrograms.filter((p) => (p.network ?? IN_HOUSE) === network);
+  return livePrograms.filter((p) => p.network === network);
 }
 
 /** "Acme, at 50% recurring/12mo — verified by OpenAffiliate." An unverified figure says it is unconfirmed. */
@@ -74,7 +73,7 @@ function networkDescription(network: string, count: number, verified: number): s
   const one = count === 1;
   const direct = networkKind(network) === "direct";
   let out = direct
-    ? `${count} affiliate ${one ? "program" : "programs"} run in-house by the brand, with no network account needed.`
+    ? `${count} affiliate ${one ? "program" : "programs"} listed as in-house, run by the brand itself.`
     : one
       ? `One ${name} affiliate program, with its commission rate, cookie window and payout terms.`
       : `Compare ${count} ${name} affiliate programs by commission rate, cookie window and payout terms.`;
@@ -160,7 +159,7 @@ export default async function NetworkPage({
 
   const answer =
     kind === "direct"
-      ? `${netPrograms.length} ${netPrograms.length === 1 ? "program runs" : "programs run"} directly by the brand, with no network in between. ${verifiedCount} ${verifiedCount === 1 ? "is" : "are"} verified.`
+      ? `${netPrograms.length} ${netPrograms.length === 1 ? "program is" : "programs are"} listed as in-house, run by the brand itself. ${verifiedCount} ${verifiedCount === 1 ? "is" : "are"} verified.`
       : `${netPrograms.length} affiliate ${netPrograms.length === 1 ? "program" : "programs"} on ${name}, across ${categoryCount} ${categoryCount === 1 ? "category" : "categories"}. ${verifiedCount} ${verifiedCount === 1 ? "is" : "are"} verified.`;
 
   return (
