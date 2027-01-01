@@ -18,6 +18,7 @@ import {
   networkHeading,
   networkKind,
   IN_HOUSE,
+  livePrograms,
   NETWORK_META,
   NETWORK_KIND_LABEL,
   NOT_COMPARED,
@@ -53,15 +54,17 @@ function networksData() {
   }));
   const networks = stats.filter((n) => n.network !== IN_HOUSE);
   const cards = [...networks].sort((a, b) => byNetworkName(a.network, b.network));
-  const inHouse = stats.find((n) => n.network === IN_HOUSE)?.programCount ?? 0;
+  // A program with no network in the registry is unknown, not in-house: counted apart.
+  const inHouse = livePrograms.filter((p) => p.network === IN_HOUSE).length;
+  const unknown = livePrograms.filter((p) => !p.network).length;
   const total = stats.reduce((sum, n) => sum + n.programCount, 0);
-  const networked = total - inHouse;
+  const networked = total - inHouse - unknown;
   const byKind = (kind: string) => networks.filter((n) => networkKind(n.network) === kind && !NOT_COMPARED.includes(n.network)).map((n) => networkName(n.network));
   const [first, ...rest] = networks;
 
   const intro = first
     ? `An affiliate network connects brands with the partners who promote them and pays commission on referred sales. ` +
-      `Of the ${total} live programs in this registry, ${networked} run on ${networks.length} affiliate networks, led by ${networkName(first.network)} with ${first.programCount}; the other ${inHouse} are listed as in-house.`
+      `Of the ${total} live programs in this registry, ${networked} run on ${networks.length} affiliate networks, led by ${networkName(first.network)} with ${first.programCount}; ${inHouse} are listed as in-house and ${unknown} have no network on record.`
     : `No program in this registry runs on an affiliate network yet.`;
 
   const faq: { q: string; a: string }[] = [];
@@ -86,11 +89,11 @@ function networksData() {
   if (total > 0) {
     faq.push({
       q: "Do you need an affiliate network to join a program?",
-      a: `No. Many brands run their own program. We list ${inHouse} of the ${total} programs here (${Math.round((inHouse / total) * 100)}%) as in-house, not under a network.`,
+      a: `No. Many brands run their own program. We list ${inHouse} of the ${total} programs here (${Math.round((inHouse / total) * 100)}%) as in-house. Another ${unknown} have no network on record.`,
     });
   }
 
-  return { networks, cards, inHouse, total, intro, faq, first };
+  return { networks, cards, inHouse, unknown, total, intro, faq, first };
 }
 
 /**
@@ -126,7 +129,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default function NetworksPage() {
-  const { networks, cards, inHouse, total, intro, faq } = networksData();
+  const { networks, cards, inHouse, unknown, total, intro, faq } = networksData();
   const notCompared = networks.filter((n) => NOT_COMPARED.includes(n.network)).map((n) => networkName(n.network));
 
   return (
@@ -180,7 +183,7 @@ export default function NetworksPage() {
       <header className="oa-band !py-8 md:!py-10">
         <p className="oa-label">Directory</p>
         <h1 className="mt-2 text-title md:text-display font-semibold tracking-[-0.03em]">Affiliate Networks</h1>
-        <p className="mt-1 font-mono text-meta text-muted-foreground tabular-nums">{cards.length} networks · {inHouse} {inHouse === 1 ? "program" : "programs"} in-house</p>
+        <p className="mt-1 font-mono text-meta text-muted-foreground tabular-nums">{cards.length} networks · {inHouse} {inHouse === 1 ? "program" : "programs"} in-house · {unknown} with no network on record</p>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           An affiliate network gives you one partner account for many brands. Affiliate software is the tool a brand runs its own program on, so you join that brand&apos;s program rather than a network.
         </p>
@@ -210,7 +213,7 @@ export default function NetworksPage() {
             <li><strong className="font-semibold text-foreground">Start with your audience.</strong> Open a network and look for programs your readers would buy from. A long list does not help if none of it fits them.</li>
             <li><strong className="font-semibold text-foreground">Check whether commission repeats.</strong> Some networks list mostly recurring programs and others list few. Check how long the commission lasts on the program&apos;s page; not every program states it.</li>
             <li><strong className="font-semibold text-foreground">Read the program&apos;s own terms.</strong> Two programs on the same network can differ in commission, cookie window and payout rules.</li>
-            <li><strong className="font-semibold text-foreground">Look beyond networks.</strong> {`We list ${inHouse} of the ${total} programs here as in-house, not under a network or affiliate software.`}</li>
+            <li><strong className="font-semibold text-foreground">Look beyond networks.</strong> {`We list ${inHouse} of the ${total} programs here as in-house. Another ${unknown} have no network on record.`}</li>
           </ul>
         </div>
       </section>
@@ -244,12 +247,13 @@ export default function NetworksPage() {
           })}
         </ul>
 
-        {inHouse > 0 && (
+        {inHouse + unknown > 0 && (
           <Link
             href={`/networks/${networkToSlug(IN_HOUSE)}`}
             className="mt-4 inline-flex items-center gap-1.5 text-sm underline decoration-line-strong underline-offset-4 hover:decoration-current"
           >
-            {`${inHouse} ${inHouse === 1 ? "program" : "programs"} listed as in-house`}{" "}
+            {/* That page still holds both groups. */}
+            {`${inHouse} in-house programs, and ${unknown} with no network on record`}{" "}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         )}

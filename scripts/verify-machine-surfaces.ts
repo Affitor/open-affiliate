@@ -1235,7 +1235,9 @@ const byCount = networkRows.filter((row) => row.network !== IN_HOUSE);
 const cardRows = [...byCount].sort((a, b) =>
   networkName(a.network).localeCompare(networkName(b.network), "en", { sensitivity: "base" })
 );
-const inHouseCount = networkRows.find((row) => row.network === IN_HOUSE)?.count ?? 0;
+// A program with no network in the registry is unknown, not in-house: the page counts the two apart.
+const inHouseCount = liveList.filter((p) => p.network === IN_HOUSE).length;
+const unknownCount = liveList.filter((p) => !p.network).length;
 const plural = (n: number) => `${n} ${n === 1 ? "program" : "programs"}`;
 
 /** The comparison table, recounted here from the registry: networks, then software, most programs first. */
@@ -1275,7 +1277,7 @@ const anchors = [...cardsHtml.matchAll(/<a [^>]*href="\/networks\/([a-z0-9-]+)"[
 sameRows(
   "networks.html cards",
   anchors.map((m) => m[1]),
-  [...cardRows.map((row) => networkToSlug(row.network)), ...(inHouseCount > 0 ? [networkToSlug(IN_HOUSE)] : [])]
+  [...cardRows.map((row) => networkToSlug(row.network)), ...(inHouseCount + unknownCount > 0 ? [networkToSlug(IN_HOUSE)] : [])]
 );
 cardRows.forEach((row, i) => {
   const want = `${plural(row.count)} · ${row.verified} verified`;
@@ -1317,7 +1319,7 @@ const faqWant: [string, string[]][] = [
   ],
   [
     "Do you need an affiliate network to join a program?",
-    [`${inHouseCount} of the ${liveList.length} programs here (${Math.round((inHouseCount / liveList.length) * 100)}%)`],
+    [`${inHouseCount} of the ${liveList.length} programs here (${Math.round((inHouseCount / liveList.length) * 100)}%) as in-house. Another ${unknownCount} have no network on record.`],
   ],
 ];
 if (faq.length !== faqWant.length) fail(`networks.html FAQPage has ${faq.length} questions; expected ${faqWant.length}`);
