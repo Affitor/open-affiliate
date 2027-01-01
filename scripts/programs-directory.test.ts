@@ -14,7 +14,7 @@ import { verifiedDate } from "../src/lib/best-lists"
 import type { OasScore } from "../src/lib/oas"
 import { commissionDisplay as commissionDisplayServer, commissionUnknown, confirmedTerms, getProgram, IN_HOUSE, isLive, liveNetworks, livePrograms, networkName, networksByName, networkToSlug, programs, type Program } from "../src/lib/programs"
 import { searchPrograms as searchServer } from "../src/lib/programs"
-import { queryMatcher } from "../src/lib/query-match"
+import { everyWordMatcher } from "../src/lib/query-match"
 import { commissionFigure } from "../src/lib/program-page"
 import { hasNoProgram } from "../src/lib/no-program"
 import { commissionChip, cookieChip, programs as clientPrograms, searchPrograms } from "../src/lib/client-programs"
@@ -424,24 +424,39 @@ test("/programs hub: counts and date computed, rows in leaderboard order, FAQ fr
 })
 
 // "AI video tools" found nothing while "AI video" found dozens: a query was matched as one string.
-test("a search of several words matches every word in any field, and one word matches as before", () => {
-  // Each registry against its own text: the client one carries a pitch without its unconfirmed terms.
+test("a search of several words also finds programs with every word; one word returns what it always did", () => {
   type Searched = { slug: string; name: string; shortDescription: string; category: string; tags: string[] }
-  const text = (p: Searched) => [p.name, p.shortDescription, p.category, ...p.tags].map((t) => t.toLowerCase())
-  for (const q of ["ai", "video", "email", "seo", "copy.ai", "saas-marketing", "developer-tools", "AI video", "email marketing"]) {
-    for (const [all, search] of [[programs.filter(isLive), searchServer], [clientPrograms, searchPrograms]] as [Searched[], (o: { query: string }) => Searched[]][]) {
-      const phrase = all.filter((p) => text(p).some((t) => t.includes(q.toLowerCase()))).map((p) => p.slug).sort()
-      const now = search({ query: q }).map((p) => p.slug).sort()
-      if (!q.includes(" ")) assert.deepEqual(now, phrase, `${q}: unchanged`)
-      else assert.ok(phrase.every((slug) => now.includes(slug)), `${q}: nothing lost`)
+  // The match before this change, written out: tags are compared as stored, not lowercased.
+  const before = (q: string) => (p: Searched) =>
+    p.name.toLowerCase().includes(q) || p.shortDescription.toLowerCase().includes(q) || p.tags.some((t) => t.includes(q)) || p.category.toLowerCase().includes(q)
+  const callers: [string, (o: { query?: string; sort?: "az" }) => Searched[]][] = [["API", searchServer], ["page", searchPrograms]]
+  for (const [caller, search] of callers) {
+    for (const sort of [undefined, "az"] as const) {
+      const all = search({ sort })
+      // One string: a failing diff of two lists of a thousand slugs takes minutes to print.
+      const slugs = (ps: Searched[]) => ps.map((p) => p.slug).join(" ")
+      // With no sort given, a query lists the programs with it in their name first.
+      const inName = (p: Searched, q: string) => p.name.toLowerCase().includes(q)
+      const ranked = (ps: Searched[], q: string) => sort ? ps : [...ps.filter((p) => inName(p, q)), ...ps.filter((p) => !inName(p, q))]
+      // "php" and "ai-platform" are stored as "PHP" and "AI-platform" in some tags.
+      for (const q of ["ai", "video", "email", "php", "tools", "saas", "ai-platform", "copy.ai", "developer-tools", " ai"]) {
+        assert.ok(slugs(search({ query: q, sort })) === slugs(ranked(all.filter(before(q)), q)), `${caller}, ${JSON.stringify(q)}: same programs, same order`)
+      }
+      for (const q of ["ai video", "email marketing", "ai video tools"]) {
+        const words = q.split(" ").map((w) => new RegExp(`(^|[^a-z0-9])${w.replace(/s$/, "")}s?($|[^a-z0-9])`))
+        const text = (p: Searched) => [p.name, p.shortDescription, p.category, ...p.tags].join("\n").toLowerCase()
+        const want = all.filter((p) => before(q)(p) || words.every((w) => w.test(text(p))))
+        assert.ok(slugs(search({ query: q, sort })) === slugs(ranked(want, q)), `${caller}, ${q}: every program with all the words, in order`)
+        assert.ok(want.length > 0, q)
+      }
     }
   }
-  const found = searchServer({ query: "AI video tools" })
-  assert.ok(found.length > 0)
-  for (const p of found) assert.match(text(p).join(" "), /\bvideos?\b/, p.slug)
-  assert.equal(queryMatcher("ai tools")(["Email tool"]), false, "ai is not found inside email")
-  assert.equal(queryMatcher("video ai")(["AI", "video-generation"]), true, "any order, any field")
-  assert.equal(queryMatcher("zzz ai")(["AI"]), false, "every word is needed")
-  assert.equal(queryMatcher("copy.ai")(["AI copy"]), false, "one word with punctuation is not split")
-  assert.equal(queryMatcher("c++")(["C++ hosting"]), true)
+  const has = (q: string, ...fields: string[]) => everyWordMatcher(q)(fields)
+  assert.equal(has("ai tools", "Email tool"), false, "ai is not found inside email")
+  assert.equal(has("video ai", "AI", "video-generation"), true, "any order, any field")
+  assert.equal(has("video ads", "Video ad maker"), true, "a short plural")
+  assert.equal(has("video news", "New video editor"), false, "news is not the plural of new")
+  assert.equal(has("business class", "Business classes"), false)
+  assert.equal(has("copy.ai", "AI copy"), false, "one word as typed is not split")
+  assert.equal(has("zzz ai", "AI"), false, "every word is needed")
 })

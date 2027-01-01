@@ -1,4 +1,4 @@
-import { queryMatcher } from "./query-match"
+import { everyWordMatcher } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
 import { NOT_COMPARED, networkKind, networkName } from "./network-meta"
@@ -337,9 +337,16 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
   }
 
   if (opts.query) {
-    const matches = queryMatcher(opts.query)
-    results = results.filter((p) =>
-      matches([p.name, p.shortDescription, p.category, ...p.tags, ...(opts.includeDescription ? [p.description] : [])])
+    const q = opts.query.toLowerCase()
+    const everyWord = everyWordMatcher(opts.query)
+    results = results.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.shortDescription.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.includes(q)) ||
+        p.category.toLowerCase().includes(q) ||
+        (opts.includeDescription && p.description.toLowerCase().includes(q)) ||
+        everyWord([p.name, p.shortDescription, p.category, ...p.tags, ...(opts.includeDescription ? [p.description] : [])])
     )
   }
 

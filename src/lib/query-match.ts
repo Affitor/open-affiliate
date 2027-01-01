@@ -1,21 +1,24 @@
+/** Words that end in "s" and are not the plural of the word without it. */
+const NOT_PLURAL = new Set(["new", "news"])
+
 /**
- * Whether a program's text matches a search. The whole query anywhere is a
- * match, as it always was; a query of several words also matches when every
- * word appears, in any order and any field ("AI video tools" finds a program
- * tagged "video" in the AI category). Words match whole, a plural "s" aside,
- * so "ai" does not find "email".
+ * Whether every word of a query of several words appears in a program's text,
+ * in any order and any field: "AI video tools" finds a program tagged "video"
+ * in the AI category. Each caller adds this to its own match of the query as
+ * one string, which stays as it was; a query of one word, "copy.ai" and
+ * "developer-tools" included, never matches here. Words match whole, a plural
+ * "s" aside, so "ai" does not find "email".
  */
-export function queryMatcher(query: string): (fields: string[]) => boolean {
-  const q = query.toLowerCase()
-  const words = q.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
-  const phrase = (fields: string[]) => fields.some((f) => f.toLowerCase().includes(q))
-  // One word as typed, "copy.ai" and "developer-tools" included, matches as it always did.
-  if (words.length < 2 || !/\s/.test(q.trim())) return phrase
-  const singular = (w: string) => (w.length > 3 ? w.replace(/s$/, "") : w)
-  const wanted = words.map(singular)
+export function everyWordMatcher(query: string): (fields: string[]) => boolean {
+  const words = /\s/.test(query.trim()) ? query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean) : []
+  if (words.length < 2) return () => false
+  const edge = "[^\\p{L}\\p{N}]"
+  const patterns = words.map((word) => {
+    const plural = NOT_PLURAL.has(word) ? word : `${word.length > 2 ? word.replace(/([^s])s$/, "$1") : word}s?`
+    return new RegExp(`(?:^|${edge})${plural}(?:$|${edge})`, "u")
+  })
   return (fields) => {
-    if (phrase(fields)) return true
-    const have = new Set(fields.flatMap((f) => f.toLowerCase().split(/[^\p{L}\p{N}]+/u)).map(singular))
-    return wanted.every((w) => have.has(w))
+    const text = fields.join("\n").toLowerCase()
+    return patterns.every((pattern) => pattern.test(text))
   }
 }

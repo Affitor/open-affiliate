@@ -1,4 +1,4 @@
-import { queryMatcher } from "./query-match"
+import { everyWordMatcher } from "./query-match"
 import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
 import { compareCommission, compareText } from "./commission-order"
@@ -144,9 +144,15 @@ export function searchPrograms(
     results = results.filter((program) => (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
   }
   if (options.query) {
-    const matches = queryMatcher(options.query)
-    results = results.filter((program) =>
-      matches([program.name, program.shortDescription, program.category, ...program.tags])
+    const query = options.query.toLowerCase()
+    const everyWord = everyWordMatcher(options.query)
+    results = results.filter(
+      (program) =>
+        program.name.toLowerCase().includes(query) ||
+        program.shortDescription.toLowerCase().includes(query) ||
+        program.tags.some((tag) => tag.includes(query)) ||
+        program.category.toLowerCase().includes(query) ||
+        everyWord([program.name, program.shortDescription, program.category, ...program.tags])
     )
   }
 
