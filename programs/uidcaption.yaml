@@ -11,7 +11,8 @@ commission:
   value: 35
   currency: "USD"
   # "You get 35% of the amount the customer actually paid, excluding VAT. Gumroad keeps its processing fee proportionally, from our share and yours."; "If someone buys through your link and is later refunded, the commission for that sale is deducted from your Gumroad balance." (uidcaption.com/affiliates, checked 2026-12-31)
-  conditions: "35% of what the customer spent after any discount, excluding VAT, less a proportional share of Gumroad's processing fee. Buyers have a money-back guarantee, and the commission on a refunded sale is taken back."
+  # "If the rules are broken, we can end the collaboration." (uidcaption.com/terms, checked 2026-12-31)
+  conditions: "35% of what the customer spent after any discount, excluding VAT, less a proportional share of Gumroad's processing fee. Buyers have a 30-day money-back guarantee, and the commission on a refunded sale is taken back. Breaking the rules can end the collaboration."
 # "If they also click another affiliate’s link in the meantime, the sale goes to the last link they clicked." (uidcaption.com/affiliates, checked 2026-12-31)
 cookie_days: 30
 attribution: "last-click"

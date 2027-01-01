@@ -9,7 +9,7 @@ source: community
 # "Earn 20% on every payment you refer" "excluding tax" (www.piloterr.com/affiliates, checked 2026-12-06)
 # "From the first payment of a customer you refer, 20% of every payment is yours for 12 months." "Subscriptions and credit purchases both count." (same, checked 2026-12-06)
 # commission.currency: "Plan prices in USD per month, excluding tax."; "Starter · $15", "Enterprise · $799" (www.piloterr.com/affiliates, checked 2026-12-31)
-# "A refund or dispute cancels the matching commission. If it was already paid, it is deducted from your next statement." (www.piloterr.com/affiliates, checked 2026-12-31)
+# "The rate is locked in when they sign up."; "A refund or dispute cancels the matching commission. If it was already paid, it is deducted from your next statement." (www.piloterr.com/affiliates, checked 2026-12-31)
 commission:
   type: recurring
   rate: "20%"
@@ -42,7 +42,7 @@ network: in-house
 # "Spam, cookie stuffing or paying people to click your link."
 # "Presenting yourself as our team or our official support."
 # "Say clearly that you earn a commission from your link."
-# "Use our name, logo and icon only to promote Piloterr, with the official files from your affiliate area."
+# "Use our name, logo and icon only to promote Piloterr, with the official files from your affiliate area." (same, checked 2026-12-31)
 restrictions:
   - "No referring yourself or accounts you control"
   - "No promising features, prices or discounts that are not on the Piloterr website"
@@ -55,7 +55,7 @@ short_description: "Web scraping API with hundreds of endpoints, a headless brow
 description: >
   Piloterr is a web scraping API. It gives developers hundreds of ready-made
   scraping endpoints for websites and data sources, a headless browser for
-  JavaScript pages and an anti-bot bypass, all behind one API key. Paid plans
+  JavaScript pages and an anti-bot bypass. Paid plans
   run from $15 to $799 a month, and credits can also be bought separately.
 
   The affiliate program pays 20% of each payment, plans and credit purchases,
@@ -76,7 +76,7 @@ agents:
   use_cases:
     - "Developers who need structured data from websites without running scrapers"
     - "Data and growth teams enriching companies, jobs or products from public web pages"
-    - "AI agent builders who need a web fetch and scrape tool behind one API key"
+    - "AI agent builders who need a web fetch and scrape tool"
     - "Content creators and educators whose audience builds scrapers or data pipelines"
 
 verified: false
