@@ -38,6 +38,7 @@ marketing_materials: true
 api_available: false
 dedicated_manager: false
 dashboard_url: null
+# "We will track sales made to customers who subscribe by using Special Links"; "will make available to the Partner reports summarizing this sales activity" (www.idrive.com/reseller/partner-terms, checked 2027-01-01)
 network: in-house
 program_age: null
 description: "IDrive provides Cloud Backup for PCs, Macs, iPhones, Android and other Mobile Devices all into ONE account for one low fee. Affiliate program: Refer and earn 25% recurring commission"

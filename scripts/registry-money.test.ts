@@ -235,7 +235,6 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   "site-pro": "25% is the accounting software and payments before March 2025",
   socialbee: "10% is on ConciergeBee services, a different product",
   spocket: "25%-50% are tiers and headline figures",
-  thordata: "30% is the listing's rate for one product, stated in conditions as a source difference",
   "tresl-inc": "10% to 20% is a range",
   uniqode: "30% and 35% are tiers; the page's flat 30% is stated in conditions",
   veed: "'up to 50%' is a bonus tier",

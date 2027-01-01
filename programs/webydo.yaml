@@ -30,7 +30,8 @@ marketing_materials: true
 api_available: false
 dedicated_manager: false
 dashboard_url: null
-network: in-house
+# The page does not say who tracks referrals or runs the program (www.webydo.com/Affiliates, checked 2027-01-01)
+network: null
 program_age: null
 description: 'Webydo empowers designers and agencies to create fully responsive, pixel-perfect websites — without writing code. Our AI Website Builder combines powerful design tools and business automation to help you launch stunning client sites in record time. Join a fast-growing global network of Webydo partners and earn recurring commissions while building beautiful websites. Affiliate program: 30% recurring commission, paid monthly.'
 short_description: Webydo empowers designers and agencies to create fully responsive, pixel-perfect websites —

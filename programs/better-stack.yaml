@@ -31,6 +31,7 @@ marketing_materials: true
 api_available: true
 dedicated_manager: false
 dashboard_url: null
+# "You're eligible for a payout only if your affiliate payment balance in your betterstack.com account exceeds $100." (betterstack.com/affiliates, checked 2027-01-01)
 network: in-house
 program_age: null
 description: Better Stack (formerly Better Uptime + Logtail) combines uptime monitoring, log management, and incident response
