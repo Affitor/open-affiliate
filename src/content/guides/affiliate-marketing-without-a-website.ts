@@ -119,7 +119,7 @@ export const guide: GuidePost = {
     },
     {
       q: "Do affiliate programs require a website?",
-      a: "Some do and some do not, and few say so outright. TableJourney's partner page says \"no website, follower count or approval needed\". When a program's terms are silent, check its application form or ask its affiliate team.",
+      a: "Some do and some do not, and few say so outright. TableJourney's partner page says \"No website, follower threshold or manual approval required to get started.\" When a program's terms are silent, check its application form or ask its affiliate team.",
     },
     {
       q: "Where do I put an affiliate link without a website?",

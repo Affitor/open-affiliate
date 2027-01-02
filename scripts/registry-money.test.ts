@@ -211,7 +211,6 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   "zeemo-ai": "10% is the customer's discount",
   zenrows: "40% is a featured-partner tier, 15% is sales-assisted deals",
   // Added in r6, when the step-word requirement was dropped.
-  aiseo: "'up to 48%' is an unexplained headline figure",
   boomerang: "20% is second-tier; 40%-50% is the separate agency program",
   bouncer: "40% and 30% (+10% customer discount) are the agency partner page",
   "campaign-monitor-by-marigold": "30% is for Essentials and Premier orders, a plan split",
