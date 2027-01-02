@@ -55,6 +55,7 @@ status: active
 restrictions:
   - "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing"
   - "No self-referrals: do not refer yourself or your own accounts"
+  - No paid search on the FLUF brand name
   - No bidding on the brand's keywords in paid search without its written permission
   - No misrepresenting your relationship with the brand or making false claims about its products
   - No attempts to manipulate or circumvent attribution
