@@ -10,11 +10,10 @@ commission:
   value: 20
   currency: USD
   duration: 12 months
-  conditions: Commissions are held 30 days after the sale for refunds and chargebacks. For commissions
-    approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have
-    paid the covering invoice; earlier approved commissions became withdrawable on approval.
-    Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may
-    apply and is shown before confirmation.
+  conditions: Commissions are held 30 days after the sale for refunds and chargebacks. For programs
+    billed by invoice, approved commissions marked "Awaiting brand payment" stay out of your ready
+    balance until the brand pays. Arrival time
+    depends on the payout provider and bank. Any Affitor fee is shown before you confirm.
 
 cookie_days: 60
 tracking_method: cookie
@@ -25,6 +24,7 @@ payout:
     - wise
     - bank
 
+approval: manual
 signup_url: https://affitor.com/marketplace/osint-trace
 network: affitor
 
@@ -47,7 +47,7 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-22"
-updated_at: "2026-10-22"
+updated_at: "2027-01-01"
 last_verified_at: "2026-10-22"
 kind: affiliate
 source: affitor-api

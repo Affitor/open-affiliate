@@ -4,7 +4,7 @@ url: https://www.clickmagick.com
 category: Analytics
 tags: [ad-tracking, attribution, click-tracking, conversion-tracking, server-side-tracking]
 
-# "35% Recurring Commissions" (clickmagick.com/referral-program); "We'll share with you 35% of whatever your referred users pay us — forever." (clickmagick.com/partner, checked 2026-10-13)
+# "35% Recurring Commissions" (clickmagick.com/referral-program); "We'll share with you 35% of whatever your referred users pay us — forever." (clickmagick.com/partner, checked 2026-12-20)
 commission:
   type: recurring
   rate: "35%"
@@ -16,12 +16,12 @@ commission:
 
 # cookie window: not published on clickmagick.com/referral-program (checked 2026-10-13)
 
-# "We payout commissions DAILY via PayPal MassPay, with just a 14-day lag time ... and a minimum payout of just $50." (clickmagick.com/referral-program, checked 2026-10-13)
+# "We payout commissions DAILY via PayPal MassPay, with just a 14-day lag time ... and a minimum payout of just $50." (clickmagick.com/referral-program, checked 2026-12-20)
 payout:
   minimum: 50
   currency: USD
   methods: [paypal]
-  # "We payout commissions DAILY via PayPal MassPay, with just a 14-day lag time" (https://www.clickmagick.com/referral-program/, checked 2026-10-18)
+  # "We payout commissions DAILY via PayPal MassPay, with just a 14-day lag time" (https://www.clickmagick.com/referral-program/, checked 2026-12-20)
   frequency: daily
 
 signup_url: https://www.clickmagick.com/referral-program/
@@ -69,8 +69,8 @@ not_published:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
 kind: affiliate
 source: manual

@@ -47,14 +47,10 @@ export const CAPTURES: Record<string, Capture> = {
   "fathom-analytics": program("fathom-analytics", "https://usefathom.com/affiliates"),
   landbot: program("landbot", "https://landbot.io/affiliates"),
   blogify: program("blogify", "https://blogify.ai/partner-program/"),
-  "snov-io": program("snov-io", "https://snov.io/affiliate-program"),
   "123formbuilder": program("123formbuilder", "https://www.123formbuilder.com/affiliate-program/"),
   clickmagick: program("clickmagick", "https://www.clickmagick.com/referral-program/"),
-  fliki: program("fliki", "https://fliki.ai/affiliate-program"),
-  ghost: program("ghost", "https://ghost.org/referrals/"),
   helpcrunch: program("helpcrunch", "https://helpcrunch.com/affiliate-program.html"),
   mailerlite: program("mailerlite", "https://www.mailerlite.com/affiliate"),
-  "pabbly-connect": program("pabbly-connect", "https://www.pabbly.com/affiliates/"),
   idrive: program("idrive", "https://www.idrive.com/reseller/"),
   vwo: program("vwo", "https://wingify.com/partners/affiliate/"),
   cloudtalk: program("cloudtalk", "https://www.cloudtalk.io/affiliate-program/"),
@@ -71,22 +67,17 @@ export const CAPTURES: Record<string, Capture> = {
   xtiles: program("xtiles", "https://xtiles.app/en/affiliate/"),
   vsub: program("vsub", "https://vsub.io/affiliate"),
   // Phase 1c (AI, marketing, design posts), captured 2026-10-21.
-  runway: program("runway", "https://runway.com/affiliate-program"),
-  heygen: program("heygen", "https://www.heygen.com/geniverse/social-creator-program"),
   adcreative: program("adcreative", "https://www.adcreative.ai/affiliate"),
   synthesia: program("synthesia", "https://www.synthesia.io/partners/affiliates"),
-  "opus-clip": program("opus-clip", "https://www.opus.pro/affiliate"),
   seobility: program("seobility", "https://www.seobility.net/en/affiliates/"),
   "frase-io": program("frase-io", "https://www.frase.io/partners/affiliates"),
   databox: program("databox", "https://databox.com/affiliate-program"),
   themify: program("themify", "https://themify.me/affiliates"),
-  brandbird: program("brandbird", "https://www.brandbird.app/affiliates"),
   "pineapple-builder": program("pineapple-builder", "https://www.pineapplebuilder.com/affiliates"),
   strikingly: program("strikingly", "https://www.strikingly.com/affiliate-program"),
   templatemonster: program("templatemonster", "https://affiliates.templatemonster.com/affiliates/"),
   "beaver-builder": program("beaver-builder", "https://www.wpbeaverbuilder.com/affiliates/"),
   visme: program("visme", "https://www.visme.co/partners/"),
-  pikzels: program("pikzels", "https://pikzels.com/affiliate"),
   fotor: program("fotor", "https://www.fotor.com/affiliates.html"),
   "kyma-api": program("kyma-api", `${AFFITOR_MARKETPLACE}/kyma-api`),
   // Phase 1d (sales, rewardful posts), captured 2026-10-21.
@@ -143,6 +134,14 @@ export const CAPTURES: Record<string, Capture> = {
 
 /** Why a program on a standard post has no capture (a record; the page shows the logo card). */
 export const CAPTURE_SKIPPED: Record<string, string> = {
+  // Added to the high-paying post 2026-12-31 without a capture.
+  hospitable: "we have not captured this page yet, so we show the logo",
+  zyte: "we have not captured this page yet, so we show the logo",
+  // Added to the SEO post 2026-12-31 without a capture.
+  writesonic: "we have not captured this page yet, so we show the logo",
+  // Read again 2026-12-20: the old captures show terms that no longer apply.
+  heygen: "the page changed since our capture, so we show the logo until a new one is taken",
+  pikzels: "the page changed since our capture, so we show the logo until a new one is taken",
   // Read again 2026-12-29: the old capture shows a flat reward that no longer applies.
   "bunny-net": "the page changed since our capture, so we show the logo until a new one is taken",
   // 2026-10-21: robots.txt and the affiliate page both answered 403 to an automated client.
@@ -154,6 +153,11 @@ export const CAPTURE_SKIPPED: Record<string, string> = {
   // 2026-12-29: the only affiliate page the brand publishes is its terms document.
   tubebuddy: "its only affiliate page is a terms document, so we show the logo instead",
   envato: "envato.com is on our blocked-hosts list (website terms restrict automated access)",
+  // Captures taken 2026-10-21, removed when the terms were read again on 2027-01-01.
+  ghost: "ghost.org is on our blocked-hosts list (website terms restrict automated access)",
+  "pabbly-connect": "pabbly.com is on our blocked-hosts list (website terms restrict automated access)",
+  "opus-clip": "opus.pro is on our blocked-hosts list (website terms restrict automated access)",
+  runway: "runway.com is on our blocked-hosts list (website terms restrict automated access)",
 }
 
 /** "kinsta.com/affiliates": the URL as a caption shows it. */

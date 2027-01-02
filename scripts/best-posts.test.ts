@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { BEST_INDEX, BEST_LISTS, HUB_MIN_INDEXED, NO_PROGRAM_SECTION, listCommissionText, bestPath, buildBestList, categoryList, getBestList, indexable, isAiAgentProgram, AI_AGENT_EXCLUDED, noProgramRows, otherLists } from "../src/lib/best-lists"
-import { commissionUnknown, livePrograms } from "../src/lib/programs"
+import { BEST_INDEX, BEST_LISTS, HUB_MIN_INDEXED, NO_PROGRAM_SECTION, listCommissionText, bestPath, buildBestList, categoryList, getBestList, indexable, listPageTitle, isAiAgentProgram, AI_AGENT_EXCLUDED, noProgramRows, otherLists } from "../src/lib/best-lists"
+import { categoryToSlug, commissionUnknown, livePrograms } from "../src/lib/programs"
 import sitemap from "../src/app/sitemap"
 import { blogApplyHref } from "../src/lib/apply-cta"
 import { isAffitorHref } from "../src/lib/affitor-link"
@@ -36,6 +36,7 @@ import {
   earnText,
   postFaq,
   postList,
+  postPageTitle,
   postSelection,
   postTitle,
   readyPost,
@@ -215,24 +216,52 @@ test("a hub below the threshold is noindex and out of the sitemap; every other l
   }
 })
 
-test("every category and commission type with enough verified programs gets a list, and no other does", () => {
-  const scoped = BEST_LISTS.filter((l) => l.scope)
-  const want = new Set<string>()
+/** "<category>|<type>" for every pair with enough verified programs, mapped to the slug its list must have. */
+function wantedCategoryLists(): Map<string, string> {
+  const want = new Map<string, string>()
   for (const category of new Set(livePrograms.map((p) => p.category))) {
     for (const type of ["recurring", "one-time"]) {
       const n = livePrograms.filter((p) => p.verified && !commissionUnknown(p.commission) && p.category === category && p.commission.type === type).length
-      if (n >= HUB_MIN_INDEXED) want.add(`${category}|${type}`)
+      if (n >= HUB_MIN_INDEXED) want.set(`${category}|${type}`, `${categoryToSlug(category)}-${type}-affiliate-programs`)
     }
   }
+  return want
+}
+
+/** The wanted pairs no list covers. A hand-written list with the same slug covers its pair: categoryTypeLists makes no second page. */
+function uncovered(want: Map<string, string>, lists: readonly { slug: string }[]): string[] {
+  const slugs = new Set(lists.map((l) => l.slug))
+  return [...want].filter(([, slug]) => !slugs.has(slug)).map(([pair]) => pair)
+}
+
+test("every category and commission type with enough verified programs gets a list, and no other does", () => {
+  const scoped = BEST_LISTS.filter((l) => l.scope)
+  const want = wantedCategoryLists()
   assert.ok(want.size > 0)
-  assert.equal(scoped.length, want.size)
+  assert.deepEqual(uncovered(want, BEST_LISTS), [])
+  assert.equal(new Set(BEST_LISTS.map((l) => l.slug)).size, BEST_LISTS.length)
   for (const list of scoped) {
     assert.ok(list.hub && indexable(list), list.slug)
     const { rows } = buildBestList(list)
     const type = rows[0].commission.type
-    assert.ok(want.has(`${list.scope}|${type}`), list.slug)
+    assert.equal(want.get(`${list.scope}|${type}`), list.slug)
     assert.ok(rows.every((p) => p.category === list.scope && p.commission.type === type), list.slug)
   }
+})
+
+test("a category list that is missing is reported, and only a list with the same slug stands in for it", () => {
+  const want = wantedCategoryLists()
+  // Each generated list in turn: without it, its own pair is reported and no other.
+  for (const list of BEST_LISTS.filter((l) => l.scope)) {
+    const missing = uncovered(want, BEST_LISTS.filter((l) => l !== list))
+    assert.deepEqual(missing.map((pair) => want.get(pair)), [list.slug])
+  }
+  // The hand-written SaaS list covers SaaS recurring; without it the pair is reported.
+  const saas = new Map([["SaaS|recurring", "saas-recurring-affiliate-programs"]])
+  assert.equal(getBestList("saas-recurring-affiliate-programs")?.scope, undefined)
+  assert.deepEqual(uncovered(saas, BEST_LISTS), [])
+  assert.deepEqual(uncovered(saas, BEST_LISTS.filter((l) => l.slug !== "saas-recurring-affiliate-programs")), ["SaaS|recurring"])
+  assert.deepEqual(uncovered(new Map([["Nowhere|recurring", "nowhere-recurring-affiliate-programs"]]), BEST_LISTS), ["Nowhere|recurring"])
 })
 
 test("a per-category list is linked from its own category only", () => {
@@ -465,6 +494,8 @@ test("standard sections: no team note on any program or post; requirements are a
   // Fathom records its commission length as unpublished; Raycast simply has none on record.
   assert.match(tableRow(byslug("fathom-analytics")).commission, /length not published/)
   assert.match(tableRow(byslug("raycast")).commission, /length not recorded/)
+  // Snov.io states its length two ways.
+  assert.match(tableRow(byslug("snov-io")).commission, /length stated two ways/)
 })
 
 test("the payout FAQ says a program pays on its network's terms only when it has no schedule of its own", () => {
@@ -680,6 +711,33 @@ test("a standard post's intro, with its computed picks sentence, stays within ei
     const words = `${post.intro} ${picksSentence(post, selection) ?? ""}`.split(/\s+/).filter(Boolean).length
     assert.ok(words <= 80, `${post.slug}: intro is ${words} words`)
   }
+})
+
+test("a post that keeps its ranked list shows every row of it, in its order, says how many of how many, and its title states the list's counts", () => {
+  const full = POSTS.filter((p) => p.rankedList)
+  assert.deepEqual(full.map((p) => p.slug), ["seo-affiliate-programs"])
+  for (const post of full) {
+    assert.equal(post.layout, "standard")
+    const { html, selection } = renderStandard(post)
+    const list = postList(post)!
+    const { rows, total, verified } = buildBestList(list)
+    const section = html.match(/<section[^>]*data-ranked-list[\s\S]*?<\/section>/)![0]
+    const body = section.slice(section.indexOf("<tbody>"))
+    assert.deepEqual([...body.matchAll(/href="\/programs\/([a-z0-9-]+)"/g)].map((m) => m[1]), rows.map((p) => p.slug))
+    assert.ok(rows.length < total, `${post.slug}: the list is cut, so nothing may call it full`)
+    assert.ok(section.includes(`>Top ${rows.length} ${list.query}</h2>`) && section.includes(`The top ${rows.length} of the ${total} live programs`) && section.includes(`Of the ${total}, ${verified.length} are verified`))
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /full list|complete list/i)
+    const qs = standardFaq(post, selection, typeSplit(post, selection)).map((f) => f.q)
+    assert.ok(qs.some((q) => /pay the most\?$/.test(q)) && qs.some((q) => /^How much do /.test(q)), "the list's own answers stay")
+    // The table is on the page too: an answer about the reviews must say so.
+    const own = standardFaq(post, selection, typeSplit(post, selection)).filter((f) => !/pay the most\?$|^How much do /.test(f.q)).slice(0, 5)
+    for (const f of own) assert.match(f.a, /reviewed here|reviewed program/, f.q)
+    assert.doesNotMatch(own.map((f) => f.a).join(" "), /on this page|programs here|^Each program's/i)
+    assert.ok(html.includes("left out of the reviews until we do"))
+    assert.ok(html.indexOf("data-ranked-list") > html.lastIndexOf("data-post-program="), "the list follows the reviews")
+    assert.equal(postPageTitle(post, selection), listPageTitle(list))
+  }
+  for (const post of STANDARD.filter((p) => !p.rankedList)) assert.doesNotMatch(renderStandard(post).html, /data-ranked-list/, post.slug)
 })
 
 test("only the posts that opt in render the standard layout", () => {

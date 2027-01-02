@@ -4,6 +4,8 @@ import { ProgramLogo } from "@/components/program-logo"
 import { programs, byOas, isLive, type Program } from "@/lib/programs"
 import { hasNoProgram, keywordWords as words, noProgramAlternatives } from "@/lib/no-program"
 import { commissionFigure, pageState } from "@/lib/program-page"
+import { alsoCompare } from "@/lib/page-copy"
+import { commissionWords } from "@/lib/commission-mode"
 
 export function getRelatedPrograms(current: Program, limit = 4): Program[] {
   // A page that answers "no program" points only at verified programs that pay.
@@ -33,7 +35,7 @@ function commissionCell(p: Program): string {
   const f = commissionFigure(p)
   if (!f) return "Not published"
   if (f.kind !== "number") return f.big
-  return p.commission.type === "recurring" ? `${f.big} recurring` : `${f.big} ${f.rest}`
+  return p.commission.type === "recurring" ? commissionWords(f.big, "recurring") : `${f.big} ${f.rest}`
 }
 
 /** How long a recurring commission lasts, shown only for a verified program (an unverified duration is a term no page states). */
@@ -61,7 +63,8 @@ function TermsChip({ verified }: { verified: boolean }) {
  * marks the table for the page checks' probes.
  */
 export function ProgramCompare({ current, title }: { current: Program; title: string }) {
-  const related = getRelatedPrograms(current)
+  const similar = getRelatedPrograms(current)
+  const related = [...similar, ...alsoCompare(current, similar)]
   if (related.length === 0) return null
   const own = !hasNoProgram(current)
   const ownState = pageState(current)

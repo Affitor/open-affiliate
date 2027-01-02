@@ -6,7 +6,7 @@ tags: [domains, domain-registrar, email-hosting, custom-email]
 
 commission:
   type: one-time
-  # "We have a 20% commission rate per sale." (hover.com/affiliates, checked 2026-10-13)
+  # "We have a 20% commission rate per sale." (hover.com/affiliates, checked 2027-01-01)
   rate: "20%"
   mode: percentage
   value: 20
@@ -14,15 +14,14 @@ commission:
   duration: null
   conditions: "20% of each referred sale, paid once for the products the customer bought. Tiered and premium domains do not earn commission. No minimum sales requirement."
 
-# "There is a 30 day cookie for sales associated with your link." (hover.com/affiliates, checked 2026-10-13)
+# "There is a 30 day cookie for sales associated with your link." (hover.com/affiliates, checked 2027-01-01)
 cookie_days: 30
 tracking_method: cookie
 
-# "Impact Radius pays out on the 15th day of the following month of sales." (hover.com/affiliates, checked 2026-10-13)
-# payout minimum: not published on hover.com/affiliates (checked 2026-10-13)
+# "Impact Radius pays out on the 15th day of the following month of sales." (hover.com/affiliates, checked 2027-01-01)
+# payout minimum: not published on hover.com/affiliates (checked 2027-01-01)
 payout:
   frequency: monthly
-  # "Impact Radius pays out on the 15th day of the following month of sales." (https://www.hover.com/affiliates, checked 2026-10-18)
   conditions: "Impact Radius pays out on the 15th day of the following month of sales."
 
 signup_url: https://www.hover.com/affiliates
@@ -61,8 +60,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 status: active
 kind: affiliate
 source: manual

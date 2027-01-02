@@ -12,8 +12,10 @@ commission:
   value: 30
   currency: USD
 cookie_days: 30
+# "Commission 30% Tracking window 30 days Payout threshold $25" (buypromptpack.com/affiliates, checked 2027-01-01)
+# payout.frequency and approval_time come from the submission; the page states neither
 payout:
-  minimum: 10
+  minimum: 25
   currency: USD
   frequency: monthly
 short_description: "Practical AI prompt packs and bundles for ChatGPT users"
@@ -55,3 +57,5 @@ tags:
 - creator-tools
 submitted_by: "@lanray07"
 created_at: '2026-05-05'
+updated_at: '2027-01-01'
+last_verified_at: '2027-01-01'

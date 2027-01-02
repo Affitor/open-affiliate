@@ -33,6 +33,11 @@ export function directoryGroups(programs: Pick<Program, "slug" | "name" | "statu
   return [...groups.values()].sort((a, b) => (a.letter === "#" ? 1 : b.letter === "#" ? -1 : a.letter < b.letter ? -1 : 1))
 }
 
+/** A letter's own page, /programs/a-z/a. Digits and anything else share /programs/a-z/0-9. */
+export const letterSlug = (letter: string) => (letter === "#" ? "0-9" : letter)
+export const letterPath = (letter: string) => `/programs/a-z/${letterSlug(letter)}`
+export const letterLabel = (letter: string) => (letter === "#" ? "0–9" : letter.toUpperCase())
+
 /**
  * The homepage's two program sets, disjoint: the Rankings preview, then 6
  * Featured verified live programs in byOas order (OAS, then commission),

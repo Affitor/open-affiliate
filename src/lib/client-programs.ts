@@ -1,10 +1,11 @@
+import { matchQuery, wordsOnly } from "./query-match"
+import { NOT_ON_RECORD } from "./network-meta"
 import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
 import { compareCommission, compareText } from "./commission-order"
 import { compareByOas, shownOas, type OasCell } from "./oas-shown"
 import { LONG_COOKIE_DAYS, paysBy, type PayoutMethodFilter } from "./payout-filters"
 
-export const IN_HOUSE = "in-house"
 
 export { commissionChip, commissionDisplay, commissionLabel, cookieChip } from "./program-chips"
 
@@ -125,7 +126,7 @@ export function searchPrograms(
   }
   if (options.network) {
     results = results.filter(
-      (program) => (program.network ?? IN_HOUSE) === options.network
+      (program) => (program.network ?? NOT_ON_RECORD) === options.network
     )
   }
   if (options.verified) {
@@ -142,7 +143,9 @@ export function searchPrograms(
   if (options.longCookie) {
     results = results.filter((program) => (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
   }
-  if (options.query) {
+  // The server's search, over the same text: shortDescription is already the one a reader sees.
+  let rank: (program: ClientProgram) => number
+  if (options.query && !wordsOnly(options.query)) {
     const query = options.query.toLowerCase()
     results = results.filter(
       (program) =>
@@ -151,6 +154,9 @@ export function searchPrograms(
         program.tags.some((tag) => tag.includes(query)) ||
         program.category.toLowerCase().includes(query)
     )
+    rank = (program) => (program.name.toLowerCase().includes(query) ? 0 : 1)
+  } else {
+    ({ results, rank } = matchQuery(results, options.query, (program) => ({ labels: [program.name, program.category, ...program.tags], sentences: [program.shortDescription] })))
   }
 
   switch (options.sort ?? "relevance") {
@@ -187,18 +193,7 @@ export function searchPrograms(
       )
     }
     default:
-      if (!options.query) {
-        return results.sort(byOas)
-      }
-      {
-        const query = options.query.toLowerCase()
-        return results.sort(
-          (a, b) =>
-            Number(b.name.toLowerCase().includes(query)) -
-              Number(a.name.toLowerCase().includes(query)) ||
-            byOas(a, b)
-        )
-      }
+      return results.sort((a, b) => rank(a) - rank(b) || byOas(a, b))
   }
 }
 
@@ -212,13 +207,13 @@ export const categoryCounts = Object.fromEntries(
   ])
 )
 export const networks = [
-  ...new Set(programs.map((program) => program.network ?? IN_HOUSE)),
+  ...new Set(programs.map((program) => program.network ?? NOT_ON_RECORD)),
 ].sort()
 export const networkCounts = Object.fromEntries(
   networks.map((network) => [
     network,
     programs.filter(
-      (program) => (program.network ?? IN_HOUSE) === network
+      (program) => (program.network ?? NOT_ON_RECORD) === network
     ).length,
   ])
 )

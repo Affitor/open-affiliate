@@ -18,9 +18,9 @@
  * infrastructure, so the only way in is through the brand. Direct means the
  * brand runs the program itself.
  *
- * Classified from each network's own pages. Dub and Lemon Squeezy were once
- * filed as software; both now run a directory where partners browse and apply
- * (dub.co/help/article/program-marketplace, Lemon Squeezy's Affiliate Hub).
+ * Classified from each network's own pages. Dub was once filed as software; it
+ * now runs a directory where partners browse and apply
+ * (dub.co/help/article/program-marketplace).
  */
 export type NetworkKind = "marketplace" | "software" | "direct"
 
@@ -98,8 +98,7 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
   lemonsqueezy: {
     name: "Lemon Squeezy",
     kind: "marketplace",
-    description:
-      "Merchant of record for software and digital products, with an Affiliate Hub where affiliates browse and join store programs.",
+    description: "Merchant of record for software and digital products.",
     website: "https://www.lemonsqueezy.com",
     logo: "/logos/lemon-squeezy.jpg",
   },
@@ -107,14 +106,14 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
     name: "CJ Affiliate",
     shortName: "CJ",
     kind: "marketplace",
-    description: "Affiliate network formerly called Commission Junction, where publishers apply to advertisers' programs from one account.",
+    description: "Affiliate network formerly called Commission Junction, where publishers apply to advertisers' programs.",
     website: "https://www.cj.com",
     logo: "/logos/networks/cj-affiliate.svg",
   },
   awin: {
     name: "Awin",
     kind: "marketplace",
-    description: "Global affiliate network where publishers join advertisers' programs from one account.",
+    description: "Global affiliate network where publishers join advertisers' programs.",
     website: "https://www.awin.com",
     logo: "/logos/networks/awin.png",
   },
@@ -148,8 +147,19 @@ export const NETWORK_META: Record<string, NetworkMeta> = {
   },
 }
 
+/** Networks we cannot describe from a source we may read: listed with their programs, but not compared, and no word on how to join. */
+export const NOT_COMPARED: readonly string[] = ["lemonsqueezy"]
+
+/**
+ * What a program with no network in the registry reads as. The schema calls a
+ * null network unknown, so it is never shown or counted as in-house, and it
+ * has no network page.
+ */
+export const NOT_ON_RECORD = "not-on-record"
+
 /** Display name for a stored network value. Unknown values are title-cased. */
 export function networkName(network: string): string {
+  if (network === NOT_ON_RECORD) return "Not on record"
   const meta = NETWORK_META[network]
   if (meta) return meta.name
   return network

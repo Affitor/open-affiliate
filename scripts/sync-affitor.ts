@@ -57,6 +57,8 @@ import { Document, Scalar, isAlias, isNode, isScalar, parseDocument, visit, type
 // Shared with the affitor-sync lane of .github/scripts/auto-merge-policy.cjs,
 // which re-checks a sync pull request against the same API before merging it.
 import config from "./sync-affitor.config.json"
+// One rule for which website is which brand, and one for what day it is: the lane's own.
+import lane from "../.github/scripts/auto-merge-policy.cjs"
 // Brands a person decided the sync must never list, by OA or Affitor slug,
 // with the reason. Read by the merge lane too.
 import skipList from "../data/affitor-sync-skip.json"
@@ -69,6 +71,7 @@ const LIST_URL = config.list_url
  */
 const NETWORK = config.network_terms
 const MARKETPLACE = config.marketplace
+const siteOf: (url: unknown) => string | null = lane.siteOf
 const SKIP_FILE = "data/affitor-sync-skip.json"
 
 /**
@@ -79,28 +82,6 @@ const SKIP_FILE = "data/affitor-sync-skip.json"
  * to the same limit.
  */
 export const MAX_PAUSES: number = config.max_pauses
-
-/**
- * Hosting and link-in-bio services. Many brands share one of these hosts, so
- * a host match there says nothing about the brand: programs on them match by
- * slug only. Includes subdomains (brand.vercel.app).
- */
-const SHARED_HOSTS = [
-  "linktr.ee",
-  "github.io",
-  "notion.site",
-  "vercel.app",
-  "netlify.app",
-  "pages.dev",
-  "substack.com",
-  "medium.com",
-  "carrd.co",
-  "framer.website",
-  "webflow.io",
-  "wixsite.com",
-  "bio.link",
-  "beacons.ai",
-]
 
 interface RichBlock {
   type?: string
@@ -123,6 +104,8 @@ export interface AffitorProgram {
     commission_fixed?: number | null
     duration_months?: number | null
   } | null
+  /** Whether a partner joins without review; the marketplace page words it from this. */
+  auto_accept?: unknown
   /** Detail endpoint only. */
   payout_threshold?: number | null
   /** Detail endpoint only: { state, items }, read by productRatesProblem. */
@@ -263,9 +246,9 @@ export function affitorTerms(p: AffitorProgram): Terms | string {
 /**
  * When a commission becomes withdrawable. default_hold_period_days is a hold
  * against refunds and chargebacks (Affitor's terms, "Hold Period"), not a
- * date the partner is paid: after it come brand funding, the $20 withdrawal
- * minimum and team review, which the network's payout docs state for every
- * program (config network_terms.payout_conditions). A term the listing's
+ * date the partner is paid: after it come the $20 withdrawal
+ * minimum and, for commissions awaiting brand payment, that payment, as the
+ * network's payout docs say (config network_terms.payout_conditions). A term the listing's
  * `conflicts` names (payout.frequency for the hold, payout.minimum for the
  * $20) is left out of the prose too, as its field is left blank.
  */
@@ -300,25 +283,6 @@ function hostOf(url: unknown): string | null {
   } catch {
     return null
   }
-}
-
-const sharedHost = (host: string | null) => !!host && SHARED_HOSTS.some((s) => host === s || host.endsWith(`.${s}`))
-
-/**
- * A brand's website as an identity, or null when the URL names no brand.
- * Normally the host without www. On a shared host, the host plus the first
- * path segment, the tenant, in its own case (linktr.ee/alpha-store); with no
- * tenant there is no identity, since the bare host is the hosting service.
- * Hosts are compared exactly, not by registrable domain: without a public
- * suffix list a guessed one would make brand-a.herokuapp.com and
- * brand-b.herokuapp.com the same site. Every rule here can only err toward a
- * conflict or a create, never toward a take-over of another brand.
- */
-function siteOf(url: unknown): string | null {
-  const host = hostOf(url)
-  if (!host || !sharedHost(host)) return host
-  const tenant = new URL(String(url).trim()).pathname.split("/")[1]
-  return tenant ? `${host}/${tenant}` : null
 }
 
 /** The Affitor slug a signup_url points at, when it is a marketplace page. */
@@ -398,11 +362,10 @@ export type Edit = [path: string[], value: unknown]
 
 /**
  * Published by Affitor nowhere, so a verified listing may not show them:
- * empty over wrong. `approval`, `payout.frequency` and `attribution` are
- * not here and not owned: the data lane reads them from the listing's own
- * wording and Affitor's terms ("Once X approves you", "held 31 days after the
- * sale", first-click in Terms §2.3), and the sync never adds, changes or
- * removes them. The API states no attribution model.
+ * empty over wrong. `payout.frequency` and `attribution` are not here and not
+ * owned: the data lane reads them from the listing's own wording and Affitor's
+ * terms ("held 31 days after the sale", first-click in Terms §2.3), and the
+ * sync never adds, changes or removes them. The API states no attribution model.
  */
 const UNPUBLISHED = [
   "approval_time",
@@ -428,7 +391,7 @@ export function networkRestrictions(current: unknown): unknown[] {
  * listing's `conflicts` names one (the brand's page and Affitor's disagree),
  * the field stays blank, as the registry requires, instead of Affitor's value.
  */
-export const TWO_WAY_TERMS = ["cookie_days", "payout.minimum"]
+export const TWO_WAY_TERMS = ["cookie_days", "payout.minimum", "approval"]
 
 /** The owned terms a listing records as stated two ways (`conflicts[].field`). */
 export function twoWayTerms(conflicts: unknown): Set<string> {
@@ -439,6 +402,11 @@ export function twoWayTerms(conflicts: unknown): Set<string> {
 /** Every field a listing's `conflicts` names. */
 function conflictFields(conflicts: unknown): Set<unknown> {
   return new Set(Array.isArray(conflicts) ? conflicts.map((c) => (c && typeof c === "object" ? (c as { field?: unknown }).field : null)) : [])
+}
+
+/** How a partner gets in, as Affitor states it. Without a clear answer the listing's own value is not touched. */
+function approvalField({ auto_accept: auto }: AffitorProgram): Edit[] {
+  return typeof auto === "boolean" ? [[["approval"], auto ? "auto" : "manual"]] : []
 }
 
 /**
@@ -460,10 +428,11 @@ function ownedFields(p: AffitorProgram, t: Terms, restrictions: unknown = null, 
     [["cookie_days"], t.cookie_days ?? DELETE],
     [["tracking_method"], "cookie"],
     // The minimum every listing publishes ("Minimum payout $20 combined across all your programs"), not the
-    // API's payout_threshold, which no public page states (cos-oa 2026-10-21: the public page wins).
+    // API's payout_threshold, which no public page states.
     [["payout", "minimum"], NETWORK.payout_minimum],
     [["payout", "currency"], "USD"],
     [["payout", "methods"], NETWORK.payout_methods],
+    ...approvalField(p),
     [["signup_url"], MARKETPLACE + p.slug],
     [["network"], "affitor"],
     [["verified"], true],
@@ -990,14 +959,16 @@ function flag(args: string[], name: string): string | undefined {
 export interface RunOptions {
   args: string[]
   programsDir: string
-  today: string
+  /** YYYY-MM-DD. Defaults to today in UTC, the day the merge lane compares with. */
+  today?: string
   fetchJson: FetchJson
   log?: (line: string) => void
   /** Slug → reason. Defaults to the committed data/affitor-sync-skip.json. */
   skip?: Record<string, string>
 }
 
-export async function run(o: RunOptions): Promise<{ entries: Entry[]; written: string[] }> {
+export async function run(options: RunOptions): Promise<{ entries: Entry[]; written: string[] }> {
+  const o = { ...options, today: options.today ?? lane.utcDay() }
   const log = o.log ?? (() => {})
   const skip = o.skip ?? skipList
   const dryRun = o.args.includes("--dry-run")
@@ -1160,8 +1131,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   run({
     args: process.argv.slice(2),
     programsDir: join(process.cwd(), "programs"),
-    // The sync date in the machine's own timezone, as YYYY-MM-DD.
-    today: new Date().toLocaleDateString("en-CA"),
     fetchJson: httpJson,
     log: (line) => console.log(line),
   }).catch((err: Error) => {

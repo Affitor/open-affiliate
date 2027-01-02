@@ -216,3 +216,13 @@ test("llms.txt names concrete jobs and links OpenAPI, MCP, REST and Markdown", a
   for (const text of ["## When to use OpenAffiliate", "compare commission, cookie and payout", "agentPrompt", "Cite its program page", "/mcp", "/api/programs", "/api/categories", "/openapi.json", "/index.md"]) assert.ok(body.includes(text), text)
   assert.match(readFileSync("src/app/docs/api/page.tsx", "utf8"), /href="\/openapi.json"/)
 })
+
+test("a program's .md names its HTML page as canonical; no other path does", () => {
+  const link = (path: string, accept = "*/*") =>
+    negotiateMarkdown(new NextRequest(`https://openaffiliate.dev${path}`, { headers: { accept } })).headers.get("link")
+  const slug = programs[0].slug
+  assert.equal(link(`/programs/${slug}.md`), `<https://openaffiliate.dev/programs/${slug}>; rel="canonical"`)
+  assert.equal(link("/programs/a-z.md"), `<https://openaffiliate.dev/programs/a-z>; rel="canonical"`)
+  for (const path of [`/programs/${slug}`, "/programs/zz-not-a-program.md", "/programs.md", "/categories/ai.md", "/llms.txt"]) assert.equal(link(path), null, path)
+  assert.equal(link(`/programs/${slug}`, "text/markdown"), null)
+})

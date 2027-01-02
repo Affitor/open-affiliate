@@ -143,6 +143,10 @@ test("a stored rate that qualifies the figure gets no number in the button", () 
   assert.equal(applyEarnLabel(commission({ mode: "percentage", value: 30, rate: "up to 30%" })), "Apply & earn")
   assert.equal(applyEarnLabel(commission({ mode: "percentage", value: 25, rate: "25" })), "Apply & earn 25%")
   assert.equal(applyEarnLabel(commission({ mode: "flat", type: "one-time", value: 1000, rate: "$1000" })), "Apply & earn $1,000")
+  // Paid for each customer: the amount is the figure. Paid for a lead: it is not what a sale earns.
+  assert.equal(applyEarnLabel(commission({ mode: "flat", type: "one-time", value: 200, rate: "$200 per qualified host" })), "Apply & earn $200")
+  assert.equal(applyEarnLabel(commission({ mode: "flat", type: "one-time", value: 75, rate: "$75 per qualified lead" })), "Apply & earn")
+  assert.equal(applyEarnLabel(commission({ mode: "flat", type: "one-time", value: 250, rate: "up to $250 per customer" })), "Apply & earn")
 })
 
 test("outbound brand links get the openaffiliate UTM once, at render time", () => {

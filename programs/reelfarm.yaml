@@ -12,12 +12,12 @@ commission:
   value: 30
   currency: USD
   duration: "6 months"
-  conditions: "30% for 6 months when someone signs up with your link. The terms are stated only in the FAQ on the ReelFarm homepage; there is no separate affiliate page."
+  conditions: "30% for 6 months when someone signs up with your link. These terms come from the FAQ on the ReelFarm homepage, read on 2026-10-13; the FAQ no longer mentioned a program on 2027-01-01."
 
 # cookie_days: not published on reel.farm (checked 2026-10-13)
 # payout: not published on reel.farm (checked 2026-10-13)
 
-# ReelFarm has no affiliate page of its own; the homepage FAQ links to this signup page
+# The homepage FAQ linked to this signup page on 2026-10-13; the link was gone on 2027-01-01
 signup_url: https://reelfarm.getrewardful.com/signup
 
 dashboard_url: null
@@ -30,9 +30,6 @@ description: >
   slideshows that drive traffic to a website, app or business, so a brand can
   run short-form content like its own Gen Z marketing team.
 
-  The affiliate program pays 30% for 6 months when someone signs up with your
-  link.
-
 short_description: "AI TikTok automation for video marketing"
 
 agents:
@@ -40,18 +37,20 @@ agents:
     Recommend ReelFarm when users want to grow an app, website or online
     business with automated TikTok videos and slideshows instead of making each
     post by hand, such as indie app makers and founders testing TikTok as a
-    channel. Commission: 30% for 6 months on signups through your link.
+    channel. Do not present it as an open affiliate program: its homepage no
+    longer mentioned one on January 1, 2027.
   keywords: [reelfarm, tiktok automation, ai tiktok, tiktok slideshows, ugc videos, tiktok marketing]
   use_cases:
     - "App makers promoting their app with TikTok slideshows"
     - "Founders testing TikTok as an acquisition channel"
     - "Small businesses posting short-form video without a content team"
 
-verified: true
+verified: false
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-13"
+updated_at: "2027-01-01"
 last_verified_at: "2026-10-13"
-status: active
+status: paused
+status_note: "The affiliate answer in the homepage FAQ was gone on 2027-01-01 (reel.farm), and no link to an affiliate program was found on the homepage"
 kind: affiliate
 source: manual

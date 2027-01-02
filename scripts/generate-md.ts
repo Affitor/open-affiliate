@@ -34,7 +34,7 @@ import { generateSkills } from "./generate-skills"
 import { generateArd } from "./generate-ard"
 
 import registry from "../src/lib/registry.json"
-import { formatFlat, formatPercentage } from "../src/lib/commission-mode"
+import { commissionWords, formatFlat, formatPercentage } from "../src/lib/commission-mode"
 import { docsNav } from "../src/app/docs/_config"
 import { changelog } from "../src/lib/changelog"
 import { commissionUnknown, compareText } from "../src/lib/commission-order"
@@ -43,10 +43,12 @@ import {
   programs as sitePrograms,
   byOas,
   commissionDisplay,
-  formatCommissionDisplay,
+  formatRate,
+  topFigure,
   getCategoryStats,
   getNetworkStats,
   liveNetworks,
+  NOT_ON_RECORD,
   rateBasis,
   networkHeading,
   networkName,
@@ -69,6 +71,7 @@ import {
   NO_PROGRAM_SECTION,
   noProgramRows,
   type BestList,
+  type BestListData,
 } from "../src/lib/best-lists"
 import { hasNoProgram, noProgramAlternatives, noProgramAnswer } from "../src/lib/no-program"
 import { blogEntries, type BlogEntry } from "../src/lib/blog"
@@ -83,6 +86,7 @@ import { applyButton, blogApplyHref } from "../src/lib/apply-cta"
 import {
   DISCLOSURE,
   FRESHNESS_RULE,
+  freshnessRule,
   checkedRange,
   checkedText,
   cookieText,
@@ -92,12 +96,13 @@ import {
   postFaq,
   postReady,
   postSelection,
+  postList,
   postTitle,
   type BestPost,
   type PostSelection,
 } from "../src/lib/best-posts"
 
-import { AFFITOR_LINE, earnShown, guideReadMoreLinks, picksSentence, programDetails, prosCons, readMoreLinks, standardFaq, tableRow, typeSplit, listCampaign, listReadMoreLinks } from "../src/lib/best-standard"
+import { AFFITOR_LINE, earnShown, rankedListText, guideReadMoreLinks, picksSentence, programDetails, prosCons, readMoreLinks, standardFaq, tableRow, typeSplit, listCampaign, listReadMoreLinks } from "../src/lib/best-standard"
 import { AFFITOR_MARKETPLACE, affitorUrl } from "../src/lib/affitor-link"
 import { outboundUrl } from "../src/lib/outbound-link"
 
@@ -261,10 +266,7 @@ function rate(c: Commission): string {
 
 /** "30% recurring for 12 months" — the line an agent is actually asked about. */
 function commissionLine(c: Commission): string {
-  const parts = [rate(c)]
-  if (c.type) parts.push(String(c.type))
-  if (c.duration) parts.push(`for ${c.duration}`)
-  return parts.join(" ")
+  return commissionWords(rate(c), c.type, c.duration)
 }
 
 /**
@@ -304,7 +306,7 @@ function statusBlock(p: Program): string {
     return [
       `Status: unclear (paused).${p.status_note ? ` ${mdEscape(p.status_note)}` : ""}`,
       `The terms below are the last known listing, not confirmed. Do not recommend`,
-      `this program until its page works again.`,
+      `this program until it is confirmed to be open.`,
     ].join("\n")
   }
   if (p.verified) {
@@ -380,7 +382,7 @@ export function programMd(entry: Program): string {
     confirmed && p.payout?.conditions ? `Payout conditions: ${mdEscape(p.payout.conditions)}` : null,
     p.attribution ? `Attribution: ${mdEscape(p.attribution)}` : null,
     p.tracking_method ? `Tracking: ${mdEscape(p.tracking_method)}` : null,
-    `Network: ${mdEscape(p.network ?? IN_HOUSE)}`,
+    `Network: ${mdEscape(p.network ?? networkName(NOT_ON_RECORD))}`,
     confirmed && p.approval ? `Approval: ${mdEscape(p.approval)}${p.approval_time ? ` (${mdEscape(p.approval_time)})` : ""}` : null,
     p.program_age ? `Program age: ${mdEscape(p.program_age)}` : null,
     `Category: ${mdEscape(p.category)}`,
@@ -880,7 +882,7 @@ export function llmsTxt(): string {
   const netLines = [...liveNetworks]
     .sort((a, b) => Number(a === IN_HOUSE) - Number(b === IN_HOUSE) || byNetworkName(a, b))
     .map(n => {
-      const inNet = livePrograms.filter(p => (p.network ?? IN_HOUSE) === n)
+      const inNet = livePrograms.filter(p => p.network === n)
       return `- [${mdEscape(networkName(n))}](${BASE}/networks/${networkToSlug(n)}.md) — ${programCount(inNet.length)}`
     })
     .join("\n")
@@ -1121,7 +1123,7 @@ export function rankingsMd(): string {
   const programLines = (g: CommissionGroup) => inGroup(g)
     .map((p, i) => {
       const terms = [
-        `${commissionDisplay(p.commission)} ${p.commission.type}`,
+        commissionWords(commissionDisplay(p.commission), p.commission.type),
         `recurring: ${recurringText(recurringMonths(p.commission)).toLowerCase()}`,
         `cookie: ${p.cookieDays != null ? `${p.cookieDays} days` : "not published"}`,
         `payout minimum: ${(payoutMinText(p.payout.minimum, p.payout.currency) ?? "not published").toLowerCase()}`,
@@ -1133,14 +1135,14 @@ export function rankingsMd(): string {
   // Rates and flat payouts stay apart, as on the HTML tabs (commissionStats).
   // Unconfirmed figures count, so each line says which: the average with how
   // many of its rates are unconfirmed, a named program with "unconfirmed".
-  const paidBy = (label: string, x: PaidBy | null, flat: boolean) =>
+  const paidBy = (label: string, x: PaidBy | null) =>
     x
-      ? [`${label} ${formatCommissionDisplay(x.value, flat)} ([${mdEscape(x.program.name)}](${BASE}/programs/${x.program.slug}.md)${termsConfirmed(x.program) ? "" : ", unconfirmed"})`]
+      ? [`${label} ${topFigure(x)} ([${mdEscape(x.program.name)}](${BASE}/programs/${x.program.slug}.md)${termsConfirmed(x.program) ? "" : ", unconfirmed"})`]
       : []
   const groupFigures = (s: CommissionStats) => [
-    ...(s.avgRate != null ? [`average rate ${formatCommissionDisplay(s.avgRate, false)} across ${rateBasis(s)}`] : []),
-    ...paidBy("top rate", s.topRate, false),
-    ...paidBy("top flat payout", s.topFlatUsd, true),
+    ...(s.avgRate != null ? [`average rate ${formatRate(s.avgRate)} across ${rateBasis(s)}`] : []),
+    ...paidBy("top rate", s.topRate),
+    ...paidBy("top flat payout", s.topFlatUsd),
   ]
   const networkLines = getNetworkStats()
     .map(n => `- [${mdEscape(networkName(n.network))}](${BASE}/networks/${networkToSlug(n.network)}.md) — ${[programCount(n.programCount), ...groupFigures(n)].join(", ")}`)
@@ -1207,7 +1209,7 @@ export function leaderboardMd(): string | null {
     try {
       domain = new URL(p.url).hostname.replace(/^www\./, "")
     } catch {}
-    return [domain, p.category, networkName(p.network ?? IN_HOUSE), r.score.checked_at ? `verified ${r.score.checked_at.slice(0, 10)}` : null]
+    return [domain, p.category, networkName(p.network ?? NOT_ON_RECORD), r.score.checked_at ? `verified ${r.score.checked_at.slice(0, 10)}` : null]
       .filter(Boolean)
       .map((x) => mdEscape(String(x)))
       .join(" · ")
@@ -1225,33 +1227,30 @@ export function leaderboardMd(): string | null {
 
 // ---------- Best-of lists --------------------------------------------------
 
+/** One row of a ranked list: the page's columns, in its order, then the program page's apply link with the list UTM. */
+function listRowMd(list: BestList, p: BestListData["rows"][number]): string {
+  const cookie = termsConfirmed(p) && p.cookieDays != null ? `, ${p.cookieDays}d cookie` : ""
+  // A referral reward keeps its published wording, as the page does.
+  const terms =
+    list.unpublishedLast && commissionUnknown(p.commission)
+      ? listCommissionText(p, list)
+      : p.kind === "referral"
+      ? commissionWords(listCommissionText(p), p.commission.type, p.commission.duration)
+      : commissionLine(p.commission)
+  const facts = mdEscape(`${terms}${cookie}, network: ${networkName(p.network ?? NOT_ON_RECORD)}`)
+  return `[${mdEscape(p.name)}](${BASE}/programs/${p.slug}.md) — ${facts}${statusMark(p)}, sign up: ${mdUrl(applyButton(p, "list").href)}`
+}
+
 /**
  * Same rows, intro and FAQ as the list's page, from the same builder. The hub
  * (/best, written to best.md) is the one llms.txt points at, and it links every
  * other list, so adding a list never grows the index.
  */
-function bestListMd(list: BestList, path: string): string {
+export function bestListMd(list: BestList, path: string): string {
   const ranked = !path.startsWith("/categories/")
   const data = buildBestList(list)
   const { intro, faq } = bestListCopy(data, mdEscape)
-  const rows = data.rows
-    .map((p, i) => {
-      const cookie = termsConfirmed(p) && p.cookieDays != null ? `, ${p.cookieDays}d cookie` : ""
-      // A referral reward keeps its published wording, as the page does.
-      const terms =
-        list.unpublishedLast && commissionUnknown(p.commission)
-          ? listCommissionText(p, list)
-          : p.kind === "referral"
-          ? [listCommissionText(p), p.commission.type, p.commission.duration ? `for ${p.commission.duration}` : null]
-              .filter(Boolean)
-              .join(" ")
-          : commissionLine(p.commission)
-      // The page's columns, in its order: commission, type, duration, cookie,
-      // network, then the program page's apply link with the list UTM, as the page shows it.
-      const facts = mdEscape(`${terms}${cookie}, network: ${networkName(p.network ?? IN_HOUSE)}`)
-      return `${i + 1}. [${mdEscape(p.name)}](${BASE}/programs/${p.slug}.md) — ${facts}${statusMark(p)}, sign up: ${mdUrl(applyButton(p, "list").href)}`
-    })
-    .join("\n")
+  const rows = data.rows.map((p, i) => `${i + 1}. ${listRowMd(list, p)}`).join("\n")
   return joinSections([
     // A category list's H1, criteria and FAQ carry the category name, which
     // no enum guards; bestListCopy escaped the FAQ's share of it.
@@ -1334,6 +1333,7 @@ function bestPostMd(post: BestPost, selection: PostSelection, path: string): str
 function standardPostMd(post: BestPost, selection: PostSelection, path: string): string {
   const range = checkedRange(selection)
   const lede = picksSentence(post, selection)
+  const full = post.rankedList ? postList(post) : undefined
   const table = [
     "| Program | Commission | Cookie | Payout |",
     "|---|---|---|---|",
@@ -1372,7 +1372,9 @@ function standardPostMd(post: BestPost, selection: PostSelection, path: string):
     section("Programs at a glance", table),
     post.lookFor && howToChoose ? section(mdEscape(post.lookFor.heading), howToChoose) : null,
     section("Programs", programsMd),
-    section("How we chose", `${mdEscapeProse(post.howWeChose)} ${FRESHNESS_RULE} Rankings are never paid for.`),
+    // Bullets, in the page's order: numbered items are the reviewed programs.
+    full ? section(rankedListText(full).heading, [rankedListText(full).intro, buildBestList(full).rows.map((p) => `- ${listRowMd(full, p)}`).join("\n")].join("\n\n")) : null,
+    section("How we chose", `${mdEscapeProse(post.howWeChose)} ${freshnessRule(post)} Rankings are never paid for.`),
     `${AFFITOR_LINE.before}${AFFITOR_LINE.anchor}${AFFITOR_LINE.after} ${mdUrl(affitorUrl("blog", post.slug, AFFITOR_MARKETPLACE))}`,
     section("Read more", readMoreLinks(post).map((l) => `- [${mdEscape(l.label)}](${BASE}${l.href}.md)`).join("\n")),
     faq.length ? section("FAQ", faq.map(f => `### ${f.q.replace(/#/g, "\\#")}\n\n${f.a}`).join("\n\n")) : null,
@@ -1568,7 +1570,7 @@ function main(): void {
   // Live networks only, the same set that gets an HTML page.
   const networks = liveNetworks
   for (const n of networks) {
-    const inNet = livePrograms.filter(p => (p.network ?? IN_HOUSE) === n)
+    const inNet = livePrograms.filter(p => p.network === n)
     write(`networks/${networkToSlug(n)}.md`, networkMd(n, inNet))
   }
 

@@ -1,3 +1,4 @@
+import { commissionWords, saysLength } from "@/lib/commission-mode"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { parse as parseYaml } from "yaml"
@@ -416,12 +417,12 @@ function formatCommission(commission: Commission | null | undefined): string | n
   const type = commission.type
   const duration = commission.duration
   if (type === "recurring") {
-    if (duration && /lifetime/i.test(duration)) return `${rate} recurring · lifetime`
-    if (duration && /\d/.test(duration)) return `${rate} recurring · ${duration}`
-    return `${rate} recurring`
+    const typed = commissionWords(rate, type)
+    if (!duration || saysLength(rate, duration)) return typed
+    if (/lifetime/i.test(duration)) return `${typed} · lifetime`
+    return /\d/.test(duration) ? `${typed} · ${duration}` : typed
   }
-  if (type === "one-time") return `${rate} one-time`
-  if (type === "tiered") return `${rate} tiered`
+  if (type === "one-time" || type === "tiered") return commissionWords(rate, type)
   return rate
 }
 

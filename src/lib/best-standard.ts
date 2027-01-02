@@ -1,6 +1,6 @@
-import { BEST_LISTS, bestPath, getBestList, updatedText, BEST_INDEX, otherLists, type BestList } from "./best-lists"
+import { BEST_LISTS, bestListCopy, bestPath, buildBestList, getBestList, nounOf, updatedText, BEST_INDEX, otherLists, type BestList } from "./best-lists"
 import { GUIDES, guidePath, guideTitle, type GuidePost } from "./guides"
-import { FRESHNESS_RULE, NOT_STATED, checkedRange, earnText, payoutText, type BestPost, type PostSelection } from "./best-posts"
+import { NOT_STATED, checkedRange, earnText, freshnessRule, payoutText, type BestPost, type PostSelection } from "./best-posts"
 
 import { IN_HOUSE, isLive, livePrograms, networkName, programs, type Program } from "./programs"
 import { networkKind } from "./network-meta"
@@ -84,10 +84,12 @@ function thirdPartyNetwork(p: Program): string | null {
  * The commission as the standard layout shows it: earnText, with its pointer
  * to full terms (which this layout does not link) said as what the data
  * holds: "length not published" when the brand does not publish one,
- * "length not recorded" otherwise.
+ * "length stated two ways" when its pages disagree, "length not recorded"
+ * otherwise.
  */
 export function earnShown(p: Program): string {
-  const length = termNotes(p.slug).notPublished.has("commission.duration") ? "length not published" : "length not recorded"
+  const notes = termNotes(p.slug)
+  const length = notes.conflicts.has("commission.duration") ? "length stated two ways" : notes.notPublished.has("commission.duration") ? "length not published" : "length not recorded"
   return earnText(p).replace("length: see full terms", length)
 }
 
@@ -273,7 +275,12 @@ export function standardFaq(post: BestPost, selection: PostSelection, split: Typ
   const faq: Faq[] = []
   const name = (p: Program) => esc(p.name)
   // "web hosting affiliate programs": the list's query names the niche in every question.
-  const niche = (getBestList(post.slug)?.query ?? "affiliate programs").toLowerCase()
+  const list = post.rankedList ? getBestList(post.slug) : undefined
+  // Beside the list's own answers, the niche is written as they write it ("SEO affiliate programs").
+  const niche = list ? nounOf(list.query) : (getBestList(post.slug)?.query ?? "affiliate programs").toLowerCase()
+
+  // With the list's table on the page too, every answer about the reviews says it is about the reviews.
+  const here = list ? "reviewed here" : "here"
 
   const recurring = shown.filter((p) => p.commission.type === "recurring" || Boolean(p.commission.duration))
   const rest = shown.filter((p) => !recurring.includes(p))
@@ -283,8 +290,8 @@ export function standardFaq(post: BestPost, selection: PostSelection, split: Typ
     q: `Do ${niche} pay recurring commissions?`,
     a:
       (recurring.length
-        ? `On this page, ${andList(recurring.map((p) => `${name(p)} (${esc(earnShown(p))})`))} ${recurring.length === 1 ? "pays" : "pay"} a recurring share. `
-        : "None of the programs on this page pays a recurring share. ") +
+        ? `${list ? "Among the programs reviewed here" : "On this page"}, ${andList(recurring.map((p) => `${name(p)} (${esc(earnShown(p))})`))} ${recurring.length === 1 ? "pays" : "pay"} a recurring share. `
+        : `None of the programs ${list ? here : "on this page"} pays a recurring share. `) +
       (rest.length ? `${rest.length === 1 ? `The other program lists its` : `The other ${rest.length} list their`} commission as ${andList(restTypes)}, with no recurring length on record; each section gives the details. ` : "") +
       `Across the ${split.total} verified programs this post draws from, ${recurringAll} list a recurring commission.`,
   })
@@ -303,7 +310,7 @@ export function standardFaq(post: BestPost, selection: PostSelection, split: Typ
   faq.push({
     q: `Which ${niche} approve you automatically?`,
     a: (
-      (auto.length ? `${andList(auto.map(name))} ${auto.length === 1 ? "approves" : "approve"} applications automatically. ` : "None of the programs here states automatic approval. ") +
+      (auto.length ? `${list ? `Of the programs ${here}, ` : ""}${andList(auto.map(name))} ${auto.length === 1 ? "approves" : "approve"} applications automatically. ` : `None of the programs ${here} states automatic approval. `) +
       (manual.length
         ? `${andList(manual.map((p) => (approvalTime(p) ? `${name(p)} (${esc(approvalTime(p)!)})` : name(p))))} ${manual.length === 1 ? "reviews" : "review"} applications by hand. `
         : "") +
@@ -320,8 +327,8 @@ export function standardFaq(post: BestPost, selection: PostSelection, split: Typ
     q: `How long do cookies last on ${niche}?`,
     a: (
       (withCookie.length
-        ? `${withCookie.length} of the ${shown.length} programs here publish a cookie window: ${andList(withCookie.map((p) => `${name(p)} (${p.cookieDays} days)`))}. `
-        : "None of the programs here has a cookie window on record. ") +
+        ? `${withCookie.length} of the ${shown.length} programs ${here} publish a cookie window: ${andList(withCookie.map((p) => `${name(p)} (${p.cookieDays} days)`))}. `
+        : `None of the programs ${here} has a cookie window on record. `) +
       blanks(shown.filter((p) => p.cookieDays == null), (p) => emptyLabel(p, "cookie_days"), {
         [STATED_TWO_WAYS]: ["gives two different cookie windows, as its section shows", "give two different cookie windows each, as their sections show"],
         [NOT_STATED]: ["does not publish one", "do not publish one"],
@@ -340,7 +347,7 @@ export function standardFaq(post: BestPost, selection: PostSelection, split: Typ
   faq.push({
     q: `How do ${niche} pay out?`,
     a:
-      (paypal.length ? `${paypal.length} of the ${shown.length} programs here pay by PayPal: ${andList(paypal.map(name))}. ` : "") +
+      (paypal.length ? `${paypal.length} of the ${shown.length} programs ${here} pay by PayPal: ${andList(paypal.map(name))}. ` : "") +
       (bank.length ? `${andList(bank.map(name))} ${bank.length === 1 ? "lists" : "list"} bank transfer. ` : "") +
       (noMin.length ? `${andList(noMin.map(name))} ${noMin.length === 1 ? "has" : "have"} no payout minimum. ` : "") +
       [...new Set(viaNetwork.map((p) => thirdPartyNetwork(p)!))]
@@ -361,10 +368,12 @@ export function standardFaq(post: BestPost, selection: PostSelection, split: Typ
   if (range) {
     faq.push({
       q: "When were these terms checked?",
-      a: `Each program's terms were checked on its own affiliate page ${range[0] === range[1] ? `on ${dateText(range[0])}` : `between ${dateText(range[0])} and ${dateText(range[1])}`}. ${FRESHNESS_RULE}`,
+      a: `Each ${list ? "reviewed " : ""}program's terms were checked on its own affiliate page ${range[0] === range[1] ? `on ${dateText(range[0])}` : `between ${dateText(range[0])} and ${dateText(range[1])}`}. ${freshnessRule(post)}${list ? " The ranked table also holds programs checked on other dates; each program's page shows its own." : ""}`,
     })
   }
-  return [...faq, ...(post.faq ?? [])]
+  // A post that keeps its list keeps the list's answers about all of it.
+  const listFaq = list ? bestListCopy(buildBestList(list), esc).faq.filter((f) => /pay the most\?$|^How much do /.test(f.q)) : []
+  return [...listFaq, ...faq, ...(post.faq ?? [])]
 }
 
 /**
@@ -379,6 +388,16 @@ export const AFFITOR_LINE = {
   anchor: "Affitor marketplace",
   after: " lets you apply to many affiliate programs from one partner account.",
 } as const
+
+/** Over a post's ranked table: what it holds, counted by the list's own builder. */
+export function rankedListText(list: BestList): { heading: string; intro: string } {
+  const { rows, total, verified } = buildBestList(list)
+  const cut = rows.length < total
+  return {
+    heading: `${cut ? `Top ${rows.length}` : "All"} ${list.query}`,
+    intro: `${cut ? `The top ${rows.length} of the ${total}` : `All ${total}`} live programs on this list, ranked by commission. Of the ${total}, ${verified.length} are verified on the brand's own page, and those come first. Deals recorded as tiered or hybrid come after single rates.`,
+  }
+}
 
 /** How many posts the "Read more" box at the end lists. */
 export const READ_MORE_COUNT = 5

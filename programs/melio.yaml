@@ -8,7 +8,7 @@ tags:
 - saas
 commission:
   type: one-time
-  rate: "$300"
+  rate: "$300 per referred business"
   mode: flat
   value: 300
   currency: USD

@@ -1,18 +1,19 @@
+import { matchQuery, type SearchFields, wordsOnly } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
-import { networkKind, networkName } from "./network-meta"
+import { NOT_ON_RECORD, networkKind, networkName } from "./network-meta"
 import { commissionUnknown, compareCommission, compareText } from "./commission-order"
 import { programOas } from "./oas"
 import { compareByOas } from "./oas-shown"
 import { confirmedPitch, confirmedPrompt, confirmedProse, confirmedProseList, termsConfirmed, UNCONFIRMED, UNCONFIRMED_NOTE } from "./confirmed-terms"
 
 /**
- * Fallback network for programs whose YAML omits `network`.
+ * The network key of a program the brand runs itself. A program whose YAML
+ * omits `network` is unknown (NOT_ON_RECORD), never in-house.
  *
  * Must stay lowercase: the schema documents network values as
- * "lowercase, hyphenated" and its enum carries "in-house", so 291 programs
- * already store that literal string. Using "In-house" here instead produced
- * two distinct buckets — "in-house" (291) and "In-house" (4) — that both
+ * "lowercase, hyphenated" and its enum carries "in-house". Using "In-house"
+ * here instead once produced two buckets, "in-house" and "In-house", that both
  * slugify to /networks/in-house, so the networks index rendered the same
  * network as two separate cards pointing at one page.
  */
@@ -270,19 +271,19 @@ export function isCreditReward(c: Program["commission"]): boolean {
 
 export { commissionUnknown, compareCommission }
 
-/**
- * Format a commission figure for display: `flat` for a US-dollar amount
- * ("$150", "$1.5k"), otherwise a percentage ("30%", "12.5%"). Callers pass a
- * figure from rankedCommission, so the unit is known, never guessed.
- */
-export function formatCommissionDisplay(value: number, flat: boolean): string {
+/** A percentage a group of programs is summed up by: "30%", "12.5%". */
+export function formatRate(value: number): string {
   if (!isFinite(value) || value <= 0) return "—"
-  if (flat) {
-    return value >= 1000
-      ? `$${(value / 1000).toFixed(value % 1000 === 0 ? 0 : 1)}k`
-      : `$${value.toLocaleString()}`
-  }
   return `${value % 1 === 0 ? value : value.toFixed(1)}%`
+}
+
+/**
+ * The figure of a group's top program. A flat payout is chosen by its stored
+ * value and shown as everywhere else ("$3.60 to $108", "up to $300"), since the
+ * value alone would state one end of it.
+ */
+export function topFigure({ value, program }: PaidBy): string {
+  return program.commission.mode === "flat" ? commissionDisplay(program.commission) : formatRate(value)
 }
 
 /**
@@ -309,6 +310,26 @@ export function byOas(a: Program, b: Program): number {
   return compareByOas(a, b, programOas, commissionRank)
 }
 
+type SearchTexts = { short: SearchFields; full: SearchFields }
+
+/** A program's text as a reader sees it: what we hide as unconfirmed, no search finds. */
+function readableTexts(p: Program): SearchTexts {
+  const labels: SearchFields["labels"] = [p.name, p.category, ...p.tags]
+  const pitch = confirmedPitch(p, p.shortDescription)
+  return { short: { labels, sentences: [pitch] }, full: { labels, sentences: [pitch, confirmedPitch(p, p.description)] } }
+}
+
+let searchTexts: Map<string, SearchTexts> | undefined
+
+/**
+ * Filtering is slow, so the first search by words prepares every program, with
+ * and without its description, whatever its other filters leave. No later
+ * search pays for it.
+ */
+function preparedTexts(): Map<string, SearchTexts> {
+  return (searchTexts ??= new Map(livePrograms.map((p) => [p.slug, readableTexts(p)])))
+}
+
 export function searchPrograms(query: string, category?: string): Program[]
 export function searchPrograms(options: SearchOptions): Program[]
 export function searchPrograms(queryOrOptions: string | SearchOptions, category?: string): Program[] {
@@ -328,14 +349,15 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
   }
 
   if (opts.network) {
-    results = results.filter((p) => (p.network ?? IN_HOUSE) === opts.network)
+    results = results.filter((p) => (p.network ?? NOT_ON_RECORD) === opts.network)
   }
 
   if (opts.verified) {
     results = results.filter((p) => p.verified)
   }
 
-  if (opts.query) {
+  let rank: (p: Program) => number
+  if (opts.query && !wordsOnly(opts.query)) {
     const q = opts.query.toLowerCase()
     results = results.filter(
       (p) =>
@@ -345,6 +367,14 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
         p.category.toLowerCase().includes(q) ||
         (opts.includeDescription && p.description.toLowerCase().includes(q))
     )
+    rank = (p) => (p.name.toLowerCase().includes(q) ? 0 : 1)
+  } else {
+    const texts = opts.query ? preparedTexts() : new Map<string, SearchTexts>();
+    ({ results, rank } = matchQuery(results, opts.query, (p) => {
+      let text = texts.get(p.slug)
+      if (!text) texts.set(p.slug, (text = readableTexts(p)))
+      return opts.includeDescription ? text.full : text.short
+    }))
   }
 
   const sort = opts.sort ?? "relevance"
@@ -398,18 +428,14 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
       }
       break
     case "relevance":
-    default:
-      if (opts.query) {
-        const q = opts.query.toLowerCase()
-        results.sort((a, b) => {
-          const aName = a.name.toLowerCase().includes(q) ? 1 : 0
-          const bName = b.name.toLowerCase().includes(q) ? 1 : 0
-          return bName - aName || byOas(a, b)
-        })
-      } else {
-        results.sort(byOas)
-      }
+    default: {
+      // The byOas order, with each score read once: a sort asks for it many times.
+      const today = new Date()
+      const scores = new Map(results.map((p) => [p, programOas(p, today)]))
+      const score = (p: Program) => scores.get(p) ?? null
+      results.sort((a, b) => rank(a) - rank(b) || compareByOas(a, b, score, commissionRank))
       break
+    }
   }
 
   return results
@@ -425,18 +451,19 @@ export const categoryCounts: Record<string, number> = programs.reduce(
   {} as Record<string, number>
 )
 
-export const networks = [...new Set(programs.map((p) => p.network ?? IN_HOUSE))].sort() as string[]
+export const networks = [...new Set(programs.map((p) => p.network ?? NOT_ON_RECORD))].sort() as string[]
 
 /**
  * Networks with at least one live program: the only ones that get a page, a
  * Markdown twin or a sitemap entry. A network whose programs are all paused or
- * discontinued would otherwise publish an empty page.
+ * discontinued would otherwise publish an empty page. A program with no
+ * network on record is on none of them.
  */
-export const liveNetworks = [...new Set(livePrograms.map((p) => p.network ?? IN_HOUSE))].sort() as string[]
+export const liveNetworks = [...new Set(livePrograms.flatMap((p) => p.network ?? []))].sort() as string[]
 
 export const networkCounts: Record<string, number> = programs.reduce(
   (acc, p) => {
-    const net = p.network ?? IN_HOUSE
+    const net = p.network ?? NOT_ON_RECORD
     acc[net] = (acc[net] || 0) + 1
     return acc
   },
@@ -454,6 +481,8 @@ export function slugToCategory(slug: string): string | undefined {
 export {
   NETWORK_META,
   NETWORK_KIND_LABEL,
+  NOT_COMPARED,
+  NOT_ON_RECORD,
   networkHeading,
   networkKind,
   networkName,
@@ -461,18 +490,27 @@ export {
   type NetworkMeta,
 } from "./network-meta"
 
-/** One sentence explaining how a reader actually joins programs here. */
+/**
+ * How a reader joins programs here. A marketplace's own steps are stated only from
+ * a page we may read, quoted here. Today that is Affitor's; the terms of the others
+ * bar automated reading, or are not settled, so their text says where to look instead.
+ */
 export function networkHowToJoin(network: string): string {
   // Affitor has no network-level application to pass: you sign up as a
   // partner, then apply per program, approved instantly or by the brand
   // (affitor.com/docs/partners).
+  // "Browse the Marketplace without an account. To apply, choose a product, review its terms
+  // and confirm the account you want to use." "Look at the Marketplace with the same account
+  // you used to apply." (affitor.com/docs/partners/quickstart/find-and-join-programs, checked 2027-01-01)
+  // "An Affitor account gives you access to the Marketplace. You still need to join a program."
+  // (affitor.com/docs/partners/faq, checked 2027-01-01)
   if (network === "affitor") {
     return "Affitor runs a marketplace: you create one partner account, then apply to each program inside it."
   }
   const name = networkName(network)
   switch (networkKind(network)) {
     case "marketplace":
-      return `${name} runs a marketplace: you apply once, then request access to individual programs from inside it.`
+      return `For programs on ${name}, check the brand's own page for how to join.`
     case "direct":
       return "These brands run their own programs — you sign up with each one directly, on their site."
     case "software":
@@ -598,10 +636,10 @@ export interface GroupRow {
 }
 
 export function groupRow(name: string, programCount: number, s: CommissionStats): GroupRow {
-  const figure = (x: PaidBy | null, flat: boolean): PaidFigure | null =>
+  const figure = (x: PaidBy | null): PaidFigure | null =>
     x
       ? {
-          display: formatCommissionDisplay(x.value, flat),
+          display: topFigure(x),
           slug: x.program.slug,
           name: x.program.name,
           unconfirmed: !termsConfirmed(x.program),
@@ -612,8 +650,8 @@ export function groupRow(name: string, programCount: number, s: CommissionStats)
     programCount,
     avgRate: s.avgRate != null ? `${s.avgRate.toFixed(1)}%` : "—",
     avgBasis: s.avgRate != null ? rateBasis(s) : null,
-    topRate: figure(s.topRate, false),
-    topFlatUsd: figure(s.topFlatUsd, true),
+    topRate: figure(s.topRate),
+    topFlatUsd: figure(s.topFlatUsd),
   }
 }
 
@@ -628,7 +666,7 @@ export interface NetworkStats extends CommissionStats {
  */
 export function networksByProgramCount(): { network: string; programs: Program[] }[] {
   return liveNetworks
-    .map((network) => ({ network, programs: livePrograms.filter((p) => (p.network ?? IN_HOUSE) === network) }))
+    .map((network) => ({ network, programs: livePrograms.filter((p) => p.network === network) }))
     .sort((a, b) =>
       Number(a.network === IN_HOUSE) - Number(b.network === IN_HOUSE) ||
       b.programs.length - a.programs.length ||
@@ -649,7 +687,8 @@ export function networksByName(): { network: string; programs: Program[] }[] {
 export function getNetworkStats(): NetworkStats[] {
   const networkMap = new Map<string, Program[]>()
   for (const p of livePrograms) {
-    const net = p.network ?? IN_HOUSE
+    const net = p.network
+    if (!net) continue
     if (!networkMap.has(net)) networkMap.set(net, [])
     networkMap.get(net)!.push(p)
   }

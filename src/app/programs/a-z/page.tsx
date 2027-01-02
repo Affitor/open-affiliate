@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { programs, livePrograms } from "@/lib/programs";
-import { directoryGroups, HUB_ROWS, programsHub } from "@/lib/programs-directory";
+import { directoryGroups, HUB_ROWS, letterLabel, letterPath, programsHub } from "@/lib/programs-directory";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { LetterBar } from "./letter-bar";
 
@@ -66,7 +66,7 @@ export default function ProgramsAzPage() {
         <p className="mt-2 max-w-3xl text-sm text-foreground/80">{hub.sentence}</p>
         <p className="mt-1 font-mono text-meta text-muted-foreground tabular-nums">{livePrograms.length.toLocaleString("en-US")} programs on one page</p>
         <div className="mt-5">
-          <LetterBar letters={groups.map((g) => ({ id: letterId(g.letter), label: g.letter === "#" ? "0–9" : g.letter }))} />
+          <LetterBar letters={groups.map((g) => ({ id: letterId(g.letter), label: letterLabel(g.letter) }))} />
         </div>
       </header>
       <section id="all-programs" aria-labelledby="all-programs-h" className="oa-band">
@@ -74,7 +74,9 @@ export default function ProgramsAzPage() {
           {groups.map((g) => (
             <div key={g.letter}>
               <h2 id={letterId(g.letter)} tabIndex={-1} className="oa-label scroll-mt-20 border-b border-line-strong pb-2 focus:outline-none">
-                {g.letter === "#" ? "0–9 and other" : g.letter.toUpperCase()}
+                <a href={letterPath(g.letter)} className="inline-block py-1.5 pr-3 underline decoration-line-strong underline-offset-4 hover:decoration-current">
+                  {g.letter === "#" ? "0–9 and other" : letterLabel(g.letter)}
+                </a>
               </h2>
               <ul className="mt-2 columns-2 gap-6 text-sm text-foreground/80 sm:columns-3 lg:columns-4 [&_a:hover]:text-foreground [&_a:hover]:underline [&_li]:break-inside-avoid [&_li]:py-1">
                 {g.programs.map((p) => (

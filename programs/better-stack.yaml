@@ -24,13 +24,14 @@ payout:
   currency: USD
   methods: [paypal]
 signup_url: https://betterstack.com/affiliates
-# "You should not spam or engage in any evil activity that might hurt betterstack.com reputation." (https://betterstack.com/affiliates, checked 2026-10-18)
+# "You should not spam or engage in any evil activity that might hurt betterstack.com reputation." (https://betterstack.com/affiliates, checked 2026-12-20)
 restrictions:
   - "No spam or other activity that harms Better Stack's reputation"
 marketing_materials: true
 api_available: true
 dedicated_manager: false
 dashboard_url: null
+# "You're eligible for a payout only if your affiliate payment balance in your betterstack.com account exceeds $100." (betterstack.com/affiliates, checked 2027-01-01)
 network: in-house
 program_age: null
 description: Better Stack (formerly Better Uptime + Logtail) combines uptime monitoring, log management, and incident response
@@ -53,7 +54,7 @@ not_published:
 verified: true
 submitted_by: community
 created_at: '2026-04-18'
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 kind: affiliate
 source: firstpromoter

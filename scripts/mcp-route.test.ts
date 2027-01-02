@@ -30,7 +30,8 @@ import {
 } from "@modelcontextprotocol/sdk/types.js"
 import { AjvJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/ajv"
 import { clientAddress, createMcpRoute, registerTools, withinLimit } from "../src/lib/mcp-route"
-import { categories, livePrograms, programs, termsConfirmed } from "../src/lib/programs"
+import { categories, livePrograms, programs, searchPrograms as searchServer, termsConfirmed } from "../src/lib/programs"
+import { searchPrograms as searchPage } from "../src/lib/client-programs"
 import { apiProgram } from "../src/lib/no-program"
 import { programMd } from "./generate-md"
 import { restGetProgram } from "./surface-test-helpers"
@@ -235,6 +236,49 @@ for (const base of ["", "/api"]) {
     assert.match(slugDescription, /slug.*search_programs/)
     assert.match(slugDescription, /program URL/)
     assert.match(slugDescription, /[Aa]liases resolve/)
+  })
+
+  test(`${base}/mcp search returns what the API and the page return, in the same order`, async () => {
+    const rpc = rpcClient(base)
+    const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+    for (const query of [undefined, "php", "AI video tools", "AI code", "Windows apps", "lifetime cookie"]) {
+      for (const verified of [undefined, true]) {
+        const result = await rpc("tools/call", { name: "search_programs", arguments: { query, verified_only: verified } }, CallToolResultSchema)
+        const found = slugs(result.structuredContent!.programs as { slug: string }[])
+        const label = `${query}${verified ? ", verified only" : ""}`
+        assert.ok(found === slugs(searchServer({ query, verified })), `${label}: MCP and API`)
+        assert.ok(found === slugs(searchPage({ query, verified })), `${label}: MCP and page`)
+      }
+      const typed = await rpc("tools/call", { name: "search_programs", arguments: { query, commission_type: "recurring" } }, CallToolResultSchema)
+      assert.ok(slugs(typed.structuredContent!.programs as { slug: string }[]) === slugs(searchServer({ query, commissionType: "recurring" })), `${query}, recurring only`)
+    }
+  })
+
+  test(`${base}/mcp search with a number or a sign matches only as typed, in registry order, without sorting`, async (t) => {
+    const rpc = rpcClient(base)
+    const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+    let sorted = 0
+    // The results keep registry order, so putting every program in score order first would be wasted work.
+    const sort = Array.prototype.sort
+    t.after(() => { Array.prototype.sort = sort })
+    Array.prototype.sort = function (this: unknown[], compare) {
+      if (this.length > 100 && (this[0] as { slug?: string } | null)?.slug) sorted++
+      return sort.call(this, compare)
+    } as typeof sort
+    for (const query of ["20% to 25%", "20%", "10", "video 30% commission", "90-day cookie", "ai-free tools", "c++ platform", "c# platform", "ai-platform"]) {
+      for (const verified of [undefined, true]) {
+        const result = await rpc("tools/call", { name: "search_programs", arguments: { query, verified_only: verified } }, CallToolResultSchema)
+        const want = livePrograms.filter((p) => (!verified || p.verified) && [p.name, p.shortDescription, p.category, ...p.tags].some((text) => text.toLowerCase().includes(query)))
+        assert.ok(slugs(result.structuredContent!.programs as { slug: string }[]) === slugs(want), `${query}${verified ? ", verified only" : ""}`)
+      }
+      const typed = await rpc("tools/call", { name: "search_programs", arguments: { query, commission_type: "recurring" } }, CallToolResultSchema)
+      const want = livePrograms.filter((p) => p.commission.type === "recurring" && [p.name, p.shortDescription, p.category, ...p.tags].some((text) => text.toLowerCase().includes(query)))
+      assert.ok(slugs(typed.structuredContent!.programs as { slug: string }[]) === slugs(want), `${query}, recurring only`)
+    }
+    const inAi = await rpc("tools/call", { name: "search_programs", arguments: { query: "20%", category: "AI" } }, CallToolResultSchema)
+    const wantAi = livePrograms.filter((p) => p.category === "AI" && [p.name, p.shortDescription, ...p.tags].some((text) => text.includes("20%")))
+    assert.ok(wantAi.length > 0 && slugs(inAi.structuredContent!.programs as { slug: string }[]) === slugs(wantAi), "20%, AI only")
+    assert.equal(sorted, 0)
   })
 
   test(`${base}/mcp describes every output-schema property, including nested terms and alternatives`, async () => {

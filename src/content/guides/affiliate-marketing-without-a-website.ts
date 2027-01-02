@@ -51,7 +51,7 @@ export const guide: GuidePost = {
         },
         {
           title: "Who may join",
-          text: "Few programs say outright whether a website is required. Pixlr's program, for one, states that a website is not required. When a program does not say, check its application form or ask its affiliate team before you rely on social posts alone.",
+          text: "Few programs say outright whether a website is required. TableJourney's partner page, for one, says no website is needed. When a program does not say, check its application form or ask its affiliate team before you rely on social posts alone.",
         },
       ],
     },
@@ -119,7 +119,7 @@ export const guide: GuidePost = {
     },
     {
       q: "Do affiliate programs require a website?",
-      a: "Some do and some do not, and few say so outright. Pixlr's program states that a website is not required. When a program's terms are silent, check its application form or ask its affiliate team.",
+      a: "Some do and some do not, and few say so outright. TableJourney's partner page says \"No website, follower threshold or manual approval required to get started.\" When a program's terms are silent, check its application form or ask its affiliate team.",
     },
     {
       q: "Where do I put an affiliate link without a website?",
