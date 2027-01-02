@@ -4,8 +4,8 @@ url: https://infatica.io
 category: Infrastructure
 tags: [proxies, residential-proxies, web-scraping, scraper-api, datacenter-proxies, mobile-proxies]
 
-# "Earn up to 30% in recurring commissions" (infatica.io/affiliate, checked 2026-10-20)
-# tiers: "RevShare, % 10 15 20 25 30" by "Referrals' total expenditure, $ up to 10,000 / month 10,000 - 20,000 20,000 - 30,000 30,000 - 50,000 50,000+" (infatica.io/affiliate, checked 2026-10-20)
+# "Earn up to 30% in recurring commissions" (infatica.io/affiliate, checked 2027-01-01)
+# tiers: "RevShare, % 10 15 20 25 30" by "Referrals' total expenditure, $ up to 10,000 / month 10,000 - 20,000 20,000 - 30,000 30,000 - 50,000 50,000+" (infatica.io/affiliate, checked 2027-01-01)
 commission:
   type: recurring
   rate: "up to 30%"
@@ -14,11 +14,11 @@ commission:
   duration: null
   conditions: "Revenue share on referrals' spending, tiered by their total monthly expenditure: 10% up to $10,000 a month, 15% from $10,000, 20% from $20,000, 25% from $30,000 and 30% above $50,000. How long the revenue share lasts is not published."
 
-# "90-day cookie window When you use our affiliate link, you get a commission on every purchase made in the next 90 days" (infatica.io/affiliate, checked 2026-10-20)
+# "90-day cookie window When you use our affiliate link, you get a commission on every purchase made in the next 90 days" (infatica.io/affiliate, checked 2027-01-01)
 cookie_days: 90
 
-# "Payment via wire transfer, PayPal Minimum payout is $100." (infatica.io/affiliate, checked 2026-10-20)
-# frequency: not published on infatica.io/affiliate (checked 2026-10-20); the dashboard offers "Request a withdrawal"
+# "Payment via wire transfer, PayPal Minimum payout is $100." (infatica.io/affiliate, checked 2027-01-01)
+# frequency: not published on infatica.io/affiliate (checked 2027-01-01); the dashboard offers "Request a withdrawal"
 payout:
   minimum: 100
   currency: USD
@@ -61,8 +61,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-20"
-updated_at: "2026-10-20"
-last_verified_at: "2026-10-20"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 status: active
 kind: affiliate
 source: manual

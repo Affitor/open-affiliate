@@ -5,7 +5,7 @@ url: https://rocket.net
 category: Infrastructure
 tags: [managed-wordpress-hosting, wordpress, woocommerce-hosting, agency-hosting, cdn]
 
-# "We offer a $150 commission for every first time customer referred to Rocket.net." (rocket.net/affiliate-program/, checked 2026-10-20)
+# "We offer a $150 commission for every first time customer referred to Rocket.net." (rocket.net/affiliate-program/, checked 2027-01-01)
 commission:
   type: one-time
   rate: "$150"
@@ -15,12 +15,12 @@ commission:
   duration: null
   conditions: "$150 for every first-time customer on the Starter, Pro, Business, Agency or Enterprise plans. The referred service must stay active for at least 60 days (two full paid billing cycles after the $1 trial) before the commission is payable. Affiliates who refer more than 20 customers a month can ask for a higher payout per referral."
 
-# "60-Day Cookie Lifetime" (rocket.net/affiliate-program/, checked 2026-10-20)
+# "60-Day Cookie Lifetime" (rocket.net/affiliate-program/, checked 2027-01-01)
 cookie_days: 60
 
-# "No Minimum Balance" (rocket.net/affiliate-program/, checked 2026-10-20)
-# "Commissions are paid through PayPal by default." (rocket.net/affiliate-program/, checked 2026-10-20)
-# "you can request a payout via Wire Transfer provided you have $1,000+ in approved commissions." (rocket.net/affiliate-program/, checked 2026-10-20)
+# "No Minimum Balance" (rocket.net/affiliate-program/, checked 2027-01-01)
+# "Commissions are paid through PayPal by default." (rocket.net/affiliate-program/, checked 2027-01-01)
+# "you can request a payout via Wire Transfer provided you have $1,000+ in approved commissions." (rocket.net/affiliate-program/, checked 2027-01-01)
 # frequency: conversions age 60 days, then commissions are calculated on the 15th and paid within 5 business days, so the payment can fall more than 60 days after the sale; wording kept in conditions (backfill rule #1)
 payout:
   minimum: 0
@@ -32,6 +32,9 @@ signup_url: https://rocket.net/affiliate-program/
 restrictions:
   - "No self-referrals: you cannot refer yourself as a Rocket.net customer"
 
+# "our team will have your application reviewed within just a few hours of submission" (rocket.net/affiliate-program/, checked 2027-01-01)
+approval: manual
+approval_time: "within a few hours"
 marketing_materials: true
 dashboard_url: null
 # affiliate sign-up and login are at affiliates.rocket.net, a Post Affiliate Pro portal (its app strings name PAP4); Post Affiliate Pro is not in the network enum
@@ -68,8 +71,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-20"
-updated_at: "2026-10-20"
-last_verified_at: "2026-10-20"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 status: active
 kind: affiliate
 source: manual
