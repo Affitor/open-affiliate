@@ -559,6 +559,37 @@ function hasAnchors(content) {
   return found
 }
 
+/**
+ * A brand's website as an identity, or null when the URL names no brand.
+ * Mirrors siteOf() in scripts/sync-affitor.ts: the host without www, plus the
+ * tenant's path segment on a shared host.
+ */
+function siteOf(url, sharedHosts = AFFITOR_SYNC.shared_hosts) {
+  let parsed
+  try {
+    parsed = new URL(String(url).trim())
+  } catch {
+    return null
+  }
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, "")
+  if (!host) return null
+  if (!sharedHosts.some((shared) => host === shared || host.endsWith(`.${shared}`))) return host
+  const tenant = parsed.pathname.split("/")[1]
+  return tenant ? `${host}/${tenant}` : null
+}
+
+/** The dates a sync sets, when it changed them: real days, none after today. */
+function dateProblems(base, program, today) {
+  return ["updated_at", "last_verified_at"]
+    .filter((key) => program[key] !== base[key])
+    .filter((key) => {
+      const day = program[key]
+      const real = typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) && new Date(`${day}T00:00:00Z`).toJSON()?.slice(0, 10) === day
+      return !real || day > today
+    })
+    .map((key) => `${key} is ${show(program[key] ?? ABSENT)}, not a day up to ${today}`)
+}
+
 /** The Affitor program a signup_url links to, or "" when it is no marketplace page. */
 function marketplaceSlug(signupUrl, marketplace) {
   const url = typeof signupUrl === "string" ? signupUrl : ""
@@ -576,6 +607,7 @@ async function evaluateAffitorSyncPolicy({
   fetchJson = fetchAffitorJson,
   config = AFFITOR_SYNC,
   skip = AFFITOR_SKIP,
+  today = new Date().toISOString().slice(0, 10),
 }) {
   const reasons = []
   const labels = labelNames(pullRequest.labels)
@@ -738,6 +770,7 @@ async function evaluateAffitorSyncPolicy({
   const listed = new Set(list.data.map((row) => (isRecord(row) ? row.slug : null)))
 
   for (const { name, program, base, slug, pause, alsoOn } of programs) {
+    reasons.push(...dateProblems(base, program, today).map((problem) => `${problem}: ${name}`))
     let detail
     try {
       detail = await fetchJson(`${config.list_url}/${encodeURIComponent(slug)}`)
@@ -769,6 +802,13 @@ async function evaluateAffitorSyncPolicy({
       const data = isRecord(detail) && detail.success === true ? detail.data : null
       if (!isRecord(data) || data.slug !== slug || !listed.has(slug)) {
         reasons.push(`Affitor does not list ${slug}: ${name}`)
+        continue
+      }
+      // The sync writes nothing unless both sides name the same website, and Affitor can change it after the
+      // pull request opens: the same slug on another website may be another brand.
+      const [site, affitorSite] = [siteOf(base.url), siteOf(data.link_webpage)]
+      if (!site || site !== affitorSite) {
+        reasons.push(`website is ${site ?? "none"}, Affitor says ${affitorSite ?? "none"}, a person must confirm the brand: ${name}`)
         continue
       }
       if (data.is_platform_program) {
@@ -903,6 +943,7 @@ module.exports = {
   fetchProgramContent,
   finalMergeCheck,
   isAffitorSyncPullRequest,
+  siteOf,
   reportMerge,
   requiredChecksPass,
   shouldArmAutoMerge,

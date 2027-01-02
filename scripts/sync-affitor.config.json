@@ -2,6 +2,7 @@
   "list_url": "https://api.affitor.com/api/marketplace/programs",
   "marketplace": "https://affitor.com/marketplace/",
   "max_pauses": 3,
+  "shared_hosts": ["linktr.ee", "github.io", "notion.site", "vercel.app", "netlify.app", "pages.dev", "substack.com", "medium.com", "carrd.co", "framer.website", "webflow.io", "wixsite.com", "bio.link", "beacons.ai"],
   "bot": "openaffiliate-sync[bot]",
   "label": "affitor-sync",
   "network_terms": {

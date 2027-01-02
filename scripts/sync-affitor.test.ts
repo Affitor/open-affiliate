@@ -16,6 +16,7 @@ import {
   networkRestrictions,
   httpJson,
   run,
+  siteOf,
   slugify,
   type AffitorProgram,
   type Edit,
@@ -1145,7 +1146,7 @@ test("the affitor-sync merge lane accepts what the sync writes, and only while t
   assert.ok(refreshed.every((f) => f.status === "modified"))
   assert.deepEqual(await lane(refreshed, moved), { eligible: true, reasons: [], programCount: 4, pauses: 0, newSlugs: [] })
   // payout.minimum is the network minimum every listing publishes ("Minimum payout $20 combined across all your
-  // programs"), whatever payout_threshold says, set or not (cos-oa 2026-10-21: the public page wins).
+  // programs"), whatever payout_threshold says, set or not.
   for (const f of [...created.filter((x) => x.status === "added"), ...refreshed]) {
     assert.equal(parse(f.content!).payout.minimum, config.network_terms.payout_minimum, f.filename)
   }
@@ -1216,9 +1217,33 @@ test("the affitor-sync merge lane accepts what the sync writes, and only while t
     assert.equal(only(await pullRequestFiles(dirWith({ "citegraph.yaml": disputed }), joins(auto), TODAY)), undefined, `auto_accept ${auto}`)
   }
   const settled = { filename: "programs/citegraph.yaml", status: "modified", baseContent: disputed, content: `${disputed}approval: auto\n` }
-  assert.equal((await lane([settled], joins(true))).eligible, false)
+  for (const auto of [true, false]) {
+    const filled = { ...settled, content: `${disputed}approval: ${auto ? "auto" : "manual"}\n` }
+    assert.match((await lane([filled], joins(auto))).reasons.join("\n"), /approval is "(auto|manual)", Affitor says absent/)
+  }
   // A new listing starts with it.
   assert.equal(approvalOf(only(await pullRequestFiles(dirWith({}), joins(true), TODAY))), "auto")
+  assert.equal(approvalOf(only(await pullRequestFiles(dirWith({}), joins(false), TODAY))), "manual")
+  // A pause keeps it, and a pull request that drops it is blocked.
+  const leaving = await pullRequestFiles(dirWith({ "gone.yaml": `${GONE}source: affitor-api\napproval: manual\n` }), rows, TODAY)
+  const paused = leaving.find((f) => f.filename === "programs/gone.yaml")!
+  assert.equal(parse(paused.content!).status, "paused")
+  assert.equal(approvalOf(paused), "manual")
+  assert.deepEqual((await lane([paused], rows)).reasons, [])
+  const dropped = { ...paused, content: paused.content!.replace("approval: manual\n", "") }
+  assert.match((await lane([dropped], rows)).reasons.join("\n"), /changes approval, which the sync does not own/)
+
+  // The website is read again at merge time: the same slug on another website, or on none, may be another brand.
+  const moving = only(await pullRequestFiles(dirWith({ "citegraph.yaml": synced }), joins(true), TODAY))!
+  const onSite = (url: string | null) => joins(true).map((r) => (r.slug === "citegraph" ? { ...r, link_webpage: url } : r))
+  assert.deepEqual((await lane([moving], onSite("https://citegraph.app/partners"))).reasons, [])
+  for (const url of ["https://other-brand.example", "https://linktr.ee", "", null]) {
+    assert.match((await lane([moving], onSite(url))).reasons.join("\n"), /website is citegraph\.app, Affitor says \S+, a person must confirm the brand/, String(url))
+  }
+  // The lane names a brand's website exactly as the sync does.
+  for (const url of ["https://www.A.example/x", "https://a.example", "https://linktr.ee/Alpha", "https://linktr.ee/", "https://x.vercel.app/t/u", "not a url", "", null, undefined]) {
+    assert.equal(policy.siteOf(url), siteOf(url), String(url))
+  }
 
   // The same pull request after Affitor changed again: blocked, and why.
   const verdict = await lane(refreshed, rows)
@@ -1237,6 +1262,11 @@ test("the affitor-sync merge lane accepts what the sync writes, and only while t
     const files = await pullRequestFiles(own, now, day)
     assert.equal(files.length, 1, day)
     assert.deepEqual(await lane(files, now), passes, day)
+    // The same program on another website, or on none: blocked here too.
+    for (const url of ["https://other-brand.example", null]) {
+      const elsewhere = now.map((r) => ({ ...r, link_webpage: url }))
+      assert.match((await lane(files, elsewhere)).reasons.join("\n"), /a person must confirm the brand: programs\/landerlab\.yaml/, day)
+    }
     // The next day's Affitor no longer agrees: blocked.
     assert.equal((await lane(files, [{ ...LANDER, default_policy: { commission_type: "cps_one_time", commission_rate: 5 } }])).eligible, false, day)
   }

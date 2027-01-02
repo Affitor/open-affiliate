@@ -273,7 +273,7 @@ export interface BoardRow {
 }
 
 /**
- * Ranking order (cos-oa 20/10, research/2026-10-20-tie-break/TIE-BREAK.md): OAS unrounded,
+ * Ranking order (set 2026-10-20): OAS unrounded,
  * then the Partner value part, then the most recently verified terms (verification is done by
  * the data lane, not on a brand's request), then name A to Z. Positions are unique.
  */

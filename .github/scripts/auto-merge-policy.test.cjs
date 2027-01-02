@@ -638,6 +638,17 @@ test("affitor-sync: a term that differs from the API, or a field the sync does n
   const numbered = await evaluateSync({ files: [modified("alpha", numberBase, numberHead), SYNC_FILES[1]] })
   assert.match(numbered.reasons.join("\n"), /restrictions holds an item that is not a string: programs\/alpha\.yaml/)
 
+  // A date the sync sets is a real day, not after today.
+  const dated = (date) => [modified("alpha", syncedYaml("alpha"), syncedYaml("alpha", { rate: 25, date })), SYNC_FILES[1]]
+  const onDay = (files, today) =>
+    evaluateAffitorSyncPolicy({ pullRequest: syncPullRequest(), files, fetchJson: affitorApi(SYNC_API), today })
+  assert.deepEqual((await onDay(dated("2026-10-13"), "2026-10-13")).reasons, [])
+  for (const date of ["2026-10-14", "2026-02-30", "soon", "10/13/2026"]) {
+    const reasons = (await onDay(dated(date), "2026-10-13")).reasons.join("\n")
+    assert.match(reasons, /updated_at is ".*", not a day up to 2026-10-13: programs\/alpha\.yaml/, date)
+    assert.match(reasons, /last_verified_at is ".*", not a day up to 2026-10-13/, date)
+  }
+
   // A pause Affitor does not confirm: the program is still listed.
   const notGone = await evaluateSync({ fetchJson: affitorApi([...SYNC_API, affitorProgram("gone")]) })
   assert.match(notGone.reasons.join("\n"), /does not confirm gone left/)

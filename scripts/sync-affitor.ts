@@ -83,24 +83,9 @@ export const MAX_PAUSES: number = config.max_pauses
 /**
  * Hosting and link-in-bio services. Many brands share one of these hosts, so
  * a host match there says nothing about the brand: programs on them match by
- * slug only. Includes subdomains (brand.vercel.app).
+ * slug only. Includes subdomains (brand.vercel.app). The merge lane reads the same list.
  */
-const SHARED_HOSTS = [
-  "linktr.ee",
-  "github.io",
-  "notion.site",
-  "vercel.app",
-  "netlify.app",
-  "pages.dev",
-  "substack.com",
-  "medium.com",
-  "carrd.co",
-  "framer.website",
-  "webflow.io",
-  "wixsite.com",
-  "bio.link",
-  "beacons.ai",
-]
+const SHARED_HOSTS: string[] = config.shared_hosts
 
 interface RichBlock {
   type?: string
@@ -314,9 +299,10 @@ const sharedHost = (host: string | null) => !!host && SHARED_HOSTS.some((s) => h
  * Hosts are compared exactly, not by registrable domain: without a public
  * suffix list a guessed one would make brand-a.herokuapp.com and
  * brand-b.herokuapp.com the same site. Every rule here can only err toward a
- * conflict or a create, never toward a take-over of another brand.
+ * conflict or a create, never toward a take-over of another brand. The merge
+ * lane re-checks with its own copy (siteOf in auto-merge-policy.cjs).
  */
-function siteOf(url: unknown): string | null {
+export function siteOf(url: unknown): string | null {
   const host = hostOf(url)
   if (!host || !sharedHost(host)) return host
   const tenant = new URL(String(url).trim()).pathname.split("/")[1]
@@ -466,7 +452,7 @@ function ownedFields(p: AffitorProgram, t: Terms, restrictions: unknown = null, 
     [["cookie_days"], t.cookie_days ?? DELETE],
     [["tracking_method"], "cookie"],
     // The minimum every listing publishes ("Minimum payout $20 combined across all your programs"), not the
-    // API's payout_threshold, which no public page states (cos-oa 2026-10-21: the public page wins).
+    // API's payout_threshold, which no public page states.
     [["payout", "minimum"], NETWORK.payout_minimum],
     [["payout", "currency"], "USD"],
     [["payout", "methods"], NETWORK.payout_methods],

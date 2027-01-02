@@ -246,7 +246,7 @@ test("served-HTML check: an untracked Affitor link or one without the UTM fails"
   assert.equal(affitorAnchorProblems(`<a href="https://example.com/">`).tracked, 0)
 })
 
-// cos-oa 13/10: no pricing in the copy this PR adds; copy already live keeps its wording.
+// No pricing in the copy this PR adds; copy already live keeps its wording.
 test("/for-brands and the new program-page link state no pricing; /for-brands is in the sitemap", () => {
   for (const [key, text] of Object.entries({ ...FOR_BRANDS, ...Object.fromEntries(Object.entries(SUBMISSION_AFFITOR).map(([k, v]) => [`submission.${k}`, v])) })) {
     assert.doesNotMatch(text, /\$|%|\bfree\b|\bfees?\b|pric|\bcost|\bpaid\b|\bpay\b|subscription|guarantee/i, `FOR_BRANDS.${key}`)
