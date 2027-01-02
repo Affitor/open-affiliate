@@ -320,11 +320,9 @@ export function conflictStatements(docs: [string, Doc][]): string[] {
  * commission.rate and commission.duration still carrying a value while `conflicts` names them. The
  * schema requires a rate, so the convention is a placeholder ("varies", mode unknown); a duration is
  * left out. Each of these needs a decision a maintainer has not made yet (listed in the PR that added this test):
- * the first two are owned by the Affitor sync, which rewrites them; the last two record a conflict
- * that may describe a plan-specific rate or a cap rather than two rates. Remove a line when it is fixed.
+ * the first is owned by the Affitor sync, which rewrites it; the last two record a conflict that may describe a plan-specific rate or a cap rather than two rates. Remove a line when it is fixed.
  */
 const OPEN_FIELD_CONFLICTS = [
-  `adliked: commission.rate = "80%"`,
   `review-reply-ai: commission.duration = "lifetime"`,
   `eleven-labs-inc: commission.rate = "22%"`,
   `flowmattic: commission.rate = "20%"`,
