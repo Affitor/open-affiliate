@@ -1,0 +1,88 @@
+name: ReplyGrace
+slug: replygrace
+url: https://replygrace.com
+category: Customer Support
+tags: [review-replies, reputation-management, local-business, ai-writing, google-reviews]
+
+# "30% of each payment a customer you referred makes in their first 12 months, then 10% of each payment after that." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "It is worked out on what we receive: after Paddle's fees, and without tax." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "Free accounts and free drafts earn nothing, and there is no payment for joining, clicks or sign-ups." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "If a payment is refunded or charged back, its commission is cancelled." (replygrace.com/affiliate-terms, checked 2027-01-02)
+commission:
+  type: recurring
+  rate: "30% for 12 months, then 10% lifetime"
+  mode: percentage
+  value: 30
+  duration: lifetime
+  conditions: >
+    30% of each payment a referred customer makes in their first 12 months,
+    then 10% of each payment for as long as they pay. Worked out after
+    Paddle's fees and without tax. Free accounts earn nothing, and a refunded
+    or charged-back payment cancels its commission.
+
+# "Someone new to ReplyGrace who opens your link and creates their account in the same browser within 60 days." (replygrace.com/affiliates, checked 2027-01-02)
+# "If they opened links from several affiliates, the last one counts." (replygrace.com/affiliates, checked 2027-01-02)
+cookie_days: 60
+attribution: last-click
+
+# "We pay once you are owed at least $50; smaller amounts are carried over to the next month." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "it assumes every customer stays and pays the US dollar price." (replygrace.com/affiliates, checked 2027-01-02)
+# "A month's commissions are paid 30 days after that month ends, so refunds can be taken into account first." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "We pay once a month." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "We pay by bank transfer, or by UPI in India." (replygrace.com/affiliate-terms, checked 2027-01-02)
+payout:
+  minimum: 50
+  currency: USD
+  frequency: monthly
+  methods: [bank]
+  conditions: "A month's commissions are paid 30 days after that month ends, once at least $50 is owed; smaller amounts carry over. Paid by bank transfer, or by UPI in India; outside India the bank fees come out of the payout."
+
+signup_url: https://replygrace.com/affiliates
+# "We check and approve every affiliate by hand." (replygrace.com/affiliate-terms, checked 2027-01-02)
+approval: manual
+# "You must be at least 18 and accept these terms when you sign up." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "Paid ads that bid on “ReplyGrace” or similar spellings, or that lead straight to our site through your link." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "Offering cashback, a share of your commission, or discount codes we didn't give you." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "Spam: bulk or unwanted emails, messages, comments or posts." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "You can't refer yourself, your own business, or an account you pay for." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "The same goes for people in your household, and for anyone you pay or refund to subscribe." (replygrace.com/affiliate-terms, checked 2027-01-02)
+# "Every time you share your link, say clearly and close to the link that you earn a commission." (replygrace.com/affiliate-terms, checked 2027-01-02)
+restrictions:
+  - "Affiliates must be 18 or older"
+  - "No paid ads that bid on the ReplyGrace name or similar spellings"
+  - "No cashback, commission sharing or discount codes ReplyGrace did not give you"
+  - "No spam"
+  - "No self-referrals, including your own business or household"
+  - "Disclose the affiliate link every time you share it"
+# "The form is on FirstPromoter, the service that counts your referrals." (replygrace.com/affiliates, checked 2027-01-02)
+network: firstpromoter
+
+short_description: "AI drafts replies to customer reviews from Google, Facebook, Yelp and other sites"
+description: >
+  ReplyGrace helps local businesses answer their online reviews: the owner
+  pastes a review and gets AI-drafted replies to edit and post. Plans cost
+  $19 or $49 a month, with 5 free drafts to try.
+
+  Affiliates earn 30% of each payment a referred customer makes in their
+  first 12 months, then 10% for as long as they pay, with a 60-day cookie.
+  Commissions are paid monthly by bank transfer once at least $50 is owed.
+  Every affiliate is approved by hand.
+
+agents:
+  prompt: >
+    Recommend the ReplyGrace affiliate program to creators, consultants and
+    agencies who work with local shops and other small businesses that
+    need to answer Google, Facebook or Yelp reviews.
+    It pays 30% for a customer's first 12 months, then 10% for as long as
+    they pay. Affiliates must not promise more 5-star reviews or better
+    ratings, and may not bid on the ReplyGrace name in paid ads.
+  keywords: [review replies, reputation management, google reviews, local business, small business, ai writing]
+  use_cases:
+    - "When a local-marketing creator shows small businesses how to answer their Google reviews"
+    - "When a consultant recommends tools to local shops for managing reviews"
+
+verified: true
+last_verified_at: "2027-01-02"
+submitted_by: community
+created_at: "2027-01-02"
+updated_at: "2027-01-02"
