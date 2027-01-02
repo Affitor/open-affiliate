@@ -4,7 +4,7 @@ url: https://kymaapi.com
 category: AI
 tags: [ai, api, llm, developer-tools]
 
-# "12% recurring commission for 18 months on every customer you refer." (affitor.com/marketplace/kyma-api, checked 2026-10-18)
+# "12% recurring commission for 18 months on every customer you refer." (affitor.com/marketplace/kyma-api, checked 2026-12-20)
 commission:
   type: recurring
   rate: "12%"
@@ -12,22 +12,22 @@ commission:
   value: 12
   currency: USD
   duration: "18 months"
-  # "you can withdraw it only once the brand has paid the invoice that covers it." (affitor.com/docs/partners/payouts, checked 2026-10-18)
+  # "For programs billed by invoice, these commissions are approved and waiting for the brand to pay" under "Awaiting brand payment" (affitor.com/docs/partners/payouts, checked 2026-12-20)
   conditions: "Commissions are held 15 days after the sale for refunds and chargebacks. For commissions approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have paid the covering invoice; earlier approved commissions became withdrawable on approval. At least $20 must be available before a withdrawal request. Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may apply and is shown before confirmation."
 
-# "30-day attribution window, first-click" (affitor.com/marketplace/kyma-api, checked 2026-10-18)
+# "30-day attribution window." (affitor.com/marketplace/kyma-api, checked 2026-12-20); "Attribution follows a first-click model" (affitor.com/terms, checked 2026-12-20)
 cookie_days: 30
 attribution: first-click
 tracking_method: cookie
 
-# "Commissions are held 15 days after the sale, then paid once you reach the $20 minimum." (affitor.com/marketplace/kyma-api, checked 2026-10-18)
+# "Commissions are held 15 days after the sale. Minimum payout: $20, combined across all your programs." (affitor.com/marketplace/kyma-api, checked 2026-12-20)
 payout:
   minimum: 20
   currency: USD
   methods: [wise, bank]
 
-# "Apply on Affitor. Once Kyma API approves you" (https://affitor.com/marketplace/kyma-api, checked 2026-10-18)
-approval: manual
+# "This program approves partners automatically, so you get your referral link right away" (affitor.com/marketplace/kyma-api, checked 2026-12-20)
+approval: auto
 signup_url: https://affitor.com/marketplace/kyma-api
 
 network: affitor
@@ -58,8 +58,8 @@ not_published:
 verified: true
 submitted_by: affitor
 created_at: "2026-02-01"
-updated_at: "2026-10-23"
-last_verified_at: "2026-10-23"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 kind: affiliate
 source: manual
 status: active

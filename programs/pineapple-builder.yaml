@@ -4,7 +4,7 @@ url: https://www.pineapplebuilder.com
 category: Design
 tags: [ai-website-builder, website-builder, small-business, blogging, seo]
 
-# "Earn 30% commission for 12 months on eligible new Basic and Grow subscriptions." (pineapplebuilder.com/affiliates, checked 2026-10-13)
+# "Earn 30% commission for 12 months on eligible new Basic and Grow subscriptions." (pineapplebuilder.com/affiliates, checked 2026-12-20)
 commission:
   type: recurring
   rate: "30%"
@@ -14,20 +14,20 @@ commission:
   duration: "12 months"
   conditions: "30% for 12 months from the first eligible paid invoice on new Basic and Grow subscriptions. Taxes and refunds are excluded; clicks and signups alone do not earn commission. Commissions have a 30-day review period. Referred customers get 10% off their first subscription invoice with the partner's code. Applications are reviewed; no self-referrals or spam."
 
-# "Your referral link has a 60-day attribution window." (pineapplebuilder.com/affiliates, checked 2026-10-13)
+# "Your referral link has a 60-day attribution window." (pineapplebuilder.com/affiliates, checked 2026-12-20)
 cookie_days: 60
 
-# "Request a payout when your approved balance reaches $50. PayPal and bank-transfer payouts are arranged manually" (pineapplebuilder.com/affiliates, checked 2026-10-13); the page says "No payment date is guaranteed."
+# "Request a payout when your approved balance reaches $50. PayPal and bank-transfer payouts are arranged manually" (pineapplebuilder.com/affiliates, checked 2026-12-20); the page says "No payment date is guaranteed."
 payout:
   minimum: 50
   currency: USD
   methods: [paypal, bank]
-  # "Request a payout when your approved balance reaches $50." (https://www.pineapplebuilder.com/affiliates, checked 2026-10-18)
+  # "Request a payout when your approved balance reaches $50." (https://www.pineapplebuilder.com/affiliates, checked 2026-12-20)
   frequency: on-request
 
-# "Applications reviewed. Links and codes provided after approval." (https://www.pineapplebuilder.com/affiliates, checked 2026-10-18)
+# "Applications reviewed. Links and codes provided after approval." (https://www.pineapplebuilder.com/affiliates, checked 2026-12-20)
 approval: manual
-# "No self-referrals or spam." (https://www.pineapplebuilder.com/affiliates, checked 2026-10-18)
+# "No self-referrals or spam." (https://www.pineapplebuilder.com/affiliates, checked 2026-12-20)
 restrictions:
   - "No self-referrals"
   - "No spam"
@@ -35,7 +35,7 @@ restrictions:
 signup_url: https://www.pineapplebuilder.com/affiliates
 
 dashboard_url: null
-# network: "Apply to partner" opens pineapplebuilder.partneroapp.com (Partnero), which the network enum does not list; the site also embeds a Rewardful script (r.wdfl.co/rw.js, data-rewardful='7fb84a') but applications go to Partnero (pineapplebuilder.com/affiliates, checked 2026-10-13)
+# network: "Apply to partner" opens pineapplebuilder.partneroapp.com (Partnero), which the network enum does not list; the site also embeds a Rewardful script (r.wdfl.co/rw.js, data-rewardful='7fb84a') but applications go to Partnero (pineapplebuilder.com/affiliates, checked 2026-12-20)
 network: null
 program_age: null
 
@@ -69,8 +69,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
 kind: affiliate
 source: manual

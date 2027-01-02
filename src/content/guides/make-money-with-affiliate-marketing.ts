@@ -89,7 +89,7 @@ export const guide: GuidePost = {
     {
       slug: "heygen",
       bestFor: "Best for video creators",
-      why: "HeyGen is an AI video platform that turns text into videos with realistic AI avatars, in many languages and with a custom brand voice. Its {Social Creator program} pays a share of each subscription for its first months when the referral buys within a set time after the click, and is open to creators who publish original video.",
+      why: "HeyGen is an AI video platform that turns text into videos with realistic AI avatars, in many languages and with a custom brand voice. Its {Affiliate Creator Program} pays a share of each subscription for its first months when the referral buys within a set time after the click, and is open to creators who publish original video.",
     },
     {
       slug: "better-stack",

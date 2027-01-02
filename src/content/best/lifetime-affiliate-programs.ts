@@ -58,12 +58,6 @@ export const post: BestPost = {
       why: "Keywords Everywhere is a browser extension that shows search volume, competition and traffic data on the pages you already visit. Its {affiliate program} pays a share of every subscription payment and renewal for as long as the customer keeps the plan.",
     },
     {
-      slug: "snov-io",
-      bestFor: "Best for sales and outbound content",
-      verdict: "A strong pick for sales and outbound content, paid monthly with no minimum.",
-      why: "Snov.io is a sales prospecting and cold outreach platform with a B2B leads database, an email finder and verifier, email warmup, cold email and LinkedIn campaigns, and a sales CRM. Its {affiliate program} pays a share of the plan a referred user buys for as long as that subscription lasts, plus a smaller share of LinkedIn Automation slots. Each referral earns one recurring commission, on their first order only.",
-    },
-    {
       slug: "123formbuilder",
       bestFor: "Best for small business and education sites",
       verdict: "A long cookie and a higher rate for affiliates who refer many subscribers.",
@@ -80,12 +74,6 @@ export const post: BestPost = {
       bestFor: "Best for business phone content",
       verdict: "A lifetime share credited to the first partner clicked, with a low payout minimum.",
       why: "Calilio is a cloud phone system for growing businesses, with virtual numbers and AI call features. Its {affiliate program} pays a share of the subscription for as long as the customer stays on a paid plan. Top-ups, numbers and usage charges earn nothing.",
-    },
-    {
-      slug: "fliki",
-      bestFor: "Best for video creators",
-      verdict: "Approves applications automatically, a fit for video creators who can show the tool at work.",
-      why: "Fliki turns text, scripts, ideas and blog posts into videos with AI voices and avatars, with translation, a presentation maker, a video editor and a free plan. Its {affiliate program} is free to join and pays on every sale for as long as the referred user stays subscribed, with monthly payouts by Wise or PayPal.",
     },
     {
       slug: "ghost",
@@ -147,7 +135,7 @@ export const post: BestPost = {
     { label: "Best for email marketing", slug: "sender" },
     { label: "Best for streamers", slug: "onestream-live" },
     { label: "Best for no-code content", slug: "browse-ai" },
-    { label: "Best for sales content", slug: "snov-io" },
+    { label: "Best for media buyers", slug: "clickmagick" },
   ],
   howWeChose:
     "We started from the programs in our registry whose commission is recurring for the customer's lifetime and whose terms we verified in the last few months, picked a mix across SEO, email, video, phone, publishing and automation tools, and ordered them by commission as the registry records it.",

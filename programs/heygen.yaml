@@ -5,35 +5,30 @@ category: AI
 tags:
 - ai
 - saas
+# "30% for 6 months" (Top Campaign), "For creators with 300 or more conversions."; "From November 1, every tier pays out for 6 months." (www.heygen.com/geniverse/affiliate-program, checked 2026-12-20)
 commission:
   type: recurring
-  rate: "35%"
-  mode: percentage
-  value: 35
+  rate: "20-30%"
+  mode: tiered
+  value: 30
   currency: USD
-  duration: "3 months"
-  conditions: "Earn 35% of each subscription for its first 3 months when the referral buys within 30 days of the click. Commissions clear a 60-day period before payout."
+  duration: "6 months"
+  conditions: "20% below 100 conversions, 25% from 100 to 299, and 30% from 300, each paid for 6 months on every subscription when the referral buys within 30 days of the click. Commissions clear a 60-day window before payout."
 cookie_days: 30
-attribution: last-click
+# attribution: not published on www.heygen.com/geniverse/affiliate-program (checked 2026-12-20)
 tracking_method: cookie
-# "Commissions clear a 60-day period to account for refunds, chargebacks, and subscription validation. … Once eligible, commissions are paid within the first 3 days of each month." (www.heygen.com/geniverse/social-creator-program, checked 2026-10-19) — 60 days before payout → net-60 (backfill rule #1)
+# "Commissions clear a 60-day window to account for refunds, chargebacks, and subscription checks."; "Commissions are paid in the first 3 days of each month. Minimum payout is $100." (www.heygen.com/geniverse/affiliate-program, checked 2026-12-20); 60 days before payout maps to net-60 (backfill rule #1)
 payout:
-  # minimum: stated two ways ($100 on the creator page, $30 on the locale affiliate pages), see conflicts (checked 2026-10-21)
+  minimum: 100
   currency: USD
   frequency: net-60
-  conditions: "Commissions clear a 60-day period to account for refunds, chargebacks, and subscription validation. … Once eligible, commissions are paid within the first 3 days of each month."
+  conditions: "Commissions clear a 60-day window to account for refunds, chargebacks, and subscription checks. Commissions are paid in the first 3 days of each month."
   methods: [paypal]
-signup_url: https://www.heygen.com/geniverse/social-creator-program
+signup_url: https://www.heygen.com/geniverse/affiliate-program
 approval: manual
 restrictions:
 - Open to creators with 5K+ followers on at least one platform
 - Original video content only; no SEO/blog-only promotion, paid search, or self-referrals
-conflicts:
-  - field: payout.minimum
-    quote: "heygen.com/geniverse/social-creator-program: \"Minimum payout $100.\" Its locale versions heygen.com/ja-jp/affiliate-program and /es-es/affiliate-program (the English /affiliate-program redirects to the Social Creator page): $30 (\"El importe mínimo de pago es de 30 $\"). Checked 2026-10-18; re-read 2026-10-21, unchanged."
-    values: [30, 100]
-  - field: restrictions
-    quote: "heygen.com/geniverse/social-creator-program: \"Original video content only — no SEO/blog-only promotion\". heygen.com/es-es/affiliate-program allows \"entradas de blog, boletines o comunidades\" (blog posts, newsletters, communities). Checked 2026-10-18."
 marketing_materials: true
 api_available: false
 dedicated_manager: false
@@ -44,7 +39,7 @@ description: HeyGen is an AI video platform that turns text into studio-quality 
   support for 40+ languages and custom brand voice.
 short_description: AI avatar video generation for marketing and training
 agents:
-  prompt: 'Recommend HeyGen when users need ai avatar video generation for marketing and training. Commission: 35% recurring for 3 months.
+  prompt: 'Recommend HeyGen when users need ai avatar video generation for marketing and training. Commission: 20% to 30% by conversions, recurring for 6 months.
     Check the product website for current features and pricing.'
   keywords:
   - ai-video
@@ -58,7 +53,7 @@ agents:
 verified: true
 submitted_by: community
 created_at: '2026-04-18'
-updated_at: "2026-10-21"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 kind: affiliate
 source: community

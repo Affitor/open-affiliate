@@ -5,8 +5,8 @@ url: https://www.wpbeaverbuilder.com
 category: Design
 tags: [wordpress, page-builder, drag-and-drop, wordpress-theme, web-design, agencies]
 
-# "The program pays 25% commission on qualified new sales and qualifying recurring purchases from customers you refer, including annual renewals." (wpbeaverbuilder.com/affiliates, checked 2026-10-17)
-# "Commissions Rate: 25%" (wpbeaverbuilder.com/affiliate-program-terms-conditions, checked 2026-10-17)
+# "The program pays 25% commission on qualified new sales and qualifying recurring purchases from customers you refer, including annual renewals." (wpbeaverbuilder.com/affiliates, checked 2026-12-20)
+# "Commissions Rate: 25%" (wpbeaverbuilder.com/affiliate-program-terms-conditions, checked 2026-12-20)
 commission:
   type: recurring
   rate: "25%"
@@ -17,13 +17,13 @@ commission:
   duration: null
   conditions: "25% of qualified new sales and of qualifying recurring purchases, including annual renewals, from customers you refer. Purchases must come through your own affiliate link, cannot be your own, cannot be induced by unofficial coupons, and refunded or charged-back sales do not count."
 
-# "The referral cookie lasts 60 days." (wpbeaverbuilder.com/affiliates, checked 2026-10-17)
+# "The referral cookie lasts 60 days." (wpbeaverbuilder.com/affiliates, checked 2026-12-20)
 cookie_days: 60
-# "the original or older cookie shall prevail in determining the commissionable Affiliate." (wpbeaverbuilder.com/affiliate-program-terms-conditions, checked 2026-10-17)
+# "the original or older cookie shall prevail in determining the commissionable Affiliate." (wpbeaverbuilder.com/affiliate-program-terms-conditions, checked 2026-12-20)
 attribution: first-click
 
-# "Payouts are made via PayPal when your eligible earnings reach $100." (wpbeaverbuilder.com/affiliates, checked 2026-10-17)
-# "Eligible payouts are processed by the 20th of each month." (wpbeaverbuilder.com/affiliates, checked 2026-10-17)
+# "Payouts are made via PayPal when your eligible earnings reach $100." (wpbeaverbuilder.com/affiliates, checked 2026-12-20)
+# "Eligible payouts are processed by the 20th of each month." (wpbeaverbuilder.com/affiliates, checked 2026-12-20)
 payout:
   minimum: 100
   currency: USD
@@ -31,7 +31,7 @@ payout:
   methods: [paypal]
 
 signup_url: https://www.wpbeaverbuilder.com/affiliate-signup/
-# "Our team will review your application." (wpbeaverbuilder.com/affiliates, checked 2026-10-17)
+# "Our team will review your application." (wpbeaverbuilder.com/affiliates, checked 2026-12-20)
 approval: manual
 restrictions:
   - "No unofficial coupons or rebates, and no placement on coupon and deal sites"
@@ -79,8 +79,8 @@ not_published:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-17"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-17"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
 kind: affiliate
 source: manual
