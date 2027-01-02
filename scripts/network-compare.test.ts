@@ -26,6 +26,15 @@ test("each row counts the registry's programs; categories that tie are all shown
   }
 })
 
+test("only a network with a source says how to join it", () => {
+  for (const [n, meta] of Object.entries(NETWORK_META)) {
+    const text = networkHowToJoin(n)
+    assert.doesNotMatch(text, /apply once|request access|from inside it/i, n)
+    if (meta.kind === "marketplace" && n !== "affitor") assert.equal(text, `These programs are listed on ${meta.name}. Check each brand's own page for how to join.`)
+  }
+  assert.match(networkHowToJoin("affitor"), /one partner account/)
+})
+
 test("a network we do not compare gets no word on how to join it", () => {
   for (const n of NOT_COMPARED) {
     for (const text of [NETWORK_META[n].description, networkHowToJoin(n)]) assert.doesNotMatch(text, /appl(y|ies)|marketplace|browse|join (store|them|it|once)|once/i, n)
