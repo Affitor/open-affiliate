@@ -32,7 +32,6 @@ payout:
     - wise
     - bank
 
-# "Once Notroa approves you, you get your referral link in your Affitor dashboard." (affitor.com/marketplace/notroa, checked 2026-12-29)
 approval: manual
 signup_url: https://affitor.com/marketplace/notroa
 network: affitor

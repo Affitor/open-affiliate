@@ -24,7 +24,6 @@ payout:
     - wise
     - bank
 
-# "Free to join and approval is instant." (https://affitor.com/marketplace/jobholler-partner-program, checked 2026-10-18)
 approval: auto
 signup_url: https://affitor.com/marketplace/jobholler-partner-program
 network: affitor

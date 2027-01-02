@@ -27,6 +27,7 @@ payout:
     - wise
     - bank
 
+approval: manual
 signup_url: https://affitor.com/marketplace/gia-fashion
 network: affitor
 
@@ -54,7 +55,7 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-12-29"
-updated_at: "2026-12-29"
+updated_at: "2027-01-01"
 last_verified_at: "2026-12-29"
 kind: affiliate
 source: affitor-api

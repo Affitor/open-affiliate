@@ -32,7 +32,6 @@ payout:
     - wise
     - bank
 
-# "This program approves partners automatically, so you get your referral link right away in your Affitor dashboard." (affitor.com/marketplace/seerist, checked 2026-12-29)
 approval: auto
 signup_url: https://affitor.com/marketplace/seerist
 network: affitor

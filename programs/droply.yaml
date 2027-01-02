@@ -29,7 +29,7 @@ payout:
   conditions: "Affitor holds each commission for 30 days in case of refunds and pays out once you reach $20, combined across all your Affitor programs."
 
 # "Apply to the droply program. It's free and you get your own link." / "Once you're approved, your personal link is in your Affitor dashboard." (droply.so/affiliates, checked 2026-12-03)
-approval: manual
+approval: auto
 # "Join on Affitor →" (links to affitor.com/marketplace/droply) / "Free to join · paid out through Affitor · no minimum audience size" (droply.so/affiliates, checked 2026-12-03)
 signup_url: https://affitor.com/marketplace/droply
 network: affitor
@@ -82,6 +82,6 @@ agents:
 verified: true
 submitted_by: community
 created_at: "2026-12-03"
-updated_at: "2026-12-03"
+updated_at: "2027-01-01"
 last_verified_at: "2026-12-03"
 status: active

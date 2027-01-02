@@ -31,7 +31,6 @@ payout:
     - bank
 
 # "Get instant access to your unique referral link and real-time dashboard." (webzon.ai/affiliate, checked 2026-10-20)
-# "This program approves partners automatically" (affitor.com/marketplace/webzon-ai, checked 2026-10-20)
 approval: auto
 signup_url: https://affitor.com/marketplace/webzon-ai
 network: affitor

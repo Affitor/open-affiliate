@@ -344,7 +344,7 @@ function affitorNotFound(body, config) {
 }
 
 const ABSENT = Symbol("absent")
-// approval, payout.frequency and attribution are the data lane's
+// payout.frequency and attribution are the data lane's
 // (scripts/sync-affitor.ts): not owned, so a sync pull request that adds,
 // changes or removes one is blocked.
 const UNPUBLISHED = [
@@ -382,7 +382,7 @@ function networkRestrictions(current) {
 }
 
 /** Mirrors TWO_WAY_TERMS in scripts/sync-affitor.ts: owned terms a listing's conflicts keep blank. */
-const TWO_WAY_TERMS = ["cookie_days", "payout.minimum"]
+const TWO_WAY_TERMS = ["cookie_days", "payout.minimum", "approval"]
 
 function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseConflicts = null) {
   const policy = program.default_policy ?? {}
@@ -421,6 +421,8 @@ function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseC
   }
   const [type, duration] = kinds[policy.commission_type]
   const hold = program.default_hold_period_days ?? 0
+  // Mirrors approvalField(): without a clear answer the field is not owned, so a change to it is blocked.
+  const approval = typeof program.auto_accept === "boolean" ? { approval: program.auto_accept ? "auto" : "manual" } : {}
   const named = new Set(Array.isArray(baseConflicts) ? baseConflicts.filter(isRecord).map((c) => c.field) : [])
   return {
     "commission.type": type,
@@ -444,6 +446,7 @@ function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseC
     "payout.minimum": AFFITOR_SYNC.network_terms.payout_minimum,
     "payout.currency": "USD",
     "payout.methods": AFFITOR_SYNC.network_terms.payout_methods,
+    ...approval,
     signup_url: marketplace + program.slug,
     network: "affitor",
     verified: true,
@@ -453,7 +456,7 @@ function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseC
     ...Object.fromEntries(UNPUBLISHED.map((key) => [key, ABSENT])),
     // Mirrors ownedFields(): a term the listing records as stated two ways stays blank.
     ...Object.fromEntries(
-      TWO_WAY_TERMS.filter((key) => Array.isArray(baseConflicts) && baseConflicts.some((c) => isRecord(c) && c.field === key)).map((key) => [key, ABSENT])
+      TWO_WAY_TERMS.filter((key) => (key !== "approval" || "approval" in approval) && Array.isArray(baseConflicts) && baseConflicts.some((c) => isRecord(c) && c.field === key)).map((key) => [key, ABSENT])
     ),
   }
 }

@@ -24,7 +24,6 @@ payout:
     - wise
     - bank
 
-# "Apply on Affitor. Once CocktailFlip approves you" (https://affitor.com/marketplace/cocktailflip, checked 2026-10-18)
 approval: manual
 signup_url: https://affitor.com/marketplace/cocktailflip
 network: affitor

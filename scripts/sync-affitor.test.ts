@@ -350,7 +350,7 @@ test("one run: take-over, create, conflict, slug-collision, skip and pause", asy
   assert.equal(entries.find((e) => e.oa_slug === "kyma-api")!.diffs!.some((d) => d.field === "attribution"), false)
   assert.equal(k.tracking_method, "cookie")
   // Affitor's network terms, linked from every listing: Wise or bank, and its prohibited activities.
-  // approval and payout.frequency are the data lane's, read from the listing's own wording: kept.
+  // payout.frequency is the data lane's: kept. So is approval here, since this answer has no auto_accept.
   assert.deepEqual(k.payout, { minimum: config.network_terms.payout_minimum, currency: "USD", frequency: "monthly", methods: ["wise", "bank"] })
   assert.equal(k.approval, "auto")
   assert.deepEqual(k.restrictions, config.network_terms.restrictions)
@@ -1186,6 +1186,37 @@ test("the affitor-sync merge lane accepts what the sync writes, and only while t
   const prose = { ...filled, content: twoWays.replace(conditionsBlock(twoWays), conditionsBlock(synced)) }
   assert.notEqual(prose.content, twoWays)
   assert.equal((await lane([prose], rows)).eligible, false)
+
+  // approval follows auto_accept, and the lane accepts exactly that value.
+  const approvalOf = (f?: { content: string | null }) => (f?.content ? parse(f.content).approval : undefined)
+  const joins = (auto: unknown) => rows.map((r) => (r.slug === "citegraph" ? { ...r, auto_accept: auto } : r))
+  const only = (files: Awaited<ReturnType<typeof pullRequestFiles>>) => files.find((f) => f.filename === "programs/citegraph.yaml")
+  for (const [stored, auto, want] of [
+    ["", true, "auto"], // blank: filled
+    ["", false, "manual"],
+    ["approval: manual\n", true, "auto"], // moved on Affitor: follows
+    ["approval: auto\n", false, "manual"],
+  ] as const) {
+    const file = only(await pullRequestFiles(dirWith({ "citegraph.yaml": synced + stored }), joins(auto), TODAY))!
+    assert.equal(approvalOf(file), want, `${stored.trim() || "blank"} with auto_accept ${auto}`)
+    assert.deepEqual((await lane([file], joins(auto))).reasons, [])
+    assert.match((await lane([file], joins(!auto))).reasons.join("\n"), /approval is "(auto|manual)", Affitor says "(auto|manual)"/)
+  }
+  // No clear answer (missing, null, a string): the listing's value stays, and a pull request that changes it is blocked.
+  for (const unclear of [undefined, null, "true", 1]) {
+    for (const stored of ["", "approval: manual\n"]) {
+      assert.equal(only(await pullRequestFiles(dirWith({ "citegraph.yaml": synced + stored }), joins(unclear), TODAY)), undefined, `${stored.trim()} ${String(unclear)}`)
+    }
+    const guessed = { filename: "programs/citegraph.yaml", status: "modified", baseContent: synced, content: `${synced}approval: auto\n` }
+    assert.match((await lane([guessed], joins(unclear))).reasons.join("\n"), /changes approval, which the sync does not own/)
+  }
+  // Recorded as stated two ways: stays blank, and filling it is blocked.
+  const disputed = `${synced}conflicts:\n  - field: approval\n    quote: "Brand page: reviewed by hand. Affitor: automatic."\n`
+  assert.equal(only(await pullRequestFiles(dirWith({ "citegraph.yaml": disputed }), joins(true), TODAY)), undefined)
+  const settled = { filename: "programs/citegraph.yaml", status: "modified", baseContent: disputed, content: `${disputed}approval: auto\n` }
+  assert.equal((await lane([settled], joins(true))).eligible, false)
+  // A new listing starts with it.
+  assert.equal(approvalOf(only(await pullRequestFiles(dirWith({}), joins(true), TODAY))), "auto")
 
   // The same pull request after Affitor changed again: blocked, and why.
   const verdict = await lane(refreshed, rows)

@@ -27,7 +27,6 @@ payout:
     - wise
     - bank
 
-# "Once VisuaLeaf approves you, you get your referral link in your Affitor dashboard." (https://affitor.com/marketplace/visualeaf, checked 2026-10-18)
 approval: manual
 signup_url: https://affitor.com/marketplace/visualeaf
 network: affitor

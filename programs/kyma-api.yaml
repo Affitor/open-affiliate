@@ -26,7 +26,6 @@ payout:
   currency: USD
   methods: [wise, bank]
 
-# "This program approves partners automatically, so you get your referral link right away" (affitor.com/marketplace/kyma-api, checked 2027-01-01)
 approval: auto
 signup_url: https://affitor.com/marketplace/kyma-api
 

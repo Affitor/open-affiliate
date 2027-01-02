@@ -27,7 +27,6 @@ payout:
     - wise
     - bank
 
-# "Once rentaneo approves you, you get your referral link in your Affitor dashboard." (https://affitor.com/marketplace/rentaneo, checked 2026-10-18)
 approval: manual
 signup_url: https://affitor.com/marketplace/rentaneo
 network: affitor

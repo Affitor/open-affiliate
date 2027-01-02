@@ -123,6 +123,8 @@ export interface AffitorProgram {
     commission_fixed?: number | null
     duration_months?: number | null
   } | null
+  /** Whether a partner joins without review; the marketplace page words it from this. */
+  auto_accept?: unknown
   /** Detail endpoint only. */
   payout_threshold?: number | null
   /** Detail endpoint only: { state, items }, read by productRatesProblem. */
@@ -398,11 +400,10 @@ export type Edit = [path: string[], value: unknown]
 
 /**
  * Published by Affitor nowhere, so a verified listing may not show them:
- * empty over wrong. `approval`, `payout.frequency` and `attribution` are
- * not here and not owned: the data lane reads them from the listing's own
- * wording and Affitor's terms ("Once X approves you", "held 31 days after the
- * sale", first-click in Terms §2.3), and the sync never adds, changes or
- * removes them. The API states no attribution model.
+ * empty over wrong. `payout.frequency` and `attribution` are not here and not
+ * owned: the data lane reads them from the listing's own wording and Affitor's
+ * terms ("held 31 days after the sale", first-click in Terms §2.3), and the
+ * sync never adds, changes or removes them. The API states no attribution model.
  */
 const UNPUBLISHED = [
   "approval_time",
@@ -428,7 +429,7 @@ export function networkRestrictions(current: unknown): unknown[] {
  * listing's `conflicts` names one (the brand's page and Affitor's disagree),
  * the field stays blank, as the registry requires, instead of Affitor's value.
  */
-export const TWO_WAY_TERMS = ["cookie_days", "payout.minimum"]
+export const TWO_WAY_TERMS = ["cookie_days", "payout.minimum", "approval"]
 
 /** The owned terms a listing records as stated two ways (`conflicts[].field`). */
 export function twoWayTerms(conflicts: unknown): Set<string> {
@@ -439,6 +440,11 @@ export function twoWayTerms(conflicts: unknown): Set<string> {
 /** Every field a listing's `conflicts` names. */
 function conflictFields(conflicts: unknown): Set<unknown> {
   return new Set(Array.isArray(conflicts) ? conflicts.map((c) => (c && typeof c === "object" ? (c as { field?: unknown }).field : null)) : [])
+}
+
+/** How a partner gets in, as Affitor states it. Without a clear answer the listing's own value is not touched. */
+function approvalField({ auto_accept: auto }: AffitorProgram): Edit[] {
+  return typeof auto === "boolean" ? [[["approval"], auto ? "auto" : "manual"]] : []
 }
 
 /**
@@ -464,6 +470,7 @@ function ownedFields(p: AffitorProgram, t: Terms, restrictions: unknown = null, 
     [["payout", "minimum"], NETWORK.payout_minimum],
     [["payout", "currency"], "USD"],
     [["payout", "methods"], NETWORK.payout_methods],
+    ...approvalField(p),
     [["signup_url"], MARKETPLACE + p.slug],
     [["network"], "affitor"],
     [["verified"], true],

@@ -603,8 +603,8 @@ test("affitor-sync: a term that differs from the API, or a field the sync does n
   })
   assert.deepEqual(keptFirstClick.reasons, [])
 
-  // approval and payout.frequency are the data lane's: a sync that adds,
-  // changes or deletes one is blocked; one it leaves alone passes.
+  // payout.frequency is the data lane's, and approval is not the sync's without an auto_accept answer: a sync
+  // that adds, changes or deletes one is blocked; one it leaves alone passes.
   const LANE = "approval: manual\n"
   for (const [base, head] of [
     [syncedYaml("alpha"), syncedYaml("alpha", { rate: 25, date: "2026-10-13", extra: LANE })],
