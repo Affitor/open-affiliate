@@ -6,7 +6,7 @@ source: community
 category: E-Commerce
 tags: [3pl, fulfillment, logistics, ecommerce, agencies, referral]
 
-# "When one of our partner 3PLs signs them and ships their first order, we pay you 30% of ForthMatch's collected referral fee for the first 12 months (for example, 3% of non-shipping fulfillment fees on a 10% 3PL deal), or a flat $250 per closed referred brand if you prefer keeping it simple." (forthmatch.io/for-3pls, checked 2026-12-21)
+# "When one of our partner 3PLs signs them and ships their first order, we pay you 30% of ForthMatch's collected referral fee for the first 12 months (for example, 3% of non-shipping fulfillment fees on a 10% 3PL deal), or a flat $250 per closed referred brand if you prefer keeping it simple." (forthmatch.io/for-3pls, checked 2026-12-31)
 commission:
   type: hybrid
   rate: "30% of ForthMatch's collected referral fee for 12 months, or $250 flat per closed referred brand"
@@ -16,22 +16,22 @@ commission:
   duration: "12 months"
   conditions: "Paid when one of ForthMatch's partner 3PLs signs the referred brand and ships its first order. The referrer earns 30% of ForthMatch's collected referral fee for the first 12 months (for example, 3% of non-shipping fulfillment fees on a 10% 3PL deal), or a flat $250 per closed referred brand."
 
-# "Referred quote requests stay attributed to your partner link for 90 days via cookie." (forthmatch.io/for-3pls, checked 2026-12-21)
+# "Referred quote requests stay attributed to your partner link for 90 days via cookie." (forthmatch.io/for-3pls, checked 2026-12-31)
 cookie_days: 90
 
-# "We pay referral commissions monthly by bank transfer (USD or EUR) or Wise, with no minimum payout ($0 minimum)." (forthmatch.io/for-3pls, checked 2026-12-21)
+# "We pay referral commissions monthly by bank transfer (USD or EUR) or Wise, with no minimum payout ($0 minimum)." (forthmatch.io/for-3pls, checked 2026-12-31)
 payout:
   minimum: 0
   frequency: monthly
   methods: [bank, wise]
   conditions: "Paid monthly by bank transfer (USD or EUR) or Wise with no minimum payout ($0 minimum)."
 
-# "Get your tracked partner link instantly" / "Sign up below to get an active link right away in the form forthmatch.io/quote?ref=your-company, plus a private partner portal to track referred brands and save bank or Wise payout details." (forthmatch.io/for-3pls, checked 2026-12-21)
+# "Get your tracked partner link instantly" / "Sign up below to get an active link right away in the form forthmatch.io/quote?ref=your-company, plus a private partner portal to track referred brands and save bank or Wise payout details." (forthmatch.io/for-3pls, checked 2026-12-31)
 signup_url: https://forthmatch.io/for-3pls
 approval: auto
 network: in-house
 
-# "Promotion rules: do not bid on ForthMatch brand keywords in paid search or describe ForthMatch as the warehouse or 3PL." (forthmatch.io/for-3pls, checked 2026-12-21)
+# "Promotion rules: do not bid on ForthMatch brand keywords in paid search or describe ForthMatch as the warehouse or 3PL." (forthmatch.io/for-3pls, checked 2026-12-31)
 restrictions:
   - "Do not bid on ForthMatch brand keywords in paid search or describe ForthMatch as the warehouse or 3PL"
 
@@ -70,5 +70,5 @@ agents:
 verified: false
 submitted_by: "@Reits0"
 created_at: "2026-12-16"
-updated_at: "2026-12-21"
+updated_at: "2027-01-01"
 status: active
