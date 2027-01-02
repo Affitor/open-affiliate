@@ -90,7 +90,7 @@ export const post: BestPost = {
     {
       slug: "pikzels",
       bestFor: "Best for YouTube creator audiences",
-      verdict: "Open to anyone, a fit for YouTube creator audiences.",
+      verdict: "A fit for YouTube creator audiences.",
       why: "Pikzels is an AI thumbnail maker for YouTube: it turns a prompt into a thumbnail, recreates thumbnails that already work with your own edits, scores them on viewer behavior and keeps your face and style consistent. Its {affiliate program} on FirstPromoter pays a share of each referral's monthly payments for a fixed first period, or of the first yearly payment.",
     },
     {

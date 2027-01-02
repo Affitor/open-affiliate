@@ -13,12 +13,13 @@ commission:
   value: 30
   currency: USD
   duration: "6 months"
-  conditions: "20% below 100 conversions, 25% from 100 to 299, and 30% from 300, each paid for 6 months on every subscription when the referral buys within 30 days of the click. Commissions clear a 60-day window before payout."
+  conditions: "20%, 25% or 30% by number of conversions, with 30% for creators at 300 or more, each paid for 6 months on every subscription when the referral buys within 30 days of the click. Commissions clear a 60-day window before payout."
 cookie_days: 30
 # attribution: not published on www.heygen.com/geniverse/affiliate-program (checked 2026-12-20)
 tracking_method: cookie
 # "Commissions clear a 60-day window to account for refunds, chargebacks, and subscription checks."; "Commissions are paid in the first 3 days of each month. Minimum payout is $100." (www.heygen.com/geniverse/affiliate-program, checked 2026-12-20); 60 days before payout maps to net-60 (backfill rule #1)
 payout:
+  # Its Japanese and Spanish affiliate pages said $30 when last read, 2026-10-21
   minimum: 100
   currency: USD
   frequency: net-60
@@ -29,6 +30,9 @@ approval: manual
 restrictions:
 - Open to creators with 5K+ followers on at least one platform
 - Original video content only; no SEO/blog-only promotion, paid search, or self-referrals
+conflicts:
+  - field: restrictions
+    quote: "heygen.com/geniverse/social-creator-program: \"Original video content only — no SEO/blog-only promotion\". heygen.com/es-es/affiliate-program allows \"entradas de blog, boletines o comunidades\" (blog posts, newsletters, communities). Checked 2026-10-18."
 marketing_materials: true
 api_available: false
 dedicated_manager: false

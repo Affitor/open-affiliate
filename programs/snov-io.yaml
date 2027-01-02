@@ -16,7 +16,7 @@ commission:
   currency: USD
   # duration: stated two ways, see conflicts (checked 2027-01-01)
   duration: null
-  conditions: "40% of every plan purchase (monthly or annual) by each referred user, plus 20% of each LinkedIn Automation slot purchase. How long the commission lasts is stated two ways. Calculated on the purchase amount excluding taxes; no commission on purchases made before your approval; one recurring commission per referral, on the first order only."
+  conditions: "40% of every plan purchase (monthly or annual) by each referred user, plus 20% of each LinkedIn Automation slot purchase. How long the commission lasts is stated two ways. Calculated on the purchase amount excluding taxes; no commission on purchases made before your approval; if one referral orders several accounts, only the first order earns."
 
 # cookie_days: not published on snov.io/knowledgebase/how-snov-io-affiliate-program-works, which gives no day count: "The referral cookie remains active until the registration is completed." (checked 2027-01-01)
 
@@ -33,7 +33,7 @@ signup_url: https://snov.io/affiliate-program
 approval: manual
 # PPC is stated two ways: "The Affiliate is not allowed to use PPC bidding brand names (Snov.io, Snov, Snovio, Snov io) in any PPC advertisements without prior written permission." (snov.io/affiliate-terms) and "Using PPC marketing to get referrals is not allowed" (snov.io/knowledgebase/how-snov-io-affiliate-program-works), both checked 2027-01-01
 restrictions:
-  - "No PPC bidding on Snov.io brand names (Snov.io, Snov, Snovio) without written permission; branded terms must be negative keywords"
+  - "No PPC bidding on Snov.io brand names (Snov.io, Snov, Snovio, Snov io) without written permission; branded terms must be negative keywords"
   - "No self-referrals, and no referring family members or people at your own workplace"
   - "No spam, mass emails or misleading ads"
   - "Affiliate relationship must be disclosed under FTC guidelines"

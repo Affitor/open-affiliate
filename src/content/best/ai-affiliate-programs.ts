@@ -55,7 +55,7 @@ export const post: BestPost = {
       slug: "heygen",
       bestFor: "Best for video creators with an audience",
       verdict: "For video creators with a following; blog-only promotion is not accepted.",
-      why: "HeyGen turns text into videos with realistic AI avatars, an easy recommendation for marketers and sales teams scaling video. Its {Affiliate Creator Program} pays a share of each subscription for its first months, and it is open to creators who publish original video.",
+      why: "HeyGen turns text into videos with realistic AI avatars, an easy recommendation for marketers and sales teams scaling video. Its {affiliate program} pays a share of each subscription for its first months, and it is open to creators who publish original video.",
     },
     {
       slug: "adcreative",

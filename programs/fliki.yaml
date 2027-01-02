@@ -12,7 +12,7 @@ commission:
   value: 30
   currency: USD
   duration: "12 months"
-  conditions: "Paid on every sale referred through your affiliate link, for 12 months. Commissions become eligible 60 days after the customer's payment. Additional discount codes for your audience are available on request."
+  conditions: "Paid on each referred customer's eligible subscription payments for 12 months from their first payment. Commissions become eligible 60 days after the customer's payment. Additional discount codes for your audience are available on request."
 
 # "Referral cookie life is 30 days" (fliki.ai/affiliate-program, checked 2026-10-13)
 cookie_days: 30
@@ -43,8 +43,8 @@ description: >
   includes AI voiceover, translation, a presentation maker and a video editor,
   and has a free forever plan.
 
-  The affiliate program is free to join and pays 30% commission on every sale
-  for 12 months. The cookie lasts 30 days. Commissions become eligible 60 days
+  The affiliate program is free to join and pays 30% of each referred customer's
+  eligible subscription payments for 12 months. The cookie lasts 30 days. Commissions become eligible 60 days
   after the customer's payment, with payouts by Wise or PayPal from $50. Paid ads and
   coupon or discount sites are not allowed.
 
