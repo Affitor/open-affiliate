@@ -69,7 +69,6 @@ export const CAPTURES: Record<string, Capture> = {
   xtiles: program("xtiles", "https://xtiles.app/en/affiliate/"),
   vsub: program("vsub", "https://vsub.io/affiliate"),
   // Phase 1c (AI, marketing, design posts), captured 2026-10-21.
-  runway: program("runway", "https://runway.com/affiliate-program"),
   heygen: program("heygen", "https://www.heygen.com/geniverse/social-creator-program"),
   adcreative: program("adcreative", "https://www.adcreative.ai/affiliate"),
   synthesia: program("synthesia", "https://www.synthesia.io/partners/affiliates"),
@@ -160,6 +159,7 @@ export const CAPTURE_SKIPPED: Record<string, string> = {
   ghost: "ghost.org is on our blocked-hosts list (website terms restrict automated access)",
   "pabbly-connect": "pabbly.com is on our blocked-hosts list (website terms restrict automated access)",
   "opus-clip": "opus.pro is on our blocked-hosts list (website terms restrict automated access)",
+  runway: "runway.com is on our blocked-hosts list (website terms restrict automated access)",
 }
 
 /** "kinsta.com/affiliates": the URL as a caption shows it. */
