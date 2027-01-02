@@ -38,7 +38,7 @@ test("only a network with a source says how to join it", () => {
 })
 
 test("no network but Affitor is said to need one account only", () => {
-  const ours = /one (partner )?account/i
+  const ours = /(one|a single) (partner )?account/i
   for (const [n, meta] of Object.entries(NETWORK_META)) if (n !== "affitor") assert.doesNotMatch(meta.description, ours, n)
   const { networks, ...rest } = NETWORKS_POST
   for (const n of networks) if (n.network !== "affitor") assert.doesNotMatch(JSON.stringify(n), ours, n.network)

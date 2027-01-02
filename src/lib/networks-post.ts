@@ -50,7 +50,7 @@ export const NETWORKS_POST: NetworksPost = {
   description:
     "The best affiliate networks for partners, from PartnerStack and Impact to CJ and Awin: how many programs each one carries, what to check, and examples.",
   intro:
-    "An affiliate network carries many brands' programs and pays you on their behalf. These are the networks in our registry, with how many programs we list on each and examples you can join.",
+    "An affiliate network carries many brands' programs and pays you on their behalf. These are the networks we compare, with how many programs we list on each and examples you can join.",
   lookFor: {
     heading: "How to choose an affiliate network",
     intro: "Networks differ less in their pitch than in their terms. Check these before you open an account:",
