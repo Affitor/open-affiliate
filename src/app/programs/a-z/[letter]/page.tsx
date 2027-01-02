@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { livePrograms, programs, type Program } from "@/lib/programs";
 import { commissionFigure, figureText } from "@/lib/program-page";
+import { earningPhrase } from "@/lib/program-seo";
 import { directoryGroups, letterLabel, letterPath, letterSlug } from "@/lib/programs-directory";
 import { serializeJsonLd } from "@/lib/json-ld";
 
@@ -53,8 +54,11 @@ export async function generateMetadata({ params }: { params: Promise<{ letter: s
 
 /** What a row says after the name: the category, and the commission where it is verified. */
 function facts(p: Program): string {
-  const figure = p.verified ? commissionFigure(p) : null;
-  return figure ? `${p.category} · ${figureText(figure)}` : p.category;
+  if (!p.verified) return p.category;
+  // earningPhrase has no words for a rate kept as text ("$500 gift card per referral", "varies"); the page's figure does.
+  const figure = commissionFigure(p);
+  const commission = earningPhrase(p) ?? (figure && figureText(figure));
+  return commission ? `${p.category} · ${commission}` : p.category;
 }
 
 export default async function LetterPage({ params }: { params: Promise<{ letter: string }> }) {

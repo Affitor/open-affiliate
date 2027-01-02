@@ -82,6 +82,7 @@ test("a letter page states a commission for verified programs only", async () =>
       const facts = new RegExp(`href="/programs/${p.slug}"[^>]*>[^<]*</a><span[^>]*>([^<]*)</span>`).exec(html)![1]
       assert.equal(facts.replaceAll("&amp;", "&"), p.category, p.slug)
     }
+    assert.doesNotMatch(html, /recurring recurring/i, g.letter)
   }
 })
 
