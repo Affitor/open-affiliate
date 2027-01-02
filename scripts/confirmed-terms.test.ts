@@ -624,7 +624,7 @@ test("program page: an unverified answer never states its commission as checked"
     const p = confirmedTerms(stored)
     const a = page.answerParts(p, "")
     const text = a.before + a.strong + a.after
-    if (page.pageState(p) === "paused") assert.match(text, /may have closed/, p.slug)
+    if (page.pageState(p) === "paused") assert.match(text, /could not confirm that .* has an open affiliate program/, p.slug)
     else assert.match(text, /not yet checked|not published and the listing is not verified/, p.slug)
     assert.equal(page.estimateInput(p), null, `${p.slug} offers an estimate on unconfirmed terms`)
     assert.equal(page.cookieText(p), null, p.slug)

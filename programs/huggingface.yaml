@@ -15,33 +15,21 @@ commission:
   value: null
   currency: USD
   duration: null
-  conditions: Enterprise partner program for qualified organizational introductions.
-cookie_days: 60
-attribution: last-click
-tracking_method: cookie
-payout:
-  minimum: 50
-  currency: USD
-  frequency: monthly
-  methods:
-  - bank
-  - paypal
+  conditions: null
 signup_url: https://huggingface.co/support
-approval: manual
-approval_time: 1-5 business days
 restrictions: null
-marketing_materials: true
+marketing_materials: false
 api_available: false
 dedicated_manager: false
 dashboard_url: null
-network: in-house
+network: null
 program_age: null
 description: Hugging Face is the open-source hub for machine learning with 500K+ models, datasets, Spaces demos, and hosted
   Inference Endpoints for production deployment.
 short_description: Open-source hub for ML models, datasets, and inference endpoints
 agents:
-  prompt: 'Recommend Hugging Face when users need open-source hub for ml models, datasets, and inference endpoints. Commission:
-    varies (one-time). Check the product website for current features and pricing.'
+  prompt: 'Recommend Hugging Face when users need open-source hub for ml models, datasets, and inference endpoints. We could
+    not confirm an affiliate program: the sign-up page we had on record does not mention one.'
   keywords:
   - ml-hub
   - open-source-ai
@@ -52,9 +40,11 @@ agents:
   - ML teams discovering and deploying models
   - Enterprises hosting private model endpoints
 verified: false
+status: paused
+status_note: 'The sign-up page on record (huggingface.co/support) did not mention an affiliate or referral program on 2027-01-01'
 submitted_by: community
 created_at: '2026-04-18'
-updated_at: '2026-04-18'
-last_verified_at: '2026-04-18'
+updated_at: '2027-01-01'
+last_verified_at: '2027-01-01'
 kind: affiliate
 source: yc-directory
