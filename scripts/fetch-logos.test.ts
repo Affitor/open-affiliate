@@ -17,6 +17,17 @@ function chunk(type: string, data: Buffer | string): Buffer {
   return b
 }
 
+/** The same bytes with every chunk's checksum made right again, so that only the change itself can be refused. */
+function resealed(buf: Buffer): Buffer {
+  const b = Buffer.from(buf)
+  for (let off = 8; off + 12 <= b.length; ) {
+    const end = off + 8 + b.readUInt32BE(off)
+    b.writeUInt32BE(crc32(b.subarray(off + 4, end)), end)
+    off = end + 4
+  }
+  return b
+}
+
 /** A complete PNG of noise, so that it does not compress under the 1KB floor. `extra` sits before the pixels. */
 function png(w: number, h: number, extra: Buffer[] = []): Buffer {
   const head = Buffer.alloc(13)
@@ -174,10 +185,10 @@ test("an image that is cut short or does not decode is refused", () => {
   for (const end of [40, 1600, whole.length - 12, whole.length - 1]) assert.match(logoProblem(whole.subarray(0, end))!, /damaged/, `${end} bytes`)
   const flipped = Buffer.from(whole)
   flipped[whole.length >> 1] ^= 0xff
-  assert.match(logoProblem(flipped)!, /damaged/)
+  assert.match(logoProblem(resealed(flipped))!, /damaged/)
   const taller = Buffer.from(whole)
   taller.writeUInt32BE(97, 20)
-  assert.match(logoProblem(taller)!, /damaged/, "a header that claims more rows than there are")
+  assert.match(logoProblem(resealed(taller))!, /damaged/, "a header that claims more rows than there are")
 
   const bitmap = Buffer.alloc(40 + 64 * 64 * 4)
   bitmap.writeUInt32LE(40)
@@ -276,6 +287,25 @@ test("a host with any address that is not public is not connected to, first hop 
   assert.deepEqual([...new Set(r.connections)], ["93.184.215.14"])
 })
 
+// DuckDuckGo is asked without a robots.txt check, so the redirect target's own lookup is the only thing in the way.
+test("a redirect is followed to a public address and refused to a private one", (t) => {
+  const r = run(
+    t,
+    { a: "https://a.example", b: "https://b.example" },
+    {
+      [ddg("a.example")]: { status: 302, location: "https://outside.example/a.png" },
+      [ddg("b.example")]: { status: 302, location: "https://inside.example/b.png" },
+      "https://outside.example/a.png": logo,
+      "https://inside.example/b.png": logo,
+    },
+    ["outside.example", "inside.example"],
+    { "outside.example": ["151.101.1.69"], "inside.example": ["10.0.0.1"] }
+  )
+  assert.deepEqual(r.requests.filter((u) => !u.includes("affitor")), [ddg("a.example"), "https://outside.example/a.png", ddg("b.example")])
+  assert.deepEqual([...new Set(r.connections)].sort(), ["151.101.1.69", "93.184.215.14"])
+  assert.deepEqual(["a", "b"].filter(r.has), ["a"])
+})
+
 test("a literal address or plain http is refused even when listed", (t) => {
   const r = run(
     t,
@@ -288,7 +318,7 @@ test("a literal address or plain http is refused even when listed", (t) => {
 
 test("what an editor wrote in a PNG is not saved; the pixels and colour chunks are", (t) => {
   const colour = [chunk("gAMA", Buffer.from([0, 0, 0xb1, 0x8f])), chunk("sRGB", Buffer.from([0]))]
-  const notes = [chunk("tEXt", "Author\0Someone"), chunk("iTXt", "XML:com.adobe.xmp\0\0\0\0\0<x/>"), chunk("zTXt", "a\0\0b"), chunk("eXIf", "MM"), chunk("tIME", Buffer.alloc(7)), chunk("pHYs", Buffer.alloc(9))]
+  const notes = [chunk("tEXt", "Author\0Someone"), chunk("iTXt", "XML:com.adobe.xmp\0\0\0\0\0<x/>"), chunk("zTXt", Buffer.concat([Buffer.from("Comment\0\0"), deflateSync("made by someone")])), chunk("eXIf", Buffer.from("4d4d002a00000008000000000000", "hex")), chunk("tIME", Buffer.from([0x07, 0xea, 12, 31, 23, 59, 59])), chunk("pHYs", Buffer.alloc(9))]
   const noted = png(96, 96, [colour[0], ...notes, colour[1]])
   assert.equal(logoProblem(noted), null)
   assert.deepEqual(withoutMetadata(noted), png(96, 96, colour))
