@@ -5,24 +5,26 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test, type TestContext } from "node:test"
 import { fileURLToPath, pathToFileURL } from "node:url"
-import { deflateSync } from "node:zlib"
-import { declaredIcons, logoProblem, programsWithoutLogo, safeSvg } from "./fetch-logos"
+import { crc32, deflateSync } from "node:zlib"
+import { declaredIcons, isPublicAddress, logoProblem, programsWithoutLogo, safeSvg, withoutMetadata } from "./fetch-logos"
 
-/** A complete PNG of noise, so that it does not compress under the 1KB floor. */
-function png(w: number, h: number): Buffer {
-  const chunk = (type: string, data: Buffer) => {
-    const b = Buffer.alloc(data.length + 12)
-    b.writeUInt32BE(data.length)
-    b.write(type, 4, "latin1")
-    data.copy(b, 8)
-    return b // the CRC is left at 0: nothing here reads it
-  }
+function chunk(type: string, data: Buffer | string): Buffer {
+  const body = Buffer.concat([Buffer.from(type, "latin1"), Buffer.from(data)])
+  const b = Buffer.alloc(body.length + 8)
+  b.writeUInt32BE(body.length - 4)
+  body.copy(b, 4)
+  b.writeUInt32BE(crc32(body), body.length + 4)
+  return b
+}
+
+/** A complete PNG of noise, so that it does not compress under the 1KB floor. `extra` sits before the pixels. */
+function png(w: number, h: number, extra: Buffer[] = []): Buffer {
   const head = Buffer.alloc(13)
   head.writeUInt32BE(w)
   head.writeUInt32BE(h, 4)
   head[8] = 8 // one grey byte a pixel
   const rows = Uint8Array.from({ length: h * (w + 1) }, (_, i) => (i % (w + 1) ? Math.sin(i) * 1e6 : 0))
-  return Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), chunk("IHDR", head), chunk("IDAT", deflateSync(rows)), chunk("IEND", Buffer.alloc(0))])
+  return Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), chunk("IHDR", head), ...extra, chunk("IDAT", deflateSync(rows)), chunk("IEND", Buffer.alloc(0))])
 }
 
 /** An ICO that holds one image. */
@@ -40,10 +42,11 @@ type Route = { status?: number; type?: string; location?: string; body?: string 
 
 /**
  * Runs the script itself, as a process, on a root with these programs (slug ->
- * url) and a registry.json that knows none of them. fetch answers from `routes`
- * and 404s the rest, so nothing reaches the network.
+ * url) and a registry.json that knows none of them. DNS answers from `dns`, or
+ * one public address; https answers from `routes` and 404s the rest, so nothing
+ * reaches the network. A request is logged once its lookup has let it connect.
  */
-function run(t: TestContext, programs: Record<string, string>, routes: Record<string, Route>, okHosts: string[] = []) {
+function run(t: TestContext, programs: Record<string, string>, routes: Record<string, Route>, okHosts: string[] = [], dns: Record<string, string[]> = {}) {
   const root = mkdtempSync(join(tmpdir(), "logos-"))
   t.after(() => rmSync(root, { recursive: true }))
   for (const dir of ["programs", "public/logos", "src/lib"]) mkdirSync(join(root, dir), { recursive: true })
@@ -54,34 +57,59 @@ function run(t: TestContext, programs: Record<string, string>, routes: Record<st
   writeFileSync(join(root, "ok-hosts"), okHosts.join("\n"))
   const table = Object.fromEntries(Object.entries(routes).map(([url, r]) => [url, { ...r, body: Buffer.from(r.body ?? "").toString("base64") }]))
   writeFileSync(
-    join(root, "fake-fetch.mjs"),
-    `import { appendFileSync } from "node:fs"
+    join(root, "fake-network.mjs"),
+    `import dns from "node:dns"
+    import { appendFileSync } from "node:fs"
+    import https from "node:https"
+    import { isIPv6 } from "node:net"
+    import { PassThrough, Readable } from "node:stream"
     const routes = ${JSON.stringify(table)}
-    const log = (line) => appendFileSync(${JSON.stringify(join(root, "requests"))}, line + "\\n")
-    globalThis.fetch = async (url) => {
-      log(String(url))
-      const r = routes[url] ?? { status: 404, body: "" }
-      let sent = 0
-      const body = new ReadableStream({
-        pull(c) {
-          if (r.endless) { log("chunk"); return c.enqueue(new Uint8Array(16384)) }
-          if (sent++ === 0 && r.body) return c.enqueue(Buffer.from(r.body, "base64"))
-          if (r.cut) return c.error(new Error("socket closed"))
-          c.close()
-        },
+    const addresses = ${JSON.stringify(dns)}
+    const log = (file, line) => appendFileSync(${JSON.stringify(root)} + "/" + file, line + "\\n")
+    const asked = {}
+    dns.lookup = (name, options, done) => {
+      // Each entry answers one lookup of the name in turn, its addresses split by spaces; the last one repeats.
+      const all = addresses[name] ?? ["93.184.215.14"]
+      const n = (asked[name] = (asked[name] ?? 0) + 1) - 1
+      const found = (all[n]?.split(" ") ?? all.at(-1).split(" ")).map((address) => ({ address, family: isIPv6(address) ? 6 : 4 }))
+      done(null, options.all ? found : found[0].address, found[0].family)
+    }
+    globalThis.fetch = () => { throw new Error("fetch does its own DNS") }
+    https.request = (url, options, respond) => {
+      const req = new PassThrough()
+      req.end = () => options.lookup(new URL(url).hostname, { all: true }, (error, found) => {
+        if (error) return req.emit("error", error)
+        log("requests", url)
+        for (const a of found) log("connections", a.address)
+        const r = routes[url] ?? { status: 404, body: "" }
+        let sent = 0
+        const res = new Readable({
+          read() {
+            if (r.endless) { log("requests", "chunk"); return void this.push(Buffer.alloc(16384)) }
+            if (sent++ === 0 && r.body) return void this.push(Buffer.from(r.body, "base64"))
+            if (r.cut) return void this.destroy(new Error("socket closed"))
+            this.push(null)
+          },
+        })
+        res.statusCode = r.status ?? 200
+        res.headers = { "content-type": r.type ?? "text/html", ...(r.location && { location: r.location }) }
+        respond(res)
       })
-      return new Response(body, { status: r.status ?? 200, headers: { "content-type": r.type ?? "text/html", ...(r.location && { location: r.location }) } })
+      return req
     }`
   )
   const done = spawnSync(
     fileURLToPath(new URL("../node_modules/.bin/tsx", import.meta.url)),
-    ["--import", pathToFileURL(join(root, "fake-fetch.mjs")).href, fileURLToPath(new URL("./fetch-logos.ts", import.meta.url)), "--ok-hosts=ok-hosts"],
+    ["--import", pathToFileURL(join(root, "fake-network.mjs")).href, fileURLToPath(new URL("./fetch-logos.ts", import.meta.url)), "--ok-hosts=ok-hosts"],
     { cwd: root, encoding: "utf8", timeout: 60_000 }
   )
   assert.equal(done.status, 0, done.stderr)
+  const lines = (file: string) => (existsSync(join(root, file)) ? readFileSync(join(root, file), "utf8").trim().split("\n") : [])
   return {
+    root,
     has: (slug: string) => existsSync(join(root, "public", "logos", `${slug}.png`)),
-    requests: existsSync(join(root, "requests")) ? readFileSync(join(root, "requests"), "utf8").trim().split("\n") : [],
+    requests: lines("requests"),
+    connections: lines("connections"),
     out: done.stdout,
   }
 }
@@ -216,4 +244,61 @@ test("reading stops at the size cap", (t) => {
   const chunks = r.requests.filter((l) => l === "chunk").length
   assert.ok(chunks >= 4 && chunks <= 6, `${chunks} chunks of 16KB read`)
   assert.equal(r.has("a"), false)
+})
+
+test("only addresses on the public internet count as public", () => {
+  for (const a of ["93.184.215.14", "8.8.8.8", "172.32.0.1", "2606:4700::6810:84e5"]) assert.ok(isPublicAddress(a), a)
+  for (const a of [
+    "127.0.0.1", "10.1.2.3", "172.16.0.1", "172.31.255.255", "192.168.1.1", "169.254.169.254", "100.64.0.1", "0.0.0.0", "224.0.0.1", "255.255.255.255",
+    "::1", "::", "fe80::1", "fe80::1%en0", "fc00::1", "fd12::1", "ff02::1", "::ffff:127.0.0.1", "::ffff:a00:1", "::127.0.0.1", "64:ff9b::a00:1", "2002:a00:1::", "2001:0:a00:1::1", "2001:db8::1",
+    "", "a.example",
+  ]) assert.equal(isPublicAddress(a), false, a)
+})
+
+test("a host with any address that is not public is not connected to, first hop or redirect", (t) => {
+  const urls = { a: "https://a.example", b: "https://b.example", c: "https://c.example", d: "https://d.example" }
+  const routes = {
+    ...Object.fromEntries(Object.values(urls).map((u) => [u, page("/i.png")])),
+    ...Object.fromEntries(Object.values(urls).map((u) => [`${u}/i.png`, logo])),
+    "https://c.example/i.png": { status: 302, location: "https://inside.example/i.png" },
+    "https://inside.example/i.png": logo,
+  }
+  const r = run(t, urls, routes, ["a.example", "b.example", "c.example", "d.example", "inside.example"], {
+    "a.example": ["93.184.215.14 10.0.0.1"],
+    "b.example": ["::ffff:127.0.0.1"],
+    "inside.example": ["169.254.169.254"],
+    // Public for robots.txt and the homepage, then private for the icon.
+    "d.example": ["93.184.215.14", "93.184.215.14", "127.0.0.1"],
+  })
+  assert.deepEqual(["a", "b", "c", "d"].filter(r.has), [])
+  assert.deepEqual(r.requests.filter((u) => /\/\/(a|b|inside)\.example/.test(u)), [])
+  assert.deepEqual(r.requests.filter((u) => u.includes("//d.example")), ["https://d.example/robots.txt", "https://d.example"])
+  assert.deepEqual([...new Set(r.connections)], ["93.184.215.14"])
+})
+
+test("a literal address or plain http is refused even when listed", (t) => {
+  const r = run(
+    t,
+    { a: "https://127.0.0.1/", b: "https://[::1]/", c: "http://c.example/" },
+    { "https://127.0.0.1/": page("/i.png"), "https://[::1]/": page("/i.png"), "http://c.example/": page("/i.png") },
+    ["127.0.0.1", "[::1]", "c.example"]
+  )
+  assert.deepEqual(r.requests.filter((u) => /127\.0|::1|http:/.test(new URL(u).origin)), [])
+})
+
+test("what an editor wrote in a PNG is not saved; the pixels and colour chunks are", (t) => {
+  const colour = [chunk("gAMA", Buffer.from([0, 0, 0xb1, 0x8f])), chunk("sRGB", Buffer.from([0]))]
+  const notes = [chunk("tEXt", "Author\0Someone"), chunk("iTXt", "XML:com.adobe.xmp\0\0\0\0\0<x/>"), chunk("zTXt", "a\0\0b"), chunk("eXIf", "MM"), chunk("tIME", Buffer.alloc(7)), chunk("pHYs", Buffer.alloc(9))]
+  const noted = png(96, 96, [colour[0], ...notes, colour[1]])
+  assert.equal(logoProblem(noted), null)
+  assert.deepEqual(withoutMetadata(noted), png(96, 96, colour))
+  assert.deepEqual(withoutMetadata(Buffer.from("<svg/>")), Buffer.from("<svg/>"))
+  const r = run(t, { a: "https://a.example" }, { [ddg("a.example")]: { type: "image/png", body: noted } })
+  assert.deepEqual(readFileSync(join(r.root, "public", "logos", "a.png")), png(96, 96, colour))
+})
+
+test("a PNG chunk with the wrong checksum is refused", () => {
+  const bad = png(96, 96)
+  bad[29] ^= 1 // the first byte of IHDR's checksum
+  assert.match(logoProblem(bad)!, /damaged/)
 })

@@ -16,8 +16,9 @@
  *   3. duckduckgo    — last resort, real but often too small to use
  *
  * No host is requested unless it is one of SERVICE_HOSTS or named in
- * --ok-hosts: homepage, icon and every redirect hop alike. A host that answers
- * 429 is not asked again in the same run.
+ * --ok-hosts: homepage, icon and every redirect hop alike. It must also resolve
+ * to public addresses only, and the connection goes to the address checked. A
+ * host that answers 429 is not asked again in the same run.
  *
  * Usage:
  *   npx tsx scripts/fetch-logos.ts              # only programs with no logo
@@ -28,10 +29,13 @@
  */
 
 import { createHash } from "node:crypto"
+import dns from "node:dns"
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
+import https from "node:https"
+import { BlockList, isIP, type LookupFunction } from "node:net"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
-import { inflateSync } from "node:zlib"
+import { crc32, inflateSync } from "node:zlib"
 import { parse } from "yaml"
 
 import { blockedReason, REDIRECTS } from "./blocked-hosts"
@@ -141,11 +145,76 @@ async function allowedByRobots(url: string): Promise<boolean> {
 /** Most we read of a homepage or a robots.txt. */
 const MAX_TEXT = 1024 * 1024
 
+const notPublic = new BlockList()
+for (const [net, bits] of [
+  ["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.0.0.0", 24],
+  ["192.0.2.0", 24], ["192.88.99.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15], ["198.51.100.0", 24], ["203.0.113.0", 24], ["224.0.0.0", 3],
+] as const) notPublic.addSubnet(net, bits, "ipv4")
+// Teredo, documentation and 6to4. Teredo and 6to4 carry an IPv4 address inside.
+for (const [net, bits] of [["2001::", 23], ["2001:db8::", 32], ["2002::", 16], ["3fff::", 20]] as const) notPublic.addSubnet(net, bits, "ipv6")
+const globalV6 = new BlockList()
+globalV6.addSubnet("2000::", 3, "ipv6")
+
+/**
+ * Whether an address is on the public internet. IPv6 counts only inside
+ * 2000::/3, which leaves out loopback, link-local, private and every form that
+ * wraps an IPv4 address (::ffff:0:0/96, 64:ff9b::/96).
+ */
+export function isPublicAddress(address: string): boolean {
+  if (isIP(address) === 4) return !notPublic.check(address, "ipv4")
+  return isIP(address) === 6 && !address.includes("%") && globalV6.check(address, "ipv6") && !notPublic.check(address, "ipv6")
+}
+
+/** DNS for a connection: one address that is not public refuses the host, and the socket gets only what was checked here. */
+const publicLookup: LookupFunction = (hostname, options, callback) => {
+  dns.lookup(hostname, { ...options, all: true }, (error, found) => {
+    const bad = error ?? (found.length && found.every(a => isPublicAddress(a.address)) ? null : new Error(`${hostname} is not on a public address`))
+    if (bad) return callback(bad, "", 0)
+    if (options.all) return callback(null, found)
+    callback(null, found[0].address, found[0].family)
+  })
+}
+
+type Reply = { status: number; type: string; location?: string; body: Buffer }
+
+/** One GET over its own connection. Stops reading once the body passes `max`, and at once on a redirect or a 429. */
+function request(url: string, max: number): Promise<Reply> {
+  return new Promise((resolve, reject) => {
+    const options = {
+      agent: false as const,
+      lookup: publicLookup,
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; OpenAffiliate/1.0; +https://openaffiliate.dev)", "Accept-Encoding": "identity" },
+      signal: AbortSignal.timeout(15_000),
+    }
+    https
+      .request(url, options, res => {
+        const status = res.statusCode ?? 0
+        const { location } = res.headers
+        const chunks: Buffer[] = []
+        let size = 0
+        const finish = () => {
+          resolve({ status, type: res.headers["content-type"] ?? "", location, body: Buffer.concat(chunks) })
+          res.destroy()
+        }
+        res.on("error", reject)
+        if (status === 429 || (REDIRECTS.has(status) && location)) return finish()
+        res.on("data", (chunk: Buffer) => {
+          chunks.push(chunk)
+          size += chunk.length
+          if (size > max) finish()
+        })
+        res.on("end", finish)
+      })
+      .on("error", reject)
+      .end()
+  })
+}
+
 type Fetched = { ok: boolean; status: number; type: string; url: string; body: Buffer }
 
 /**
- * GET with redirects by hand: every hop must be a host in okHosts that is not
- * blocked, has not answered 429 and, when asked, whose robots.txt allows the
+ * GET with redirects by hand: every hop must be https to a host in okHosts that
+ * resolves to public addresses only, is not blocked, has not answered 429 and, when asked, whose robots.txt allows the
  * path. Reading stops once the body passes `max` bytes, so a longer body
  * comes back longer than `max` but cut. Null when refused or when any part of
  * the exchange, body included, fails.
@@ -155,35 +224,21 @@ async function get(url: string, obeyRobots: boolean, max: number): Promise<Fetch
   try {
     for (let hop = 0, current = url; hop <= 5; hop++) {
       const h = host(current)
-      if (!h || !okHosts.has(h) || limited.has(h) || blockedReason(current)) return null
+      if (!h || !current.startsWith("https:") || !okHosts.has(h) || limited.has(h) || blockedReason(current)) return null
+      // A literal address needs no DNS, so the lookup check would never see it.
+      if (isIP(h.replace(/^\[|\]$/g, ""))) return null
       if (obeyRobots && !(await allowedByRobots(current))) return null
       asked.push(h)
-      const res = await fetch(current, {
-        redirect: "manual",
-        headers: { "User-Agent": "Mozilla/5.0 (compatible; OpenAffiliate/1.0; +https://openaffiliate.dev)" },
-        signal: AbortSignal.timeout(15_000),
-      })
+      const res = await request(current, max)
       if (res.status === 429) {
         // The hosts that redirected here would only send the next listing to the same limit.
         for (const a of asked) limited.add(a)
-        await res.body?.cancel()
         return null
       }
-      const location = res.headers.get("location")
-      if (!REDIRECTS.has(res.status) || !location) {
-        const chunks: Uint8Array[] = []
-        const reader = res.body?.getReader()
-        for (let size = 0; reader && size <= max; ) {
-          const { done, value } = await reader.read()
-          if (done) break
-          chunks.push(value)
-          size += value.byteLength
-        }
-        await reader?.cancel()
-        return { ok: res.ok, status: res.status, type: res.headers.get("content-type") ?? "", url: current, body: Buffer.concat(chunks) }
+      if (!REDIRECTS.has(res.status) || !res.location) {
+        return { ok: res.status >= 200 && res.status < 300, status: res.status, type: res.type, url: current, body: res.body }
       }
-      await res.body?.cancel()
-      current = new URL(location, current).href
+      current = new URL(res.location, current).href
     }
   } catch {
     // network error, timeout or a body cut short: no logo from this source
@@ -257,14 +312,14 @@ function icoSize(buf: Buffer): { w: number; h: number } | null {
 /** Samples per pixel of each PNG colour type. */
 const PNG_CHANNELS: Record<number, number> = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }
 
-/** Every chunk up to IEND is there and the pixel data inflates (checksum included) to a full image. */
+/** Every chunk up to IEND is there with the right checksum, and the pixel data inflates to a full image. */
 function pngComplete(buf: Buffer): boolean {
   const { w, h } = pngSize(buf)!
   const data: Buffer[] = []
   for (let off = 8; off + 12 <= buf.length; ) {
     const end = off + 8 + buf.readUInt32BE(off)
     const type = buf.toString("latin1", off + 4, off + 8)
-    if (end + 4 > buf.length) return false
+    if (end + 4 > buf.length || crc32(buf.subarray(off + 4, end)) !== buf.readUInt32BE(end)) return false
     if (type === "IDAT") data.push(buf.subarray(off + 8, end))
     if (type === "IEND") {
       const bits = buf[24] * PNG_CHANNELS[buf[25]]
@@ -274,6 +329,23 @@ function pngComplete(buf: Buffer): boolean {
     off = end + 4
   }
   return false
+}
+
+/** The chunks that decide how a still PNG looks: its pixels, palette, transparency and colour space. */
+const PNG_KEEP = new Set(["IHDR", "PLTE", "IDAT", "IEND", "tRNS", "cHRM", "gAMA", "iCCP", "sBIT", "sRGB", "cICP"])
+
+/** The same image without what its editor wrote in it: text, XMP, EXIF, dates. Other formats come back as they are. */
+export function withoutMetadata(buf: Buffer): Buffer {
+  if (!pngSize(buf)) return buf
+  const kept = [buf.subarray(0, 8)]
+  for (let off = 8; off + 12 <= buf.length; ) {
+    const end = off + 12 + buf.readUInt32BE(off)
+    const type = buf.toString("latin1", off + 4, off + 8)
+    if (PNG_KEEP.has(type)) kept.push(buf.subarray(off, end))
+    if (type === "IEND") break
+    off = end
+  }
+  return Buffer.concat(kept)
 }
 
 /** Every image the directory lists is inside the file and holds all its pixels. */
@@ -362,7 +434,7 @@ async function main(): Promise<void> {
         continue
       }
       const ext = extFor(buf)
-      if (!dryRun) writeFileSync(join(root, "public", "logos", `${p.slug}.${ext}`), buf)
+      if (!dryRun) writeFileSync(join(root, "public", "logos", `${p.slug}.${ext}`), withoutMetadata(buf))
       console.log(`  ok    ${p.slug.padEnd(34)} ${c.source.padEnd(14)} ${(buf.length / 1024).toFixed(0)}KB .${ext}`)
       found++
       done = true
