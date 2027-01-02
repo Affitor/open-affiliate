@@ -179,9 +179,12 @@ export function buildFaq(p: Program): Faq[] {
   if (p.payout?.minimum || p.payout?.frequency) {
     const methods = p.payoutMethods?.length ? ` by ${p.payoutMethods.join(" or ")}` : ""
     const freq = p.payout?.frequency ? frequencyLabel(p.payout.frequency) : "Paid"
+    const minimum = p.payout?.minimum ? minimumAmount(p.payout.minimum, p.payout.currency) : null
+    // On Affitor reaching the minimum pays nothing by itself: the partner requests each withdrawal.
+    const when = !minimum ? "" : p.network === "affitor" ? `, when you request a withdrawal with at least ${minimum} ready` : `, once you reach the ${minimum} minimum`
     faq.push({
       q: `When do ${name} affiliates get paid?`,
-      a: `${freq}${methods}${p.payout?.minimum ? `, once you reach the ${minimumAmount(p.payout.minimum, p.payout.currency)} minimum` : ""}.`,
+      a: `${freq}${methods}${when}.`,
     })
   }
   const net = networkName(p)
