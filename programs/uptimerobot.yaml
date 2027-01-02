@@ -36,8 +36,8 @@ restrictions:
 
 # dashboard_url: the affiliate page now sends applicants to Reditus and says "No UptimeRobot account needed" (uptimerobot.com/affiliate, checked 2026-12-29); no affiliate dashboard link is on the page
 dashboard_url: null
-# "Fill in the short form on Reditus and you're in." (uptimerobot.com/affiliate, checked 2026-12-29). Reditus is not in the network list.
-network: null
+# "Fill in the short form on Reditus and you're in." (uptimerobot.com/affiliate, checked 2026-12-29).
+network: reditus
 program_age: null
 
 description: >

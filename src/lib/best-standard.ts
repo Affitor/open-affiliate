@@ -74,9 +74,11 @@ export function methodsText(p: Program): string | null {
  * A network that pays partners itself (kind "marketplace": PartnerStack, CJ,
  * Impact…), so its payout terms apply. Tracking software (Rewardful,
  * FirstPromoter: kind "software") leaves payouts to the brand, so it never
- * stands in for the brand's own terms.
+ * stands in for the brand's own terms. Nor does Reditus: it is a marketplace,
+ * but each brand on it sets its own payout terms.
  */
 function thirdPartyNetwork(p: Program): string | null {
+  if (p.network === "reditus") return null
   return p.network && p.network !== IN_HOUSE && networkKind(p.network) === "marketplace" ? networkName(p.network) : null
 }
 

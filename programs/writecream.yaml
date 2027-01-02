@@ -26,8 +26,8 @@ payout:
 signup_url: https://go.writecream.com/affiliate-form
 
 dashboard_url: null
-# Tracking and payouts run on Reditus ("You will be redirected to our affiliate partner, Reditus' website"), which the network enum does not list
-network: null
+# Tracking and payouts run on Reditus ("You will be redirected to our affiliate partner, Reditus' website")
+network: reditus
 program_age: null
 
 description: >

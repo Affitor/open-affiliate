@@ -46,8 +46,8 @@ restrictions:
 # "Approved affiliates get access to our brand library in the affiliate dashboard." (www.insightful.io/partners/affiliates, checked 2026-11-25)
 marketing_materials: true
 dashboard_url: null
-# "Reditus runs our affiliate program, so your application, tracking link, dashboard and payouts all live there." Reditus has no schema network value (www.insightful.io/partners/affiliates, checked 2026-11-25)
-network: null
+# "Reditus runs our affiliate program, so your application, tracking link, dashboard and payouts all live there." (www.insightful.io/partners/affiliates, checked 2026-11-25)
+network: reditus
 program_age: null
 
 description: >

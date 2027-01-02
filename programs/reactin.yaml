@@ -30,8 +30,8 @@ restrictions:
   - "No advertising that uses the ReactIn brand name, for example in paid ads or as a keyword; breaking this can cost you your affiliate status"
 
 dashboard_url: null
-# The program page links its sign-up to app.getreditus.com (Reditus, not in the network list)
-network: null
+# The program page links its sign-up to app.getreditus.com (Reditus), which was not requested
+network: reditus
 program_age: null
 
 description: >

@@ -42,7 +42,7 @@ restrictions:
   - "Follow the law, including email marketing and anti-spam laws"
 
 dashboard_url: null
-# The terms name Reditus as a payment processor that may track and pay referral fees ("including but not limited to Reditus"); Reditus is not in the schema's network list
+# The terms name Reditus as a payment processor that may track and pay referral fees ("including but not limited to Reditus")
 network: null
 program_age: null
 

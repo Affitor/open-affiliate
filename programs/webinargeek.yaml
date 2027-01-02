@@ -38,8 +38,8 @@ restrictions:
 # "Use the banners, images, and copy we provide to save time and make your posts look sharp and ready to go." (webinargeek.com/affiliate, checked 2026-10-27)
 marketing_materials: true
 dashboard_url: null
-# The page's "Sign up" button links to WebinarGeek's listing on Reditus (app.getreditus.com), a platform outside the schema's network list
-network: null
+# The page's "Sign up" button links to WebinarGeek's listing on Reditus (app.getreditus.com)
+network: reditus
 program_age: null
 
 description: >

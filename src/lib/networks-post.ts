@@ -116,7 +116,7 @@ export const NETWORKS_POST: NetworksPost = {
   softwareText:
     "Affiliate software is not a network. A brand runs its own program on it and you apply to that brand, so there is no network account to open and no marketplace to browse. These programs in our registry run on affiliate software:",
   howWeChose:
-    "We listed the affiliate networks in the OpenAffiliate registry that run a marketplace partners join, ordered by how many live programs we list on each. Lemon Squeezy is not included. Every network gets the same facts, all from our registry; we do not quote how a network pays or whom it accepts, so read its own pages and each program's terms. The example programs are the highest-scoring verified programs on each network.",
+    "We listed the affiliate networks in the OpenAffiliate registry that run a marketplace partners join, ordered by how many live programs we list on each. Lemon Squeezy and Reditus are not included. Every network gets the same facts, all from our registry; we do not quote how a network pays or whom it accepts, so read its own pages and each program's terms. The example programs are the highest-scoring verified programs on each network.",
   related: ["saas-affiliate-programs", "recurring-affiliate-programs", "rewardful-affiliate-programs"],
   guides: ["what-is-affiliate-marketing", "how-to-start-affiliate-marketing"],
 }

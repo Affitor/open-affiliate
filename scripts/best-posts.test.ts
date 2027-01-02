@@ -518,6 +518,19 @@ test("the payout FAQ says a program pays on its network's terms only when it has
   assert.ok(checked > 0, "no post has a program paid on its network's terms")
 })
 
+test("Reditus never stands in for a brand's payout terms, though it is a marketplace", () => {
+  const reditus = allPrograms.filter((p) => p.network === "reditus")
+  assert.ok(reditus.length > 0, "no program on Reditus")
+  for (const p of reditus) {
+    const text = [tableRow(p).payout, ...programDetails(p).map(([, v]) => v)].join(" ")
+    assert.doesNotMatch(text, /Reditus's terms/, p.slug)
+  }
+  // Liqvid records no payout terms: on another marketplace the same listing points to the network's.
+  const liqvid = reditus.find((p) => p.slug === "liqvid")!
+  assert.equal(tableRow(liqvid).payout, "—")
+  assert.equal(tableRow({ ...liqvid, network: "partnerstack" }).payout, "On PartnerStack's terms")
+})
+
 test("a payout conflict shows next to the payout terms that are on record", () => {
   // Every program whose payout.frequency or payout.minimum is in conflict says so in Getting paid, even when other payout terms are shown.
   let seen = 0
