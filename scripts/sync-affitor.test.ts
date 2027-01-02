@@ -258,8 +258,8 @@ test("each Affitor commission type maps to the terms Affitor states", () => {
 
 test("a hold is a hold, never a payout date, and the network's withdrawal rules always follow", () => {
   // Affitor's terms: commissions are "subject to a hold period ... to mitigate
-  // the risk of refunds and chargebacks". Payment needs brand funding, the $20
-  // withdrawal minimum after that, so no day count is a payout date.
+  // the risk of refunds and chargebacks". The $20 withdrawal minimum and, for
+  // programs billed by invoice, the brand's payment come after that, so no day count is a payout date.
   for (const hold of [0, 1, 15, 30]) {
     const text = affitorConditions(hold)
     assert.doesNotMatch(text, /\bpaid\s+\d+\s+days?\b/i, String(hold))
@@ -273,7 +273,7 @@ test("a hold is a hold, never a payout date, and the network's withdrawal rules 
   const minimum = `$${config.network_terms.payout_minimum}`
   const noMinimum = affitorConditions(30, [{ field: "payout.minimum" }])
   assert.ok(noMinimum.startsWith("Commissions are held 30 days") && !noMinimum.includes(minimum), noMinimum)
-  assert.ok(noMinimum.includes("once the brand has paid") && noMinimum.includes("Arrival time depends"), "only the minimum sentence is left out")
+  assert.ok(noMinimum.includes("until the brand pays") && noMinimum.includes("Arrival time depends"), "only the minimum sentence is left out")
   assert.equal(affitorConditions(30, [{ field: "payout.frequency" }]), config.network_terms.payout_conditions, "no hold sentence")
   assert.equal(affitorConditions(30, [{ field: "cookie_days" }]), affitorConditions(30), "other conflicts change nothing")
 })

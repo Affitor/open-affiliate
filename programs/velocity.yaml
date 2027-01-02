@@ -11,7 +11,7 @@ commission:
   value: 30
   currency: USD
   duration: 6 months
-  conditions: Commissions are held 20 days after the sale for refunds and chargebacks. For programs billed by invoice, an approved commission can be withdrawn once the brand has paid. At least $20 must be ready before you request a withdrawal. Arrival time depends on the payout provider and bank. Any Affitor fee is shown before you confirm.
+  conditions: Commissions are held 20 days after the sale for refunds and chargebacks. For programs billed by invoice, an approved commission stays out of your ready balance until the brand pays. At least $20 must be ready before you request a withdrawal. Arrival time depends on the payout provider and bank. Any Affitor fee is shown before you confirm.
 
 cookie_days: 90
 attribution: last-click
