@@ -13,6 +13,7 @@ commission:
   currency: USD
 cookie_days: 30
 # "Commission 30% Tracking window 30 days Payout threshold $25" (buypromptpack.com/affiliates, checked 2027-01-01)
+# payout.frequency and approval_time come from the submission; the page states neither
 payout:
   minimum: 25
   currency: USD

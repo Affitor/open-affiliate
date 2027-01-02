@@ -28,6 +28,7 @@ approval: manual
 approval_time: null
 
 # "ZAR162 minimum payout and NET30 payout timing through Lemon Squeezy." (csv-safecheck.pages.dev/affiliates.html, checked 2027-01-01)
+# payout.methods and tracking_method come from the submission; the page states neither
 payout:
   minimum: 162
   currency: ZAR

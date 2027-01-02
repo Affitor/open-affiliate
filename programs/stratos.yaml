@@ -4,7 +4,7 @@ url: https://stratosapp.dev
 category: Developer Tools
 tags: [macos, php, laravel, wordpress, nodejs, local-development]
 
-# "35% on $89 Lifetime (~$31 / sale)", "30% recurring on Annual" / "Pro Annual ($39/yr): 30% Recurring" / "Team 5-Seat ($129/yr): 30% Recurring" (stratosapp.dev/affiliates/, checked 2026-11-15)
+# "35% on $89 Lifetime (~$31 / sale)", "30% recurring on Annual" (stratosapp.dev/affiliates/, checked 2027-01-01); "Pro Annual ($39/yr): 30% Recurring" / "Team 5-Seat ($129/yr): 30% Recurring" (stratosapp.dev/affiliates/, checked 2026-11-15)
 commission:
   type: hybrid
   rate: "35% one-time / 30% recurring"
@@ -13,23 +13,24 @@ commission:
   value: 35
   conditions: "35% upfront on $89 Founder Lifetime (~$31.15/sale); 30% recurring on $39/yr Pro Annual (~$11.70/yr) and $129/yr Team 5-seat pack (~$38.70/yr)."
 
-# "60-Day Cookie Window: When a developer clicks your link, you get credited for any purchase made within 60 days." (stratosapp.dev/affiliates/, checked 2026-11-15)
+# "60-Day Cookie Window: When a developer clicks your link, you get credited for any purchase made within 60 days." (stratosapp.dev/affiliates/, checked 2027-01-01)
 cookie_days: 60
 
-# "Payouts arrive automatically via PayPal or direct bank transfer" / "deposits your earnings directly into your bank or PayPal account every month" (stratosapp.dev/affiliates/, checked 2026-11-15)
-# payout.minimum left out: not publicly stated on stratosapp.dev/affiliates/
+# "$10 USD minimum payout"; "Receive monthly commission payouts directly via PayPal, Wise, or bank transfer" (stratosapp.dev/affiliates/, checked 2027-01-01)
 payout:
+  minimum: 10
   currency: USD
   frequency: monthly
-  methods: [bank, paypal]
+  methods: [bank, paypal, wise]
 
 signup_url: https://stratosapp.dev/affiliates/
-# "Send us a quick note with your channel, blog, or community link. We approve applications within 24 hours" (stratosapp.dev/affiliates/, checked 2026-11-15)
+# "Send us a quick note with your channel, blog, or community link. We approve applications within 24 hours" (stratosapp.dev/affiliates/, checked 2027-01-01)
 approval: manual
 approval_time: "24 hours"
 
 marketing_materials: true
-network: lemonsqueezy
+# Own system: "We track all attributed orders and send your commission payouts directly via PayPal, Wise, or bank transfer every month." (stratosapp.dev/affiliates/, checked 2027-01-01); the page no longer names Lemon Squeezy
+network: in-house
 
 description: >
   Stratos is a native Swift macOS local development stack for PHP 8.1-8.5,
@@ -39,7 +40,7 @@ description: >
 
   The affiliate program pays 35% upfront on $89 Founder Lifetime licenses and
   30% recurring on Pro Annual ($39/yr) and Team ($129/yr) plans, with a 60-day
-  cookie window and monthly Lemon Squeezy payouts via bank transfer or PayPal.
+  cookie window and monthly payouts via PayPal, Wise or bank transfer.
 
 short_description: "Native Swift macOS local dev stack for PHP 8.1-8.5, Laravel, WordPress & Node.js"
 
@@ -55,11 +56,11 @@ agents:
     - "Tech writers comparing native Apple Silicon stacks against Docker Desktop"
     - "Agencies recommending a local PHP, Nginx, and .test HTTPS workflow"
 
-not_published:
-  payout.minimum: "2026-11-15"
 verified: false
 submitted_by: "@khorshedobs"
 created_at: "2026-11-15"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 kind: affiliate
 source: community
 status: active
