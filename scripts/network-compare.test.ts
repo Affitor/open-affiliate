@@ -1,6 +1,8 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import { networkRows } from "../src/lib/network-compare"
+import { NETWORKS_POST, networkEntries, networksFaq } from "../src/lib/networks-post"
 import { NETWORK_META, NOT_COMPARED, livePrograms, networkHowToJoin } from "../src/lib/programs"
 
 const rows = networkRows()
@@ -33,6 +35,18 @@ test("only a network with a source says how to join it", () => {
     if (meta.kind === "marketplace" && n !== "affitor") assert.equal(text, `For programs on ${meta.name}, check the brand's own page for how to join.`)
   }
   assert.match(networkHowToJoin("affitor"), /one partner account/)
+})
+
+test("one account for many brands is said of networks in general with \"usually\", and by name only of Affitor", () => {
+  const ours = /(?<!usually gives you )(one|a single) (partner )?account/i
+  const paid = /(?<!usually )pays you on their behalf|pay partners themselves/i
+  for (const [n, meta] of Object.entries(NETWORK_META)) if (n !== "affitor") assert.doesNotMatch(meta.description, ours, n)
+  const { networks, ...rest } = NETWORKS_POST
+  for (const n of networks) if (n.network !== "affitor") assert.doesNotMatch(JSON.stringify(n), /(one|a single) (partner )?account/i, n.network)
+  const general = JSON.stringify([rest, networksFaq(networkEntries())])
+  assert.doesNotMatch(general, ours)
+  assert.doesNotMatch(general, paid)
+  assert.doesNotMatch(readFileSync("src/app/networks/page.tsx", "utf8"), ours)
 })
 
 test("a network we do not compare gets no word on how to join it", () => {
