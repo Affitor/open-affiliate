@@ -175,6 +175,7 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   foragent: "20% off the first 3 months with a promo code is the customer's discount, not a second commission",
   "hix-ai": "10% is the second-tier share on sub-affiliates",
   "hosting-com": "20% is for other products (reseller, Windows, domains)",
+  "i2v-ai": "35% caps the commission against contribution profit, not a second rate",
   "julius-ai": "5% is second-tier, 50% off is the customer's discount, 30% is a separate Creator Program",
   kittl: "growing to 50% is a volume tier",
   later: "25% and 30% are volume tiers",
