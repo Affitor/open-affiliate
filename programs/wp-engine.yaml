@@ -29,6 +29,8 @@ restrictions:
   - "Affiliate links only on domains you own; social traffic must go through your own landing page"
   - "Direct linking is forbidden"
   - "No commission on plan upgrades or add-ons"
+  # "our program has a strict policy against self-submitted referrals" (wpengine.com/affiliate-program, checked 2027-01-01)
+  - "No self-submitted referrals"
 
 marketing_materials: true
 dedicated_manager: true
