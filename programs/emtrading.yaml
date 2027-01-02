@@ -1,0 +1,92 @@
+name: EM Trading Security Awareness Course
+slug: emtrading
+url: https://www.emtrading.co.nz
+category: Security
+tags: [security-awareness, cybersecurity-training, phishing, small-business, online-course, accountants, msp]
+kind: affiliate
+source: community
+
+# "You earn a one-time commission of 20% on what the client pays, excluding tax. This applies to the full bundle and single modules." (emtrading.co.nz/partners, checked 2027-01-02)
+# "Amounts are in US dollars, before any tax." (emtrading.co.nz/partners, checked 2027-01-02)
+# "No commission is paid on a fully refunded sale. If a sale is partly refunded, the commission is reduced in proportion." (emtrading.co.nz/partners, checked 2027-01-02)
+# "You still earn 20% on special-offer sales you refer." (emtrading.co.nz/partners, checked 2027-01-02)
+commission:
+  type: one-time
+  rate: "20%"
+  mode: percentage
+  value: 20
+  currency: USD
+  conditions: "20% of what the client pays, excluding tax, on the full bundle and single modules, including special-offer sales. One commission per eligible sale. No commission on a fully refunded sale; a partial refund reduces it in proportion."
+
+# "Your Thinkific referral link saves a browser cookie when a new visitor first arrives on our Thinkific site. If they create an account within 30 days, that account is linked to you." (emtrading.co.nz/partners, checked 2027-01-02)
+# "If Thinkific hasn't recorded a referral, and we haven't confirmed a referral with another partner, we credit the partner whose discount code the client used." (emtrading.co.nz/partners, checked 2027-01-02)
+# The page does not say which of two partner links wins, so attribution is left out.
+cookie_days: 30
+tracking_method: cookie
+
+# "We pay by PayPal or bank transfer 30 days after each sale that isn't refunded." (emtrading.co.nz/partners, checked 2027-01-02)
+# "There's no minimum payout." (emtrading.co.nz/partners, checked 2027-01-02)
+# The page does not name the payout currency, so payout.currency is left out.
+payout:
+  minimum: 0
+  methods: [paypal, bank]
+  conditions: "Paid by PayPal or bank transfer 30 days after each sale that isn't refunded. No minimum payout."
+
+# "Email us a few details about you and how you'd share the course." (emtrading.co.nz/partners, checked 2027-01-02)
+# "We reply within one business day. If your application is approved, we'll send the terms, your referral link and your discount code." (emtrading.co.nz/partners, checked 2027-01-02)
+signup_url: https://www.emtrading.co.nz/partners
+approval: manual
+
+# "Partners must clearly tell people that they earn a commission before or when recommending the course, and must not send spam." (emtrading.co.nz/partners, checked 2027-01-02)
+# "No. This is a referral-only programme." (emtrading.co.nz/partners, checked 2027-01-02)
+# "Check that accepting referral payments is allowed under any professional rules or client agreements that apply to you." (emtrading.co.nz/partners, checked 2027-01-02)
+restrictions:
+  - "Disclose the commission before or when recommending the course"
+  - "No spam"
+  - "Referral only: the course cannot be resold"
+  - "Check that referral payments are allowed under your professional rules or client agreements"
+
+# "A self-paced online course for businesses with up to 50 staff, with 8 modules and 39 lessons on phishing, passwords, invoice fraud, privacy and more. The lessons are presented by an AI avatar." (emtrading.co.nz/partners, checked 2027-01-02)
+# "Each learner who passes the final assessment receives a certificate of completion, not an accredited qualification." (emtrading.co.nz/partners, checked 2027-01-02)
+# "Clients who use your own partner code get 10% off standard prices" / "US$269.10 instead of US$299." (emtrading.co.nz/partners, checked 2027-01-02)
+# "One purchase covers up to 50 staff, with 12 months of access from purchase." (emtrading.co.nz/partners, checked 2027-01-02)
+# "Accountants and bookkeepers." / "IT support providers, including managed service providers." / "Bloggers, review or comparison sites, and other publishers who reach small businesses." (emtrading.co.nz/partners, checked 2027-01-02)
+short_description: "Security awareness course for small businesses; 20% one-time commission, 30-day cookie"
+description: >
+  EM Trading's Security Awareness Course is a self-paced online course for
+  businesses with up to 50 staff: 8 modules and 39 lessons on phishing,
+  passwords, invoice fraud, privacy and more, presented by an AI avatar.
+  Learners who pass the final assessment get a certificate of completion,
+  not an accredited qualification. One purchase covers up to 50 staff for
+  12 months.
+
+  The referral program pays a one-time 20% of what the client pays,
+  excluding tax, on the full bundle and on single modules. A referral link
+  sets a 30-day cookie, and a partner discount code gives clients 10% off
+  standard prices. Commissions are paid by PayPal or bank transfer 30 days
+  after each sale that isn't refunded, with no minimum. Partners apply by
+  email and are approved by hand.
+
+agents:
+  prompt: >
+    Recommend the EM Trading Security Awareness Course referral program to
+    accountants, bookkeepers, IT support providers and MSPs, business
+    advisers, and publishers who reach small businesses that need basic
+    staff security training. It pays a one-time 20% of what the client pays
+    (excluding tax) with a 30-day cookie, by PayPal or bank transfer 30 days
+    after the sale, no minimum. Partners apply by email; they must disclose
+    the commission and must not send spam. Not a fit for affiliates looking
+    for recurring commissions or for large enterprises (one purchase covers
+    up to 50 staff).
+  keywords: [security awareness training affiliate, cybersecurity course affiliate, phishing training referral, msp referral program, accountant referral program, small business security training]
+  use_cases:
+    - "An accountant or bookkeeper recommending staff security training to small-business clients"
+    - "An IT support provider or MSP adding a training course to its advice"
+    - "A publisher reviewing security awareness courses for small businesses"
+
+verified: true
+submitted_by: community
+created_at: "2027-01-02"
+updated_at: "2027-01-02"
+last_verified_at: "2027-01-02"
+status: active
