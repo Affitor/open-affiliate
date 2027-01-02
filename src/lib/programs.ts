@@ -1,7 +1,7 @@
 import { matchQuery, type SearchFields, wordsOnly } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
-import { NOT_COMPARED, NOT_ON_RECORD, networkKind, networkName } from "./network-meta"
+import { NOT_ON_RECORD, networkKind, networkName } from "./network-meta"
 import { commissionUnknown, compareCommission, compareText } from "./commission-order"
 import { programOas } from "./oas"
 import { compareByOas } from "./oas-shown"
@@ -490,19 +490,25 @@ export {
   type NetworkMeta,
 } from "./network-meta"
 
-/** One sentence explaining how a reader actually joins programs here. */
+/**
+ * How a reader joins programs here. A marketplace's own steps are stated only from
+ * a page we may read, quoted here. Today that is Affitor's; the terms of the others
+ * bar automated reading, or are not settled, so their text says where to look instead.
+ */
 export function networkHowToJoin(network: string): string {
   // Affitor has no network-level application to pass: you sign up as a
   // partner, then apply per program, approved instantly or by the brand
   // (affitor.com/docs/partners).
+  // "Browse the Marketplace without an account. To apply, choose a product, review its terms
+  // and confirm the account you want to use." "Look at the Marketplace with the same account
+  // you used to apply." (affitor.com/docs/partners/quickstart/find-and-join-programs, checked 2027-01-01)
   if (network === "affitor") {
     return "Affitor runs a marketplace: you create one partner account, then apply to each program inside it."
   }
   const name = networkName(network)
-  if (NOT_COMPARED.includes(network)) return `These programs are listed on ${name}. Check each brand's own page for how to join.`
   switch (networkKind(network)) {
     case "marketplace":
-      return `${name} runs a marketplace: you apply once, then request access to individual programs from inside it.`
+      return `For programs on ${name}, check the brand's own page for how to join.`
     case "direct":
       return "These brands run their own programs — you sign up with each one directly, on their site."
     case "software":
