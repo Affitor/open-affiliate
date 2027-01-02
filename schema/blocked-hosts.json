@@ -113,6 +113,7 @@
     "geonode.com": "Website terms restrict automated access or collection (https://geonode.com/terms-and-conditions; wave 2026-10-20)",
     "getjobber.com": "Website terms restrict automated access or collection",
     "getmodern.ai": "Terms restrict automated access to, or collection from, the Service; whether that reaches the public website is a borderline reading, held conservatively (https://getmodern.ai/terms/; wave 2026-10-20)",
+    "getreditus.com": "Terms of Service version 2.0 (4 August 2026) bar accessing the platform with \"any robot, spider, scraper or other automated means\" without written permission; platform HOLD, its app subdomain included (2026-12-31)",
     "getrewardful.com": "Program portals answer with a Cloudflare challenge (403); not bypassed",
     "ghost.org": "Website terms restrict automated access or collection (https://ghost.org/terms/; read 2026-12-31)",
     "glideapps.com": "Website terms restrict automated access or collection",

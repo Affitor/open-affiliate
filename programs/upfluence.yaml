@@ -34,8 +34,8 @@ restrictions:
   - "No brand keyword bidding"
 
 dashboard_url: null
-# "Tracking & payouts powered by Reditus"; the Join button links to Upfluence's listing on Reditus (app.getreditus.com), a platform outside the schema's network list (upfluence.com/affiliate-program/, checked 2026-10-31)
-network: null
+# "Tracking & payouts powered by Reditus"; the Join button links to Upfluence's listing on Reditus (app.getreditus.com) (upfluence.com/affiliate-program/, checked 2026-10-31)
+network: reditus
 program_age: null
 
 description: >

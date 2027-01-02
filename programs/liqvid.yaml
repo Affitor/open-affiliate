@@ -25,8 +25,8 @@ signup_url: https://liqvid.io/partners
 # "Easy Promotion . Access ready-to-use marketing materials." (liqvid.io/partners, checked 2026-11-24)
 marketing_materials: true
 dashboard_url: null
-# The page's "Join the affiliate program now!" button links to the Liqvid listing on the Reditus marketplace (app.getreditus.com), which has no schema enum value
-network: null
+# The page's "Join the affiliate program now!" button links to the Liqvid listing on the Reditus marketplace (app.getreditus.com)
+network: reditus
 program_age: null
 
 description: >

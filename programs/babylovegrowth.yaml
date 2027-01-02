@@ -47,8 +47,8 @@ restrictions:
 marketing_materials: true
 dashboard_url: null
 # "Payouts are processed monthly through Reditus, our affiliate platform" (babylovegrowth.ai/en/affiliate, FAQ, checked 2027-01-01)
-# network left empty: this is the only listing on Reditus, and naming it would open a network page for one program
-network: null
+# The page also bundles a Rewardful script component, but no page names Rewardful as the program platform (checked 2026-11-02)
+network: reditus
 program_age: null
 
 description: >

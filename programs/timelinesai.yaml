@@ -41,8 +41,8 @@ marketing_materials: true
 # "Your dedicated affiliate manager, through Reditus." (timelines.ai/partnership/hub, checked 2026-11-12)
 dedicated_manager: true
 dashboard_url: null
-# "Apply on Reditus. It's free and approval is instant." (timelines.ai/partnership/hub, checked 2026-11-12); Reditus is not a schema network
-network: null
+# "Apply on Reditus. It's free and approval is instant." (timelines.ai/partnership/hub, checked 2026-11-12)
+network: reditus
 program_age: null
 
 description: >
