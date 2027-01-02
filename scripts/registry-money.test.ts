@@ -16,6 +16,7 @@ import { test } from "node:test"
 import { readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { parse as parseYaml } from "yaml"
+import AFFITOR from "./sync-affitor.config.json"
 
 type Doc = {
   slug?: string
@@ -46,9 +47,9 @@ const MINIMUM_FORMS = [
   String.raw`${MONEY}\s+(?:payout\s+|withdrawal\s+|payment\s+)?(?:minimum|threshold)\b`,
   // "minimum payout is $50", "minimum of 100 USD", "Payment Threshold €250", "minimum balance of 25 EUR"
   String.raw`\b(?:minimum|threshold)(?:\s+(?:payout|payment|balance|withdrawal|commission balance|payment threshold))?(?:\s+(?:is|of))?\s+${MONEY}`,
-  // "once the balance is at least $20", "A payout needs at least $210", "At least $20 must be available"
+  // "once the balance is at least $20", "A payout needs at least $210", "At least $20 must be available" / "must be ready"
   String.raw`\b(?:balance|once|payouts?|withdraw\w*|request\w*|needs?|owed|due|accumulat\w*|commissions? of)\b[^.;]{0,30}?\bat least\s+${MONEY}`,
-  String.raw`\bat least\s+${MONEY}(?=\s+(?:must be available|is (?:earned|due|available)))`,
+  String.raw`\bat least\s+${MONEY}(?=\s+(?:must be (?:available|ready)|is (?:earned|due|available)))`,
   // "once the balance reaches $50", "once earnings reach $100", "once you reach $50"
   String.raw`\b(?:balance|earnings|commissions?|statement|wallet|you)\s+(?:has\s+)?reach(?:es|ed)?\s+(?:the\s+|a\s+)?(?:minimum of\s+)?${MONEY}`,
   // "once $50 is reached"
@@ -396,6 +397,12 @@ test("the checks catch each bug that shipped (fixtures)", () => {
   const seerist: Doc = { payout: { minimum: 50, currency: "USD" }, commission: { conditions: "At least $20 must be available before a withdrawal request." } }
   assert.equal(minimumMismatches(doc(seerist)).length, 1)
   assert.equal(minimumMismatches(doc({ ...seerist, payout: { minimum: 20, currency: "USD" } })).length, 0)
+  // The sentence the Affitor sync writes today, read from its config: new wording must not hide a wrong minimum or a conflict.
+  const affitor = AFFITOR.network_terms.payout_conditions
+  const synced = (minimum: number): Doc => ({ payout: { minimum, currency: "USD" }, commission: { conditions: affitor } })
+  assert.equal(minimumMismatches(doc(synced(50))).length, 1)
+  assert.equal(minimumMismatches(doc(synced(AFFITOR.network_terms.payout_minimum))).length, 0)
+  assert.equal(conflictStatements(doc({ payout: { currency: "USD" }, commission: { conditions: affitor }, conflicts: [{ field: "payout.minimum" }] })).length, 1)
   // Every minimum form found in the registry reads its figure.
   for (const [text, amount] of [
     ["Paid once you reach the $20 minimum.", 20],
