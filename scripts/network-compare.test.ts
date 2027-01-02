@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import { networkRows } from "../src/lib/network-compare"
 import { NETWORKS_POST, networkEntries, networksFaq } from "../src/lib/networks-post"
@@ -42,6 +43,7 @@ test("no network but Affitor is said to need one account only", () => {
   const { networks, ...rest } = NETWORKS_POST
   for (const n of networks) if (n.network !== "affitor") assert.doesNotMatch(JSON.stringify(n), ours, n.network)
   assert.doesNotMatch(JSON.stringify([rest, networksFaq(networkEntries())]), ours)
+  assert.doesNotMatch(readFileSync("src/app/networks/page.tsx", "utf8"), ours)
 })
 
 test("a network we do not compare gets no word on how to join it", () => {

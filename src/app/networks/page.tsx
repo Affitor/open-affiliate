@@ -185,7 +185,7 @@ export default function NetworksPage() {
         <h1 className="mt-2 text-title md:text-display font-semibold tracking-[-0.03em]">Affiliate Networks</h1>
         <p className="mt-1 font-mono text-meta text-muted-foreground tabular-nums">{cards.length} networks · {inHouse} {inHouse === 1 ? "program" : "programs"} in-house · {unknown} with no network on record</p>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          An affiliate network gives you one partner account for many brands. Affiliate software is the tool a brand runs its own program on, so you join that brand&apos;s program rather than a network.
+          An affiliate network carries many brands&apos; programs. Affiliate software is the tool a brand runs its own program on, so you join that brand&apos;s program rather than a network.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           For example programs on each network, see{" "}
