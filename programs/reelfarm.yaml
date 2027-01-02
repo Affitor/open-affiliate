@@ -47,11 +47,12 @@ agents:
     - "Founders testing TikTok as an acquisition channel"
     - "Small businesses posting short-form video without a content team"
 
-verified: true
+verified: false
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-13"
+updated_at: "2027-01-01"
 last_verified_at: "2026-10-13"
-status: active
+status: paused
+status_note: "The affiliate answer in the homepage FAQ is gone on 2027-01-01 (reel.farm); reel.farm/affiliate and reel.farm/affiliates return 404, and no link to an affiliate program was found on the homepage"
 kind: affiliate
 source: manual

@@ -4,8 +4,8 @@ url: https://wpmailsmtp.com
 category: Email Marketing
 tags: [wordpress-smtp, email-deliverability, wordpress-plugin, transactional-email, email-logging]
 
-# "We will pay you a 20% commission on every sale you generate using your referral link." (wpmailsmtp.com/affiliates/, checked 2026-10-20)
-# "There is also a limit of one commission per referral." (wpmailsmtp.com/terms/affiliate-terms-and-conditions/, checked 2026-10-20)
+# "We will pay you a 20% commission on every sale you generate using your referral link." (wpmailsmtp.com/affiliates/, checked 2027-01-01)
+# "There is also a limit of one commission per referral." (wpmailsmtp.com/terms/affiliate-terms-and-conditions/, checked 2027-01-01)
 commission:
   type: one-time
   rate: "20%"
@@ -15,17 +15,17 @@ commission:
   duration: null
   conditions: "20% of the sale a referred customer makes through your link, up to about $19.80 on an Elite license. One commission per referral: if the customer orders several accounts, only the first order earns commission. The referred account must stay active for at least 37 days, and refunded or charged-back orders are not paid."
 
-# cookie_days: not published on wpmailsmtp.com/affiliates/ or wpmailsmtp.com/terms/affiliate-terms-and-conditions/ (checked 2026-10-20)
+# cookie_days: not published on wpmailsmtp.com/affiliates/ or wpmailsmtp.com/terms/affiliate-terms-and-conditions/ (checked 2027-01-01)
 
-# "Commissions will be paid once a month." (wpmailsmtp.com/terms/affiliate-terms-and-conditions/, checked 2026-10-20)
-# "For an Affiliate to receive a commission, the referred account must remain active for a minimum of 37 days." (wpmailsmtp.com/terms/affiliate-terms-and-conditions/, checked 2026-10-20) — 37-day wait before a commission is payable → net-60 (backfill rule #1)
-# minimum and methods: not published on wpmailsmtp.com/affiliates/ or wpmailsmtp.com/terms/affiliate-terms-and-conditions/ (checked 2026-10-20)
+# "Commissions will be paid once a month." (wpmailsmtp.com/terms/affiliate-terms-and-conditions/, checked 2027-01-01)
+# "For an Affiliate to receive a commission, the referred account must remain active for a minimum of 37 days." (wpmailsmtp.com/terms/affiliate-terms-and-conditions/, checked 2027-01-01) — 37-day wait before a commission is payable → net-60 (backfill rule #1)
+# minimum and methods: not published on wpmailsmtp.com/affiliates/ or wpmailsmtp.com/terms/affiliate-terms-and-conditions/ (checked 2027-01-01)
 payout:
   frequency: net-60
   conditions: "A commission becomes payable only after the referred account has stayed active for at least 37 days, and commissions are then paid in the monthly payout, only for completed transactions."
 
 signup_url: https://wpmailsmtp.com/affiliates/
-# "We manually review and approve all affiliates, so it can take up to 48 hours before you get approved." (wpmailsmtp.com/affiliates/, checked 2026-10-20)
+# "We manually review and approve all affiliates, so it can take up to 48 hours before you get approved." (wpmailsmtp.com/affiliates/, checked 2027-01-01)
 approval: manual
 approval_time: "up to 48 hours"
 restrictions:
@@ -44,7 +44,7 @@ restrictions:
 
 marketing_materials: true
 dashboard_url: https://wpmailsmtp.com/account/affiliates
-# Affiliate links are wpmailsmtp.com/ref/<slug> and the affiliate account sits on wpmailsmtp.com, run with the AffiliateWP plugin (wpmailsmtp.com/affiliates/, checked 2026-10-20)
+# Affiliate links are wpmailsmtp.com/ref/<slug> and the affiliate account sits on wpmailsmtp.com, run with the AffiliateWP plugin (wpmailsmtp.com/affiliates/, checked 2027-01-01)
 network: in-house
 program_age: null
 
@@ -81,8 +81,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-20"
-updated_at: "2026-10-20"
-last_verified_at: "2026-10-20"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 status: active
 kind: affiliate
 source: manual

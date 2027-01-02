@@ -5,40 +5,49 @@ url: https://www.babylovegrowth.ai
 category: Marketing
 tags: [ai-seo, seo-automation, ai-blog-writer, backlinks, generative-engine-optimization, content-marketing]
 
-# "Join the Affiliate Program 25–35% recurring for 12 months" (babylovegrowth.ai/en/affiliate, checked 2026-11-02)
-# "Tiers are based on the number of paying customers you've referred: 5 unlocks Growth Partner (30%) and 15 unlocks Elite Partner (35%)." (babylovegrowth.ai/en/affiliate, FAQ, checked 2026-11-02)
-# "For 12 months from the moment they become a paying customer." (babylovegrowth.ai/en/affiliate, FAQ "How long do I earn commission on each referral?", checked 2026-11-02)
+# "Join the Affiliate Program 25–35% recurring for 12 months" (babylovegrowth.ai/en/affiliate, checked 2027-01-01)
+# "Tiers are based on the number of paying customers you've referred: 5 unlocks Growth Partner (30%) and 15 unlocks Elite Partner (35%)." (babylovegrowth.ai/en/affiliate, FAQ, checked 2027-01-01)
+# "For 12 months from the moment they become a paying customer." (babylovegrowth.ai/en/affiliate, FAQ "How long do I earn commission on each referral?", checked 2027-01-01)
+# "Commission is paid for 12 months on the main subscription payments of each customer you refer." / "additional websites do not earn commission" (babylovegrowth.ai/en/terms-and-conditions, section 10, checked 2027-01-01)
+# "Commissions on refunded, disputed or fraudulent payments are cancelled" (babylovegrowth.ai/en/terms-and-conditions, section 10, checked 2027-01-01)
 commission:
   type: recurring
   rate: "25% to 35%"
   mode: tiered
   value: 35
   duration: 12 months
-  conditions: "Recurring commission on every payment a referral makes for 12 months from the moment they become a paying customer, tiered by the number of paying customers you have referred: 25% as an Affiliate (0 to 4 customers), 30% as a Growth Partner (5+) and 35% as an Elite Partner (15+). Upgrades happen automatically."
+  conditions: "Recurring commission on a referral's main subscription payments for 12 months from the moment they become a paying customer, tiered by the number of paying customers you have referred: 25% as an Affiliate (0 to 4 customers), 30% as a Growth Partner (5+) and 35% as an Elite Partner (15+). Upgrades happen automatically. Add-ons and additional websites do not earn commission, and commissions on refunded, disputed or fraudulent payments are cancelled."
 
-# "60 days — double the 30-day window most SaaS affiliate programs offer. If someone clicks your link and subscribes within 60 days, the referral is credited to you." (babylovegrowth.ai/en/affiliate, FAQ, checked 2026-11-02)
+# "60 days — double the 30-day window most SaaS affiliate programs offer." (babylovegrowth.ai/en/affiliate, FAQ, checked 2027-01-01)
 cookie_days: 60
+# "A referral counts only when your affiliate link is the customer's first visit to BabyLoveGrowth." (babylovegrowth.ai/en/terms-and-conditions, section 10, checked 2027-01-01)
+attribution: first-click
 
-# "Payouts are processed monthly through Reditus, our affiliate platform, in USD. The minimum payout threshold is a low $80" (babylovegrowth.ai/en/affiliate, FAQ, checked 2026-11-02)
-# payout.methods: not published on babylovegrowth.ai/en/affiliate (checked 2026-11-02)
+# "Commissions are paid monthly through Reditus, about a month after the month they were earned in, once your combined balance reaches $25." (babylovegrowth.ai/en/terms-and-conditions, section 10, checked 2027-01-01)
+# "For example, September commissions are paid in early November." (babylovegrowth.ai/docs/affiliate-program, checked 2027-01-01)
+# frequency: a sale on the first day of a month is paid early in the second month after it, so the wait can pass 60 days; wording kept in conditions
+# payout.methods: not published on babylovegrowth.ai/en/affiliate (checked 2027-01-01)
 payout:
-  minimum: 80
+  minimum: 25
   currency: USD
-  frequency: monthly
-  conditions: "Payouts are processed monthly through Reditus in USD once the balance reaches the $80 minimum payout threshold."
+  conditions: "Payouts run monthly through Reditus in USD, about a month after the month the commission was earned in: September commissions are paid in early November. The combined balance must reach $25; a smaller balance carries over."
 
 signup_url: https://www.babylovegrowth.ai/en/affiliate
-# "Sign up through our Reditus page — it's free, approval is automatic, and you get your affiliate link immediately." (babylovegrowth.ai/en/affiliate, FAQ, checked 2026-11-02)
+# "Sign up through our Reditus page — it's free, approval is automatic, and you get your affiliate link immediately." (babylovegrowth.ai/en/affiliate, FAQ, checked 2027-01-01)
 approval: auto
-# "You can run ads on YouTube, Meta, TikTok or ChatGPT Ads with your affiliate link. Google Search ads are not allowed." (babylovegrowth.ai/en/affiliate, FAQ, checked 2026-11-02)
+# "You can run ads on YouTube, Meta, TikTok or ChatGPT Ads with your affiliate link. Google Search ads are not allowed." (babylovegrowth.ai/en/affiliate, FAQ, checked 2027-01-01)
 restrictions:
   - "Google Search ads are not allowed; ads on YouTube, Meta, TikTok or ChatGPT Ads with your affiliate link are allowed"
+  # "Self-referrals do not earn commission." / "an account that pays for websites it manages for others counts as a self-referral" (babylovegrowth.ai/en/terms-and-conditions, section 10, checked 2027-01-01)
+  - "No self-referrals, including an account that pays for websites it manages for other people"
+  # "Customers who already had an account or a paid plan, or who first reached us through our own ads or another affiliate's link, do not count" (babylovegrowth.ai/en/terms-and-conditions, section 10, checked 2027-01-01)
+  - "Customers who already had an account, or who first reached BabyLoveGrowth another way, do not count"
 
-# "our affiliate resources hub includes logos, product screenshots, copy blocks and campaign ideas" (babylovegrowth.ai/en/affiliate, FAQ, checked 2026-11-02)
+# "our affiliate resources hub includes logos, product screenshots, copy blocks and campaign ideas" (babylovegrowth.ai/en/affiliate, FAQ, checked 2027-01-01)
 marketing_materials: true
 dashboard_url: null
-# The sign-up links go to app.getreditus.com/affiliate/sign_up/babylovegrowthai and the page says payouts run "through Reditus, our affiliate platform" (Reditus is not in the network list; not requested). The page also bundles a Rewardful script component, but no page names Rewardful as the program platform
-network: null
+# "Payouts are processed monthly through Reditus, our affiliate platform" (babylovegrowth.ai/en/affiliate, FAQ, checked 2027-01-01)
+network: reditus
 program_age: null
 
 description: >
@@ -49,9 +58,11 @@ description: >
   publishing to WordPress, Webflow, Wix, Shopify and an API.
 
   The affiliate program runs on Reditus and pays 25% to 35% recurring
-  commission on every payment a referral makes for 12 months, rising with the
-  number of paying customers referred, with a 60-day cookie. Payouts are
-  monthly in USD once the balance reaches $80. Approval is automatic and no
+  commission on a referral's main subscription payments for 12 months, rising
+  with the number of paying customers referred, with a 60-day cookie. The
+  affiliate link must be the customer's first visit. Payouts are monthly in
+  USD, about a month after the month the commission was earned in, once the
+  balance reaches $25. Approval is automatic and no
   BabyLoveGrowth subscription is required to join.
 
 short_description: "AI SEO platform that grows organic traffic from Google and AI search"
@@ -62,7 +73,7 @@ agents:
     backlinks and visibility in Google and AI search on autopilot, especially
     bloggers, marketers, YouTubers and business owners whose audience needs
     content marketing tools. Commission: 25% to 35% recurring for 12 months
-    by tier, 60-day cookie, $80 minimum payout monthly. Google Search ads are
+    by tier, 60-day cookie, $25 minimum payout. Google Search ads are
     not allowed.
   keywords: [babylovegrowth, ai seo, ai blog writer, seo automation, backlink exchange, generative engine optimization, rank on chatgpt]
   use_cases:
@@ -73,8 +84,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-11-02"
-updated_at: "2026-11-02"
-last_verified_at: "2026-11-02"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 status: active
 kind: affiliate
 source: manual
