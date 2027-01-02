@@ -11,9 +11,10 @@ commission:
   value: 80
   currency: USD
   duration: null
-  conditions: "For programs billed by invoice, approved commissions marked \"Awaiting brand payment\" stay out of your ready balance until the brand pays. At least $20 must be ready before you request a withdrawal. Arrival time depends on the payout provider and bank. Any Affitor fee is shown before you confirm."
+  conditions: "Commissions are held 31 days after the sale for refunds and chargebacks. For programs billed by invoice, approved commissions marked \"Awaiting brand payment\" stay out of your ready balance until the brand pays. At least $20 must be ready before you request a withdrawal. Arrival time depends on the payout provider and bank. Any Affitor fee is shown before you confirm."
 
-# cookie_days: stated two ways on affitor.com/marketplace/adliked (30-day attribution window and a 60-day cookie window), see conflicts (checked 2026-10-21)
+# "60-day attribution window." (https://affitor.com/marketplace/adliked, checked 2027-01-01)
+cookie_days: 60
 attribution: last-click
 tracking_method: cookie
 
@@ -21,8 +22,8 @@ tracking_method: cookie
 payout:
   minimum: 20
   currency: USD
-  # "Commissions are held 31 days after the sale, then paid once you reach the $20 minimum." (https://affitor.com/marketplace/adliked, checked 2026-10-18)
-  # frequency: stated two ways (a 31-day hold and a 15-day hold), see conflicts (checked 2026-10-21)
+  # "Commissions are held 31 days after the sale." (https://affitor.com/marketplace/adliked, checked 2027-01-01)
+  frequency: net-60
   conditions: "The $20 minimum is combined across all your Affitor programs."
   methods:
     - wise
@@ -54,17 +55,6 @@ agents:
     - Creators sending rates and stats to brands with one link
     - Showing case studies and testimonials when pitching sponsorships
 
-conflicts:
-  - field: commission.rate
-    quote: "affitor.com/marketplace/adliked header and FAQ: \"80% one-time commission on every customer you refer\". Same page, How you get paid: \"You earn a 20% recurring commission for 12 months\". Checked 2026-10-19."
-  - field: commission.duration
-    quote: "affitor.com/marketplace/adliked header: \"Commission 80% one-time\". Same page, How you get paid: \"20% recurring commission for 12 months\". Checked 2026-10-19."
-  - field: cookie_days
-    quote: "affitor.com/marketplace/adliked header and FAQ: \"30-day attribution window, first-click\". Same page, How you get paid: \"a 60-day cookie window\". Checked 2026-10-19; re-read 2026-10-21, unchanged."
-    values: ["30 days", "60 days"]
-  - field: payout.frequency
-    quote: "affitor.com/marketplace/adliked FAQ: \"Commissions are held 31 days after the sale\" (net-60 under rule #1). Same page, How you get paid: \"a 15-day hold period before payout\" (net-30). Checked 2026-10-19; re-read 2026-10-21, unchanged."
-
 not_published:
   payout.methods: "2026-10-18"
   restrictions: "2026-10-18"
@@ -72,7 +62,7 @@ verified: true
 submitted_by: affitor
 created_at: "2026-10-12"
 updated_at: "2027-01-01"
-last_verified_at: "2026-10-23"
+last_verified_at: "2027-01-01"
 kind: affiliate
 source: affitor-api
 status: active
