@@ -27,9 +27,10 @@ payout:
   frequency: net-60
   methods: [bank]
 
+# "Describe Everpod as our site does." / "Don’t use our name or our web address in a domain, account, app or business name, or present yourself as Everpod or as speaking for us." / "Your link counts when someone chooses to open it." (everpod.ai/affiliate-terms, checked 2026-12-31)
 restrictions:
-  - "Describe Everpod as our site does, and offer no price, discount or feature we don't."
-  - "Don't use our name or our web address in a domain, an account name or an app name."
+  - "Describe Everpod as its site does, and offer no price, discount or feature it doesn't."
+  - "Don't use Everpod's name or web address in a domain, an account name, an app name or a business name, or present yourself as Everpod."
   - "Your link counts when someone chooses to open it. Don't have a page, an app or a browser extension open it for them."
   - "Your own account, or one you control, earns no commission."
   - "You need to be at least 18, and the program is not open in countries or regions under comprehensive US sanctions."

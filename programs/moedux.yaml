@@ -8,7 +8,7 @@ source: community
 
 # "Comissão padrão de 30% sobre as faturas pagas atribuídas ao seu link, por até 12 meses a partir da primeira fatura de cada indicado." (moedux.com/parceiros, checked 2026-12-31)
 # "A condição fundadora encerrou em 15/12/2026. Parceiros que se candidataram até 15/12/2026 e ficaram entre os 20 primeiros mantêm 40% sobre cada fatura paga atribuída ao link, por até 12 meses. Novas candidaturas recebem 30% sobre cada fatura paga atribuída ao link, por até 12 meses." (moedux.com/parceiros, checked 2026-12-31)
-# "Os 14 dias de teste grátis não geram comissão." / "a comissão acompanha o plano pago" (moedux.com/parceiros, checked 2026-12-31)
+# "os 14 dias de teste grátis não geram comissão." / "a comissão acompanha o plano pago" (moedux.com/parceiros, checked 2026-12-31)
 commission:
   type: recurring
   rate: "30%"
@@ -20,6 +20,7 @@ commission:
 
 # "Atribuição de 30 dias por cookie de primeira parte; a última indicação válida vale." (moedux.com/parceiros, checked 2026-12-31)
 cookie_days: 30
+attribution: last-click
 
 # "Pagamento via Pix, mensal, quando o acumulado passar de R$ 50." (moedux.com/parceiros, checked 2026-12-31)
 payout:
