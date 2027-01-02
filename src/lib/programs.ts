@@ -507,11 +507,6 @@ export function networkHowToJoin(network: string): string {
   if (network === "affitor") {
     return "Affitor runs a marketplace: you create one partner account, then apply to each program inside it."
   }
-  // Brands send partners to Reditus to join their own program; no page we read
-  // describes one network-wide application.
-  if (network === "reditus") {
-    return "Reditus runs a marketplace: brands run their own affiliate programs on it, and you sign up for a program through Reditus."
-  }
   const name = networkName(network)
   switch (networkKind(network)) {
     case "marketplace":
