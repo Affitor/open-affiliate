@@ -14,7 +14,7 @@ commission:
   value: 40
   currency: USD
   duration: null
-  conditions: "Paid on a customer's first purchase of 12 months or longer, up to $300 per sale; one-month plans, renewals and upgrades earn nothing. Taxes, fees and domain prices are excluded. Up to 60% on Hostinger AI Builder plans, of any length, is available only through specific offers from an account manager. No commission if the customer cancels or is refunded within 45 days."
+  conditions: "Paid on a customer's first purchase of 12 months or longer, up to $300 per sale; one-month plans, renewals and upgrades earn nothing. Taxes, fees and domain prices are excluded. The program page says the rate starts at 40% and grows with sales volume; the affiliate agreement says up to 40%. Up to 60% on Hostinger AI Builder plans, of any length, is available only through specific offers from an account manager. No commission if the customer cancels or is refunded within 45 days."
 
 # "Every cookie is stored for up to 30 days. If a previous affiliate’s cookie is already placed … it will be overwritten with the new cookie." (hostinger.com/legal/affiliate-program-agreement, last revised 2026-11-12, checked 2027-01-01)
 cookie_days: 30
@@ -34,9 +34,14 @@ signup_url: https://www.hostinger.com/affiliates
 # "All affiliate signups within 5 business days are reviewed by us before deciding if an application is accepted." (hostinger.com/legal/affiliate-program-agreement, last revised 2026-11-12, checked 2027-01-01)
 approval: manual
 approval_time: "5 business days"
+# "Providing cash backs, rewards or any other kind of incentives to obtain the sale without our prior approval; Offering price savings methods, including coupon(s), voucher(s), discount codes, or added value offers without our prior approval" (hostinger.com/legal/affiliate-program-agreement, checked 2027-01-01)
+# "You are not allowed to use the Hostinger Website(s) as display URL in Paid media ads and to direct-link or redirect to the Hostinger Website(s)" (same page)
 restrictions:
   - "No self-referrals, including purchases made through a VPN"
-  - "No pay-per-click ads on keywords containing the Hostinger name without prior approval"
+  - "No pay-per-click or pay-per-impression ads, and no bidding on the Hostinger name, without prior approval"
+  - "No direct linking from paid ads, and no Hostinger website as the display URL"
+  - "No coupons, vouchers, discount codes or added-value offers without prior approval"
+  - "No cashback, rewards or other incentives without prior approval"
   - "No domain, company or product names containing the Hostinger trademark without prior approval"
   - "No cookie insertion, link spam or impersonating Hostinger"
 

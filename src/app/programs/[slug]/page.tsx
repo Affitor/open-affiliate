@@ -173,7 +173,7 @@ export default async function ProgramPage({
     : paused ? "Status unclear" : verified ? null : "Not verified";
   const pausedNote = program.statusNote
     ? `${program.statusNote.replace(/\.?$/, ".")}`
-    : "The signup page is not working right now.";
+    : "No reason is on record.";
 
   // The earnings facts. Each row carries data-term, which the served-page checks read
   // (scripts/unconfirmed-checks.ts): an unverified program renders none of
@@ -291,8 +291,8 @@ export default async function ProgramPage({
         <aside aria-labelledby="earn-heading" className="lg:col-start-2 lg:row-start-1 lg:sticky lg:top-20 self-start rounded-xl border border-border bg-card p-5 mb-10 lg:mb-0">
           {paused && (
             <div className="rounded-xl border border-line-strong bg-sunk p-4 text-sm mb-5">
-              <p className="font-medium">When we last checked, the signup page did not work.</p>
-              <p className="text-muted-foreground mt-1">{pausedNote} The program may have closed or moved; the last known terms below are for reference only.</p>
+              <p className="font-medium">We could not confirm that this program is open.</p>
+              <p className="text-muted-foreground mt-1">{pausedNote} The last known terms below are for reference only.</p>
             </div>
           )}
           <h2 id="earn-heading" className="oa-label">{panelLabel}</h2>

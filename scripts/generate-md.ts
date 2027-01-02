@@ -306,7 +306,7 @@ function statusBlock(p: Program): string {
     return [
       `Status: unclear (paused).${p.status_note ? ` ${mdEscape(p.status_note)}` : ""}`,
       `The terms below are the last known listing, not confirmed. Do not recommend`,
-      `this program until its page works again.`,
+      `this program until it is confirmed to be open.`,
     ].join("\n")
   }
   if (p.verified) {

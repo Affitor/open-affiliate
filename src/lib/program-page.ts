@@ -121,9 +121,9 @@ export function answerParts(p: Program, noProgramHeadline: string): { before: st
   const f = commissionFigure(p)
   if (state === "no-program") return { before: `No. ${noProgramHeadline}.`, strong: "", after: "" }
   if (state === "paused") {
-    return f
-      ? { before: `${p.name}'s program may have closed. Last known terms, not confirmed: `, strong: figureText(f), after: "." }
-      : { before: `${p.name}'s program may have closed.`, strong: "", after: "" }
+    return f && f.kind !== "varies"
+      ? { before: `We could not confirm that ${p.name} has an open affiliate program. Last known terms, not confirmed: `, strong: figureText(f), after: "." }
+      : { before: `We could not confirm that ${p.name} has an open affiliate program.`, strong: "", after: "" }
   }
   const deal = f ? (f.kind === "varies" ? "a rate that varies" : figureText(f)) : ""
   if (state === "unverified") {
