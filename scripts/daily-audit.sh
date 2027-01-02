@@ -7,14 +7,14 @@
 # is docs/internal-loop-spec.md — edit that to change what the loop does, not
 # this file, which only sets up the run.
 #
-# Install:  crontab -e  →  17 9 * * * /Users/sonpiaz/open-affiliate/scripts/daily-audit.sh
+# Install:  crontab -e  →  17 9 * * * <repo>/scripts/daily-audit.sh
 # Logs:     ~/.openaffiliate-loop/<date>.log
 # Disable:  touch ~/.openaffiliate-loop/PAUSED
 # Mode:     shadow only (W37-980) — measure + open PRs, never merge or use personal keys.
 
 set -uo pipefail
 
-REPO="/Users/sonpiaz/open-affiliate"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
 LOOP_HOME="$HOME/.openaffiliate-loop"
 LOG="$LOOP_HOME/$(date +%Y-%m-%d).log"
 
