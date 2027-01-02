@@ -78,8 +78,11 @@ export function commissionFigure(p: Program): Figure | null {
   if (c.mode === "hybrid") rest = duration || (recurring && !saysDuration ? repeats : "")
   else if (recurring) rest = saysDuration ? "" : repeats
   // "75-125% CPA + 25% annual": one length or unit is not true of every part.
-  else if (c.mode === "tiered" && / \+ |;/.test(display)) rest = ""
-  else if (c.mode === "tiered" && /^(lifetime$|\d+ (months?|years?)$)/i.test(c.duration?.trim() ?? "")) rest = duration
+  else if (c.mode === "tiered" && c.type !== "one-time" && / \+ |;/.test(display)) rest = ""
+  else if (c.mode === "tiered" && /^(lifetime$|\d+ (months?|years?)$)/i.test(c.duration?.trim() ?? "")) {
+    // "for life" beside a cap per customer would promise more than the terms do.
+    rest = CAPPED.test(c.conditions ?? "") ? "" : duration
+  }
   else rest = isCreditReward(c) ? "per referral" : "per sale"
   return { big: display, rest, kind: "number" }
 }
