@@ -1,7 +1,7 @@
+import { labelledFigure } from "@/lib/program-chips"
 import {
   byOas,
   commissionDisplay,
-  commissionLabel,
   confirmedTerms,
   isLive,
   programs,
@@ -165,7 +165,7 @@ export function apiProgram(p: Program): Program | Record<string, unknown> {
     alternatives: noProgramAlternatives(p).map((a) => ({
       slug: a.slug,
       name: a.name,
-      commission: `${commissionDisplay(a.commission)} ${commissionLabel(a.commission)}`,
+      commission: labelledFigure(commissionDisplay(a.commission), a.commission),
       url: `https://openaffiliate.dev/programs/${a.slug}`,
     })),
   }
