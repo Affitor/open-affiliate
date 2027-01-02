@@ -22,7 +22,6 @@ payout:
   currency: USD
   # "Commissions are held 30 days after the sale, then paid once you reach the $20 minimum." (https://affitor.com/marketplace/shortcut-chat, checked 2026-10-18)
   frequency: net-30
-  conditions: "Commissions are held 30 days after the sale, then paid once you reach the $20 minimum."
   methods:
     - wise
     - bank
@@ -58,7 +57,7 @@ not_published:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-12"
-updated_at: "2026-10-23"
+updated_at: "2027-01-01"
 last_verified_at: "2026-10-23"
 kind: affiliate
 source: affitor-api

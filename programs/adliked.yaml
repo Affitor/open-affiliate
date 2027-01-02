@@ -23,7 +23,7 @@ payout:
   currency: USD
   # "Commissions are held 31 days after the sale, then paid once you reach the $20 minimum." (https://affitor.com/marketplace/adliked, checked 2026-10-18)
   # frequency: stated two ways (a 31-day hold and a 15-day hold), see conflicts (checked 2026-10-21)
-  conditions: "Paid once you reach the $20 minimum, combined across all your Affitor programs."
+  conditions: "The $20 minimum is combined across all your Affitor programs."
   methods:
     - wise
     - bank
