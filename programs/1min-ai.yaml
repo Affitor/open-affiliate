@@ -4,7 +4,7 @@ url: https://1min.ai
 category: AI
 tags: [all-in-one-ai, ai-writing, ai-image, ai-video, ai-audio, ai-chat]
 
-# "Earn a flat 50% commission on every transaction." (1min.ai/affiliate, checked 2026-10-13)
+# "Earn a flat 50% commission on every transaction." (1min.ai/affiliate, checked 2027-01-01)
 # commission.type: the page does not say whether renewals pay; one-time is a reading, not a quote
 commission:
   type: one-time
@@ -17,7 +17,7 @@ commission:
 
 # cookie_days: not published on 1min.ai/affiliate or store.1min.ai/affiliates (checked 2026-10-13)
 
-# "A minimal $10.00 balance is required before processing" (1min.ai/affiliate, checked 2026-10-13)
+# "A minimal $10.00 balance is required before processing" (1min.ai/affiliate, checked 2027-01-01)
 payout:
   minimum: 10
   currency: USD
@@ -26,7 +26,7 @@ signup_url: https://store.1min.ai/affiliates
 
 marketing_materials: true
 dashboard_url: null
-# "Commissions are processed via Lemon Squeezy on NET45 terms" (1min.ai/affiliate); the program is hosted on the Lemon Squeezy affiliate hub
+# "Commissions are processed via Lemon Squeezy on NET45 terms" (1min.ai/affiliate, checked 2027-01-01); the program is hosted on the Lemon Squeezy affiliate hub
 network: lemonsqueezy
 program_age: null
 
@@ -59,8 +59,8 @@ agents:
 verified: false
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-13"
-last_verified_at: "2026-10-13"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 status: active
 kind: affiliate
 source: manual
