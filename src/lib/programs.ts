@@ -308,18 +308,22 @@ type SearchTexts = { short: string[]; full: string[] }
 
 let searchTexts: Map<string, SearchTexts> | undefined
 
+/** A program's sentences as a reader sees them: what we hide as unconfirmed, no search finds. */
+function readableTexts(p: Program): SearchTexts {
+  const pitch = confirmedPitch(p, p.shortDescription)
+  return { short: [pitch], full: [pitch, confirmedPitch(p, p.description)] }
+}
+
 /**
- * Each program's sentences as a reader sees them (what we hide as unconfirmed,
- * no search finds), with and without its description. Filtering is slow, so the
- * first search by words prepares every program and no later search pays for it.
+ * Filtering is slow, so the first search by words prepares every program, with
+ * and without its description, and no later search pays for it. A program
+ * added since then is prepared when a search first reads it.
  */
-function preparedTexts(): Map<string, SearchTexts> {
-  return (searchTexts ??= new Map(
-    livePrograms.map((p) => {
-      const pitch = confirmedPitch(p, p.shortDescription)
-      return [p.slug, { short: [pitch], full: [pitch, confirmedPitch(p, p.description)] }]
-    })
-  ))
+function preparedTexts(p: Program): SearchTexts {
+  searchTexts ??= new Map(livePrograms.map((live) => [live.slug, readableTexts(live)]))
+  let texts = searchTexts.get(p.slug)
+  if (!texts) searchTexts.set(p.slug, (texts = readableTexts(p)))
+  return texts
 }
 
 export function searchPrograms(query: string, category?: string): Program[]
@@ -330,7 +334,7 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
     : queryOrOptions
   const today = new Date()
   return findPrograms(livePrograms, opts, {
-    sentences: (p) => preparedTexts().get(p.slug)![opts.includeDescription ? "full" : "short"],
+    sentences: (p) => preparedTexts(p)[opts.includeDescription ? "full" : "short"],
     typedSentences: (p) => (opts.includeDescription ? [p.shortDescription, p.description] : [p.shortDescription]),
     oas: (p) => programOas(p, today),
     commissionRank,
