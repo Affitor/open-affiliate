@@ -37,12 +37,15 @@ test("only a network with a source says how to join it", () => {
   assert.match(networkHowToJoin("affitor"), /one partner account/)
 })
 
-test("no network but Affitor is said to need one account only", () => {
-  const ours = /(one|a single) (partner )?account/i
+test("one account for many brands is said of networks in general with \"usually\", and by name only of Affitor", () => {
+  const ours = /(?<!usually gives you )(one|a single) (partner )?account/i
+  const paid = /(?<!usually )pays you on their behalf|pay partners themselves/i
   for (const [n, meta] of Object.entries(NETWORK_META)) if (n !== "affitor") assert.doesNotMatch(meta.description, ours, n)
   const { networks, ...rest } = NETWORKS_POST
-  for (const n of networks) if (n.network !== "affitor") assert.doesNotMatch(JSON.stringify(n), ours, n.network)
-  assert.doesNotMatch(JSON.stringify([rest, networksFaq(networkEntries())]), ours)
+  for (const n of networks) if (n.network !== "affitor") assert.doesNotMatch(JSON.stringify(n), /(one|a single) (partner )?account/i, n.network)
+  const general = JSON.stringify([rest, networksFaq(networkEntries())])
+  assert.doesNotMatch(general, ours)
+  assert.doesNotMatch(general, paid)
   assert.doesNotMatch(readFileSync("src/app/networks/page.tsx", "utf8"), ours)
 })
 
