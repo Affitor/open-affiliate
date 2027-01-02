@@ -20,10 +20,11 @@ attribution: last-click
 signup_url: https://everpod.ai/affiliates
 approval: manual
 
+# "A commission clears 30 days after the payment, and we pay cleared commissions monthly in US dollars once they reach $25" (everpod.ai/affiliate-terms, checked 2026-12-31)
 payout:
   minimum: 25
   currency: USD
-  frequency: monthly
+  frequency: net-60
   methods: [bank]
 
 restrictions:

@@ -6,9 +6,9 @@ source: community
 category: Marketing
 tags: [direct mail, postcards, shopify, klaviyo, omnisend, retention, agencies]
 
-# "Partners earn 15% of each client's platform fee, paid monthly. Introduce a brand and you earn for 12 months. Run TouchDrop for them and you earn for life. From the fifth active client, 20% applies across active clients going forward." (touchdrop.com.au/partners, checked 2026-12-16)
-# "Commission is on the platform fee, not printing or postage, and clients pay TouchDrop's standard pricing." / "Commission stops the month they cancel." (same page)
-# "Share your personal partner link. Any brand that signs up through it within 90 days counts as your client." (same page)
+# "15% of the TouchDrop platform fee. Paid monthly for 12 months on every client you introduce, and for as long as they stay when you run their account." (touchdrop.com.au/partners, checked 2026-12-31)
+# "From your fifth active client, the rate is 20% across your active clients going forward. Earlier months stay at 15%." (same page)
+# "Commission is on the platform fee only, separate from printing and postage." / "Commission stops the month they cancel." (same page)
 commission:
   type: tiered
   rate: "15%, or 20% from your 5th active client"
@@ -17,24 +17,24 @@ commission:
   duration: "12 months"
   conditions: "15% of the TouchDrop platform fee for each introduced client, paid monthly. Referrals earn for 12 months; partners who run TouchDrop for the client earn for life while the client stays active. From your fifth active client, 20% applies across active clients going forward; earlier months stay at 15%. Commission is on the platform fee only, not on printing or postage, and stops the month a client cancels."
 
-# "Share your personal partner link. Any brand that signs up through it within 90 days counts as your client." (touchdrop.com.au/partners, checked 2026-12-16)
+# "Share your personal partner link. Any brand that signs up through it within 90 days counts as your client." (touchdrop.com.au/partners, checked 2026-12-31)
 cookie_days: 90
 
-# "Monthly, on the 15th of each month, by bank transfer in USD, GBP, EUR, or AUD for the prior month's active subscriptions, with no minimum payout ($0 minimum)." (touchdrop.com.au/partners, checked 2026-12-20)
+# "Monthly, on the 15th of each month, by bank transfer in USD, GBP, EUR, or AUD for the prior month's active subscriptions, with no minimum payout ($0 minimum)." / "No clawbacks outside of refunded months or chargebacks." (touchdrop.com.au/partners, checked 2026-12-31)
 payout:
   minimum: 0
-  frequency: monthly
+  frequency: net-60
   methods: [bank]
   conditions: "Commission is paid monthly on the 15th of each month by bank transfer in USD, GBP, EUR, or AUD for the prior month's active subscriptions, with no minimum payout ($0 minimum) and no clawbacks outside of refunded months or chargebacks."
 
-# "Fill out the short form below. We review applications within 3 business days." (touchdrop.com.au/partners, checked 2026-12-16)
+# "Fill out the short form below. We review applications within 3 business days." (touchdrop.com.au/partners, checked 2026-12-31)
 approval: manual
 approval_time: "3 business days"
 signup_url: https://touchdrop.com.au/partners
-# "Commissions are paid by TouchDrop." (touchdrop.com.au/partners, checked 2026-12-16)
+# "TouchDrop pays your commission." (touchdrop.com.au/partners, checked 2026-12-31)
 network: in-house
 
-# "The US, the UK, Australia and the Netherlands. Partners based anywhere are welcome as long as their clients sell to customers in these markets." (touchdrop.com.au/partners, checked 2026-12-16)
+# "The US, the UK, Australia and the Netherlands. Partners based anywhere are welcome as long as their clients sell to customers in these markets." (touchdrop.com.au/partners, checked 2026-12-31)
 restrictions:
   - "Introduced clients must sell to customers in the US, the UK, Australia or the Netherlands; partners can be based anywhere"
 
@@ -70,6 +70,6 @@ agents:
 verified: true
 submitted_by: "@Reits0"
 created_at: "2026-11-05"
-updated_at: "2026-12-20"
-last_verified_at: "2026-12-20"
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
 status: active
