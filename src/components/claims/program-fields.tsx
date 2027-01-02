@@ -1,7 +1,7 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
-import { parseCommissionMode } from "@/lib/commission-mode";
+import { commissionWords, isFlatRange, formatFlat, formatPercentage, parseCommissionMode } from "@/lib/commission-mode";
 import {
   APPROVALS,
   COMMISSION_TYPES,
@@ -92,12 +92,11 @@ export function termsPreview(v: ProgramValues): string {
     parsed.mode === "unknown"
       ? "Not published (no number we can read)"
       : parsed.mode === "percentage"
-        ? `${parsed.value}%`
-        : parsed.mode === "flat"
-          ? `$${parsed.value?.toLocaleString()}`
+        ? formatPercentage(v.rate, parsed.value)
+        : parsed.mode === "flat" && (isFlatRange({ ...parsed, rate: v.rate }) || v.rate.split("$").length === 2)
+          ? formatFlat({ mode: "flat", rate: v.rate, value: parsed.value, currency: v.currency })
           : v.rate.trim();
-  const type = COMMISSION_TYPES.find(([value]) => value === v.type)?.[1].toLowerCase() ?? v.type;
-  const parts = [`${rate} ${type}${v.duration.trim() ? ` for ${v.duration.trim()}` : ""}`];
+  const parts = [commissionWords(rate, v.type, v.duration)];
   if (v.cookieDays.trim()) parts.push(`${v.cookieDays.trim()}-day cookie`);
   const paid = [
     v.frequency ? `paid ${FREQUENCIES.find(([value]) => value === v.frequency)?.[1].toLowerCase()}` : "",

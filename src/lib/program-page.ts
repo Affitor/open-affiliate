@@ -64,17 +64,19 @@ export function commissionFigure(p: Program): Figure | null {
   const numericFigure = c.mode === "percentage" && c.value != null ? `${c.value}%` : c.mode === "flat" ? display.replace(/^(up to|from|at least) /, "") : display
   const saysDuration = SAYS_DURATION.test(stored)
   const duration = c.duration && !saysDuration ? durationWords(String(c.duration)) : ""
+  // "recurring" is left out when the figure already says it: "up to 30% recurring", then "for 12 months".
+  const repeats = [/\brecurring\b/i.test(display) ? "" : "recurring", duration].filter(Boolean).join(" ")
   // The stored rate qualifies the figure ("up to 30%", "$15 to $1,000", "25% of net revenue",
   // "$75 per qualified lead"): show it as written. A bare number ("25") says less than the figure.
   if (stored && !/^\d+(\.\d+)?$/.test(stored) && (isFlatRange(c) || sameFigure(stored, numericFigure) === false) && !bareAmount(stored, c)) {
     const rest = recurring
-      ? (saysDuration ? "" : duration ? `recurring ${duration}` : /recurr/i.test(stored) ? "" : "recurring")
+      ? (saysDuration ? "" : repeats)
       : isCreditReward(c) && !/\bper\b/i.test(stored) ? "per referral" : ""
     return { big: stored, rest, kind: "text" }
   }
   let rest: string
-  if (c.mode === "hybrid") rest = duration || (recurring && !saysDuration ? "recurring" : "")
-  else if (recurring) rest = duration ? `recurring ${duration}` : saysDuration ? "" : "recurring"
+  if (c.mode === "hybrid") rest = duration || (recurring && !saysDuration ? repeats : "")
+  else if (recurring) rest = saysDuration ? "" : repeats
   else rest = isCreditReward(c) ? "per referral" : "per sale"
   return { big: display, rest, kind: "number" }
 }
@@ -101,7 +103,10 @@ function bareAmount(stored: string, c: Program["commission"]): boolean {
 
 /** "22% recurring for 12 months", or the text alone. */
 export function figureText(f: Figure): string {
-  return f.rest ? `${f.big} ${f.rest}` : f.big
+  if (!f.rest) return f.big
+  // "30% recurring + 5% bonus, for life": the length covers the whole deal, not its last part.
+  const apart = /\brecurring\b/i.test(f.big) && !/\brecurring$/i.test(f.big)
+  return `${f.big}${apart ? "," : ""} ${f.rest}`
 }
 
 /** The one-sentence answer under the title. Plain text; the page bolds nothing it cannot find. */

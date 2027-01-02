@@ -245,7 +245,7 @@
             "net-30",
             "net-60"
           ],
-          "description": "When payouts are sent. on-request: the affiliate asks for each payout. net-30 / net-60: paid 30 or 60 days after the month a commission is earned in."
+          "description": "When payouts are sent. on-request: the affiliate asks for each payout. net-30: paid up to 30 days after the sale. net-60: paid 31 to 60 days after the sale."
         },
         "methods": {
           "type": "array",

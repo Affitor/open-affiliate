@@ -1,6 +1,6 @@
 import { commissionDisplay, commissionUnknown, isCreditReward, isLive, IN_HOUSE, networkName as displayName, type Program } from "@/lib/programs"
 import { hasNoProgram, noProgramAlternatives, noProgramAnswer } from "@/lib/no-program"
-import { isFlatRange } from "@/lib/commission-mode"
+import { commissionWords, isFlatRange, saysLength } from "@/lib/commission-mode"
 import { frequencyLabel } from "@/lib/claims/form"
 import { minimumAmount } from "@/lib/rankings-terms"
 
@@ -57,14 +57,9 @@ export function earningPhrase(p: Program): string | null {
   if (commissionUnknown(c)) return null
   const amount = commissionDisplay(c)
   // A two-part deal already says what it pays per what; "per sale" after it misreads.
-  if (c.mode === "hybrid") return c.duration ? `${amount}, for ${c.duration}` : amount
-  if (c.type === "recurring") {
-    // "20% of orders for 12 months" already says for how long, "30% recurring" that it repeats.
-    if (c.duration && amount.includes(`for ${c.duration}`)) return amount
-    const phrase = /\brecurring\b/i.test(amount) ? amount : `${amount} recurring`
-    if (!c.duration) return phrase
-    return `${phrase}${/recurring$/i.test(phrase) ? "" : ","} for ${c.duration}`
-  }
+  if (c.mode === "hybrid") return c.duration && !saysLength(amount, c.duration) ? `${amount}, for ${c.duration}` : amount
+  // In a sentence "20% for 12 months" already reads as paid for that long.
+  if (c.type === "recurring") return saysLength(amount, c.duration) ? amount : commissionWords(amount, c.type, c.duration)
   if (isCreditReward(c)) return `${amount} per referral`
   if (isGiftCard(c)) return `${amount} gift card per referral`
   // Trial, line, call: no single unit is true.
@@ -81,7 +76,7 @@ function rateLabel(c: Program["commission"]): string {
   if (c.type === "recurring") {
     // As in earningPhrase: "20% for 12 months" already says for how long.
     const amount = commissionDisplay(c)
-    return /\brecurring\b/i.test(amount) || (c.duration && amount.includes(`for ${c.duration}`)) ? "" : " Recurring"
+    return /\brecurring\b/i.test(amount) || saysLength(amount, c.duration) ? "" : " Recurring"
   }
   if (isCreditReward(c)) return " per Referral"
   if (isGiftCard(c)) return " Gift Card per Referral"
