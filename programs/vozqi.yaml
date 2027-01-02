@@ -13,6 +13,7 @@ commission:
   duration: null
   conditions: Commissions are held 30 days after the sale for refunds and chargebacks. For programs billed by invoice, approved commissions marked "Awaiting brand payment" stay out of your ready balance until the brand pays. At least $20 must be ready before you request a withdrawal. Arrival time depends on the payout provider and bank. Any Affitor fee is shown before you confirm.
 
+# "Un cliente califica cuando crea su propio negocio en VozQI y anota movimientos en al menos 15 días distintos." (https://affitor.com/marketplace/vozqi, checked 2027-01-01)
 cookie_days: 90
 attribution: last-click
 tracking_method: cookie
@@ -34,6 +35,8 @@ description: >-
   VozQI is a phone app for keeping the books of a small business, such as a daycare, gym, academy,
   car wash, bakery or school transport service. The owner records money in and out, sees the day's
   and month's totals at a glance, knows who owes them and sends reminders and receipts by WhatsApp.
+  A referred customer counts once they create their own business in VozQI and record entries on at
+  least 15 different days.
 short_description: "Small-business bookkeeping from your phone: sales, payments, expenses and who owes you"
 
 agents:
@@ -42,6 +45,8 @@ agents:
     Excel or phone notes. It records sales, payments and expenses, shows daily and monthly totals,
     tracks who owes money and sends reminders and receipts with the business's logo by WhatsApp, and
     it is free to start.
+    The one-time commission is earned only when a referred customer creates their own business and
+    records entries on at least 15 different days.
   keywords:
     - small business bookkeeping
     - cash book app
