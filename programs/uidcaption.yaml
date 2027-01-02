@@ -2,7 +2,8 @@ name: "UIDCaption"
 slug: "uidcaption"
 url: "https://uidcaption.com/"
 category: "Social Media"
-verified: false
+kind: affiliate
+source: community
 
 commission:
   type: "one-time"
@@ -12,7 +13,8 @@ commission:
   currency: "USD"
   # "You get 35% of the amount the customer actually paid, excluding VAT. Gumroad keeps its processing fee proportionally, from our share and yours."; "If someone buys through your link and is later refunded, the commission for that sale is deducted from your Gumroad balance." (uidcaption.com/affiliates, checked 2026-12-31)
   # "If the rules are broken, we can end the collaboration." (uidcaption.com/terms, checked 2026-12-31)
-  conditions: "35% of what the customer spent after any discount, excluding VAT, less a proportional share of Gumroad's processing fee. Buyers have a 30-day money-back guarantee, and the commission on a refunded sale is taken back. Breaking the rules can end the collaboration."
+  # "If we change anything in the program, we’ll let you know in advance. Sales already made keep the commission they earned at the time." (uidcaption.com/affiliates, checked 2026-12-31)
+  conditions: "35% of what the customer spent after any discount, excluding VAT, less a proportional share of Gumroad's processing fee. Buyers have a 30-day money-back guarantee, and the commission on a refunded sale is taken back. Breaking the rules can end the collaboration. Program changes are announced in advance, and sales already made keep their commission."
 # "If they also click another affiliate’s link in the meantime, the sale goes to the last link they clicked." (uidcaption.com/affiliates, checked 2026-12-31)
 cookie_days: 30
 attribution: "last-click"
@@ -25,7 +27,9 @@ payout:
   conditions: "A sale becomes payable 7 days after the purchase. Gumroad pays weekly once the balance reaches $100, by bank transfer or PayPal depending on your country."
 
 signup_url: "https://uidcaption.com/affiliates/"
+# "We approve every request manually, as soon as possible." (uidcaption.com/affiliates, checked 2026-12-31)
 approval: "manual"
+# "UIDCaption is sold through Gumroad", which also runs the affiliate links; the network field has no value for it (uidcaption.com/affiliates, checked 2026-12-31)
 
 # "Say clearly, next to the link, that it’s an affiliate recommendation."; "No spam: don’t mass-send the link or drop it in comments where it doesn’t belong."; "Present the app as it is, with no made-up discounts and no features it doesn’t have."; "Don’t present yourself as UIDCaption and don’t buy ads on searches for the name “UIDCaption”." (uidcaption.com/affiliates, checked 2026-12-31)
 restrictions:
@@ -34,6 +38,7 @@ restrictions:
   - "No made-up discounts or features the app does not have"
   - "No presenting yourself as UIDCaption"
   - "No ads on searches for the name UIDCaption"
+# "Materials ready to use Pick your audience’s language and download what you need." (uidcaption.com/affiliates, checked 2026-12-31)
 marketing_materials: true
 
 short_description: "Windows app that adds animated captions to any video, fully offline"
@@ -46,3 +51,7 @@ agents:
 tags: ["video", "captions", "creators", "windows", "one-time purchase"]
 submitted_by: "@xraur"
 created_at: "2026-12-05"
+verified: true
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
+status: active

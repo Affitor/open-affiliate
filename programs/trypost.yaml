@@ -2,7 +2,8 @@ name: "TryPost"
 slug: "trypost"
 url: "https://trypost.it"
 category: "Social Media"
-verified: false
+kind: affiliate
+source: community
 
 # "You earn 30% of each Subscription Payment made by your Referred Customers, for as long as they keep paying, subject to these Affiliate Terms." (trypost.it affiliate program terms, checked 2026-12-31)
 commission:
@@ -13,11 +14,13 @@ commission:
   currency: "USD"
   duration: "lifetime"
   # "The Commission is calculated on the amount the customer actually pays, after discounts and before taxes."; what does not earn: "Amounts added to a customer's Balance, whether by hand or by automatic top-up, and usage-based charges such as the use of X.", "Other one-time payments, unless we say in writing that they are included.", "Taxes, refunds, chargebacks and payments that fail.", "The self-hosted version of TryPost." (trypost.it affiliate program terms, checked 2026-12-31)
-  conditions: "30% of each subscription charge, after discounts and before taxes. Top-ups, usage charges, other one-time purchases, refunds, chargebacks and the self-hosted version earn no commission. Only new customers count. A commission on a charge that is later refunded or charged back is taken back."
+  # "We cannot credit a sale that was not tracked, for example because the customer blocked or cleared cookies"; "We may change the Commission rate with 30 days' notice."; "Customers you referred before it keep the previous rate." (same, checked 2026-12-31)
+  conditions: "30% of each subscription charge, after discounts and before taxes. Top-ups, usage charges, other one-time purchases, refunds, chargebacks and the self-hosted version earn no commission. Only new customers count, and a sale is not credited if the customer blocks or clears cookies. The rate can change with 30 days' notice, for customers referred later only. A commission on a charge that is later refunded or charged back is taken back."
 # "A new customer is credited to you if they click your Affiliate Link and subscribe within 90 days."; "the last link clicked before subscribing gets the credit" (trypost.it affiliate program terms, checked 2026-12-31)
 cookie_days: 90
 attribution: "last-click"
 # "Each Commission stays pending for 30 days after the customer's payment."; "We pay approved Commissions once a month, when they add up to at least US$ 50." (trypost.it affiliate program terms, checked 2026-12-31)
+# Method: "using the payment methods offered in the Affiliate Platform", with no list (same, checked 2026-12-31)
 payout:
   minimum: 50
   currency: "USD"
@@ -25,17 +28,24 @@ payout:
   conditions: "Each commission stays pending for 30 days after the customer's payment, then approved commissions are paid once a month. A balance under $50 carries over."
 
 signup_url: "https://trypost.it/affiliates"
+# "Create your affiliate account in a couple of minutes. No cost, no approval hoops." (trypost.it/affiliates, checked 2026-12-31)
+# "We may refuse an application, and we may ask how you plan to promote TryPost before or after accepting you." (trypost.it affiliate program terms, checked 2026-12-31)
 approval: "auto"
+# The program runs on Affonso ("the third-party service we use to run the Program, currently Affonso"), which the network field has no value for (same, checked 2026-12-31)
 
-# Sections 2, 6, 7, 8, 9 and 12 (trypost.it affiliate program terms, checked 2026-12-31)
+# Sections 2, 5, 6, 7, 8, 9 and 12 (trypost.it affiliate program terms, checked 2026-12-31)
 restrictions:
-  - "You must be at least 18"
+  - "You must be at least 18, and TryPost may refuse an application"
   - "Say clearly, close to the link, that you may earn a commission"
   - "No bidding on the TryPost name in any ad platform, and add it as a negative keyword in search campaigns"
   - "No ads that link straight to TryPost; they must lead to your own page"
   - "No affiliate links in comments or replies on content that is not yours, or in TryPost's own channels"
   - "No TryPost name in search ad text, domains, social handles, or app, company or ad account names"
   - "No posing as TryPost or its team, and no promises of income or results"
+  - "In communities run by others, share your link only where their rules allow affiliate links"
+  - "No ads aimed at TryPost's audience, and no copying its ads"
+  - "No adding your link to TryPost's listings, using another affiliate's audience, or moving customers to your link"
+  - "No promotion next to illegal, explicit, hateful, violent or misleading content, or malware"
   - "No self-referrals, spam, fake reviews or cookie stuffing"
   - "No cash, cashback, gift cards or other rewards for clicks or sign-ups"
   - "No coupon sites or sub-affiliate networks without written permission"
@@ -51,3 +61,9 @@ agents:
 tags: ["saas", "social-media", "scheduling", "open-source", "mcp"]
 submitted_by: "@luizmazini"
 created_at: "2026-12-07"
+not_published:
+  payout.methods: "2026-12-31"
+verified: true
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
+status: active
