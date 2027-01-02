@@ -1,5 +1,6 @@
 "use client";
 
+import { commissionWords } from "@/lib/commission-mode";
 import { useState, useMemo, Suspense, useEffect } from "react";
 import { track } from "@/lib/track";
 import { frequencyLabel } from "@/lib/claims/form";
@@ -153,7 +154,7 @@ function ProgramSearch({
                   {p.name}
                 </span>
                 <span className="text-[11px] text-muted-foreground">
-                  {p.commission} {p.commissionType} · {p.category}
+                  {commissionWords(p.commission, p.commissionType)} · {p.category}
                 </span>
               </div>
               <Plus className="h-3.5 w-3.5 text-muted-foreground/40" />

@@ -7,6 +7,7 @@ tags:
   - sales
   - customer-support
   - saas
+# "20% recurring commissions on all plans (up to 2 years)." (landbot.io/affiliates, checked 2026-12-29)
 commission:
   type: recurring
   rate: "20%"
@@ -15,9 +16,12 @@ commission:
   currency: USD
   duration: "up to 2 years"
   conditions: "20% recurring commission on all plans, for up to 2 years. Paid monthly through PartnerStack to Stripe or PayPal. Application approval may be automatic at Landbot's discretion under section 3.3, while the marketing page asks applicants to wait for approval. The existing approval classification is retained with this qualification; no absence marker is used for a published policy."
+# "When people click on your link, we will use cookies to identify them for 90 days." (landbot.io/affiliates, checked 2026-12-29)
 cookie_days: 90
 attribution: last-click
 tracking_method: cookie
+# "We will send you payouts monthly, then you can withdraw into your Stripe or Paypal account." (landbot.io/affiliates, checked 2026-12-29)
+# "The minimum threshold to withdraw commissions is $25." (landbot.io/affiliate-terms, checked 2026-12-29)
 payout:
   currency: USD
   frequency: monthly
@@ -27,7 +31,7 @@ payout:
   conditions: Section 7.3 publishes a $25 withdrawal threshold, while section 4.2 calls $50 the minimum when describing forfeiture of abandoned balances. Both statements are retained without selecting a numeric minimum. Commissions become available on the 13th of the following month, with a seven-day refund delay and initial account-age requirement of one month and thirteen days.
 signup_url: https://landbot.io/affiliates
 approval: manual
-# Restrictions assessed 2026-10-19 from brand-published captures dated 2026-10-18; https://landbot.io/affiliate-terms
+# Restrictions: landbot.io/affiliate-terms (page last modified 13/08/2021 per the page), read in full and compared 2026-12-29
 restrictions:
   - "No adult content, nudity or excessively suggestive or sexual terms, images or activities on promotional websites, services or correspondence"
   - "No violent, obscene, defamatory, libelous, slanderous or unlawful content"
@@ -95,7 +99,7 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api

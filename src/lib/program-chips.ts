@@ -1,4 +1,4 @@
-import { formatFlat, formatPercentage } from "./commission-mode"
+import { commissionWords, formatFlat, formatPercentage, saysLength } from "./commission-mode"
 import { termsConfirmed, UNCONFIRMED } from "./confirmed-terms"
 
 /**
@@ -24,6 +24,16 @@ export function commissionLabel(commission: ChipCommission, short = false): stri
   if (duration === "lifetime") return `${type}/lifetime`
   const months = duration.match(/^(\d+)\s*months?$/)
   return months ? `${type}/${months[1]}mo` : `${type}/${duration}`
+}
+
+/** The figure and its label, without saying again what the figure already says: "up to 30% recurring/12mo", "20% for 12 months (recurring)". */
+export function labelledFigure(figure: string, c: ChipCommission, short = false): string {
+  if (c.type === "recurring" && saysLength(figure, c.duration)) return commissionWords(figure, c.type, c.duration)
+  const label = commissionLabel(c, short)
+  if (!new RegExp(`\\b${c.type}\\b`, "i").test(figure)) return `${figure} ${label}`
+  const length = label.split("/").slice(1).join("/")
+  if (!length) return figure
+  return figure.toLowerCase().endsWith(c.type) ? `${figure}/${length}` : `${figure}, ${length}`
 }
 
 export function commissionDisplay(commission: ChipCommission): string {
@@ -59,7 +69,7 @@ export function commissionChip(c: ChipCommission, short = false): string {
   const varies = (text: string) => /^varies$/i.test(text)
   const figure = commissionDisplay(c).trim()
   // The page reads a figure unless the mode is unknown or there is no value (commissionUnknown).
-  if (c.mode !== "unknown" && c.value !== null && figure !== "Not published") return varies(figure) ? "Rate varies" : `${figure} ${commissionLabel(c, short)}`
+  if (c.mode !== "unknown" && c.value !== null && figure !== "Not published") return varies(figure) ? "Rate varies" : labelledFigure(figure, c, short)
   const rate = String(c.rate ?? "").trim()
   if (varies(rate)) return "Rate varies"
   return saysRate(rate) ? rate : RATE_NOT_PUBLISHED

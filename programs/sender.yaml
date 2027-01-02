@@ -7,6 +7,8 @@ tags:
   - productivity
   - marketing
   - saas
+# "Earn up to 40% commissions as long as you’re our partner." (www.sender.net/affiliate-program, checked 2026-12-29)
+# "30% lifetime commissions" / "Up to 20 sales per month." / "35% lifetime commissions" / "20-49 sales per month for two consecutive months." / "40% lifetime commissions" / "50+ sales per month for two consecutive months." (www.sender.net/affiliate-program, checked 2026-12-29)
 commission:
   type: recurring
   rate: "30-40%"
@@ -14,10 +16,13 @@ commission:
   value: 40
   currency: USD
   duration: "lifetime"
-  conditions: "Lifetime commission by tier: Starter 30%, Growth 35% (15+ sales a month), Elite 40% (30+ sales a month)."
+  conditions: "Lifetime commission by tier: Partners 30% (up to 20 sales per month), Growth 35% (20-49 sales per month for two consecutive months), Elite 40% (50+ sales per month for two consecutive months)."
 attribution: last-click
 tracking_method: cookie
 signup_url: https://www.sender.net/affiliate-program/
+# "Unsolicited mass email sending or any other form of spamming" / "Engage in popup advertising network activities;" / "IFrames may not be used unless given express permission by Sender.net" (www.sender.net/affiliate-program, checked 2026-12-29)
+# "Affiliates are strictly prohibited from bidding on brand-related keywords" / "Running ads leading directly, or redirecting automatically, to the www.sender.net website" (www.sender.net/affiliate-program, checked 2026-12-29)
+# The other restrictions in this list come from the affiliate agreement (read 2026-10-18; not read again on 2026-12-29)
 restrictions:
 - Do not provide representations or warranties about Sender beyond its approved marketing materials.
 - Uses of Sender services, marks and marketing materials must meet its standards and require approval before sale, use, distribution or disclosure.
@@ -53,6 +58,7 @@ marketing_materials: true
 api_available: false
 dedicated_manager: false
 dashboard_url: null
+# "Become an Affiliate" button links to dash.partnerstack.com (www.sender.net/affiliate-program, checked 2026-12-29)
 network: partnerstack
 program_age: null
 description: "Sender.net is an all-in-one email and SMS marketing platform built for businesses that want powerful automation without complexity or high costs. Affiliate program: Earn up to 40% lifetime commission for every customer you refer."
@@ -71,18 +77,23 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api
+# "How long does the cookie last?" / "90 days." (www.sender.net/affiliate-program, checked 2026-12-29)
 cookie_days: 90
 payout:
+  # "Payouts are processed via direct deposit, PayPal, or Stripe." (www.sender.net/affiliate-program, checked 2026-12-29)
   methods:
   - paypal
   - stripe
   - bank
-  frequency: net-60
-  conditions: The affiliate agreement requires payment within 45 days after the end of the calendar month in which Sender collects the corresponding amounts. The program page separately describes monthly PayPal, Stripe or direct-deposit withdrawals around two weeks after month-end. Both published schedules remain applicable; the structured net-60 value represents the agreement’s 45-day deadline.
+  # "Commissions are available for withdrawal approximately two weeks after the end of the month in which the sale occurred." / "Recurring commissions are paid monthly after the customer completes their first payment." (www.sender.net/affiliate-program, checked 2026-12-29)
+  frequency: monthly
+  conditions: Commissions are available for withdrawal approximately two weeks after the end of the month in which the sale occurred; recurring commissions are paid monthly after the customer completes their first payment.
+# "We will review your application within 1-2 business days." (www.sender.net/affiliate-program, checked 2026-12-29)
 approval: manual
+approval_time: "1-2 business days"
 not_published:
-  payout.minimum: '2026-10-18'
+  payout.minimum: '2026-12-29'

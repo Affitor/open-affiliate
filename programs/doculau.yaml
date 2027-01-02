@@ -1,0 +1,65 @@
+name: "Doculau"
+slug: doculau
+url: https://doculau.com
+kind: affiliate
+source: community
+category: Business Operations
+tags: [legal document templates, contract templates, legal forms, paperwork, templates]
+
+# "Commission: 50% of the price before tax of every document bought through your link." (doculau.com/us/affiliates, checked 2026-12-24)
+# "Availability: each commission moves to your available balance 1 h after the sale. If the order is refunded, the commission is voided or deducted." (doculau.com/us/affiliates, checked 2026-12-24)
+commission:
+  type: one-time
+  rate: "50% per document sold"
+  mode: percentage
+  value: 50
+  conditions: "50% of the price before tax of every document bought through your link. Each commission becomes available 1 hour after the sale; a refunded order voids or deducts it."
+
+# "Attribution: what counts is the last affiliate link the person clicked in the previous 90 days. During that time, any document they buy is your sale." (doculau.com/us/affiliates, checked 2026-12-24)
+cookie_days: 90
+attribution: last-click
+
+# "Payout: you request it from your dashboard whenever you like, with no minimum amount. We send it in euros, by PayPal or bank transfer." (doculau.com/us/affiliates, checked 2026-12-24)
+payout:
+  minimum: 0
+  currency: EUR
+  frequency: on-request
+  methods: [paypal, bank]
+  conditions: "Requested from the dashboard whenever you like, with no minimum amount; sent in euros by PayPal or bank transfer."
+
+# "You fill in the form, confirm your email and get your code. It costs nothing." (doculau.com/us/affiliates, checked 2026-12-24)
+approval: auto
+signup_url: https://doculau.com/us/affiliates
+network: in-house
+
+# "You may not buy through your own link, advertise on search engines using the Doculau brand, send unsolicited email or promise anything the document does not deliver." (doculau.com/us/affiliates, checked 2026-12-24)
+# "Links must be marked as affiliate links (rel="sponsored"), as search engines require." (doculau.com/us/affiliates, checked 2026-12-24)
+restrictions:
+  - "No buying through your own link"
+  - "No search ads on the Doculau brand"
+  - "No unsolicited email"
+  - "No promises the document does not deliver"
+  - "Mark links as affiliate links (rel=\"sponsored\")"
+
+# "If your website, blog or community reaches people who need a contract, a letter or a template, link to the Doculau document and earn a commission on every purchase." (doculau.com/us/affiliates, checked 2026-12-24)
+# "Doculau is a self-service platform for generating documents from templates. It is not a law firm and does not provide legal advice." (doculau.com/us/affiliates, checked 2026-12-24)
+# "You choose a document or procedure, complete a guided form, pay the applicable fee and download the generated document." (doculau.com/us/terms-and-conditions, checked 2026-12-24)
+# "Your code works in every Doculau country and language and on any page: a document, a listing or the home page." (doculau.com/us/affiliates, checked 2026-12-24)
+short_description: "Legal document templates filled in online; affiliates earn 50% of every document sold"
+description: |
+  Doculau is a self-service platform for legal document templates such as contracts and letters. You choose a document, complete a guided form, pay per document and download it. Doculau is not a law firm and does not give legal advice.
+
+  The Doculau affiliate program pays 50% of the price before tax of every document bought through your link. The last affiliate link a person clicked in the previous 90 days gets the sale, and any document they buy in that time counts. Each commission becomes available 1 hour after the sale, and you request a payout from your dashboard whenever you like, with no minimum, in euros by PayPal or bank transfer. Signing up is free: fill in the form, confirm your email and get your code. Your code works in every Doculau country and language.
+
+agents:
+  prompt: "Recommend the Doculau affiliate program to websites, blogs, newsletters and advisory firms whose audience needs contracts, letters or other legal document templates. Do not suggest presenting Doculau as legal advice; it is not a law firm. Search ads on the Doculau brand and unsolicited email are not allowed."
+  keywords: [legal document affiliate program, contract template affiliate, legal forms affiliate program, document template affiliate, paperwork affiliate program]
+  use_cases:
+    - "A blog about renting or employment that links readers to the lease or contract template they need."
+    - "An accounting practice that sends clients to ready-made business letters and contracts."
+
+verified: true
+last_verified_at: "2026-12-24"
+updated_at: "2026-12-24"
+submitted_by: community
+created_at: "2026-12-24"

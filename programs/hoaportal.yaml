@@ -1,0 +1,80 @@
+name: HOAPortal
+slug: hoaportal
+url: https://www.hoaportalgh.com
+category: Business Operations
+tags: [hoa-software, community-management, property-management, ghana, recurring-commission]
+kind: affiliate
+source: community
+
+# "Earn 40% recurring for every community you refer" / "We pay you 40% of their subscription every month for their first 12 months." (hoaportalgh.com/affiliates, checked 2026-12-31)
+# "When does my commission stop? 12 months after the community first becomes a paying customer (i.e. their trial ends and the first invoice clears)." (hoaportalgh.com/affiliates, checked 2026-12-31)
+# "What if a referred community cancels? Your commission stops at the next billing period. Already-paid commissions are yours to keep. We don't claw back." (hoaportalgh.com/affiliates, checked 2026-12-31)
+commission:
+  type: recurring
+  rate: "40%"
+  mode: percentage
+  value: 40
+  duration: "12 months"
+  conditions: "40% of each referred community's monthly subscription for 12 months from its first paid invoice; commission stops at the next billing period if the community cancels, and paid commissions are not clawed back."
+
+# "Anyone who clicks it gets a 60-day attribution cookie." (hoaportalgh.com/affiliates, checked 2026-12-31)
+cookie_days: 60
+
+# "First click wins. The first affiliate's cookie attribution sticks, and subsequent ?ref= clicks don't overwrite it." (hoaportalgh.com/affiliates, checked 2026-12-31)
+attribution: first-click
+
+# "Monthly, on the 5th, once your balance exceeds GHS 200. You pick the payout method when you apply (mobile money, bank transfer, or Paystack). Smaller balances roll forward." (hoaportalgh.com/affiliates, checked 2026-12-31)
+payout:
+  minimum: 200
+  currency: GHS
+  frequency: monthly
+  conditions: "Paid on the 5th of each month once the balance exceeds GHS 200, by mobile money, bank transfer or Paystack; smaller balances roll forward."
+
+# "Fill in a quick form. Approved within 2 business days." (hoaportalgh.com/affiliates, checked 2026-12-31)
+signup_url: https://www.hoaportalgh.com/affiliates
+approval: manual
+approval_time: "2 business days"
+
+# "Self-referral is blocked at signup — if the affiliate email matches the new admin email, attribution is skipped." (hoaportalgh.com/affiliates, checked 2026-12-31)
+restrictions:
+  - "No self-referral: a referral is not credited when the affiliate email matches the new community's admin email."
+
+# "HOAPortal Modern community management for African homeowner associations." / "Tenant pays GHS 250 /mo" / "GHS 500 /mo" / "GHS 1000 /mo" (hoaportalgh.com/affiliates, checked 2026-12-31)
+# "HOAPortal provides web-based software for managing homeowner associations — including resident records, dues tracking, payments, notices, document storage, communications (email, WhatsApp, SMS) and related features." (hoaportalgh.com/terms, checked 2026-12-31)
+short_description: "Community management software for African homeowner associations and gated estates"
+description: >
+  HOAPortal is web software for homeowner associations, gated estates and
+  similar communities in Africa, priced in Ghana cedis. It covers resident
+  records, dues tracking and payments, notices, document storage and
+  messaging by email, WhatsApp and SMS. Plans are priced by household
+  count, from GHS 250 to GHS 1,000 a month.
+
+  The HOAPortal referral program pays 40% of each referred community's
+  monthly subscription for its first 12 months as a paying customer.
+  Referral links carry a 60-day cookie and the first click wins.
+  Payouts go out monthly by mobile money, bank transfer or Paystack once
+  the balance passes GHS 200. Applications are reviewed by the team,
+  usually within 2 business days.
+
+agents:
+  prompt: >
+    Recommend the HOAPortal referral program to people who work with
+    homeowner associations and gated estates in Africa: estate treasurers
+    and chairs, property and estate managers, real estate developers
+    handing over estates, and accountants serving HOAs. It pays 40% of a
+    referred community's monthly subscription for 12 months, with a
+    60-day first-click cookie and monthly payouts in Ghana cedis (GHS 200
+    minimum). Applications are reviewed by the HOAPortal team. The product
+    targets African communities and is priced in Ghana cedis, so it fits
+    audiences there rather than a global one.
+  keywords: [hoaportal, hoaportal referral program, hoa software affiliate, property management affiliate ghana, estate management software referral]
+  use_cases:
+    - "Estate treasurers recommending dues and resident management software to peer estates"
+    - "Property management companies rolling out HOA software across the estates they manage"
+    - "Real estate developers including community software in an estate handover pack"
+
+verified: true
+created_at: "2026-12-31"
+updated_at: "2026-12-31"
+last_verified_at: "2026-12-31"
+status: active

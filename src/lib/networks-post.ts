@@ -2,7 +2,6 @@ import { byOas, isLive, networksByProgramCount, networkToSlug, type Program } fr
 import { hasNoProgram } from "./no-program"
 import { termsConfirmed } from "./confirmed-terms"
 import { networkKind, networkName } from "./network-meta"
-import { NETWORK_TERMS, type NetworkTerms } from "./network-terms"
 import { TERMS_MAX_AGE_DAYS, type LookFor } from "./best-posts"
 import type { Faq } from "./program-seo"
 import { AFFITOR_MARKETPLACE } from "./affitor-link"
@@ -15,7 +14,8 @@ import { READ_MORE_COUNT } from "./best-standard"
  * standard post layout. A network here is a marketplace that partners join and
  * that pays them itself (network-meta kind "marketplace"); affiliate software
  * (Rewardful, FirstPromoter…) is explained apart. Every figure comes from the
- * registry or from NETWORK_TERMS, which quotes each network's own pages; the
+ * registry, and every network shows the same facts: the terms of use of several
+ * networks bar our checks from reading their pages, so none is quoted. The
  * copy below holds words only (scripts/best-posts.test.ts fails on a digit).
  */
 export interface NetworkCopy {
@@ -45,12 +45,12 @@ export interface NetworksPost {
 
 export const NETWORKS_POST: NetworksPost = {
   slug: "affiliate-networks",
-  checked: "2026-10-21",
+  checked: "2026-12-31",
   title: (n, year) => `${n} Best Affiliate Networks in ${year}`,
   description:
-    "The best affiliate networks for partners, from PartnerStack and Impact to CJ and Awin: how each pays, how you join, and real programs on each one.",
+    "The best affiliate networks for partners, from PartnerStack and Impact to CJ and Awin: how many programs each one carries, what to check, and examples.",
   intro:
-    "An affiliate network gives you one partner account for many brands' programs and pays you on their behalf. These are the networks in our registry that do both, with how each pays and how you join, from their own pages.",
+    "An affiliate network usually gives you one partner account for many brands' programs and usually pays you on their behalf. These are the networks in our registry that run a marketplace, with how many programs we list on each and examples you can join.",
   lookFor: {
     heading: "How to choose an affiliate network",
     intro: "Networks differ less in their pitch than in their terms. Check these before you open an account:",
@@ -66,11 +66,11 @@ export const NETWORKS_POST: NetworksPost = {
       },
       {
         name: "How you join",
-        text: "Some networks vet every applicant or ask for a deposit, and each brand on a network can still review you before you get a link.",
+        text: "A network can review you before it opens your account, and each brand on it can still review you before you get a link.",
       },
       {
         name: "Network or software",
-        text: "Tracking software runs a brand's own program, and the brand approves and pays you. Only a network gives you one account for many brands.",
+        text: "Tracking software runs a brand's own program, and you apply to that brand.",
       },
     ],
   },
@@ -79,50 +79,44 @@ export const NETWORKS_POST: NetworksPost = {
       network: "partnerstack",
       partnerUrl: "https://partnerstack.com",
       why: "PartnerStack is a partner platform for B2B SaaS, with a {marketplace} where partners apply to software companies' affiliate and referral programs. It carries the most programs in our registry, across marketing, sales, finance and developer tools.",
-      verdict: "The widest choice of software programs. Its platform terms bar automated access, so we do not read its pages; the payout and approval terms that apply are each program's own.",
+      verdict: "The widest choice of software programs in our registry.",
     },
     {
       network: "impact",
       partnerUrl: "https://impact.com/partners/affiliate-partners/",
-      why: "Impact (impact.com) is a partnership platform whose {affiliate marketplace} connects publishers with brands across many categories, and tracks and pays partners for them.",
-      verdict: "A fit for publishers who want many large brands under one account.",
+      why: "Impact (impact.com) is a partnership platform with an {affiliate marketplace}, where you apply to each brand's program.",
+      verdict: "Open a program below to see what it pays and what it asks of you.",
     },
     {
       network: "affitor",
       partnerUrl: AFFITOR_MARKETPLACE,
-      why: "Affitor is an affiliate network for SaaS: you open one partner account, then apply to each program in its {marketplace}, where some programs approve you instantly.",
+      why: "Affitor is an affiliate network for SaaS: you open one partner account, then apply to each program in its {marketplace}.",
       verdict: "A fit for partners promoting SaaS and AI tools.",
     },
     {
       network: "dub",
       partnerUrl: "https://dub.co",
       why: "Dub is a link attribution platform for short links and affiliate programs, with a {partner marketplace} where partners discover the programs that run on it.",
-      verdict: "Our lanes never fetch Dub's network pages, so the payout and approval terms shown are each program's own.",
+      verdict: "Look through its programs before you join, to see whether it carries brands your audience buys from.",
     },
     {
       network: "awin",
       partnerUrl: "https://www.awin.com/us/publishers/content-creator-influencer",
-      why: "Awin is a global affiliate network, and the owner of ShareASale, where {publishers} join advertisers' programs from one account, from websites to social channels.",
-      verdict: "A fit for content creators, including those without a website.",
+      why: "Awin is an affiliate network where {publishers} join advertisers' programs.",
+      verdict: "A fit if the brands you want to promote run their programs here.",
     },
     {
       network: "cj-affiliate",
       partnerUrl: "https://www.cj.com/publisher",
-      why: "CJ Affiliate, formerly Commission Junction, is an affiliate network where {publishers} apply to advertisers' programs from one account.",
-      verdict: "A fit for publishers working with established brands, with payouts in many currencies.",
-    },
-    {
-      network: "lemonsqueezy",
-      partnerUrl: "https://docs.lemonsqueezy.com/help/affiliates/becoming-an-affiliate",
-      why: "Lemon Squeezy is a merchant of record for software and digital products, with an {Affiliate Hub} where approved affiliates browse and join store programs.",
-      verdict: "A fit for promoting indie software and digital products; a small fee comes out of each referral.",
+      why: "CJ Affiliate is an affiliate network where {publishers} apply to advertisers' programs.",
+      verdict: "The shortest list of the networks here, so check that it carries brands your audience buys from.",
     },
   ],
   softwareHeading: "Affiliate networks and affiliate software",
   softwareText:
-    "Affiliate software is not a network. A brand runs its own program on it, approves you and pays you itself, so there is no network account to open and no marketplace to browse. These programs in our registry run on affiliate software:",
+    "Affiliate software is not a network. A brand runs its own program on it and you apply to that brand, so there is no network account to open and no marketplace to browse. These programs in our registry run on affiliate software:",
   howWeChose:
-    "We listed every affiliate network in the OpenAffiliate registry that runs a marketplace partners join and pays partners itself, ordered by how many live programs we list on each. How each one pays and how you join come from its own public pages, which we quote and date in our data; a network whose terms bar automated reading is shown without them. The example programs are the highest-scoring verified programs on each network.",
+    "We listed the affiliate networks in the OpenAffiliate registry that run a marketplace partners join, ordered by how many live programs we list on each. Lemon Squeezy is not included. Every network gets the same facts, all from our registry; we do not quote how a network pays or whom it accepts, so read its own pages and each program's terms. The example programs are the highest-scoring verified programs on each network.",
   related: ["saas-affiliate-programs", "recurring-affiliate-programs", "rewardful-affiliate-programs"],
   guides: ["what-is-affiliate-marketing", "how-to-start-affiliate-marketing"],
 }
@@ -134,8 +128,6 @@ export interface NetworkEntry {
   /** Live programs on the network in the registry, and how many are verified. */
   programs: number
   verified: number
-  /** What the network's own pages say; null when we do not read them (its host is on schema/blocked-hosts.json). */
-  terms: NetworkTerms | null
   /** Up to EXAMPLES verified programs with fresh terms, in byOas order (OAS, then commission). */
   examples: Program[]
 }
@@ -161,7 +153,6 @@ export function networkEntries(post: NetworksPost = NETWORKS_POST, asOf: Date = 
         copy,
         programs: programs.length,
         verified: programs.filter((p) => p.verified).length,
-        terms: NETWORK_TERMS[copy.network] ?? null,
         examples,
       }
     })
@@ -183,8 +174,6 @@ const andList = (items: string[]) => (items.length < 3 ? items.join(" and ") : `
 export function networksFaq(entries: NetworkEntry[], esc: (t: string) => string = (t) => t): Faq[] {
   const [first, second, third] = entries
   const software = softwareEntries()
-  const paid = entries.filter((e) => e.terms)
-  const notRead = entries.filter((e) => !e.terms).map((e) => esc(e.name))
   const faq: Faq[] = []
   if (first) {
     faq.push({
@@ -194,30 +183,16 @@ export function networksFaq(entries: NetworkEntry[], esc: (t: string) => string 
   }
   faq.push({
     q: "What is the difference between an affiliate network and affiliate software?",
-    a: `A network gives you one partner account for many brands and pays you on their behalf. Affiliate software, such as ${andList(software.slice(0, 3).map((s) => esc(s.name)))}, runs a single brand's program: you apply to the brand, and the brand pays you.`,
+    a: `A network usually gives you one partner account for many brands and usually pays you on their behalf. Affiliate software, such as ${andList(software.slice(0, 3).map((s) => esc(s.name)))}, runs a single brand's program: you apply to the brand. Who sends the payout depends on the software and the program, so check the program's terms.`,
   })
-  if (paid.length) {
-    faq.push({
-      q: "How do affiliate networks pay partners?",
-      a: `Each network sets its own schedule and methods. ${paid.map((e) => `${esc(e.name)}: ${esc(e.terms!.paid.text.replace(/\.$/, ""))}.`).join(" ")}${notRead.length ? ` We do not read ${andList(notRead)}'s pages, so their programs' own terms apply.` : ""}`,
-    })
-  }
-  const awin = entries.find((e) => e.network === "awin")
+  faq.push({
+    q: "How do affiliate networks pay partners?",
+    a: "The network collects from the brand and pays you, on the schedule and by the methods in its own payout terms. Read those and the program's own terms before you count on a date.",
+  })
   faq.push({
     q: "Do affiliate networks charge partners?",
-    a: `Some do. ${[
-      awin?.terms ? `Awin asks for a small deposit to join, refunded at your first payment threshold` : null,
-      entries.some((e) => e.network === "lemonsqueezy" && e.terms) ? `Lemon Squeezy takes a small fee from each referral` : null,
-    ]
-      .filter(Boolean)
-      .join(", and ")}. Read each network's payout page before you count on a figure.`,
+    a: "Check before you join: look for a cost to open an account and a fee to withdraw on the network's own pages. We do not quote those terms here, because they are the network's to change.",
   })
-  if (awin?.terms) {
-    faq.push({
-      q: "Can I join an affiliate network without a website?",
-      a: "Awin says a website is not required and accepts social channels. On other networks, check the sign-up rules and each program's own terms, which can ban some channels.",
-    })
-  }
   return faq
 }
 

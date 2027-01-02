@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { createHash } from "crypto";
+import { EVENT_TYPES } from "@/lib/event-types";
 
 function getSupabase() {
   return createClient(
@@ -16,20 +17,6 @@ function hashIp(ip: string): string {
     .slice(0, 16);
 }
 
-const ALLOWED_TYPES = [
-  "page_view",
-  "search",
-  "program_view",
-  "outbound_click",
-  "filter",
-  "category_view",
-  "network_view",
-  "compare",
-  // A blog post's Apply click. Its own type, because outbound_click counts the
-  // program page's apply clicks that claimed brands see (claims/service.ts).
-  "blog_apply_click",
-];
-
 // POST /api/events — track an event
 export async function POST(req: NextRequest) {
   const supabase = getSupabase();
@@ -43,7 +30,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing type" }, { status: 400 });
   }
 
-  if (!ALLOWED_TYPES.includes(body.type)) {
+  if (!EVENT_TYPES.includes(body.type)) {
     return NextResponse.json({ error: "Invalid type" }, { status: 400 });
   }
 

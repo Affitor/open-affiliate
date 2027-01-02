@@ -4,7 +4,7 @@ url: https://www.mailerlite.com
 category: Email Marketing
 tags: [email-marketing, newsletters, automation, landing-pages, website-builder]
 
-# "You'll earn a 30% commission on every payment your referral makes for life." (mailerlite.com/affiliate, checked 2026-10-13)
+# "You'll earn a 30% commission on every payment your referral makes for life." (mailerlite.com/affiliate, checked 2026-12-20)
 commission:
   type: recurring
   rate: "30%"
@@ -14,11 +14,11 @@ commission:
   duration: lifetime
   conditions: "30% of every payment a referred customer makes on a paid plan, for as long as they stay a customer, with no cap. Each sale is held for 30 days for refunds before it is approved."
 
-# 45 days: "Our referral tracking cookie lasts 45 days." (mailerlite.com/affiliate, checked 2026-10-13)
+# 45 days: "Our referral tracking cookie lasts 45 days." (mailerlite.com/affiliate, checked 2026-12-20)
 cookie_days: 45
 
-# "Once your Open Balance reaches a minimum of $100 from at least 2 unique sales from 2 different referrals" (mailerlite.com/affiliate, checked 2026-10-13)
-# "Settlements are processed automatically every Friday"; via Tipalti: "PayPal, Direct Deposit, and Wire Transfer" (mailerlite.com/affiliate, checked 2026-10-13)
+# "Once your Open Balance reaches a minimum of $100 from at least 2 unique sales from 2 different referrals" (mailerlite.com/affiliate, checked 2026-12-20)
+# "Settlements are processed automatically every Friday"; via Tipalti: "PayPal, Direct Deposit, and Wire Transfer" (mailerlite.com/affiliate, checked 2026-12-20)
 payout:
   minimum: 100
   currency: USD
@@ -63,8 +63,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
 kind: affiliate
 source: manual

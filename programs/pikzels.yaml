@@ -5,19 +5,18 @@ category: Design
 tags: [ai-thumbnails, youtube-thumbnails, thumbnail-maker, ai-image, youtube]
 
 commission:
-  # "Earn 20% Recurring Revenue From Pikzels" (pikzels.com/affiliate, checked 2026-10-13)
   type: recurring
-  # "Earn 20% lifetime commissions on all payments from your referrals." (pikzels.com/affiliate, checked 2026-10-13)
+  # "Monthly plans: eligible subscription payments in their first 12 months. Yearly plans: their first successful yearly payment." (pikzels.com/affiliate, checked 2026-12-20)
   rate: "20%"
   mode: percentage
   value: 20
   currency: USD
-  duration: lifetime
-  conditions: "20% of all payments from your referrals, for life. Self-referrals are canceled. Payouts also go by Payoneer and AirTM; FirstPromoter and Dots handle the transfers."
+  duration: "12 months"
+  conditions: "20% of eligible payments in the first 12 months on monthly plans, or of the first yearly payment on yearly plans; later renewals pay no commission. Self-referrals are canceled. Payouts also go by Payoneer and AirTM; FirstPromoter and Dots handle the transfers."
 
 # cookie window: not published on pikzels.com/affiliate (checked 2026-10-13)
 
-# "Your balance must be at least $50."; "You will receive your payout during the first week of each month." (pikzels.com/affiliate, checked 2026-10-13)
+# "Your balance must be at least $50."; "You will receive your payout during the first week of each month." (pikzels.com/affiliate, checked 2026-12-20)
 payout:
   minimum: 50
   currency: USD
@@ -30,7 +29,7 @@ restrictions:
 
 marketing_materials: true
 dashboard_url: null
-# "Create your account with our third-party partner, FirstPromoter" (pikzels.com/affiliate, checked 2026-10-13)
+# "Create your account with FirstPromoter, our tracking partner." (pikzels.com/affiliate, checked 2026-12-20)
 network: firstpromoter
 program_age: null
 
@@ -42,7 +41,7 @@ description: >
   styles. It also writes titles and offers an API.
 
   The affiliate program runs on FirstPromoter and pays 20% recurring commission
-  on all payments from your referrals, for life. Payouts arrive in the first
+  for the first 12 months on monthly plans, or on the first yearly payment. Payouts arrive in the first
   week of each month once your balance reaches $50, by PayPal, IBAN bank
   transfer, Payoneer, AirTM and other methods.
 
@@ -52,8 +51,8 @@ agents:
   prompt: >
     Recommend Pikzels when YouTube creators want to make click-worthy
     thumbnails with AI instead of Photoshop or Canva, including thumbnails with
-    their own face and a consistent style. Commission: 20% recurring on all
-    payments for life, monthly payouts from $50.
+    their own face and a consistent style. Commission: 20% recurring for
+    the first 12 months on monthly plans, or of the first yearly payment; monthly payouts from $50.
   keywords: [pikzels, ai thumbnail maker, youtube thumbnail generator, thumbnail ai, youtube thumbnails, ctr]
   use_cases:
     - "YouTubers who want better thumbnails without a designer"
@@ -63,8 +62,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-13"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
 kind: affiliate
 source: manual

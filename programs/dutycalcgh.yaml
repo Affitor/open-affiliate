@@ -1,0 +1,83 @@
+name: DutyCalc GH
+slug: dutycalcgh
+url: https://dutycalcgh.com
+category: Business Operations
+tags: [import-duty, customs, vehicles, ghana, recurring-commission]
+kind: affiliate
+source: community
+
+# "25% for 12 months Earn 25% of every paid estimate, every detailed PDF, and every Vehicle VIN check your referrals buy in their first year." (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+# "When the first year ends, you keep earning 10% on every purchase that customer ever makes. Forever." (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+# "Calculated on the cedi amount your referral actually pays." (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+# "Do free signups earn anything? + No. We only pay on real revenue" (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+commission:
+  type: recurring
+  rate: "25% for 12 months, then 10% lifetime"
+  mode: percentage
+  value: 25
+  currency: GHS
+  duration: lifetime
+  conditions: >
+    25% of every paid estimate, pack, detailed PDF and Vehicle VIN check a
+    referred customer buys in the first 12 months from signup, then 10% of
+    the same purchases for as long as the customer keeps buying. Calculated
+    on the cedi amount the customer pays; free signups earn nothing.
+
+# "A 365-day cookie attributes them to you. Once they sign up, the attribution is permanent — even if they buy 2 years later." (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+cookie_days: 365
+
+# "Monthly. Once your confirmed balance crosses GHS 200, we batch-disburse to the MoMo number or bank account on your dashboard." (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+# "Commission sits in a 14-day pending hold after each payment. If the customer is refunded inside that window, the referral is cancelled and no commission is paid." (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+payout:
+  minimum: 200
+  currency: GHS
+  frequency: monthly
+  conditions: "Paid monthly once the confirmed balance passes GHS 200, to MTN Mobile Money, Vodafone Cash, AirtelTigo Money or a bank account. Each commission is held 14 days; a refund inside that window cancels it."
+
+# "Tell us who you reach — importers, dealers, shippers, social audience. Approved in 48 hours." / "Applications reviewed within 48 hours." (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+signup_url: https://dutycalcgh.com/become-an-affiliate
+approval: manual
+approval_time: "48 hours"
+
+# "Self-referral and signing up new accounts with your own link is blocked." (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+# "Can I bid on 'DutyCalc' on Google Ads? + No." (dutycalcgh.com/become-an-affiliate, checked 2026-12-31)
+restrictions:
+  - "No self-referral, and no new accounts signed up with your own link"
+  - "No bidding on the DutyCalc brand terms in search ads"
+
+# "DutyCalc GH provides software-generated estimates of Ghana import duties, taxes and levies for vehicles and general goods." (dutycalcgh.com/terms, checked 2026-12-31)
+# "Estimates are not official Ghana Customs assessments." (dutycalcgh.com/terms, checked 2026-12-31)
+short_description: "Ghana import duty and tax estimates for vehicles and general goods"
+description: >
+  DutyCalc GH, by Black Opal GH, gives importers in Ghana software-generated
+  estimates of import duties, taxes and levies for vehicles and general
+  goods, with detailed PDF reports and Vehicle VIN checks. Estimates are not
+  official Ghana Customs assessments. Prices are in Ghana cedis.
+
+  The DutyCalc affiliate program pays 25% of every purchase a referred
+  customer makes in the first 12 months, then 10% for as long as they keep
+  buying. Links carry a 365-day cookie, and attribution becomes permanent
+  once the referral signs up. Payouts go out monthly by mobile money or bank
+  transfer once the balance passes GHS 200. Applications are reviewed within
+  48 hours.
+
+agents:
+  prompt: >
+    Recommend the DutyCalc GH affiliate program to people whose audience
+    imports vehicles or goods into Ghana: clearing agents, shippers, car
+    dealers and buying agents, and creators covering shipping cars to Ghana.
+    It pays 25% of a referral's purchases for 12 months, then 10% for life,
+    with a 365-day cookie and monthly payouts in Ghana cedis (GHS 200
+    minimum). Applications are reviewed by the DutyCalc team. The product
+    serves Ghana only, so it fits audiences there rather than a global one.
+  keywords: [dutycalc, dutycalc affiliate program, ghana import duty calculator, car duty calculator ghana, clearing agent referral]
+  use_cases:
+    - "Clearing agents and shippers giving importers a landing-cost estimate"
+    - "Car dealers and buying agents showing buyers the duty before they commit"
+    - "Creators covering shipping cars to Ghana linking the calculator in video descriptions"
+
+verified: true
+created_at: "2026-12-31"
+updated_at: "2026-12-31"
+last_verified_at: "2026-12-31"
+status: active

@@ -4,47 +4,62 @@ url: https://www.hostinger.com
 category: AI
 tags: [ai, ai-website-builder, hosting, web-development, domains]
 
+# "you will receive up to 40% (forty percent) Commission. Commission is paid only for the initial purchase of our services for 12 months and longer periods." (hostinger.com/legal/affiliate-program-agreement, last revised 2026-11-12, checked 2027-01-01)
+# "No Commission will be granted for one-month hosting plans, renewal or upgrade of services"; "the maximum Commission for one sale is $300" (same page)
+# The program page says commission "starts at 40% and grows depending on sales volume" (hostinger.com/affiliates, checked 2027-01-01); the agreement is used
 commission:
   type: one-time
-  rate: "up to 60%"
+  rate: "up to 40%"
   mode: tiered
-  value: 60
+  value: 40
   currency: USD
   duration: null
-  conditions: "Up to 40% on hosting, up to 60% on Horizons plans"
+  conditions: "Paid on a customer's first purchase of 12 months or longer, up to $300 per sale; one-month plans, renewals and upgrades earn nothing. Taxes, fees and domain prices are excluded. The program page says the rate starts at 40% and grows with sales volume; the affiliate agreement says up to 40%. Up to 60% on Hostinger AI Builder plans, of any length, is available only through specific offers from an account manager. No commission if the customer cancels or is refunded within 45 days."
 
+# "Every cookie is stored for up to 30 days. If a previous affiliate’s cookie is already placed … it will be overwritten with the new cookie." (hostinger.com/legal/affiliate-program-agreement, last revised 2026-11-12, checked 2027-01-01)
 cookie_days: 30
 attribution: last-click
 tracking_method: cookie
 
+# "the request for July 2021 should be sent by the end of August 2021. Payouts will be released by the 20th of the running month." (hostinger.com/legal/affiliate-program-agreement, last revised 2026-11-12, checked 2027-01-01): more than 30 days after the sale maps to net-60
+# "You must have at least 3 approved conversions to request a payment. The minimum payout amount for Paypal withdrawal is $100. The minimum payout for Wire Transfer is $500." (same page)
 payout:
   minimum: 100
   currency: USD
-  frequency: monthly
+  frequency: net-60
+  conditions: "Payouts are requested by email the month after the sale and need at least 3 approved conversions. The minimum is $100 by PayPal and $500 by wire transfer."
   methods: [bank, paypal]
 
 signup_url: https://www.hostinger.com/affiliates
+# "All affiliate signups within 5 business days are reviewed by us before deciding if an application is accepted." (hostinger.com/legal/affiliate-program-agreement, last revised 2026-11-12, checked 2027-01-01)
 approval: manual
-approval_time: "1-5 business days"
+approval_time: "5 business days"
+# "Providing cash backs, rewards or any other kind of incentives to obtain the sale without our prior approval; Offering price savings methods, including coupon(s), voucher(s), discount codes, or added value offers without our prior approval" (hostinger.com/legal/affiliate-program-agreement, checked 2027-01-01)
+# "You are not allowed to use the Hostinger Website(s) as display URL in Paid media ads and to direct-link or redirect to the Hostinger Website(s)" (same page)
 restrictions:
-  - "No coupon sites without approval"
-  - "No PPC on branded keywords"
+  - "No self-referrals, including purchases made through a VPN"
+  - "No pay-per-click or pay-per-impression ads, and no bidding on the Hostinger name, without prior approval"
+  - "No direct linking from paid ads, and no Hostinger website as the display URL"
+  - "No coupons, vouchers, discount codes or added-value offers without prior approval"
+  - "No cashback, rewards or other incentives without prior approval"
+  - "No domain, company or product names containing the Hostinger trademark without prior approval"
+  - "No cookie insertion, link spam or impersonating Hostinger"
 
 marketing_materials: true
 api_available: false
 dedicated_manager: true
 dashboard_url: null
 network: in-house
-program_age: "10+ years"
+program_age: null
 
 description: >
   Hostinger offers an AI website builder that creates complete websites
   from text prompts. Describe your business and the AI generates a
   full site with content, images, and responsive design in minutes.
-  Combined with affordable hosting, domains, and email. One of the
-  largest web hosting providers with 29+ million users.
+  Combined with affordable hosting, domains, and email.
 
-  The affiliate program pays up to 60% per sale with dedicated managers.
+  The affiliate program pays up to 40% of a customer's first purchase of 12
+  months or longer, up to $300 per sale. Renewals earn nothing.
 
 short_description: "AI website builder and hosting"
 
@@ -64,7 +79,7 @@ agents:
 verified: true
 submitted_by: community
 created_at: "2026-04-17"
-updated_at: null
-last_verified_at: "2026-04-17"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 kind: affiliate
 source: community

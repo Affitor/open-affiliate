@@ -4,8 +4,8 @@ url: https://www.123formbuilder.com
 category: Productivity
 tags: [form-builder, online-forms, surveys, quizzes, payment-forms]
 
-# "You will receive your 35% commission monthly for as long as the subscriber referred through your affiliate link remains our client." (123formbuilder.com/affiliate-program, checked 2026-10-13)
-# "Power affiliates earn 50% of a referred user's lifetime value upon each renewal" (123formbuilder.com/affiliate-program, checked 2026-10-13)
+# "You will receive your 35% commission monthly for as long as the subscriber referred through your affiliate link remains our client." (123formbuilder.com/affiliate-program, checked 2026-12-20)
+# "Power affiliates earn 50% of a referred user's lifetime value upon each renewal" (123formbuilder.com/affiliate-program, checked 2026-12-20)
 commission:
   type: recurring
   rate: "35%"
@@ -15,10 +15,10 @@ commission:
   duration: lifetime
   conditions: "35% commission paid monthly for as long as the referred subscriber stays a customer; the attribution text refers to new subscribers on a yearly plan. Affiliates who refer 10 subscribers in one month can apply to become power affiliates, earning 50% on each renewal. Commission is reversed if the customer is refunded. Sign-up runs through 2Checkout, the payment processor."
 
-# 120 days: "a cookie with your affiliate ID will be stored on their computers for 120 days" (123formbuilder.com/affiliate-program, checked 2026-10-13)
+# 120 days: "a cookie with your affiliate ID will be stored on their computers for 120 days" (123formbuilder.com/affiliate-program, checked 2026-12-20)
 cookie_days: 120
 
-# "Our subscribers pay us every month, so we pay you every month." / "We'll send it via PayPal, bank transfer, or 2Checkout" (123formbuilder.com/affiliate-program, checked 2026-10-13); minimum not published
+# "Our subscribers pay us every month, so we pay you every month." / "We'll send it via PayPal, bank transfer, or 2Checkout" (123formbuilder.com/affiliate-program, checked 2026-12-20); minimum not published
 payout:
   currency: USD
   frequency: monthly
@@ -69,8 +69,8 @@ not_published:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
 kind: affiliate
 source: manual

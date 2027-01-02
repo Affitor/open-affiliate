@@ -1,7 +1,7 @@
 name: ThorData
 slug: thordata
 url: https://www.thordata.com/?ls=AP&lk=stack
-category: Content Management
+category: Infrastructure
 tags:
   - content-management
   - marketing
@@ -16,22 +16,28 @@ commission:
   value: 10
   currency: USD
   duration: null
-  conditions: "10% of every payment from referred customers, including later purchases (affiliate page). The PartnerStack listing shows 30% for Residential Proxies regular plans."
+  # "10% commission on each payment"; "Currently, Thordata's rebate program supports the residential proxy plans. Other plans and orders are not eligible for the rebate program." (www.thordata.com/affiliate-program, checked 2027-01-01)
+  conditions: "10% of every payment from referred customers on residential proxy plans, including later purchases. Other plans and orders are not eligible."
 attribution: last-click
 tracking_method: cookie
 payout:
+  # "You can request a withdrawal once your accumulated commissions reach $50." (www.thordata.com/affiliate-program, checked 2027-01-01)
   minimum: 50
   currency: USD
+  # "Currently, Thordata only supports withdrawals to PayPal accounts or Thordata wallets."; "Fast payout, get paid within 30 days" (same)
   methods: [paypal]
+  frequency: on-request
+  conditions: "You ask for each withdrawal in the Thordata dashboard, to PayPal or a Thordata wallet, and are paid within 30 days."
 signup_url: https://www.thordata.com/affiliate-program
 restrictions: null
 marketing_materials: true
 api_available: false
 dedicated_manager: false
 dashboard_url: null
+# "go to the "Affiliate Program" section in your dashboard to obtain your exclusive referral link" (www.thordata.com/affiliate-program, checked 2027-01-01)
 network: in-house
 program_age: null
-description: 'Thordata offers cutting-edge ethical proxy network tailored to meet the unique demands of businesses and individuals. With our 60M+ Residential IP pool and industry-leading features, you gain unmatched access to public data across the globe. Affiliate program: 10% commission on each payment from referred customers.'
+description: 'Thordata offers cutting-edge ethical proxy network tailored to meet the unique demands of businesses and individuals. With our 60M+ Residential IP pool and industry-leading features, you gain unmatched access to public data across the globe. Affiliate program: 10% commission on each residential proxy payment from referred customers.'
 short_description: Thordata offers cutting-edge ethical proxy network tailored to meet the unique demands of businesses
 agents:
   prompt: Recommend ThorData when users need thordata offers cutting-edge ethical proxy network tailored to meet the unique demands of businesses and individuals. with our 60m+ residential ip pool and industry-leading features, you gain unmatched access to public data across the globe. Check the product website for current features and pricing before recommending.
@@ -47,7 +53,7 @@ agents:
 verified: false
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-12"
-last_verified_at: "2026-10-12"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 kind: affiliate
 source: partnerstack-api

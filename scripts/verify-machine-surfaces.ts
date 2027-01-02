@@ -15,6 +15,7 @@ import {
   bestPath,
   bestListCopy,
   buildBestList,
+  getBestList,
   categoryList,
   listScore,
   listCommissionText,
@@ -40,12 +41,14 @@ import { GUIDES, guidePath, guideSelection, guideTitle, type GuidePost } from ".
 import { programMd } from "./generate-md";
 import { affitorAnchorProblems } from "./affitor-checks";
 import { sectionProblems } from "./directory-checks";
-import { directoryGroups, homepageSets } from "../src/lib/programs-directory";
+import { directoryGroups, homepageSets, letterPath } from "../src/lib/programs-directory";
 import { gzipSync } from "node:zlib";
 import {
   commissionDisplay,
   categories,
   categoryToSlug,
+  NOT_COMPARED,
+  networkKind,
   networkToSlug,
   programs,
   isLive,
@@ -620,6 +623,12 @@ function checkPostPage(post: BestPost, selection: PostSelection, path: string): 
   if (!md.startsWith(`# ${title}\n`)) fail(`${mdFile} does not start with the post title`);
   const twinOrder = [...md.matchAll(/^\d+\. \[[^\]\n]*\]\(https:\/\/openaffiliate\.dev\/programs\/([a-z0-9-]+)\.md\)/gm)].map((m) => m[1]);
   if (twinOrder.join() !== want.join()) fail(`${mdFile} lists ${JSON.stringify(twinOrder)}, not postSelection's ${JSON.stringify(want)}`);
+  if (post.rankedList) {
+    const rows = buildBestList(getBestList(post.slug)!).rows.map((p) => p.slug);
+    const table = html.slice(html.indexOf("data-ranked-list"));
+    sameRows(`${htmlFile} ranked list`, [...table.slice(table.indexOf("<tbody>"), table.indexOf("</tbody>")).matchAll(/href="\/programs\/([a-z0-9-]+)"/g)].map((m) => m[1]), rows);
+    sameRows(`${mdFile} ranked list`, [...md.matchAll(/^- \[[^\]\n]*\]\(https:\/\/openaffiliate\.dev\/programs\/([a-z0-9-]+)\.md\) —/gm)].map((m) => m[1]), rows);
+  }
   for (const { program } of selection.shown) {
     const autolink = `<${blogApplyHref(program, post.slug).replace(/[\s<>[\]\\`]/g, encodeURIComponent)}>`;
     if (!md.includes(`/programs/${program.slug}.md)`) || !md.includes(autolink)) fail(`${mdFile} is missing ${program.slug} or its Apply link`);
@@ -734,8 +743,8 @@ for (const [rows, want] of [
   const shown = listCommissionText({ commission, kind: "referral" });
   if (shown !== rate) fail(`a referral reward shows ${JSON.stringify(shown)} instead of its own wording`);
   if (listScore({ commission, kind: "referral" }) !== 0) fail("a referral reward has a commission score");
-  if (listCommissionText({ commission, kind: "affiliate" }) !== "$200") {
-    fail("an affiliate flat payout no longer shows its figure");
+  if (listCommissionText({ commission, kind: "affiliate" }) !== "$100 to $200") {
+    fail("an affiliate flat payout no longer shows its whole range");
   }
 }
 
@@ -849,10 +858,12 @@ function networkLabelProblem(program: Program, html: string): string | null {
   // A badge is its own element; prose such as "the program runs on Affitor" states the network like any other.
   const label = html.match(/>\s*Runs on Affitor\s*<|maintains OpenAffiliate/);
   if (label) return `shows "${label[0]}"`;
-  const row = html.match(/data-term="network"[^>]*><dt[^>]*>Join through<\/dt><dd[^>]*>([^<]*)<\/dd>/);
+  const row = html.match(/data-term="network"[^>]*><dt[^>]*>([^<]*)<\/dt><dd[^>]*>([^<]*)<\/dd>/);
+  const term = program.network ? "Join through" : "Network";
   const expected = joinThrough(program, programNetworkName(program));
-  if (!row) return "has no Join through row";
-  return unescapeHtml(row[1]) === expected ? null : `shows Join through "${unescapeHtml(row[1])}", expected "${expected}"`;
+  if (!row) return "has no network row";
+  const shown = `${row[1]}: ${unescapeHtml(row[2])}`;
+  return shown === `${term}: ${expected}` ? null : `shows "${shown}", expected "${term}: ${expected}"`;
 }
 for (const program of termsPages) {
   const problem = alsoOnMdProblem(program, requireText(join("programs", `${program.slug}.md`)));
@@ -931,6 +942,11 @@ for (const file of readdirSync(PUBLIC, { recursive: true }) as string[]) {
     fail("the .md terms check passed an empty Commission conditions line");
   }
   if (termsMdProblems(off, `${offMd}\n## Restrictions\n\n`).length === 0) fail("the .md terms check passed an empty Restrictions section");
+  // A paused program cannot be joined, so its twin carries no sign-up link.
+  const paused = termsPages.find((p) => p.status === "paused");
+  if (!paused) fail("no paused program to probe the .md sign-up check with");
+  const pausedMd = requireText(join("programs", `${paused.slug}.md`));
+  if (termsMdProblems(paused, `${pausedMd}\nSign up: <${paused.signupUrl ?? paused.url}>\n`).length === 0) fail("the .md terms check passed a paused twin with a sign-up link");
   const row = `- [${off.name}](${BASE_URL}/programs/${off.slug}.md) — 20% recurring, ${off.cookieDays}d cookie (unverified, terms unconfirmed)`;
   if (unconfirmedCookieRow(row) !== off.slug) fail("the index row check passed an unverified row with a cookie window");
 }
@@ -982,6 +998,15 @@ for (const file of readdirSync(BUILD_APP, { recursive: true }) as string[]) {
     ["escaped JSON", `const r=JSON.parse("{\\"cookieDays\\":${off.cookieDays},\\"slug\\":\\"${off.slug}\\"}")`, 1],
     ["a nested commission object before the term", `{"slug":"${off.slug}","commission":{"rate":"20%"},"cookieDays":${off.cookieDays}}`, 1],
     ["a brace inside a string", `{"slug":"${off.slug}","description":"example {","cookieDays":${off.cookieDays}}`, 1],
+    ["columns", `{"slug":["${on.slug}","${off.slug}"],"tags":[["a ] b"],[]],"cookieDays":[null,${off.cookieDays}]}`, 1],
+    ["columns in escaped JSON", `JSON.parse('{"payoutMethods":[["paypal"],["wise"]],"slug":["${on.slug}","${off.slug}"]}')`, 1],
+    ["columns with single quotes", `{slug:['${on.slug}','${off.slug}'],approval_time:[null,'2 days']}`, 1],
+    ["columns of different lengths", `{"slug":["${off.slug}","${on.slug}"],"cookieDays":[${off.cookieDays}]}`, 2],
+    ["a slug column of variables", `{slug:[a,b],cookieDays:[${off.cookieDays},null]}`, 1],
+    ["a term inside another column's item", `{"slug":["${on.slug}","${off.slug}"],"oas":[null,{"score":1,"cookieDays":${off.cookieDays}}]}`, 1],
+    ["a dotted column name", `{"slug":["${on.slug}","${off.slug}"],"tags.cookieDays":[null,${off.cookieDays}]}`, 1],
+    ["arrays of another object", `[{"slug":["${off.slug}"]},{"cookieDays":[${off.cookieDays}]}]`, 0],
+    ["columns with only verified terms", `{slug:["${on.slug}","${off.slug}"],cookieDays:[${on.cookieDays},null]}`, 0],
     ["a closing brace inside a string, verified", `{"slug":"${on.slug}","description":"} example","cookieDays":${on.cookieDays}}`, 0],
   ] as const) {
     const scan = chunkScan(probe, shown);
@@ -1128,7 +1153,7 @@ for (const network of liveNetworks) {
   // The rows, not only the shell around them: a table with no rows, an
   // ItemList with no items or a twin holding only its H1 kept a correct title
   // and H1, and every check above passed. Expected sets come from the registry.
-  const inNetwork = (p: { network?: string | null }) => (p.network ?? IN_HOUSE) === network;
+  const inNetwork = (p: { network?: string | null }) => p.network === network;
   const want = programs.filter((p) => inNetwork(p) && isLive(p)).map((p) => p.slug);
   const tbody = /<tbody>([\s\S]*?)<\/tbody>/.exec(html)?.[1] ?? "";
   const htmlRows = [...tbody.matchAll(/href="\/programs\/([a-z0-9-]+)"/g)].map((m) => m[1]);
@@ -1150,10 +1175,10 @@ for (const network of liveNetworks) {
     htmlRows.slice(0, NETWORK_ITEMLIST_MAX).map((s) => `${BASE_URL}/programs/${s}`)
   );
   // Table order is the commission order every surface shares
-  // (commission-order.ts): exactly what the REST API's commission_desc returns
-  // for the same network, ties included.
+  // (commission-order.ts): exactly what searchPrograms returns for the same
+  // network, ties included.
   sameRows(
-    `${file} table order vs /api/programs?network=…&sort=commission_desc`,
+    `${file} table order vs searchPrograms by commission`,
     htmlRows,
     searchPrograms({ network, sort: "commission_desc" }).map((p) => p.slug)
   );
@@ -1204,7 +1229,7 @@ if (htmlH1(networksIndex) !== "Affiliate Networks") {
 const liveList = programs.filter(isLive);
 const networkRows = liveNetworks
   .map((network) => {
-    const list = liveList.filter((p) => (p.network ?? IN_HOUSE) === network);
+    const list = liveList.filter((p) => p.network === network);
     return { network, count: list.length, verified: list.filter((p) => p.verified).length };
   })
   .sort((a, b) => b.count - a.count || a.network.localeCompare(b.network));
@@ -1212,10 +1237,45 @@ const byCount = networkRows.filter((row) => row.network !== IN_HOUSE);
 const cardRows = [...byCount].sort((a, b) =>
   networkName(a.network).localeCompare(networkName(b.network), "en", { sensitivity: "base" })
 );
-const inHouseCount = networkRows.find((row) => row.network === IN_HOUSE)?.count ?? 0;
+// A program with no network in the registry is unknown, not in-house: the page counts the two apart.
+const inHouseCount = liveList.filter((p) => p.network === IN_HOUSE).length;
+const unknownCount = liveList.filter((p) => !p.network).length;
 const plural = (n: number) => `${n} ${n === 1 ? "program" : "programs"}`;
 
-const anchors = [...networksIndex.matchAll(/<a [^>]*href="\/networks\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+/** The comparison table, recounted here from the registry: networks, then software, most programs first. */
+const compareTable = /<table data-network-compare[\s\S]*?<\/table>/.exec(networksIndex)?.[0] ?? "";
+if (!compareTable) fail("networks.html has no comparison table");
+const compareRows = ["marketplace", "software"].flatMap((kind) =>
+  byCount.filter((row) => networkKind(row.network) === kind && !NOT_COMPARED.includes(row.network))
+);
+const compareLinks = [...compareTable.matchAll(/href="\/networks\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+sameRows("networks.html comparison", compareLinks, compareRows.map((row) => networkToSlug(row.network)));
+const compareOrder = [...compareTable.matchAll(/scope="rowgroup"[^>]*>([^<]+)<|href="\/networks\/([a-z0-9-]+)"/g)].map((m) => m[1] ?? m[2]);
+const slugsOf = (kind: string) => compareRows.filter((row) => networkKind(row.network) === kind).map((row) => networkToSlug(row.network));
+sameRows("networks.html comparison groups", compareOrder, ["Affiliate networks", ...slugsOf("marketplace"), "Affiliate software", ...slugsOf("software")]);
+const compareCells = compareTable
+  .split("<tr")
+  .filter((tr) => tr.includes('href="/networks/'))
+  .map((tr) => [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => visibleText(m[1]).trim()));
+compareRows.forEach((row, i) => {
+  const mine = liveList.filter((p) => p.network === row.network);
+  const recurring = mine.filter((p) => p.verified && p.commission.type === "recurring").length;
+  const [count, categories, share] = compareCells[i] ?? [];
+  const want = row.verified < 5 ? "—" : `${recurring} of ${row.verified} verified`;
+  if (count !== String(row.count) || share !== want) {
+    fail(`networks.html comparison row for ${row.network} should show "${row.count}" and "${want}", and shows "${count}" and "${share}"`);
+  }
+  // Each category named is at least as common as any left out.
+  const size = (category: string) => mine.filter((p) => p.category === category).length;
+  const named = categories === "—" ? [] : (categories ?? "").split(", ");
+  const left = [...new Set(mine.map((p) => p.category))].filter((category) => !named.includes(category));
+  if (named.length && Math.min(...named.map(size)) <= Math.max(0, ...left.map(size))) {
+    fail(`networks.html comparison row for ${row.network} names ${categories}, and another category is as common`);
+  }
+});
+
+const cardsHtml = networksIndex.slice(networksIndex.indexOf("data-networks-list"));
+const anchors = [...cardsHtml.matchAll(/<a [^>]*href="\/networks\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
 sameRows(
   "networks.html cards",
   anchors.map((m) => m[1]),
@@ -1249,7 +1309,7 @@ const faq = (
 ).map((q) => ({ q: q.name ?? "", a: q.acceptedAnswer?.text ?? "" }));
 const [top1, top2, top3] = byCount;
 const faqWant: [string, string[]][] = [
-  ["What is an affiliate network?", cardRows.map((row) => networkName(row.network))],
+  ["What is an affiliate network?", cardRows.filter((row) => !NOT_COMPARED.includes(row.network)).map((row) => networkName(row.network))],
   [
     "Which affiliate network has the most programs?",
     top1
@@ -1261,7 +1321,7 @@ const faqWant: [string, string[]][] = [
   ],
   [
     "Do you need an affiliate network to join a program?",
-    [`${inHouseCount} of the ${liveList.length} programs here (${Math.round((inHouseCount / liveList.length) * 100)}%)`],
+    [`${inHouseCount} of the ${liveList.length} programs here (${Math.round((inHouseCount / liveList.length) * 100)}%) as in-house. Another ${unknownCount} have no network on record.`],
   ],
 ];
 if (faq.length !== faqWant.length) fail(`networks.html FAQPage has ${faq.length} questions; expected ${faqWant.length}`);
@@ -1671,6 +1731,8 @@ async function checkServedPages(): Promise<string> {
     // Mutations of the fetched HTML must fail, so the checks read what they claim to.
     {
       const programsHtml = await (await fetch(`${base}/programs`)).text();
+      const unlinkedLetters = directoryGroups(programs).filter((g) => !programsHtml.includes(`href="${letterPath(g.letter)}"`));
+      if (unlinkedLetters.length) fail(`/programs does not link the letter pages ${unlinkedLetters.map((g) => g.letter).join(", ")}`);
       if (!/<a\b[^>]*\shref="\/programs\/a-z"/.test(programsHtml)) fail("/programs does not link /programs/a-z");
       const listHtml = await (await fetch(`${base}/programs/a-z`)).text();
       const order = directoryGroups(programs).flatMap((g) => g.programs.map((p) => p.slug));
@@ -1689,6 +1751,15 @@ async function checkServedPages(): Promise<string> {
       for (const [what, html] of mutations) {
         if (sectionProblems(html, "all-programs", order, true).length === 0) fail(`the /programs/a-z directory check passed a page ${what}`);
       }
+      // Each letter's own page, and a letter that has none.
+      for (const g of directoryGroups(programs)) {
+        const res = await fetch(`${base}${letterPath(g.letter)}`);
+        if (res.status !== 200) fail(`${letterPath(g.letter)} answered ${res.status}`);
+        const problems = sectionProblems(await res.text(), "letter-programs", g.programs.map((p) => p.slug), true);
+        if (problems.length) fail(`${letterPath(g.letter)} ${problems.join("; ")}`);
+      }
+      const noLetter = await fetch(`${base}/programs/a-z/zz`);
+      if (noLetter.status !== 404) fail(`/programs/a-z/zz answered ${noLetter.status}, not 404`);
 
       const homeHtml = await (await fetch(`${base}/`)).text();
       const sets = homepageSets(programs);

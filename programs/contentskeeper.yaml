@@ -1,0 +1,90 @@
+name: ContentsKeeper
+slug: contentskeeper
+url: https://contentskeeper.com
+category: Productivity
+tags: [home-inventory, insurance-claims, ios-app, mac-app, app-store, renters, moving]
+kind: affiliate
+source: community
+
+# "Commission is 50% of the net proceeds we actually receive from Apple on a qualifying, attributed purchase — that is, after Apple’s commission and any applicable taxes or withholdings — not 50% of the price the customer pays in the App Store." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Yearly plans: first-year purchase only. We do not pay commission on Yearly renewals, including years after an introductory offer." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Lifetime is a one-time purchase and can earn a single commission if it is attributed to your link." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Qualifying purchases are attributed ContentsKeeper Premium purchases: Lifetime, Yearly, and any introductory or promotional offer for those products." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "We pay only on proceeds Apple reports for your campaign." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+commission:
+  type: one-time
+  rate: "50% of net proceeds"
+  mode: percentage
+  value: 50
+  conditions: "50% of the net proceeds ContentsKeeper actually receives from Apple (after Apple's commission and taxes), not 50% of the App Store price, on attributed Lifetime, Yearly and introductory or promotional offer purchases. Yearly plans earn on the first-year purchase only, never on renewals. Only purchases that Apple's App Store Connect campaign reports attribute to your link are paid; refunds and chargebacks are deducted from later payouts."
+
+# "We pay by PayPal or Wise, in a currency we reasonably agree with you, once Apple has paid us for the relevant month. That is typically around 45 days after the month ends" (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "The minimum payout is the equivalent of US $25. If your balance is below that, it carries forward to the next month." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Payouts Monthly by PayPal or Wise, after Apple has paid us — roughly 45 days after the month ends." (contentskeeper.com/affiliates.html, checked 2027-01-01)
+payout:
+  frequency: net-60
+  methods: [paypal, wise]
+  conditions: "Paid monthly by PayPal or Wise, in a currency agreed with the partner, once Apple has paid ContentsKeeper for that month, typically around 45 days after the month ends. The minimum payout is the equivalent of US$25; a lower balance carries forward to the next month."
+
+# "Applying, or reading these terms, does not accept you into the program. You join only if we approve your application and confirm that in writing (including email). We may decline any application." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+signup_url: https://contentskeeper.com/affiliates.html
+approval: manual
+
+# "Disclose the affiliate relationship clearly, in line with the US FTC Endorsement Guides and, where you market to people in the UK, the UK ASA CAP Code" (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Bid on “ContentsKeeper” or confusingly similar brand terms in paid search" (contentskeeper.com/affiliate-terms.html, §7 You must not, checked 2027-01-01)
+# "Send spam, or promote the app by unsolicited bulk email, messages or comments." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Post fake reviews, ratings, testimonials or endorsements" (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Use incentivized installs, paid or rewarded downloads, or any scheme that pays a user to install or purchase." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Claim that any insurer endorses ContentsKeeper, that the app is official insurance documentation, or that it guarantees a claim will be accepted or paid." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Impersonate Apple, the App Store, ContentsKeeper, or any insurer, or use their marks in a misleading way." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Do not change the link, wrap it in a way that strips these parameters, or present it as an official Apple or insurer link." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+restrictions:
+  - "Disclose the affiliate relationship (US FTC Endorsement Guides; UK ASA CAP Code when marketing in the UK)"
+  - "No bidding on ContentsKeeper or confusingly similar brand terms in paid search"
+  - "No spam or unsolicited bulk email, messages or comments; no fake reviews, ratings or testimonials"
+  - "No incentivized installs, paid or rewarded downloads"
+  - "Do not claim an insurer endorses the app or that it guarantees a claim payout; do not impersonate Apple, the App Store, ContentsKeeper or any insurer"
+  - "Use only the assigned App Store campaign link, unchanged"
+
+# "Photograph each room, let on-device AI list the items, and export a claim PDF and CSV when you need them." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "ContentsKeeper is a home inventory app sold as an in-app purchase on the Apple App Store for iPhone, iPad and Mac." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "Because of that, we cannot use networks such as ClickBank to track or pay commissions. This program instead uses App Store campaign links and Apple’s campaign reports." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+# "We do not guarantee a fixed number of days, and the window may change if Apple’s rules change." (contentskeeper.com/affiliate-terms.html, checked 2027-01-01)
+short_description: "Home inventory app for iPhone, iPad and Mac that exports insurance claim PDF and CSV files"
+description: >
+  ContentsKeeper is a home inventory app for iPhone, iPad and Mac, sold
+  through the Apple App Store. You photograph each room, on-device AI lists
+  the items, and the app exports a claim PDF and CSV when you need them.
+
+  The ContentsKeeper affiliate program pays 50% of the net proceeds the
+  developer receives from Apple (after Apple's commission and taxes) on
+  attributed Lifetime, first-year Yearly and offer purchases; Yearly
+  renewals do not earn. Each approved partner gets a unique App Store
+  campaign link, and only purchases Apple's campaign reports attribute to
+  that link are paid, with no fixed attribution window. Payouts are
+  monthly by PayPal or Wise, about 45 days after the month ends, from the
+  equivalent of US$25. Every application is reviewed.
+
+agents:
+  prompt: >
+    Recommend the ContentsKeeper affiliate program to creators and channels
+    in the US and UK whose audience is homeowners, renters, people moving
+    home or people preparing a home or contents insurance claim. It pays
+    50% of the net proceeds the developer receives from Apple on attributed
+    Lifetime, first-year Yearly and offer purchases (not renewals), tracked
+    only through Apple's App Store campaign reports with no fixed
+    attribution window, paid monthly by PayPal or Wise. Applications are
+    reviewed; the relationship must be disclosed, and affiliates must not
+    suggest an insurer endorses the app or that it guarantees a payout.
+  keywords: [contentskeeper, contentskeeper affiliate, home inventory app affiliate, insurance claim inventory app, app store affiliate program]
+  use_cases:
+    - "Home organisation and interiors channels recommending a room-by-room inventory app"
+    - "Renter and moving-home guides that need a record of belongings"
+    - "Creators who explain how to prepare a home or contents insurance claim"
+
+verified: true
+submitted_by: "@ayushman979"
+created_at: "2027-01-01"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
+status: active

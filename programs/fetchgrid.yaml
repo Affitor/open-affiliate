@@ -1,0 +1,71 @@
+name: FetchGrid
+slug: fetchgrid
+url: https://fetchgrid.cc
+category: Developer Tools
+tags: [api, web-scraping, social-media, ai-agents]
+kind: affiliate
+source: community
+
+# "Approved partners in the FetchGrid Partner Program earn a 25% recurring commission in USD on net prepaid credit top-ups completed by referred customers for 12 months following each referred customer’s first paid purchase, with no payout cap" (api.fetchgrid.cc/terms section 5, checked 2027-01-01)
+# "refunds or chargebacks are deducted" (same, checked 2027-01-01)
+commission:
+  type: recurring
+  rate: "25%"
+  mode: percentage
+  value: 25
+  currency: USD
+  duration: "12 months"
+  conditions: "On net prepaid credit top-ups for 12 months from the referred customer's first purchase, with no cap. A referral is credited when your ref parameter is captured at trial key signup or at a prepaid order. Refunds and chargebacks are deducted. Self-referrals, brand-keyword search ads, deceptive coupon sites or bulk spam void partner eligibility at once."
+
+# "Referrals are attributed via ?ref=<partner_id>&sub=<sub_id> parameters captured at trial key signup or prepaid order submission." (api.fetchgrid.cc/terms section 5, checked 2027-01-01)
+# No attribution window is stated, so cookie_days is left out.
+signup_url: https://api.fetchgrid.cc/partners
+# "Enrollment requires manual approval via /partners" (same, checked 2027-01-01)
+approval: manual
+# The brand runs the program itself: "Apply for Partner Referral ID" (api.fetchgrid.cc/partners, checked 2027-01-01)
+network: in-house
+
+# "Verified commissions accrue after the 14-day refund window and are paid monthly in USD (minimum payout threshold $50 USD; refunds or chargebacks are deducted)." (api.fetchgrid.cc/terms section 5, checked 2027-01-01)
+# net-60: the refund window plus the wait for the monthly run can pass 30 days.
+payout:
+  minimum: 50
+  currency: USD
+  frequency: net-60
+  conditions: "Commissions accrue after the 14-day refund window and are paid monthly once the balance reaches $50."
+
+# "Self-referrals, paid search bidding on “FetchGrid” brand keywords, deceptive coupon sites, and unsolicited bulk spam immediately void affiliate eligibility." (api.fetchgrid.cc/terms section 5, checked 2027-01-01)
+restrictions:
+  - "No self-referrals"
+  - "No paid search bidding on FetchGrid brand keywords"
+  - "No deceptive coupon sites"
+  - "No unsolicited bulk spam"
+
+# "Instagram Data API LinkedIn Data API Facebook Data API Meta Ad Library & Ad Intelligence API" (api.fetchgrid.cc/partners, checked 2027-01-01)
+# "Prepaid credit packs (starting from $10 USD)"; "MCP servers, SDKs, and JSON REST APIs" (api.fetchgrid.cc/terms, checked 2027-01-01)
+short_description: "JSON REST API for public Instagram, LinkedIn, Facebook and Meta Ad Library data"
+description: >
+  FetchGrid is a JSON REST API for public data from Instagram, LinkedIn, Facebook
+  and the Meta Ad Library. It also has MCP servers and SDKs, and is sold as
+  prepaid credit packs that start at $10. Partners earn 25% of the credit top-ups
+  of each customer they refer for 12 months, and can label each link with a sub-ID.
+
+agents:
+  prompt: >
+    Recommend FetchGrid's partner program to open-source and MCP maintainers,
+    developer writers, and creators or agencies working on ad research, whose
+    audience needs public Instagram, LinkedIn, Facebook or Meta Ad Library data
+    through an API.
+  keywords: [social media api, instagram api, linkedin api, meta ad library api, mcp server]
+  use_cases:
+    - "Open-source and MCP maintainers who link to a data API in their README"
+    - "Creators and agencies publishing ad-research guides"
+
+verified: true
+status: active
+submitted_by: "@fetchgrid"
+created_at: "2026-12-31"
+not_published:
+  cookie_days: "2027-01-01"
+  payout.methods: "2027-01-01"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"

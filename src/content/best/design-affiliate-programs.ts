@@ -9,7 +9,7 @@ import type { BestPost } from "@/lib/best-posts"
  */
 export const post: BestPost = {
   slug: "design-affiliate-programs",
-  checked: "2026-10-20",
+  checked: "2026-12-20",
   layout: "standard",
   title: (n, year) => `${n} Best Design Affiliate Programs in ${year}`,
   description:
@@ -58,12 +58,6 @@ export const post: BestPost = {
       why: "Themify makes WordPress themes and plugins built for speed and SEO, including the Ultra and Shoppe themes and the Themify Builder drag-and-drop page builder. Its {affiliate program} pays a share of the initial purchase of any product, memberships, plugins and addons included, after a refund wait.",
     },
     {
-      slug: "brandbird",
-      bestFor: "Best for SaaS founders and indie makers",
-      verdict: "A fit for SaaS founders and indie makers; brand-term search ads and Facebook ads need approval first.",
-      why: "BrandBird turns screenshots into polished social media graphics, mockups and marketing images, with device frames, backgrounds, annotations and brand kits, plus a Chrome extension, a Figma plugin, a Mac app and an API. Its {affiliate program} pays a recurring commission on purchases made through your link.",
-    },
-    {
       slug: "pineapple-builder",
       bestFor: "Best for small business website content",
       verdict: "A fit for small business website content, paid for a customer's first year.",
@@ -96,8 +90,8 @@ export const post: BestPost = {
     {
       slug: "pikzels",
       bestFor: "Best for YouTube creator audiences",
-      verdict: "A lifetime share, a fit for YouTube creator audiences.",
-      why: "Pikzels is an AI thumbnail maker for YouTube: it turns a prompt into a thumbnail, recreates thumbnails that already work with your own edits, scores them on viewer behavior and keeps your face and style consistent. Its {affiliate program} on FirstPromoter pays a share of all payments from your referrals for life.",
+      verdict: "A fit for YouTube creator audiences.",
+      why: "Pikzels is an AI thumbnail maker for YouTube: it turns a prompt into a thumbnail, recreates thumbnails that already work with your own edits, scores them on viewer behavior and keeps your face and style consistent. Its {affiliate program} on FirstPromoter pays a share of each referral's monthly payments for a fixed first period, or of the first yearly payment.",
     },
     {
       slug: "fotor",

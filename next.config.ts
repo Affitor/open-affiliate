@@ -11,12 +11,6 @@ export const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  // Ensure the embed bundle is packaged into the deployment so /embed.js works
-  // on Vercel. The route in src/app/embed.js/route.ts reads this file at
-  // request time.
-  outputFileTracingIncludes: {
-    "/embed.js": ["./apps/embed/dist/**"],
-  },
   // PostHog reverse proxy: serve analytics from our own domain via /_ph so
   // ad-blockers don't strip it. instrumentation-client.ts sets api_host:"/_ph".
   // US Cloud splits static assets onto us-assets.i.posthog.com.

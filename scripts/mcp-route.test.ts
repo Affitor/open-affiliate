@@ -2,8 +2,7 @@
  * The hosted MCP route's metadata, tools, resource, CORS and flood guard,
  * plus stdio metadata parity. No external requests or local Next build.
  *
- * Run with `npx tsx --test --test-force-exit scripts/mcp-route.test.ts`: the
- * MCP route keeps a timer alive (see no-program.test.ts).
+ * Run with `npx tsx --test scripts/mcp-route.test.ts`.
  *
  * The limiter's window is module state. Tests that call withinLimit freeze
  * Date.now at a time of their own, later than any earlier test's, so each one
@@ -14,6 +13,7 @@ import { mock, test } from "node:test"
 import { setFlagsFromString } from "node:v8"
 import { runInNewContext } from "node:vm"
 import { readFileSync, existsSync } from "node:fs"
+import { PassThrough } from "node:stream"
 import { resolve } from "node:path"
 import { z } from "zod"
 import ts from "typescript"
@@ -29,8 +29,9 @@ import {
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js"
 import { AjvJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/ajv"
-import { clientAddress, createMcpRoute, withinLimit } from "../src/lib/mcp-route"
-import { categories, livePrograms, programs, termsConfirmed } from "../src/lib/programs"
+import { clientAddress, createMcpRoute, registerTools, withinLimit } from "../src/lib/mcp-route"
+import { categories, livePrograms, programs, searchPrograms as searchServer, termsConfirmed } from "../src/lib/programs"
+import { searchPrograms as searchPage } from "../src/lib/client-programs"
 import { apiProgram } from "../src/lib/no-program"
 import { programMd } from "./generate-md"
 import { restGetProgram } from "./surface-test-helpers"
@@ -59,12 +60,12 @@ function from(address: string): Request {
 
 test("preflight allows mcp-protocol-version, which the SDK sends after initialize", () => {
   for (const base of ["", "/api"]) {
-    const res = createMcpRoute(base).OPTIONS()
+    const res = createMcpRoute().OPTIONS()
     assert.equal(res.status, 204)
     const allowed = (res.headers.get("access-control-allow-headers") ?? "")
       .split(",")
       .map((h) => h.trim().toLowerCase())
-    for (const h of ["content-type", "authorization", "accept", "mcp-protocol-version"]) {
+    for (const h of ["content-type", "authorization", "accept", "mcp-protocol-version", "mcp-method", "mcp-name"]) {
       assert.ok(allowed.includes(h), `${base}/mcp preflight is missing ${h}: ${allowed}`)
     }
     assert.equal(res.headers.get("access-control-expose-headers"), "Retry-After")
@@ -146,7 +147,7 @@ const TITLES = {
 
 /** Exercise the real handler and decode either JSON or Streamable HTTP SSE. */
 function rpcClient(base: string, submissions?: () => SubmissionDeps | null, headers: Record<string, string> = {}) {
-  const route = submissions ? createMcpRoute(base, submissions) : createMcpRoute(base)
+  const route = submissions ? createMcpRoute(submissions) : createMcpRoute()
   let id = 0
   return async <T>(method: string, params: Record<string, unknown>, schema: z.ZodType<T>): Promise<T> => {
     const res = await route.POST(new Request(`https://openaffiliate.dev${base}/mcp`, {
@@ -235,6 +236,49 @@ for (const base of ["", "/api"]) {
     assert.match(slugDescription, /slug.*search_programs/)
     assert.match(slugDescription, /program URL/)
     assert.match(slugDescription, /[Aa]liases resolve/)
+  })
+
+  test(`${base}/mcp search returns what the API and the page return, in the same order`, async () => {
+    const rpc = rpcClient(base)
+    const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+    for (const query of [undefined, "php", "AI video tools", "AI code", "Windows apps", "lifetime cookie"]) {
+      for (const verified of [undefined, true]) {
+        const result = await rpc("tools/call", { name: "search_programs", arguments: { query, verified_only: verified } }, CallToolResultSchema)
+        const found = slugs(result.structuredContent!.programs as { slug: string }[])
+        const label = `${query}${verified ? ", verified only" : ""}`
+        assert.ok(found === slugs(searchServer({ query, verified })), `${label}: MCP and API`)
+        assert.ok(found === slugs(searchPage({ query, verified })), `${label}: MCP and page`)
+      }
+      const typed = await rpc("tools/call", { name: "search_programs", arguments: { query, commission_type: "recurring" } }, CallToolResultSchema)
+      assert.ok(slugs(typed.structuredContent!.programs as { slug: string }[]) === slugs(searchServer({ query, commissionType: "recurring" })), `${query}, recurring only`)
+    }
+  })
+
+  test(`${base}/mcp search with a number or a sign matches only as typed, in registry order, without sorting`, async (t) => {
+    const rpc = rpcClient(base)
+    const slugs = (ps: { slug: string }[]) => ps.map((p) => p.slug).join(" ")
+    let sorted = 0
+    // The results keep registry order, so putting every program in score order first would be wasted work.
+    const sort = Array.prototype.sort
+    t.after(() => { Array.prototype.sort = sort })
+    Array.prototype.sort = function (this: unknown[], compare) {
+      if (this.length > 100 && (this[0] as { slug?: string } | null)?.slug) sorted++
+      return sort.call(this, compare)
+    } as typeof sort
+    for (const query of ["20% to 25%", "20%", "10", "video 30% commission", "90-day cookie", "ai-free tools", "c++ platform", "c# platform", "ai-platform"]) {
+      for (const verified of [undefined, true]) {
+        const result = await rpc("tools/call", { name: "search_programs", arguments: { query, verified_only: verified } }, CallToolResultSchema)
+        const want = livePrograms.filter((p) => (!verified || p.verified) && [p.name, p.shortDescription, p.category, ...p.tags].some((text) => text.toLowerCase().includes(query)))
+        assert.ok(slugs(result.structuredContent!.programs as { slug: string }[]) === slugs(want), `${query}${verified ? ", verified only" : ""}`)
+      }
+      const typed = await rpc("tools/call", { name: "search_programs", arguments: { query, commission_type: "recurring" } }, CallToolResultSchema)
+      const want = livePrograms.filter((p) => p.commission.type === "recurring" && [p.name, p.shortDescription, p.category, ...p.tags].some((text) => text.toLowerCase().includes(query)))
+      assert.ok(slugs(typed.structuredContent!.programs as { slug: string }[]) === slugs(want), `${query}, recurring only`)
+    }
+    const inAi = await rpc("tools/call", { name: "search_programs", arguments: { query: "20%", category: "AI" } }, CallToolResultSchema)
+    const wantAi = livePrograms.filter((p) => p.category === "AI" && [p.name, p.shortDescription, ...p.tags].some((text) => text.includes("20%")))
+    assert.ok(wantAi.length > 0 && slugs(inAi.structuredContent!.programs as { slug: string }[]) === slugs(wantAi), "20%, AI only")
+    assert.equal(sorted, 0)
   })
 
   test(`${base}/mcp describes every output-schema property, including nested terms and alternatives`, async () => {
@@ -526,6 +570,213 @@ test("submit_program queues through the shared service, takes the IP from the re
   const disabled = await off("tools/call", { name: "submit_program", arguments: { programUrl: "https://brand.com/" } }, CallToolResultSchema)
   assert.equal(disabled.isError, true)
   assert.match(JSON.stringify(disabled.content), /not enabled/)
+})
+
+test("a body over 256 KB is refused with 413, declared or streamed, and a batch over 100 messages with 400", async () => {
+  const { POST } = createMcpRoute()
+  const send = (body: BodyInit, headers: Record<string, string> = {}) =>
+    POST(new Request("https://openaffiliate.dev/mcp", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...headers },
+      body,
+      duplex: "half",
+    } as RequestInit))
+  const call = (pad = "") => ({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_categories", arguments: {}, _meta: { pad } } })
+  const big = JSON.stringify(call("x".repeat(256 * 1024)))
+
+  const declared = await send("{}", { "content-length": String(256 * 1024 + 1) })
+  assert.equal(declared.status, 413)
+  assert.equal(declared.headers.get("access-control-allow-origin"), "*")
+
+  // No content-length: the count of bytes read decides, and reading stops there.
+  let pulled = 0
+  let cancelled = false
+  const endless = new ReadableStream<Uint8Array>({
+    cancel() {
+      cancelled = true
+    },
+    pull(c) {
+      pulled++
+      c.enqueue(new Uint8Array(64 * 1024).fill(32))
+    },
+  })
+  assert.equal((await send(endless)).status, 413)
+  assert.ok(pulled < 10, `read ${pulled} chunks of an endless body`)
+  assert.ok(cancelled, "the rest of the body is cancelled, not left open")
+  assert.equal((await send(big)).status, 413)
+
+  // Exactly at the limit still works, one byte more does not.
+  const room = 256 * 1024 - JSON.stringify(call()).length
+  assert.equal((await send(JSON.stringify(call("x".repeat(room))))).status, 200)
+  assert.equal((await send(JSON.stringify(call("x".repeat(room + 1))))).status, 413)
+
+  // A method that is not supported is answered without waiting for its body.
+  const waiting = new Request("https://openaffiliate.dev/mcp", { method: "DELETE", body: new ReadableStream(), duplex: "half" } as RequestInit)
+  assert.equal((await createMcpRoute().DELETE(waiting)).status, 405)
+  assert.equal((await send(JSON.stringify(Array.from({ length: 101 }, () => call())))).status, 400)
+})
+
+/** The envelope a 2026-07-28 client puts on every request. */
+const META = {
+  "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+  "io.modelcontextprotocol/clientInfo": { name: "mcp-route-test", version: "1.0.0" },
+  "io.modelcontextprotocol/clientCapabilities": {},
+}
+
+/** Submissions into memory, with everything a real submit needs. */
+function memoryDeps(): { store: ReturnType<typeof memoryStore>; secret: string; deps: SubmissionDeps } {
+  const store = memoryStore()
+  const secret = "k".repeat(40)
+  return {
+    store,
+    secret,
+    deps: {
+      store,
+      secret,
+      programsOnDomain: () => [],
+      reportUrl: () => null,
+      verifyTurnstile: async () => ({ success: true, hostname: "openaffiliate.dev", action: "submit-program" }),
+    },
+  }
+}
+
+test("a body that fails, or a client that leaves before it is complete, gets a CORS answer and writes nothing", async () => {
+  const { store, deps } = memoryDeps()
+  const { POST } = createMcpRoute(() => deps)
+  const send = (body: ReadableStream<Uint8Array>, signal?: AbortSignal) =>
+    POST(new Request("https://openaffiliate.dev/mcp", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+      body,
+      signal,
+      duplex: "half",
+    } as RequestInit))
+  const submit = new TextEncoder().encode(JSON.stringify({
+    jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "submit_program", arguments: { programUrl: "https://gone.com/partners" } },
+  }))
+  const answered = (res: Response, status: number) => {
+    assert.equal(res.status, status)
+    assert.equal(res.headers.get("access-control-allow-origin"), "*")
+  }
+
+  answered(await send(new ReadableStream({ start: (c) => c.error(new Error("socket closed")) })), 400)
+
+  // Over the limit, from a stream whose cancel fails or never settles: still a 413.
+  for (const cancel of [() => Promise.reject(new Error("no")), () => new Promise<void>(() => {})]) {
+    answered(await send(new ReadableStream({ pull: (c) => c.enqueue(new Uint8Array(300 * 1024)), cancel })), 413)
+  }
+
+  // The whole call has arrived but the body has not ended when the client leaves.
+  const leaving = new AbortController()
+  let socket: ReadableStreamDefaultController<Uint8Array> | undefined
+  const pending = send(new ReadableStream({ start: (c) => { socket = c; c.enqueue(submit) } }), leaving.signal)
+  // As a real socket does, the timer keeps the open stream reachable: without
+  // that, garbage collection can take the request before the abort reaches it.
+  setTimeout(() => { leaving.abort(); assert.ok(socket) }, 20)
+  answered(await pending, 499)
+  answered(await send(new ReadableStream({ start: (c) => { c.enqueue(submit); c.close() } }), AbortSignal.abort()), 499)
+  assert.equal(store.rows.length, 0)
+
+  // The client leaves in the tick a Node body ends: answered, and nothing thrown afterwards.
+  const uncaught: unknown[] = []
+  const caught = (e: unknown) => uncaught.push(e)
+  process.on("uncaughtException", caught)
+  try {
+    const node = new PassThrough()
+    const leavingAtEnd = new AbortController()
+    const req = new Request("https://openaffiliate.dev/mcp", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+      body: node,
+      signal: leavingAtEnd.signal,
+      duplex: "half",
+    } as unknown as RequestInit)
+    const res = POST(req)
+    node.write(submit)
+    await new Promise((done) => setTimeout(done, 20))
+    leavingAtEnd.abort()
+    node.end()
+    answered(await res, 499)
+    await new Promise((done) => setTimeout(done, 20))
+    assert.equal(req.body!.locked, false, "the body's reader is released")
+  } finally {
+    process.off("uncaughtException", caught)
+  }
+  assert.deepEqual(uncaught, [])
+  assert.equal(store.rows.length, 0)
+
+  // Control: the same call, completed, is written.
+  answered(await send(new ReadableStream({ start: (c) => { c.enqueue(submit); c.close() } })), 200)
+  assert.equal(store.rows.length, 1)
+})
+
+test("submit_program without an HTTP request is refused: it has no Origin or address to check", async () => {
+  const { store, deps } = memoryDeps()
+  const callbacks = new Map<string, (args: unknown, ctx: unknown) => Promise<CallToolResult>>()
+  registerTools({
+    registerTool: (name: string, _config: unknown, callback: never) => callbacks.set(name, callback),
+    registerResource: () => {},
+  } as never, () => deps)
+  for (const ctx of [{}, { http: {} }]) {
+    const refused = await callbacks.get("submit_program")!({ programUrl: "https://brand.com/partners" }, ctx)
+    assert.equal(refused.isError, true)
+    assert.match(JSON.stringify(refused.content), /server_error/)
+  }
+  assert.equal(store.rows.length, 0)
+})
+
+test("the 2026-07-28 protocol serves the same tools, and submit_program keeps its Origin check and per-address hash there", async () => {
+  const { store, secret, deps } = memoryDeps()
+  const { POST } = createMcpRoute(() => deps)
+  const call = async (name: string, args: Record<string, unknown>, headers: Record<string, string> = {}) => {
+    const res = await POST(new Request("https://openaffiliate.dev/mcp", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        accept: "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "tools/call",
+        "mcp-name": name,
+        ...headers,
+      },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: {
+          name,
+          arguments: args,
+          _meta: META,
+        },
+      }),
+    }))
+    assert.equal(res.status, 200)
+    return CallToolResultSchema.parse(JSON.parse(await res.text()).result)
+  }
+  const listed = await call("list_categories", {})
+  assert.equal((listed.structuredContent!.categories as unknown[]).length, categories.length)
+
+  const blocked = await call("submit_program", { programUrl: "https://cross.com/" }, { origin: "https://evil.example", "x-forwarded-for": "198.51.100.90" })
+  assert.equal(blocked.isError, true)
+  assert.match(JSON.stringify(blocked.content), /cross_origin/)
+  assert.equal(store.rows.length, 0)
+
+  const queued = await call("submit_program", { programUrl: "https://brand.com/partners" }, { "x-forwarded-for": "198.51.100.91, 10.0.0.1" })
+  assert.notEqual(queued.isError, true, JSON.stringify(queued.content))
+  assert.equal(store.rows[0].ip_hash, hashIp(secret, "198.51.100.91"))
+
+  // No listen streams: nothing here changes while a client waits.
+  const listen = await POST(new Request("https://openaffiliate.dev/mcp", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+      "mcp-protocol-version": "2026-07-28",
+      "mcp-method": "subscriptions/listen",
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "subscriptions/listen", params: { notifications: {}, _meta: META } }),
+  }))
+  assert.match(await listen.text(), /Subscription limit reached/)
 })
 
 test("every agent-facing doc tells agents they can submit, and none says MCP cannot", () => {

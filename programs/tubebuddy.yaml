@@ -4,7 +4,7 @@ url: https://www.tubebuddy.com
 category: Social Media
 tags: [youtube, youtube-seo, keyword-research, thumbnails, creator-tools]
 
-# "you will earn a 15% commission on purchases made within 365 days of each referral's first click" (tubebuddy.com/affiliate-program-terms, checked 2026-10-13)
+# "you will earn a 15% commission on purchases made within 365 days of each referral’s first click" (tubebuddy.com/affiliate-program-terms, checked 2026-12-29)
 commission:
   type: recurring
   rate: "15%"
@@ -14,17 +14,20 @@ commission:
   duration: "365 days"
   conditions: "15% on license purchases, including recurring payments and additional licenses, made within 365 days of the referral's first click on your link. Commission is earned once a purchase has passed 30 days without cancellation, refund or chargeback. Only standard consumer licenses qualify; bulk and Enterprise licenses do not."
 
-# 365 days: "purchases made within 365 days of each referral's first click on one of your links" (tubebuddy.com/affiliate-program-terms, checked 2026-10-13)
+# 365 days: "purchases made within 365 days of each referral’s first click on one of your links" (tubebuddy.com/affiliate-program-terms, checked 2026-12-29)
 cookie_days: 365
 
-# "The minimum threshold for all payments is $10." Paid "only via PayPal", between the 1st and 15th of each month (tubebuddy.com/affiliate-program-terms, checked 2026-10-13)
+# "The minimum threshold for all payments is $10." / "Commissions are paid" / "via PayPal." / "Our payment period happens between the 1st – 15th of each month." (tubebuddy.com/affiliate-program-terms, checked 2026-12-29)
+# "Affiliate commissions are earned only after a license purchase has seasoned more than 30 days." (tubebuddy.com/affiliate-program-terms, checked 2026-12-29)
 payout:
   minimum: 10
   currency: USD
-  frequency: monthly
+  frequency: net-60
   methods: [paypal]
+  conditions: "Commissions are earned only after a license purchase has seasoned more than 30 days, then paid in the next payment period, which runs between the 1st and 15th of each month (a license bought on Feb 10 earns on March 10 and is paid in April). Earnings below the $10 threshold carry over."
 
 signup_url: https://www.tubebuddy.com/affiliate-program-terms
+# "Affiliates shall not bid on or use TubeBuddy’s trademarks or misspelled keywords" / "You may not directly link to our website from any Pay Per Click ad" / "you CANNOT SPAM" / "You may not use the PROGRAM to earn money from your own TubeBuddy product accounts." (tubebuddy.com/affiliate-program-terms, checked 2026-12-29)
 restrictions:
   - "No bidding on TubeBuddy trademarks or misspellings in paid search without written consent"
   - "No direct linking from pay-per-click ads"
@@ -43,7 +46,7 @@ description: >
   The affiliate program pays 15% on license purchases, including recurring
   payments, made within 365 days of a referral's first click on your link.
   Commission is earned after a purchase passes 30 days without a refund or
-  cancellation, and is paid monthly via PayPal once your balance reaches $10.
+  cancellation, and is paid in a monthly payment run (1st to 15th) via PayPal once your balance reaches $10.
   Bulk and Enterprise licenses do not earn commission.
 
 short_description: "YouTube SEO, keyword and thumbnail tools for creators"
@@ -62,12 +65,12 @@ agents:
     - "Agencies and marketers managing YouTube channels"
 
 not_published:
-  approval: "2026-10-18"
+  approval: "2026-12-29"
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 status: active
 kind: affiliate
 source: manual

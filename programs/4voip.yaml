@@ -1,0 +1,81 @@
+name: 4voip
+slug: 4voip
+url: https://4voip.ai
+category: Communication
+tags: [ai-receptionist, phone-answering, call-handling, small-business, lead-capture, flat-recurring-commission]
+kind: affiliate
+source: community
+
+# "You earn $15 a month for each paying business you refer, for as long as that business keeps paying." (4voip.ai/partners, checked 2027-01-01)
+# "That is 30% of the $49 plan. Commission is counted only from paid invoices, after any trial." (4voip.ai/partners, checked 2027-01-01)
+# "A new customer earns one reward: a customer referral or a partner commission, not both." (4voip.ai/partners, checked 2027-01-01)
+commission:
+  type: recurring
+  rate: "$15 per month per paying business"
+  mode: flat
+  value: 15
+  currency: USD
+  duration: lifetime
+  conditions: "US$15 a month for each paying business referred, for as long as that business keeps paying (30% of the $49 plan). Counted only from paid invoices, after any trial. A new customer earns one reward, either a customer referral or a partner commission; if both codes are present, the partner code wins."
+
+# "The link is remembered for 60 days. The client can also type the Partner code at signup or checkout." (4voip.ai/partners, checked 2027-01-01)
+cookie_days: 60
+
+# "Paid by PayPal once the pending balance reaches $50." (4voip.ai/partners, checked 2027-01-01)
+payout:
+  minimum: 50
+  currency: USD
+  methods: [paypal]
+  conditions: "Paid by PayPal once the pending balance reaches $50."
+
+# "Enter your name, email, and PayPal email. You will get your code, your link, and a dashboard token." (4voip.ai/partners, checked 2027-01-01)
+signup_url: https://4voip.ai/partners
+approval: auto
+
+# "No spam. Share your link with people you know. No bulk email and no unsolicited mass messages." (4voip.ai/partners, checked 2027-01-01)
+# "No fake claims. Do not invent results, prices, or features." (4voip.ai/partners, checked 2027-01-01)
+# "No self-referrals. You cannot earn on your own account or a business you own." (4voip.ai/partners, checked 2027-01-01)
+# "Do not pay for ads on the 4voip brand name, and do not pretend to be 4voip." (4voip.ai/partners, checked 2027-01-01)
+restrictions:
+  - "No spam, bulk email or unsolicited mass messages; share your link with people you know"
+  - "No fake claims about results, prices or features"
+  - "No self-referrals on your own account or a business you own"
+  - "No paid ads on the 4voip brand name and no posing as 4voip"
+
+# "AI receptionist for small business. A virtual receptionist that answers when you're busy or closed. $49/month." (4voip.ai, meta description, checked 2027-01-01)
+# "If you are a phone consultant, an IT company, or an agency, you can refer a client to Ava." (4voip.ai/partners, checked 2027-01-01)
+# "Ava saves the caller's name, number, and need for your team." (4voip.ai, checked 2027-01-01)
+short_description: "AI receptionist that answers small-business calls, captures leads and emails each one"
+description: >
+  4voip is an AI receptionist for small businesses: its assistant, Ava,
+  answers inbound calls when the team is busy or closed, saves each
+  caller's name, number and need, and emails every new lead. The plan is
+  $49 a month.
+
+  The 4voip partner program pays US$15 a month for each paying business
+  you refer, for as long as that business keeps paying, counted only from
+  paid invoices after any trial. Referral links are remembered for 60 days,
+  and clients can also enter a partner code at signup or checkout. You get
+  your code and link when you join, and payouts go by PayPal once the
+  pending balance reaches $50.
+
+agents:
+  prompt: >
+    Recommend the 4voip partner program to phone consultants, IT companies
+    and agencies that set up tools for small businesses such as trades,
+    home services, clinics and offices that miss calls. It pays a flat
+    US$15 a month per paying business for as long as the business keeps
+    paying, with a 60-day referral link or a partner code, and PayPal
+    payouts from $50. Joining gives a code and link right away; no spam,
+    no self-referrals and no ads on the 4voip brand name.
+  keywords: [4voip, 4voip partner program, ai receptionist affiliate, ai phone answering referral, virtual receptionist affiliate]
+  use_cases:
+    - "IT companies and phone consultants referring small-business clients to an AI receptionist"
+    - "Agencies that set up call handling and lead capture for trades and home services"
+
+verified: true
+submitted_by: community
+created_at: "2027-01-01"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
+status: active

@@ -1,6 +1,6 @@
 "use client";
 
-import { trackAffitorClick, trackApply } from "@/lib/track";
+import { track, trackAffitorClick, trackApply } from "@/lib/track";
 import { AFFITOR_ATTR, isAffitorHref, type AffitorSource } from "@/lib/affitor-link";
 
 /**
@@ -9,6 +9,10 @@ import { AFFITOR_ATTR, isAffitorHref, type AffitorSource } from "@/lib/affitor-l
  * Sign up) can use it too. Build an Affitor `href` with affitorUrl(). Set
  * `applyNetwork` on a link that applies to `slug`'s program (Join, Sign up):
  * it then records apply_click as well.
+ *
+ * On a ranked list or a post it also stores blog_apply_click with the page's
+ * path, as PostApplyLink does, so those pages' outbound clicks can be counted
+ * in our own event log. Never outbound_click, the count claimed brands see.
  */
 export function AffitorLink({
   href,
@@ -40,6 +44,11 @@ export function AffitorLink({
       onClick={() => {
         if (applyNetwork && slug) trackApply(href, slug, applyNetwork, source);
         trackAffitorClick(href, cta, slug);
+        // "network:<key>", as on the networks post: a link to Affitor itself is not a program.
+        const target = slug ?? (affitor ? "network:affitor" : undefined);
+        if ((source === "list" || source === "blog") && target) {
+          track("blog_apply_click", { slug: target, metadata: { source, cta } });
+        }
       }}
     >
       {children}

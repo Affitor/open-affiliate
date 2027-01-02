@@ -5,6 +5,7 @@ category: Marketing
 tags:
   - marketing
   - saas
+# "You’ll earn a recurring 20% commission on all payments collected from referred accounts during their first 12 months as customers." (affiliates.smtp2go.com, checked 2026-12-29)
 commission:
   type: recurring
   rate: "20%"
@@ -13,17 +14,20 @@ commission:
   currency: USD
   duration: "12 months"
   conditions: "Recurring 20% of all payments from referred accounts during their first 12 months as customers."
+# "We use 90 day cookies to track your referrals." (affiliates.smtp2go.com, checked 2026-12-29)
 cookie_days: 90
 attribution: last-click
 tracking_method: cookie
 payout:
   currency: USD
+  # "At the end of each month, your rewards are calculated and available for cash out the following month." / "Payments are made via PayPal, Stripe, or an alternative method for non-PayPal regions." (affiliates.smtp2go.com, checked 2026-12-29)
   frequency: monthly
   methods:
   - paypal
   - stripe
   conditions: The affiliate page describes monthly PayPal or Stripe withdrawals, verified and available in the month after the commission is earned; its example releases February earnings on March 16.
 signup_url: https://affiliates.smtp2go.com/
+# "Affiliates must not use any pay-per-click advertising for the direct purposes of promoting SMTP2GO." / "Affiliates must not promote SMTP2GO on Reddit or other public forums." / "Affiliates must not display the SMTP2GO website using an iFrame or similar" (affiliates.smtp2go.com/affiliate/terms, checked 2026-12-29)
 restrictions:
 - Do not use PPC advertising to promote SMTP2GO directly.
 - No coupon websites or websites claiming service discounts or promo codes.
@@ -58,10 +62,10 @@ agents:
 verified: true
 submitted_by: partnerstack-import
 created_at: 2026-04-18
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-29"
+last_verified_at: "2026-12-29"
 kind: affiliate
 source: partnerstack-api
 not_published:
-  payout.minimum: '2026-10-18'
-  approval: '2026-10-18'
+  payout.minimum: '2026-12-29'
+  approval: '2026-12-29'

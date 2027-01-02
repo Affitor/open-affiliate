@@ -23,7 +23,8 @@ import { ProgramCompare, getRelatedPrograms } from "@/components/related-program
 import { ClaimChip } from "@/components/claim-chip";
 import { EarningsCalculator } from "@/components/earnings-calculator";
 import { serializeJsonLd } from "@/lib/json-ld";
-import { seoTitle, seoDescription, buildFaq, programJsonLd, networkName } from "@/lib/program-seo";
+import { buildFaq, programJsonLd, networkName } from "@/lib/program-seo";
+import { pageDescription, pageTitle } from "@/lib/page-copy";
 import { programs, getProgram, byOas, IN_HOUSE, categoryToSlug, confirmedTerms, networkHowToJoin, UNCONFIRMED_NOTE } from "@/lib/programs";
 import { alsoOnAffitor, applyButton } from "@/lib/apply-cta";
 import { outboundUrl } from "@/lib/outbound-link";
@@ -69,8 +70,8 @@ export async function generateMetadata({
   const program = getProgram(slug);
   if (!program) return { title: "Program Not Found" };
 
-  const title = seoTitle(program);
-  const description = seoDescription(program);
+  const title = pageTitle(program);
+  const description = pageDescription(program);
 
   return {
     title,
@@ -172,7 +173,7 @@ export default async function ProgramPage({
     : paused ? "Status unclear" : verified ? null : "Not verified";
   const pausedNote = program.statusNote
     ? `${program.statusNote.replace(/\.?$/, ".")}`
-    : "The signup page is not working right now.";
+    : "No reason is on record.";
 
   // The earnings facts. Each row carries data-term, which the served-page checks read
   // (scripts/unconfirmed-checks.ts): an unverified program renders none of
@@ -182,7 +183,7 @@ export default async function ProgramPage({
   if (methods.length) facts.push({ term: "paid-by", label: "Paid by", value: methods.join(", ") });
   if (approval) facts.push({ term: "approval", label: "Approval", value: approval });
   if (cookie) facts.push({ term: "cookie", label: "Cookie", value: cookie });
-  if (!noProgram) facts.push({ term: "network", label: "Join through", value: joinThrough(program, network) });
+  if (!noProgram) facts.push({ term: "network", label: program.network ? "Join through" : "Network", value: joinThrough(program, network) });
   if (!noProgram && program.marketingMaterials === true) facts.push({ term: "marketing", label: "Marketing kit", value: "Provided" });
 
   // Step details that repeat a term carry data-term too, so the page check sees them (step-*).
@@ -240,7 +241,7 @@ export default async function ProgramPage({
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(programJsonLd(program, faq)),
+          __html: serializeJsonLd(programJsonLd(program, faq, pageDescription(program))),
         }}
       />
 
@@ -290,8 +291,8 @@ export default async function ProgramPage({
         <aside aria-labelledby="earn-heading" className="lg:col-start-2 lg:row-start-1 lg:sticky lg:top-20 self-start rounded-xl border border-border bg-card p-5 mb-10 lg:mb-0">
           {paused && (
             <div className="rounded-xl border border-line-strong bg-sunk p-4 text-sm mb-5">
-              <p className="font-medium">When we last checked, the signup page did not work.</p>
-              <p className="text-muted-foreground mt-1">{pausedNote} The program may have closed or moved; the last known terms below are for reference only.</p>
+              <p className="font-medium">We could not confirm that this program is open.</p>
+              <p className="text-muted-foreground mt-1">{pausedNote} The last known terms below are for reference only.</p>
             </div>
           )}
           <h2 id="earn-heading" className="oa-label">{panelLabel}</h2>

@@ -4,7 +4,7 @@ url: https://blogify.ai
 category: AI
 tags: [ai-writing, ai-blog-writer, video-to-blog, content-repurposing, seo-content]
 
-# "Get paid 40% recurring commission as long as the user stays with us." (blogify.ai/partner-program, checked 2026-10-13)
+# "Get paid 40% recurring commission as long as the user stays with us." (blogify.ai/partner-program, checked 2027-01-01)
 commission:
   type: recurring
   rate: "40%"
@@ -14,24 +14,24 @@ commission:
   duration: lifetime
   conditions: "Paid monthly on each referred customer's subscription for as long as the customer stays. Blogify also runs a separate referral program with a one-time reward per customer; you can join both."
 
-# "60 days cookie period, we pay net 30 and get paid however you want, PayPal, Bank Transfer" (blogify.ai/partner-program, checked 2026-10-13)
+# "60 days cookie period, we pay net 30 and get paid however you want, PayPal, Bank Transfer" (blogify.ai/partner-program, checked 2027-01-01)
 cookie_days: 60
 
-# "we pay net 30 and get paid however you want, PayPal, Bank Transfer" (blogify.ai/partner-program, checked 2026-10-13); payout minimum: not published on blogify.ai/partner-program (checked 2026-10-13)
+# "we pay net 30 and get paid however you want, PayPal, Bank Transfer" (blogify.ai/partner-program, checked 2027-01-01); payout minimum: not published on blogify.ai/partner-program (checked 2027-01-01)
 payout:
   currency: USD
   frequency: net-30
-  # methods: the page says "PayPal, Bank Transfer" but the FirstPromoter portal says "Net 30 Payment & 60 Days cookie." and "Wise/ Bank Transfer" (blogify.firstpromoter.com, checked 2026-10-13); only bank transfer, which both state, is kept
+  # methods: the partner page says "PayPal, Bank Transfer" but the FirstPromoter portal says "Net 30 Payment & 60 Days cookie." and "Wise/ Bank Transfer" (blogify.firstpromoter.com, checked 2026-10-13); only bank transfer, which both state, is kept
   methods: [bank]
 
 signup_url: https://blogify.ai/partner-program/
-# "Once applied, wait no more than 2 business days to get a response." (blogify.ai/partner-program, checked 2026-10-13)
+# "Once applied, wait no more than 2 business days to get a response." (blogify.ai/partner-program, checked 2027-01-01)
 approval: manual
 approval_time: "2 business days"
 
 marketing_materials: true
 dashboard_url: null
-# "Join us in FirstPromoter" (blogify.ai/partner-program, checked 2026-10-13)
+# "Join us in FirstPromoter" (blogify.ai/partner-program, checked 2027-01-01)
 network: firstpromoter
 program_age: null
 
@@ -66,8 +66,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-13"
-last_verified_at: "2026-10-13"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 status: active
 kind: affiliate
 source: manual

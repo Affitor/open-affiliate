@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { livePrograms, programs } from "@/lib/programs";
-import { programsHub } from "@/lib/programs-directory";
+import { directoryGroups, letterLabel, letterPath, programsHub } from "@/lib/programs-directory";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { searchPrograms } from "@/lib/client-programs";
@@ -91,6 +91,13 @@ export default function ProgramsPage() {
           All programs A–Z <ArrowRight className="size-3.5" aria-hidden />
         </Link>
         <span className="font-mono text-xs text-muted-foreground tabular-nums">{livePrograms.length.toLocaleString("en-US")} names on one page</span>
+        <nav aria-label="Programs by first letter" className="flex w-full flex-wrap gap-x-1 font-mono text-xs text-muted-foreground">
+          {directoryGroups(programs).map((g) => (
+            <Link key={g.letter} href={letterPath(g.letter)} prefetch={false} className="grid h-7 min-w-7 place-items-center rounded-md px-1 hover:bg-sunk hover:text-foreground">
+              {letterLabel(g.letter)}
+            </Link>
+          ))}
+        </nav>
       </div>
     </div>
   );

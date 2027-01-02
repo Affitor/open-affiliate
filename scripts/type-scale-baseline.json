@@ -1,9 +1,9 @@
 {
-  "total": 64,
+  "total": 63,
   "files": {
     "src/app/about/page.tsx": 1,
     "src/app/account/account-flow.tsx": 8,
-    "src/app/compare/compare-view.tsx": 8,
+    "src/app/compare/compare-view.tsx": 7,
     "src/app/content-lab/page.tsx": 3,
     "src/app/docs/api/page.tsx": 1,
     "src/app/docs/cli/page.tsx": 1,

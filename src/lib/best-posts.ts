@@ -1,5 +1,5 @@
 import type { AffitorNote } from "@/lib/affitor-link"
-import { countTitle, getBestList, listCommissionText, type BestList } from "./best-lists"
+import { countTitle, getBestList, listCommissionText, listPageTitle, type BestList } from "./best-lists"
 import { commissionUnknown, getProgram, isLive, type Program } from "./programs"
 import { hasNoProgram } from "./no-program"
 import { frequencyLabel } from "./claims/form"
@@ -17,6 +17,7 @@ import { post as designAffiliatePrograms } from "../content/best/design-affiliat
 import { post as salesAffiliatePrograms } from "../content/best/sales-affiliate-programs"
 import { post as hostingAffiliatePrograms } from "../content/best/hosting-affiliate-programs"
 import { post as rewardfulAffiliatePrograms } from "../content/best/rewardful-affiliate-programs"
+import { post as seoAffiliatePrograms } from "../content/best/seo-affiliate-programs"
 
 /**
  * Editorial posts on /best/<slug>. A post is a BestList (its filter, page URL,
@@ -81,6 +82,8 @@ export interface BestPost {
    * counts.
    */
   considered?: (p: Program) => boolean
+  /** Standard layout: keep the list's ranked table, under the reviews. The <title> then states the list's counts. */
+  rankedList?: boolean
 }
 
 export const POSTS: BestPost[] = [
@@ -96,6 +99,7 @@ export const POSTS: BestPost[] = [
   salesAffiliatePrograms,
   hostingAffiliatePrograms,
   rewardfulAffiliatePrograms,
+  seoAffiliatePrograms,
 ]
 
 /** Terms older than this at build time keep a program out of a post until it is re-checked. */
@@ -191,11 +195,14 @@ export function postTitle(post: BestPost, selection: PostSelection, asOf: Date =
 /**
  * The post's <title>: its list's query, the programs shown (every one is
  * verified, selectPrograms requires it) and the month of the newest check
- * among them. "Recurring Affiliate Programs: 11 Verified (Oct 2026)".
+ * among them. "Recurring Affiliate Programs: 11 Verified (Oct 2026)". A post
+ * that keeps its ranked list states the list's counts.
  */
 export function postPageTitle(post: BestPost, selection: PostSelection): string {
+  const list = postList(post)
+  if (post.rankedList && list) return listPageTitle(list)
   const n = selection.shown.length
-  return countTitle(postList(post)?.query ?? postTitle(post, selection), n, n, checkedRange(selection)?.[1] ?? null)
+  return countTitle(list?.query ?? postTitle(post, selection), n, n, checkedRange(selection)?.[1] ?? null)
 }
 
 /**
@@ -263,6 +270,11 @@ export function checkedRange(selection: PostSelection): [string, string] | null 
 
 /** The sentence under "How we chose" that states the freshness rule, from the constant. */
 export const FRESHNESS_RULE = `Programs whose terms we have not re-checked in the last ${TERMS_MAX_AGE_DAYS} days are left out until we do.`
+
+/** The rule for one post: a ranked table kept under the reviews is a list, and keeps older checks. */
+export function freshnessRule(post: BestPost): string {
+  return post.rankedList ? FRESHNESS_RULE.replace("left out until we do", "left out of the reviews until we do") : FRESHNESS_RULE
+}
 
 function andList(items: string[]): string {
   return items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`

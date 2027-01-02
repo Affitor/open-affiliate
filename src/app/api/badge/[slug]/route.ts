@@ -1,3 +1,4 @@
+import { commissionWords, saysLength } from "@/lib/commission-mode"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { parse as parseYaml } from "yaml"
@@ -14,8 +15,6 @@ import { gradeFamily, oasGrade, type OasGrade } from "@/lib/oas-grade"
  */
 type ProgramYaml = {
   name?: string
-  url?: string
-  logo_url?: string
   brand_color?: string
   status?: string
   verified?: boolean
@@ -128,7 +127,6 @@ const SIZE_TOKENS: Record<Size, {
   w: number; h: number
   padX: number
   ringR: number; ringStroke: number; ringX: number
-  logoSize: number
   nameFs: number
   eyebrowFs: number
   metaFs: number
@@ -136,9 +134,9 @@ const SIZE_TOKENS: Record<Size, {
   scoreY: number
   radius: number
 }> = {
-  sm: { w: 260, h: 88, padX: 16, ringR: 22, ringStroke: 4, ringX: 44, logoSize: 20, nameFs: 14, eyebrowFs: 9, metaFs: 11, scoreFs: 18, scoreY: 3, radius: 10 },
-  md: { w: 320, h: 120, padX: 20, ringR: 28, ringStroke: 5, ringX: 56, logoSize: 24, nameFs: 17, eyebrowFs: 10, metaFs: 12, scoreFs: 22, scoreY: 4, radius: 12 },
-  lg: { w: 400, h: 148, padX: 24, ringR: 36, ringStroke: 6, ringX: 68, logoSize: 30, nameFs: 21, eyebrowFs: 11, metaFs: 13, scoreFs: 28, scoreY: 5, radius: 14 },
+  sm: { w: 260, h: 88, padX: 16, ringR: 22, ringStroke: 4, ringX: 44, nameFs: 14, eyebrowFs: 9, metaFs: 11, scoreFs: 18, scoreY: 3, radius: 10 },
+  md: { w: 320, h: 120, padX: 20, ringR: 28, ringStroke: 5, ringX: 56, nameFs: 17, eyebrowFs: 10, metaFs: 12, scoreFs: 22, scoreY: 4, radius: 12 },
+  lg: { w: 400, h: 148, padX: 24, ringR: 36, ringStroke: 6, ringX: 68, nameFs: 21, eyebrowFs: 11, metaFs: 13, scoreFs: 28, scoreY: 5, radius: 14 },
 }
 
 /**
@@ -162,25 +160,6 @@ function resolveAccent(args: RenderArgs, defaultTierAccent: string): string {
 
 function isHex(s: string): boolean {
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s)
-}
-
-/**
- * Returns a data URL or remote URL for the program's logo. We prefer:
- *   1. program.logo_url from YAML (Brandfetch CDN, already optimized)
- *   2. Clearbit logo by domain (free, decent coverage)
- *   3. null → render monogram fallback
- */
-function resolveLogoUrl(program: ProgramYaml): string | null {
-  if (typeof program.logo_url === "string" && program.logo_url.startsWith("http")) return program.logo_url
-  if (typeof program.url === "string") {
-    try {
-      const host = new URL(program.url).hostname.replace(/^www\./, "")
-      return `https://logo.clearbit.com/${host}`
-    } catch {
-      // ignore malformed url
-    }
-  }
-  return null
 }
 
 function renderBadge(args: RenderArgs): string {
@@ -307,14 +286,14 @@ function renderCard(args: RenderArgs, _label: string, _value: string): string {
   const scored = args.score.total != null
   const scoreStr = scored ? String(args.score.total) : "—"
   const tier = args.score.grade
-  const logoUrl = resolveLogoUrl(args.program)
   const maxNameChars = args.size === "sm" ? 18 : args.size === "lg" ? 28 : 22
 
   // Commission + cookie formatted in a conversational way
   const commission = formatCommission(args.program.commission)
   // Shown, as it is scored, only once verified.
   const cookie = termsConfirmed(args.program) && args.program.cookie_days ? `${args.program.cookie_days}-day cookie` : null
-  const metaLine = [commission, cookie, termsConfirmed(args.program) ? null : "unconfirmed"].filter(Boolean).join("  ·  ")
+  const metaParts = [commission, cookie, termsConfirmed(args.program) ? null : "unconfirmed"].filter((part): part is string => part != null)
+  const metaLine = metaParts.join("  ·  ")
 
   // Ring geometry
   const r = s.ringR
@@ -340,38 +319,20 @@ function renderCard(args: RenderArgs, _label: string, _value: string): string {
     </filter>` : ""}
   `
 
-  // Program name with verified check if present
-  const verifiedMark = args.program.verified
-    ? `<circle cx="${s.padX + 108 + measureTextWidth(truncate(name, maxNameChars), s.nameFs, 700) + 6}" cy="${args.size === "sm" ? 38 : args.size === "md" ? 54 : 66}" r="5" fill="${accent}"/>
-       <path d="M${s.padX + 108 + measureTextWidth(truncate(name, maxNameChars), s.nameFs, 700) + 3.5},${args.size === "sm" ? 38 : args.size === "md" ? 54 : 66}L${s.padX + 108 + measureTextWidth(truncate(name, maxNameChars), s.nameFs, 700) + 5.2},${args.size === "sm" ? 39.7 : args.size === "md" ? 55.7 : 67.7}L${s.padX + 108 + measureTextWidth(truncate(name, maxNameChars), s.nameFs, 700) + 8.5},${args.size === "sm" ? 36.5 : args.size === "md" ? 52.5 : 64.5}" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
-    : ""
-
   // Layout depends on size. Content x-offset = ringX * 2 + a little breathing room.
   const contentX = s.ringX * 2 - 8
   const rowEyebrow = args.size === "sm" ? 24 : args.size === "md" ? 34 : 40
   const rowName = args.size === "sm" ? 42 : args.size === "md" ? 56 : 68
   const rowMeta = args.size === "sm" ? 60 : args.size === "md" ? 78 : 94
+  // What fits on the card: the cookie goes first, then the end of the commission.
+  // "unconfirmed" always stays, and the description keeps the whole line.
+  const metaChars = Math.floor((s.w - contentX - 10) / (s.metaFs * 0.54))
+  const metaFits = (parts: string[]) => parts.join(" · ").length <= metaChars
+  const metaKept = metaFits(metaParts) ? metaParts : metaParts.filter((part) => part !== cookie)
+  const metaShown = metaFits(metaKept)
+    ? metaKept.join(" · ")
+    : [truncate(metaKept[0], metaChars - metaKept.slice(1).join("").length - 3), ...metaKept.slice(1)].join(" · ")
   const rowFoot = args.size === "sm" ? 76 : args.size === "md" ? 102 : 128
-
-  // Logo (top-left of ring area, overlapping with ring badge)
-  const logo = logoUrl
-    ? `<g>
-         <circle cx="${s.ringX}" cy="${s.ringX}" r="${s.logoSize / 2 + 3}" fill="${t.surface}"/>
-         <clipPath id="oa-logo-clip"><circle cx="${s.ringX}" cy="${s.ringX}" r="${s.logoSize / 2}"/></clipPath>
-         <image href="${escapeXml(logoUrl)}"
-                x="${s.ringX - s.logoSize / 2}" y="${s.ringX - s.logoSize / 2}"
-                width="${s.logoSize}" height="${s.logoSize}"
-                clip-path="url(#oa-logo-clip)" preserveAspectRatio="xMidYMid slice"/>
-       </g>`
-    : ""
-
-  // Monogram fallback (centered in the logo circle)
-  const monogram = !logoUrl
-    ? `<circle cx="${s.ringX}" cy="${s.ringX}" r="${s.logoSize / 2}" fill="${accent}"/>
-       <text x="${s.ringX}" y="${s.ringX + s.logoSize * 0.15}" text-anchor="middle"
-             fill="#ffffff" font-size="${s.logoSize * 0.55}" font-weight="700"
-             font-family="${FONT_STACK}">${escapeXml(name.charAt(0).toUpperCase())}</text>`
-    : ""
 
   // Grade pill top-right, only once there is a grade
   const tierPillX = s.w - (args.size === "sm" ? 42 : 52)
@@ -388,7 +349,7 @@ function renderCard(args: RenderArgs, _label: string, _value: string): string {
     </g>
   `
 
-  // Centered ring group (logo rides its center)
+  // Ring with the score at its center
   const ringCy = args.size === "sm" ? s.h / 2 + 4 : s.h / 2 + 4
   const ring = `
     <g transform="translate(${s.ringX}, ${ringCy})">
@@ -417,13 +378,13 @@ function renderCard(args: RenderArgs, _label: string, _value: string): string {
     <text x="${contentX}" y="${rowName}" fill="${t.fg}" font-size="${s.nameFs}" font-weight="700"
           font-family="${FONT_STACK}"
           letter-spacing="-0.015em">
-      ${escapeXml(truncate(name, maxNameChars))}
+      ${escapeXml(truncate(name, maxNameChars))}${args.program.verified ? `<tspan dx="5" fill="${accent}" font-size="${s.nameFs * 0.8}">✓</tspan>` : ""}
     </text>
-    ${metaLine ? `
+    ${metaShown ? `
     <text x="${contentX}" y="${rowMeta}" fill="${t.fgMuted}" font-size="${s.metaFs}" font-weight="500"
           font-family="${FONT_STACK}"
           style="font-feature-settings:'tnum'">
-      ${escapeXml(metaLine)}
+      ${escapeXml(metaShown)}
     </text>` : ""}
     <text x="${contentX}" y="${rowFoot}" fill="${t.fgSubtle}" font-size="${args.size === "sm" ? 9 : 10}" font-weight="500"
           font-family="${FONT_STACK}" letter-spacing="0.02em">
@@ -446,8 +407,6 @@ function renderCard(args: RenderArgs, _label: string, _value: string): string {
         ${args.theme !== "flat" ? `filter="url(#oa-shadow)"` : ""}/>
   ${tierPill}
   ${ring}
-  ${logo}${monogram}
-  ${verifiedMark}
   ${content}
 </svg>`
 }
@@ -458,25 +417,18 @@ function formatCommission(commission: Commission | null | undefined): string | n
   const type = commission.type
   const duration = commission.duration
   if (type === "recurring") {
-    if (duration && /lifetime/i.test(duration)) return `${rate} recurring · lifetime`
-    if (duration && /\d/.test(duration)) return `${rate} recurring · ${duration}`
-    return `${rate} recurring`
+    const typed = commissionWords(rate, type)
+    if (!duration || saysLength(rate, duration)) return typed
+    if (/lifetime/i.test(duration)) return `${typed} · lifetime`
+    return /\d/.test(duration) ? `${typed} · ${duration}` : typed
   }
-  if (type === "one-time") return `${rate} one-time`
-  if (type === "tiered") return `${rate} tiered`
+  if (type === "one-time" || type === "tiered") return commissionWords(rate, type)
   return rate
 }
 
 function truncate(s: string, n: number): string {
   if (s.length <= n) return s
   return s.slice(0, n - 1).trimEnd() + "…"
-}
-
-// Rough pixel width estimate — used for positioning the verified mark.
-// Inter at given weight ≈ fs × 0.52 (regular) / 0.55 (bold) average cap.
-function measureTextWidth(text: string, fs: number, weight: number): number {
-  const factor = weight >= 700 ? 0.56 : 0.52
-  return Math.ceil(text.length * fs * factor)
 }
 
 function textWidth(text: string): number {

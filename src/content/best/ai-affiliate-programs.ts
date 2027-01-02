@@ -9,11 +9,11 @@ import type { BestPost } from "@/lib/best-posts"
  */
 export const post: BestPost = {
   slug: "ai-affiliate-programs",
-  checked: "2026-10-18",
+  checked: "2026-12-29",
   layout: "standard",
   title: (n, year) => `The ${n} Best AI Affiliate Programs in ${year}`,
   description:
-    "The best AI affiliate programs for video, voice, slides and marketing tools, with commission, cookie and payout terms checked on each brand's own page.",
+    "The best AI affiliate programs for voice, writing, music and data tools, with commission, cookie and payout terms checked on each brand's own page.",
   intro:
     "AI tools are easy to recommend: people search for them by name, and most sell a monthly plan, so a good referral can keep paying. Their terms change fast, so we read each one on the brand's own page.",
   lookFor: {
@@ -55,7 +55,7 @@ export const post: BestPost = {
       slug: "heygen",
       bestFor: "Best for video creators with an audience",
       verdict: "For video creators with a following; blog-only promotion is not accepted.",
-      why: "HeyGen turns text into videos with realistic AI avatars, an easy recommendation for marketers and sales teams scaling video. Its {Social Creator program} pays a share of each subscription for its first months, and it is open to creators who publish original video.",
+      why: "HeyGen turns text into videos with realistic AI avatars, an easy recommendation for marketers and sales teams scaling video. Its {affiliate program} pays a share of each subscription for its first months, and it is open to creators who publish original video.",
     },
     {
       slug: "adcreative",
@@ -64,28 +64,28 @@ export const post: BestPost = {
       why: "AdCreative.ai generates ad creatives, product visuals, videos and copy, and adds creative scoring and competitor analysis. Its {affiliate program} pays a share of each customer's subscription for as long as they stay, at a higher tier as your referred revenue grows.",
     },
     {
-      slug: "reclaim",
+      slug: "typeless",
       bestFor: "Best for productivity audiences",
-      verdict: "Pays best with business readers, since a work-email signup earns the higher rate.",
-      why: "Reclaim AI schedules tasks, habits, meetings and breaks around an existing calendar. Its {affiliate program} on PartnerStack pays a share of each subscription for its first year, more when the person you refer signs up with a work email.",
+      verdict: "A year of payments on each subscriber, but only desktop checkouts count.",
+      why: "Typeless is an AI voice dictation app that turns speech into clean text in any app and drops filler words as you talk. Its {affiliate program} pays a share for a subscriber's first year. App store purchases do not count, and paid ads are not allowed.",
     },
     {
-      slug: "eleven-labs-inc",
-      bestFor: "Best for audio and voice content",
-      verdict: "A fit for creators who make voiceovers; enterprise purchases earn no commission.",
-      why: "ElevenLabs covers lifelike speech, voice cloning, music and sound effects, plus voice agents and an API for developers. Its {creator affiliate program} pays a share of every payment for a referral's first year, at a lower rate on the Business plan.",
+      slug: "retell-ai",
+      bestFor: "Best for call center and automation content",
+      verdict: "A year of monthly payments with no payout threshold, a fit for automation content.",
+      why: "Retell AI is a platform for building AI phone agents that take calls, qualify leads and book appointments. Its {affiliate program} pays a share of what each referred customer pays every month for a year from their signup.",
+    },
+    {
+      slug: "apify",
+      bestFor: "Best for developers and data teams",
+      verdict: "A rate that rises after the first months, up to a cap per customer, without pay-per-click ads.",
+      why: "Apify is a web scraping and data platform with ready-made scrapers and a cloud to run them. Its {affiliate program} pays a lower share at first and a higher one after that with no time limit, up to a cap per customer. A payout needs several referred customers.",
     },
     {
       slug: "kyma-api",
       bestFor: "Best for developer audiences",
       verdict: "A fit for newsletters and channels about building with AI rather than using it; it is an API, not an app.",
       why: "Kyma API gives developers one account, key and balance for chat, reasoning, image, video and audio models. Its {affiliate program} pays a share of what each referred customer spends, recurring for a fixed period.",
-    },
-    {
-      slug: "gamma",
-      bestFor: "Best for presentations",
-      verdict: "A natural pick for founders and marketers who make decks and one-pagers.",
-      why: "Gamma builds slides, documents and webpages from a prompt, with no design skills needed. Its {affiliate program} on PartnerStack pays a share of each referred customer's payments for their first year.",
     },
     {
       slug: "synthesia",
@@ -99,12 +99,24 @@ export const post: BestPost = {
       verdict: "A fit for podcasters and short-form creators who promote without paid ads.",
       why: "OpusClip cuts long videos, podcasts and interviews into short clips with captions. Its {affiliate program} pays a recurring commission through the first year of each new subscriber you refer.",
     },
+    {
+      slug: "stockmusicgpt",
+      bestFor: "Best for video editors and podcasters",
+      verdict: "A share of the first payment only, with a low payout minimum.",
+      why: "StockmusicGPT generates royalty-free music, sound effects and song covers, with stem splitting and mastering tools. Its {affiliate program} pays a share of a referred customer's first subscription payment, and bars ads that compete with its own.",
+    },
+    {
+      slug: "hyperwrite",
+      bestFor: "Best for writers and students",
+      verdict: "A small flat amount per new subscriber, paid by PayPal.",
+      why: "HyperWrite is an AI assistant that writes content, navigates the web and completes tasks in the browser. Its {affiliate program} pays a flat amount for each new paid subscription made through your link.",
+    },
   ],
   picks: [
-    { label: "Best for video creators", slug: "runway" },
-    { label: "Best for voice and audio", slug: "eleven-labs-inc" },
-    { label: "Best for marketers", slug: "adcreative" },
-    { label: "Best for presentations", slug: "gamma" },
+    { label: "Best for productivity", slug: "typeless" },
+    { label: "Best for call automation", slug: "retell-ai" },
+    { label: "Best for data teams", slug: "apify" },
+    { label: "Best for podcasters", slug: "stockmusicgpt" },
     { label: "Best for developers", slug: "kyma-api" },
   ],
   howWeChose:
