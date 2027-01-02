@@ -6,8 +6,8 @@
  *   npx tsx scripts/claims-apply.ts --write   # opens PRs, records pr_url, marks merged ones applied
  *   npx tsx scripts/claims-apply.ts --record <edit-id> <pr-url>   # a new program's intake PR
  *
- * Needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (run it under
- * ~/cos/bin/run-masked) and an authenticated `gh`. It never requests an owner's
+ * Needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (run it under a
+ * wrapper that masks secrets in its output) and an authenticated `gh`. It never requests an owner's
  * URL: the reviewer opens terms_url, so there is nothing here to point inward.
  *
  * Owner text is data. The PR body shows it in fences, every invisible code
@@ -529,7 +529,7 @@ async function supabaseStore(): Promise<ApplyStore> {
   const { createClient } = await import("@supabase/supabase-js")
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
-  if (!url || !key) throw new Error("NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are needed (run under run-masked)")
+  if (!url || !key) throw new Error("NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are needed")
   const db = createClient(url, key, { auth: { persistSession: false } })
   return {
     async pending() {

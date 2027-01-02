@@ -12,8 +12,8 @@
  * from the status the row has. Nothing here writes YAML; a listed program is
  * added through oa-program-intake first, then marked here.
  *
- * Needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (run it under
- * ~/cos/bin/run-masked). It never prints a submitter's contact address and
+ * Needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (run it under a
+ * wrapper that masks secrets in its output). It never prints a submitter's contact address and
  * never requests a submitted URL.
  */
 import { existsSync } from "node:fs"
@@ -98,7 +98,7 @@ async function supabaseQueue(): Promise<QueueStore> {
   const { createClient } = await import("@supabase/supabase-js")
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
-  if (!url || !key) throw new Error("NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are needed (run under run-masked)")
+  if (!url || !key) throw new Error("NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are needed")
   const db = createClient(url, key, { auth: { persistSession: false } })
   const columns = "id, domain, program_url, terms_url, name, note, source, status, created_at, contact_email"
   return {
