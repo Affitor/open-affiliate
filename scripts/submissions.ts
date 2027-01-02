@@ -12,8 +12,8 @@
  * from the status the row has. Nothing here writes YAML; a listed program is
  * added through oa-program-intake first, then marked here.
  *
- * Needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (run it under
- * ~/cos/bin/run-masked). It never prints a submitter's contact address and
+ * Needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (run it under a
+ * wrapper that masks secrets in its output). It never prints a submitter's contact address and
  * never requests a submitted URL.
  */
 import { existsSync } from "node:fs"
