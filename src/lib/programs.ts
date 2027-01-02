@@ -1,8 +1,8 @@
-import { matchQuery, type SearchFields, wordsOnly } from "./query-match"
+import { type BaseSearchOptions, findPrograms } from "./program-search"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
 import { NOT_ON_RECORD, networkKind, networkName } from "./network-meta"
-import { commissionUnknown, compareCommission, compareText } from "./commission-order"
+import { commissionUnknown, compareCommission } from "./commission-order"
 import { programOas } from "./oas"
 import { compareByOas } from "./oas-shown"
 import { confirmedPitch, confirmedPrompt, confirmedProse, confirmedProseList, termsConfirmed, UNCONFIRMED, UNCONFIRMED_NOTE } from "./confirmed-terms"
@@ -228,15 +228,9 @@ export function commissionLabel(c: Program["commission"], short = false): string
   return `${type}/${d}`;
 }
 
-export type SortOption = "relevance" | "az" | "za" | "commission_desc" | "newest"
+export type { SortOption } from "./program-search"
 
-export interface SearchOptions {
-  query?: string
-  category?: string
-  commissionType?: string
-  network?: string
-  sort?: SortOption
-  verified?: boolean
+export interface SearchOptions extends BaseSearchOptions {
   includeDescription?: boolean
 }
 
@@ -310,24 +304,22 @@ export function byOas(a: Program, b: Program): number {
   return compareByOas(a, b, programOas, commissionRank)
 }
 
-type SearchTexts = { short: SearchFields; full: SearchFields }
-
-/** A program's text as a reader sees it: what we hide as unconfirmed, no search finds. */
-function readableTexts(p: Program): SearchTexts {
-  const labels: SearchFields["labels"] = [p.name, p.category, ...p.tags]
-  const pitch = confirmedPitch(p, p.shortDescription)
-  return { short: { labels, sentences: [pitch] }, full: { labels, sentences: [pitch, confirmedPitch(p, p.description)] } }
-}
+type SearchTexts = { short: string[]; full: string[] }
 
 let searchTexts: Map<string, SearchTexts> | undefined
 
 /**
- * Filtering is slow, so the first search by words prepares every program, with
- * and without its description, whatever its other filters leave. No later
- * search pays for it.
+ * Each program's sentences as a reader sees them (what we hide as unconfirmed,
+ * no search finds), with and without its description. Filtering is slow, so the
+ * first search by words prepares every program and no later search pays for it.
  */
 function preparedTexts(): Map<string, SearchTexts> {
-  return (searchTexts ??= new Map(livePrograms.map((p) => [p.slug, readableTexts(p)])))
+  return (searchTexts ??= new Map(
+    livePrograms.map((p) => {
+      const pitch = confirmedPitch(p, p.shortDescription)
+      return [p.slug, { short: [pitch], full: [pitch, confirmedPitch(p, p.description)] }]
+    })
+  ))
 }
 
 export function searchPrograms(query: string, category?: string): Program[]
@@ -336,109 +328,13 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
   const opts: SearchOptions = typeof queryOrOptions === "string"
     ? { query: queryOrOptions, category }
     : queryOrOptions
-
-  // A copy: sorting livePrograms itself reordered it for every later caller.
-  let results = [...livePrograms]
-
-  if (opts.category) {
-    results = results.filter((p) => p.category === opts.category)
-  }
-
-  if (opts.commissionType) {
-    results = results.filter((p) => p.commission.type === opts.commissionType)
-  }
-
-  if (opts.network) {
-    results = results.filter((p) => (p.network ?? NOT_ON_RECORD) === opts.network)
-  }
-
-  if (opts.verified) {
-    results = results.filter((p) => p.verified)
-  }
-
-  let rank: (p: Program) => number
-  if (opts.query && !wordsOnly(opts.query)) {
-    const q = opts.query.toLowerCase()
-    results = results.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.shortDescription.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.includes(q)) ||
-        p.category.toLowerCase().includes(q) ||
-        (opts.includeDescription && p.description.toLowerCase().includes(q))
-    )
-    rank = (p) => (p.name.toLowerCase().includes(q) ? 0 : 1)
-  } else {
-    const texts = opts.query ? preparedTexts() : new Map<string, SearchTexts>();
-    ({ results, rank } = matchQuery(results, opts.query, (p) => {
-      let text = texts.get(p.slug)
-      if (!text) texts.set(p.slug, (text = readableTexts(p)))
-      return opts.includeDescription ? text.full : text.short
-    }))
-  }
-
-  const sort = opts.sort ?? "relevance"
-  switch (sort) {
-    case "az":
-      results.sort((a, b) => compareText(a.name, b.name))
-      break
-    case "za":
-      results.sort((a, b) => compareText(b.name, a.name))
-      break
-    case "commission_desc":
-      // The order every commission surface shares (commission-order.ts).
-      results.sort((a, b) => compareCommission(a, b, commissionRank))
-      break
-    case "newest":
-      // Many existing programs share a backfill date of 2026-04-18. To give
-      // users a meaningful "what arrived most recently" view, tiebreak by:
-      //   (1) source priority — recently-added batches use community /
-      //       yc-directory; the original bulk import used partnerstack-api
-      //       or legacy. Newer source > older source.
-      //   (2) OAS, then commission (byOas).
-      {
-        const sourceWeight = (s: string | undefined): number => {
-          // Higher = shown first when created_at ties.
-          const map: Record<string, number> = {
-            community: 9,
-            manual: 9,
-            "yc-directory": 8,
-            firstpromoter: 7,
-            rewardful: 7,
-            tolt: 7,
-            dub: 7,
-            impact: 6,
-            awin: 6,
-            "partnerstack-api": 5,
-            "product-hunt": 4,
-            "hacker-news": 4,
-            theresanaiforthat: 3,
-            futuretools: 3,
-            legacy: 1,
-          }
-          return map[s ?? ""] ?? 2
-        }
-        results.sort((a, b) => {
-          const byDate = compareText(b.createdAt || "", a.createdAt || "")
-          if (byDate !== 0) return byDate
-          const bySource = sourceWeight(b.source) - sourceWeight(a.source)
-          if (bySource !== 0) return bySource
-          return byOas(a, b)
-        })
-      }
-      break
-    case "relevance":
-    default: {
-      // The byOas order, with each score read once: a sort asks for it many times.
-      const today = new Date()
-      const scores = new Map(results.map((p) => [p, programOas(p, today)]))
-      const score = (p: Program) => scores.get(p) ?? null
-      results.sort((a, b) => rank(a) - rank(b) || compareByOas(a, b, score, commissionRank))
-      break
-    }
-  }
-
-  return results
+  const today = new Date()
+  return findPrograms(livePrograms, opts, {
+    sentences: (p) => preparedTexts().get(p.slug)![opts.includeDescription ? "full" : "short"],
+    typedSentences: (p) => (opts.includeDescription ? [p.shortDescription, p.description] : [p.shortDescription]),
+    oas: (p) => programOas(p, today),
+    commissionRank,
+  })
 }
 
 export const commissionTypes = [...new Set(programs.map((p) => p.commission.type))] as string[]

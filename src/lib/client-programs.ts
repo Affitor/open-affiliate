@@ -1,4 +1,4 @@
-import { matchQuery, wordsOnly } from "./query-match"
+import { type BaseSearchOptions, findPrograms } from "./program-search"
 import { NOT_ON_RECORD } from "./network-meta"
 import { fromColumns, type Columns } from "./client-columns"
 import registryData from "./client-registry.json"
@@ -45,20 +45,9 @@ export interface ClientProgram {
 }
 
 export type Program = ClientProgram
-export type SortOption =
-  | "relevance"
-  | "az"
-  | "za"
-  | "commission_desc"
-  | "newest"
+export type { SortOption } from "./program-search"
 
-interface SearchOptions {
-  query?: string
-  category?: string
-  commissionType?: string
-  network?: string
-  sort?: SortOption
-  verified?: boolean
+interface SearchOptions extends BaseSearchOptions {
   payout?: PayoutMethodFilter
   /** Only programs whose terms set no payout minimum. */
   noMinimum?: boolean
@@ -112,89 +101,23 @@ export function searchPrograms(
     typeof queryOrOptions === "string"
       ? { query: queryOrOptions, category }
       : queryOrOptions
-  let results = [...programs]
-
-  if (options.category) {
-    results = results.filter(
-      (program) => program.category === options.category
-    )
-  }
-  if (options.commissionType) {
-    results = results.filter(
-      (program) => program.commission.type === options.commissionType
-    )
-  }
-  if (options.network) {
-    results = results.filter(
-      (program) => (program.network ?? NOT_ON_RECORD) === options.network
-    )
-  }
-  if (options.verified) {
-    results = results.filter((program) => program.verified)
-  }
+  const { payout, noMinimum, longCookie } = options
   // Payout and cookie fields ship for confirmed terms only, so these keep unverified programs out.
-  if (options.payout) {
-    const filter = options.payout
-    results = results.filter((program) => paysBy(program.payoutMethods, filter))
-  }
-  if (options.noMinimum) {
-    results = results.filter((program) => program.payoutMinimum === 0)
-  }
-  if (options.longCookie) {
-    results = results.filter((program) => (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
-  }
-  // The server's search, over the same text: shortDescription is already the one a reader sees.
-  let rank: (program: ClientProgram) => number
-  if (options.query && !wordsOnly(options.query)) {
-    const query = options.query.toLowerCase()
-    results = results.filter(
-      (program) =>
-        program.name.toLowerCase().includes(query) ||
-        program.shortDescription.toLowerCase().includes(query) ||
-        program.tags.some((tag) => tag.includes(query)) ||
-        program.category.toLowerCase().includes(query)
-    )
-    rank = (program) => (program.name.toLowerCase().includes(query) ? 0 : 1)
-  } else {
-    ({ results, rank } = matchQuery(results, options.query, (program) => ({ labels: [program.name, program.category, ...program.tags], sentences: [program.shortDescription] })))
-  }
-
-  switch (options.sort ?? "relevance") {
-    case "az":
-      return results.sort((a, b) => compareText(a.name, b.name))
-    case "za":
-      return results.sort((a, b) => compareText(b.name, a.name))
-    case "commission_desc":
-      return results.sort((a, b) => compareByCommission(a, b))
-    case "newest": {
-      const sourceWeight: Record<string, number> = {
-        community: 9,
-        manual: 9,
-        "yc-directory": 8,
-        firstpromoter: 7,
-        rewardful: 7,
-        tolt: 7,
-        dub: 7,
-        impact: 6,
-        awin: 6,
-        "partnerstack-api": 5,
-        "product-hunt": 4,
-        "hacker-news": 4,
-        theresanaiforthat: 3,
-        futuretools: 3,
-        legacy: 1,
-      }
-      return results.sort(
-        (a, b) =>
-          compareText(b.createdAt, a.createdAt) ||
-          (sourceWeight[b.source ?? ""] ?? 2) -
-            (sourceWeight[a.source ?? ""] ?? 2) ||
-          byOas(a, b)
-      )
-    }
-    default:
-      return results.sort((a, b) => rank(a) - rank(b) || byOas(a, b))
-  }
+  const items = programs.filter(
+    (program) =>
+      (!payout || paysBy(program.payoutMethods, payout)) &&
+      (!noMinimum || program.payoutMinimum === 0) &&
+      (!longCookie || (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
+  )
+  const today = new Date()
+  // shortDescription is already the one a reader sees.
+  const sentences = (program: ClientProgram) => [program.shortDescription]
+  return findPrograms(items, options, {
+    sentences,
+    typedSentences: sentences,
+    oas: (program) => programOas(program, today),
+    commissionRank: (program) => program.commissionRank,
+  })
 }
 
 export const commissionTypes = [

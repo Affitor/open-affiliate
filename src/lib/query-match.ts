@@ -20,9 +20,9 @@ export interface SearchFields {
 
 /**
  * Words only: letters and spaces. Any other character can carry the meaning
- * ("20%", "C++", "AI-free"), and as loose words "$20" would find "20%". Each
- * search keeps its plain match, the query as typed, for a query that is not
- * words only; the others go through matchQuery.
+ * ("20%", "C++", "AI-free"), and as loose words "$20" would find "20%". So
+ * findPrograms (program-search.ts) matches a query that is not words only as
+ * typed; the others go through matchQuery.
  */
 export function wordsOnly(query: string): boolean {
   return /^\p{L}[\p{L}\s]*$/u.test(query.trim())
