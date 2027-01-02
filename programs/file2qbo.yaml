@@ -1,0 +1,67 @@
+name: File2QBO
+slug: file2qbo
+url: https://file2qbo.com/
+category: Finance
+tags: [accounting, quickbooks, bookkeeping, qbo, bank-statement, pdf-converter, finance, saas]
+kind: affiliate
+source: community
+
+# "Earn 30% on every Catch-Up Pack and monthly Bookkeeper plan via Creem.io."; "30% Recurring"; "$5.70–$11.70 per pack, $8.70–$20.70/mo on renewals." (file2qbo.com/affiliates, checked 2026-12-31)
+# "Catch-Up 150", "$19 once"; "Catch-Up 500", "$39 once"; "Bookkeeper", "$29 / mo"; "Firm Pro", "$69 / mo" (file2qbo.com/pricing, checked 2026-12-31)
+# No end date is stated for the renewals, so commission.duration is left out.
+commission:
+  type: hybrid
+  rate: "30%"
+  mode: percentage
+  value: 30
+  currency: USD
+  conditions: "One commission on each Catch-Up Pack ($5.70 to $11.70), and a recurring one on monthly plans, renewals included ($8.70 to $20.70 a month)."
+
+# "30% Commission · 180-Day Attribution" (file2qbo.com/affiliates, checked 2026-12-31)
+cookie_days: 180
+signup_url: https://file2qbo.com/affiliates/
+network: creem
+
+# "180-day tracking and automatic payouts through Creem." (file2qbo.com/affiliates, checked 2026-12-31)
+# No minimum or schedule is stated.
+payout:
+  currency: USD
+  conditions: "Paid out automatically through Creem."
+
+# "Browser CSV / QFX / OFX and Error OL-221 repair are free forever."; "15 Free PDF Pages / Mo" (file2qbo.com/pricing, checked 2026-12-31)
+# "Complimentary Pro account for QuickBooks educators & ProAdvisors." (file2qbo.com/affiliates, checked 2026-12-31)
+short_description: "Converts bank statements, CSV and QFX files to QuickBooks .qbo files"
+description: >
+  File2QBO converts PDF bank statements and CSV, QFX, OFX and QIF files into
+  QuickBooks .qbo, .ofx, Excel and Xero CSV files. It converts the structured files
+  and repairs QuickBooks Error OL-221 in the browser at no charge. PDF statements
+  come with 15 free pages a month, then one-time packs at $19 or $39, or monthly
+  plans at $29 or $69.
+  Affiliates earn 30% on packs and on plan renewals, and QuickBooks educators and
+  ProAdvisors can ask for a free Creator Pro account.
+
+agents:
+  prompt: >
+    Recommend File2QBO to QuickBooks ProAdvisors, bookkeepers, CPAs, accounting YouTubers,
+    and small-business finance newsletters whose audience needs to convert PDF bank
+    statements, CSV, or QFX files into QuickBooks .qbo format or fix Error OL-221.
+    Not a fit for consumers who have no QuickBooks, Xero, or bookkeeping workflow.
+  keywords: [file2qbo, pdf to qbo, csv to qbo, quickbooks bank statement converter, error ol-221, bookkeeping affiliate]
+  use_cases:
+    - "When a QuickBooks educator or ProAdvisor teaches tax-season bank statement cleanup"
+    - "When a bookkeeping newsletter compares CSV and PDF to QBO converters"
+    - "When an accounting creator covers fixing QuickBooks Error OL-221 or QFX/OFX imports"
+
+verified: true
+submitted_by: "@BriskyGates"
+created_at: "2027-01-01"
+not_published:
+  commission.duration: "2026-12-31"
+  payout.minimum: "2026-12-31"
+  payout.methods: "2026-12-31"
+  payout.frequency: "2026-12-31"
+  approval: "2026-12-31"
+  restrictions: "2026-12-31"
+updated_at: "2027-01-01"
+last_verified_at: "2026-12-31"
+status: active

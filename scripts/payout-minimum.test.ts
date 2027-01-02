@@ -6,6 +6,7 @@
  */
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import AFFITOR from "./sync-affitor.config.json"
 import { minimumAmount, payoutMinText } from "../src/lib/rankings-terms"
 import { payoutText as pagePayout } from "../src/lib/program-page"
 import { buildFaq, seoDescription } from "../src/lib/program-seo"
@@ -71,4 +72,49 @@ test("no verified program in another currency shows a dollar minimum", () => {
     assert.ok(!pagePayout(p)?.includes("$"), `${p.slug}: ${pagePayout(p)}`)
     assert.ok(postPayout(p).includes(want), `${p.slug}: ${postPayout(p)}`)
   }
+})
+
+// ---------- Affitor pays on request ----------
+// Affitor pays when the partner requests a withdrawal, so no Affitor page may
+// say that reaching the $20 minimum pays by itself: not in the listing's own
+// text, and not in the FAQ the page writes from payout.minimum (98 pages said
+// "Net 30 by wise or bank, once you reach the $20 minimum").
+const MINIMUM = /\$\s?\d|\b(?:minimum|threshold)\b/i
+const REACHED = /\breach(?:es|ed|ing)?\b(?!\s+out\b)|\bpays? out (?:from|at|once|when)\b/i
+const ON_REQUEST = /\b(?:request|withdraw)/i
+
+/** The sentences of a text that tie being paid to reaching the minimum, with no word of a request. */
+const paysByItself = (text: string): string[] =>
+  text.split(/(?<=[.!?])\s+/).filter((s) => MINIMUM.test(s) && REACHED.test(s) && !ON_REQUEST.test(s))
+
+const strings = (v: unknown): string[] =>
+  typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []
+
+test("the wording check catches each form and leaves the right ones alone", () => {
+  for (const said of [
+    "Commissions are held 15 days after the sale, then paid once you reach the $20 minimum.",
+    "Affitor holds each commission for 30 days and pays out from $20, combined across programs.",
+    "Paid once the $20 minimum is reached.",
+    "Payouts are sent when you reach $20.",
+    "Paid after reaching the $20 minimum.",
+    "Net 30 by wise or bank, once you reach the $20 minimum.",
+  ]) assert.equal(paysByItself(said).length, 1, said)
+  for (const fine of [
+    AFFITOR.network_terms.payout_conditions,
+    "Withdrawals are on request, once $20 is available across all your Affitor programs.",
+    "The $20 minimum is combined across all your Affitor programs.",
+    "You are paid when you reach out to us.",
+  ]) assert.deepEqual(paysByItself(fine), [], fine)
+})
+
+test("no Affitor listing, or the FAQ on its page, says the minimum pays by itself", () => {
+  const affitor = programs.filter((p) => p.network === "affitor")
+  assert.ok(affitor.length > 50)
+  assert.deepEqual(affitor.flatMap((p) => strings([p, buildFaq(p)]).flatMap(paysByItself).map((s) => `${p.slug}: ${s}`)), [])
+})
+
+test("the FAQ words the minimum as a request on Affitor, and as before elsewhere", () => {
+  const paid = (slug: string) => buildFaq(getProgram(slug)!).find((f) => f.q.startsWith("When do"))?.a
+  assert.equal(paid("appshotter"), "Net 30 by wise or bank, when you request a withdrawal with at least $20 ready.")
+  assert.match(paid("kalyvox") ?? "", /once you reach the 50 EUR minimum/)
 })

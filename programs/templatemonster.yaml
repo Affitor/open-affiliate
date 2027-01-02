@@ -6,7 +6,7 @@ tags: [website-templates, wordpress-themes, digital-marketplace, graphics, plugi
 
 commission:
   type: hybrid
-  # "you earn 30 commission for any user's first sale that's placed with your link, and 10% commission on further purchases" (affiliates.templatemonster.com/affiliates, checked 2026-10-13)
+  # "you earn 30 commission for any user's first sale that's placed with your link, and 10% commission on further purchases" (affiliates.templatemonster.com/affiliates, checked 2026-12-20)
   rate: "up to 30%"
   mode: percentage
   value: 30
@@ -14,13 +14,13 @@ commission:
   duration: null
   conditions: "30% of a referred user's first purchase and 10% of that user's further purchases. You also earn 5% from every sub-affiliate you bring in. Payment is on request after identity verification, sent within 5-10 business days by PayPal, bank or wire transfer, or WebMoney."
 
-# "Cookies are saved for 60 days." (affiliates.templatemonster.com/affiliates, checked 2026-10-13)
+# "Cookies are saved for 60 days." (affiliates.templatemonster.com/affiliates, checked 2026-12-20)
 cookie_days: 60
 tracking_method: cookie
 
 # payout minimum: not published on affiliates.templatemonster.com/affiliates (checked 2026-10-13)
 # frequency on-request: "Payment is on request after identity verification" (the payment terms quoted in commission.conditions, checked 2026-10-13); no fixed schedule is published
-# "supports different payment methods – PayPal, Bank / Wire Transfer, WebMoney" (affiliates.templatemonster.com/affiliates, checked 2026-10-13)
+# "supports different payment methods – PayPal, Bank / Wire Transfer, WebMoney" (affiliates.templatemonster.com/affiliates, checked 2026-12-20)
 payout:
   currency: USD
   frequency: on-request
@@ -70,8 +70,8 @@ not_published:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
 kind: affiliate
 source: manual

@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js"
 import {
   livePrograms,
-  formatCommissionDisplay,
+  topFigure,
   byOas,
   commissionStats,
   rateBasis,
@@ -181,7 +181,7 @@ export function buildSiftInsights(scoredRows: ScoredRow[], totalContent: number)
       const c = p._program ? rankedCommission(p._program) : null
       const figure =
         p._program && c?.value && c.value > 0
-          ? `${formatCommissionDisplay(c.value, c.mode === "flat")}${termsConfirmed(p._program) ? "" : " (unconfirmed)"} `
+          ? `${topFigure({ value: c.value, program: p._program })}${termsConfirmed(p._program) ? "" : " (unconfirmed)"} `
           : ""
       return {
         ...p,

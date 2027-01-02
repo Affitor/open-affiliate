@@ -21,14 +21,14 @@ attribution: last-click
 tracking_method: server-side
 
 payout:
-  minimum: 50
+  minimum: 0
   currency: EUR
   frequency: monthly
   methods: [stripe]
 
 short_description: "SME suite for Spain and the US. Collaborator 50/30/20 on net fee."
 description: |
-  Business software for SMEs in Spain and the United States: invoicing (VeriFactu in Spain), employee time clocks and e-signatures in one subscription (free / €10 / €25 / €50, list prices excl. VAT). Collaborator program: 50% year 1, 30% year 2, 20% year 3 of net subscription actually collected; year 4+ pays 0. Free plan pays nothing. Attribution is set at customer signup (not a browser cookie). 30-day refund hold. Monthly Stripe payout from €50. Affiliates welcome in Spain and the US. Disclose advertising. No incentivized traffic, brand bidding or self-referral.
+  Business software for SMEs in Spain and the United States: invoicing (VeriFactu in Spain), employee time clocks and e-signatures in one subscription (free / €10 / €25 / €50, list prices excl. VAT). Collaborator program: 50% year 1, 30% year 2, 20% year 3 of net subscription actually collected; year 4+ pays 0. Free plan pays nothing. Attribution is set at customer signup (not a browser cookie). 30-day refund hold. Monthly Stripe payout to a verified bank account, no minimum. Affiliates welcome in Spain and the US. Disclose advertising. No incentivized traffic, brand bidding or self-referral.
 
 signup_url: https://app.xestando.com/login?returnUrl=%2Fafiliacion
 dashboard_url: https://app.xestando.com/afiliacion
@@ -67,3 +67,4 @@ agents:
 tags: ["saas", "spain", "united-states", "invoicing", "verifactu", "affiliate"]
 submitted_by: "@javyxx"
 created_at: "2026-09-17"
+updated_at: "2026-12-02"

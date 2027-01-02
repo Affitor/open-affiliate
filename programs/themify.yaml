@@ -4,7 +4,7 @@ url: https://themify.me
 category: Design
 tags: [wordpress-themes, wordpress-plugins, page-builder, woocommerce, web-design]
 
-# "Earn 40% on the initial purchase of any product, including memberships, plugins, and addons." (themify.me/affiliates, checked 2026-10-13)
+# "Earn 40% on the initial purchase of any product, including memberships, plugins, and addons." (themify.me/affiliates, checked 2026-12-20)
 commission:
   type: one-time
   rate: "40%"
@@ -14,10 +14,10 @@ commission:
   duration: null
   conditions: "40% on the initial purchase of any product, including memberships, plugins and addons. Commissions are paid after a 30-day refund wait and can be reversed on chargebacks or fraud."
 
-# 60 days: "The tracking cookies are set to a lengthy 60 days." (themify.me/affiliates, checked 2026-10-13)
+# 60 days: "The tracking cookies are set to a lengthy 60 days." (themify.me/affiliates, checked 2026-12-20)
 cookie_days: 60
 
-# "A minimum $100 payout is required." / "Commissions are paid out with the first 5 business days of each month" / "Payments are processed by PayPal" (themify.me/affiliates, checked 2026-10-13)
+# "A minimum $100 payout is required." / "Commissions are paid out with the first 5 business days of each month" / "Payments are processed by PayPal" (themify.me/affiliates, checked 2026-12-20)
 payout:
   minimum: 100
   currency: USD
@@ -69,8 +69,8 @@ not_published:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-13"
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-13"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
 kind: affiliate
 source: manual

@@ -11,6 +11,7 @@ import {
 } from "./programs"
 import type { Faq } from "./program-seo"
 import { compareCommission, isLifetime } from "./commission-order"
+import { saysLength } from "./commission-mode"
 import { RATE_NOT_PUBLISHED } from "./program-chips"
 import { LONG_COOKIE_DAYS, paysBy, type PayoutMethodFilter } from "./payout-filters"
 
@@ -675,14 +676,15 @@ export function flatUsdPayout(c: Program["commission"]): number {
 /** "75-125% CPA + 25% annual, lifetime": the table's figure plus its duration. */
 export function termsText(p: Program): string {
   const d = p.commission.duration
-  return d ? `${listCommissionText(p)}, ${d}` : listCommissionText(p)
+  const text = listCommissionText(p)
+  return d && !saysLength(text, d) ? `${text}, ${d}` : text
 }
 
 /**
  * The commission figure a list shows. A referral reward (kind "referral":
  * credit or a gift card) shows its rate exactly as published, because the
- * numeric display would print "$200" for "$100-$200 Amazon gift card per
- * referral". It still scores 0 in listScore.
+ * numeric display would print "$100 to $200" for "$100-$200 Amazon gift card
+ * per referral", as if it were cash. It still scores 0 in listScore.
  */
 export function listCommissionText(p: Pick<Program, "commission" | "kind">, list?: BestList): string {
   if (list?.unpublishedLast && commissionUnknown(p.commission)) return RATE_NOT_PUBLISHED

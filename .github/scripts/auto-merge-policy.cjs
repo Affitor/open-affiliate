@@ -344,7 +344,7 @@ function affitorNotFound(body, config) {
 }
 
 const ABSENT = Symbol("absent")
-// approval, payout.frequency and attribution are the data lane's
+// payout.frequency and attribution are the data lane's
 // (scripts/sync-affitor.ts): not owned, so a sync pull request that adds,
 // changes or removes one is blocked.
 const UNPUBLISHED = [
@@ -362,7 +362,6 @@ const WHOLE = new Set([
 ])
 // Keys that would make the list one page of several (see fetchList in the sync).
 const PAGING = ["meta", "pagination", "next", "next_cursor", "total"]
-const PAUSE_NOTE = /^No longer listed on the Affitor marketplace as of \d{4}-\d{2}-\d{2}\.$/
 
 const isRecord = (value) =>
   typeof value === "object" && value !== null && !Array.isArray(value)
@@ -382,7 +381,7 @@ function networkRestrictions(current) {
 }
 
 /** Mirrors TWO_WAY_TERMS in scripts/sync-affitor.ts: owned terms a listing's conflicts keep blank. */
-const TWO_WAY_TERMS = ["cookie_days", "payout.minimum"]
+const TWO_WAY_TERMS = ["cookie_days", "payout.minimum", "approval"]
 
 function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseConflicts = null) {
   const policy = program.default_policy ?? {}
@@ -421,6 +420,8 @@ function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseC
   }
   const [type, duration] = kinds[policy.commission_type]
   const hold = program.default_hold_period_days ?? 0
+  // Mirrors approvalField(): without a clear answer the field is not owned, so a change to it is blocked.
+  const approval = typeof program.auto_accept === "boolean" ? { approval: program.auto_accept ? "auto" : "manual" } : {}
   const named = new Set(Array.isArray(baseConflicts) ? baseConflicts.filter(isRecord).map((c) => c.field) : [])
   return {
     "commission.type": type,
@@ -444,6 +445,7 @@ function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseC
     "payout.minimum": AFFITOR_SYNC.network_terms.payout_minimum,
     "payout.currency": "USD",
     "payout.methods": AFFITOR_SYNC.network_terms.payout_methods,
+    ...approval,
     signup_url: marketplace + program.slug,
     network: "affitor",
     verified: true,
@@ -453,7 +455,7 @@ function affitorOwnedFields(program, marketplace, baseRestrictions = null, baseC
     ...Object.fromEntries(UNPUBLISHED.map((key) => [key, ABSENT])),
     // Mirrors ownedFields(): a term the listing records as stated two ways stays blank.
     ...Object.fromEntries(
-      TWO_WAY_TERMS.filter((key) => Array.isArray(baseConflicts) && baseConflicts.some((c) => isRecord(c) && c.field === key)).map((key) => [key, ABSENT])
+      TWO_WAY_TERMS.filter((key) => (key !== "approval" || "approval" in approval) && Array.isArray(baseConflicts) && baseConflicts.some((c) => isRecord(c) && c.field === key)).map((key) => [key, ABSENT])
     ),
   }
 }
@@ -556,6 +558,50 @@ function hasAnchors(content) {
   return found
 }
 
+/**
+ * A brand's website as an identity, or null when the URL names no brand. The
+ * sync imports this same function.
+ * Normally the host without www. config.shared_hosts are hosting and
+ * link-in-bio services (subdomains included), where the host says nothing
+ * about the brand: there it is the host plus the first path segment, the
+ * tenant, in its own case (linktr.ee/alpha-store); with no tenant there is no
+ * identity. Hosts are compared exactly, not by registrable domain: without a
+ * public suffix list a guessed one would make brand-a.herokuapp.com and
+ * brand-b.herokuapp.com the same site. Every rule here can only err toward a
+ * conflict or a create, never toward a take-over of another brand.
+ */
+function siteOf(url, sharedHosts = AFFITOR_SYNC.shared_hosts) {
+  let parsed
+  try {
+    parsed = new URL(String(url).trim())
+  } catch {
+    return null
+  }
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, "")
+  if (!host) return null
+  if (!sharedHosts.some((shared) => host === shared || host.endsWith(`.${shared}`))) return host
+  const tenant = parsed.pathname.split("/")[1]
+  return tenant ? `${host}/${tenant}` : null
+}
+
+/** Today as YYYY-MM-DD in UTC, for the sync and for this lane, whatever the machine's timezone. */
+const utcDay = () => new Date().toISOString().slice(0, 10)
+
+/**
+ * The dates a sync sets, when it changed them: real days, none after today.
+ * A pause's note repeats updated_at, so there it is checked even unchanged.
+ */
+function dateProblems(base, program, today, pause) {
+  return ["updated_at", "last_verified_at"]
+    .filter((key) => program[key] !== base[key] || (pause && key === "updated_at"))
+    .filter((key) => {
+      const day = program[key]
+      const real = typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) && new Date(`${day}T00:00:00Z`).toJSON()?.slice(0, 10) === day
+      return !real || day > today
+    })
+    .map((key) => `${key} is ${show(program[key] ?? ABSENT)}, not a day up to ${today}`)
+}
+
 /** The Affitor program a signup_url links to, or "" when it is no marketplace page. */
 function marketplaceSlug(signupUrl, marketplace) {
   const url = typeof signupUrl === "string" ? signupUrl : ""
@@ -573,6 +619,7 @@ async function evaluateAffitorSyncPolicy({
   fetchJson = fetchAffitorJson,
   config = AFFITOR_SYNC,
   skip = AFFITOR_SKIP,
+  today = utcDay(),
 }) {
   const reasons = []
   const labels = labelNames(pullRequest.labels)
@@ -735,6 +782,7 @@ async function evaluateAffitorSyncPolicy({
   const listed = new Set(list.data.map((row) => (isRecord(row) ? row.slug : null)))
 
   for (const { name, program, base, slug, pause, alsoOn } of programs) {
+    reasons.push(...dateProblems(base, program, today, pause).map((problem) => `${problem}: ${name}`))
     let detail
     try {
       detail = await fetchJson(`${config.list_url}/${encodeURIComponent(slug)}`)
@@ -753,7 +801,7 @@ async function evaluateAffitorSyncPolicy({
       if (alsoOn) {
         allowed = [["also_on"], ["updated_at"]]
       } else {
-        if (!PAUSE_NOTE.test(String(program.status_note ?? ""))) {
+        if (program.status_note !== `No longer listed on the Affitor marketplace as of ${program.updated_at}.`) {
           reasons.push(`status_note is not the sync's pause note: ${name}`)
         }
         // The sync stops confirming the terms of a program that left.
@@ -766,6 +814,13 @@ async function evaluateAffitorSyncPolicy({
       const data = isRecord(detail) && detail.success === true ? detail.data : null
       if (!isRecord(data) || data.slug !== slug || !listed.has(slug)) {
         reasons.push(`Affitor does not list ${slug}: ${name}`)
+        continue
+      }
+      // The sync writes nothing unless both sides name the same website, and Affitor can change it after the
+      // pull request opens: the same slug on another website may be another brand.
+      const [site, affitorSite] = [siteOf(base.url), siteOf(data.link_webpage)]
+      if (!site || site !== affitorSite) {
+        reasons.push(`website is ${site ?? "none"}, Affitor says ${affitorSite ?? "none"}, a person must confirm the brand: ${name}`)
         continue
       }
       if (data.is_platform_program) {
@@ -900,6 +955,8 @@ module.exports = {
   fetchProgramContent,
   finalMergeCheck,
   isAffitorSyncPullRequest,
+  siteOf,
+  utcDay,
   reportMerge,
   requiredChecksPass,
   shouldArmAutoMerge,

@@ -16,6 +16,7 @@ import { test } from "node:test"
 import { readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { parse as parseYaml } from "yaml"
+import AFFITOR from "./sync-affitor.config.json"
 
 type Doc = {
   slug?: string
@@ -46,9 +47,9 @@ const MINIMUM_FORMS = [
   String.raw`${MONEY}\s+(?:payout\s+|withdrawal\s+|payment\s+)?(?:minimum|threshold)\b`,
   // "minimum payout is $50", "minimum of 100 USD", "Payment Threshold €250", "minimum balance of 25 EUR"
   String.raw`\b(?:minimum|threshold)(?:\s+(?:payout|payment|balance|withdrawal|commission balance|payment threshold))?(?:\s+(?:is|of))?\s+${MONEY}`,
-  // "once the balance is at least $20", "A payout needs at least $210", "At least $20 must be available"
+  // "once the balance is at least $20", "A payout needs at least $210", "At least $20 must be available" / "must be ready"
   String.raw`\b(?:balance|once|payouts?|withdraw\w*|request\w*|needs?|owed|due|accumulat\w*|commissions? of)\b[^.;]{0,30}?\bat least\s+${MONEY}`,
-  String.raw`\bat least\s+${MONEY}(?=\s+(?:must be available|is (?:earned|due|available)))`,
+  String.raw`\bat least\s+${MONEY}(?=\s+(?:must be (?:available|ready)|is (?:earned|due|available)))`,
   // "once the balance reaches $50", "once earnings reach $100", "once you reach $50"
   String.raw`\b(?:balance|earnings|commissions?|statement|wallet|you)\s+(?:has\s+)?reach(?:es|ed)?\s+(?:the\s+|a\s+)?(?:minimum of\s+)?${MONEY}`,
   // "once $50 is reached"
@@ -175,6 +176,7 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   foragent: "20% off the first 3 months with a promo code is the customer's discount, not a second commission",
   "hix-ai": "10% is the second-tier share on sub-affiliates",
   "hosting-com": "20% is for other products (reseller, Windows, domains)",
+  "i2v-ai": "35% caps the commission against contribution profit, not a second rate",
   "julius-ai": "5% is second-tier, 50% off is the customer's discount, 30% is a separate Creator Program",
   kittl: "growing to 50% is a volume tier",
   later: "25% and 30% are volume tiers",
@@ -182,14 +184,17 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   logoai: "20% is the customer's discount",
   manychat: "40% and 50% are volume tiers",
   "merlin-ai": "10% is for special-price plans, a plan split",
+  moedux: "40% was a founding offer for the first 20 partners, closed on 2026-12-15",
   monica: "70% is the share of in-app purchases commission is calculated on",
   mylens: "10% is the customer's discount",
+  nexapilot: "30% is a separate pre-approved tier on setup and white-label deals, not a step of the 40%",
   "oakhampton-operations-twin": "25% is a bonus rate for a quarter after five clients",
   openart: "30% is an invitation-only raise",
   pandadoc: "25%-45% is a range, not a step",
   "pineapple-builder": "10% is the customer's discount",
   plansom: "30% is an invitation-only Elite rate",
   "press-mage": "25% and 30% are invitation-only levels",
+  pushary: "10% is on the sales of creators they invite",
   reelscut: "15% is the customer's discount",
   scalenut: "30%-50% headline and 40% Premium tier, not a step",
   seedprod: "20% is for RafflePress, a different product",
@@ -207,7 +212,6 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   "zeemo-ai": "10% is the customer's discount",
   zenrows: "40% is a featured-partner tier, 15% is sales-assisted deals",
   // Added in r6, when the step-word requirement was dropped.
-  aiseo: "'up to 48%' is an unexplained headline figure",
   boomerang: "20% is second-tier; 40%-50% is the separate agency program",
   bouncer: "40% and 30% (+10% customer discount) are the agency partner page",
   "campaign-monitor-by-marigold": "30% is for Essentials and Premier orders, a plan split",
@@ -233,7 +237,6 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   "site-pro": "25% is the accounting software and payments before March 2025",
   socialbee: "10% is on ConciergeBee services, a different product",
   spocket: "25%-50% are tiers and headline figures",
-  thordata: "30% is the listing's rate for one product, stated in conditions as a source difference",
   "tresl-inc": "10% to 20% is a range",
   uniqode: "30% and 35% are tiers; the page's flat 30% is stated in conditions",
   veed: "'up to 50%' is a bonus tier",
@@ -317,12 +320,9 @@ export function conflictStatements(docs: [string, Doc][]): string[] {
  * commission.rate and commission.duration still carrying a value while `conflicts` names them. The
  * schema requires a rate, so the convention is a placeholder ("varies", mode unknown); a duration is
  * left out. Each of these needs a decision a maintainer has not made yet (listed in the PR that added this test):
- * the first two are owned by the Affitor sync, which rewrites them; the last two record a conflict
- * that may describe a plan-specific rate or a cap rather than two rates. Remove a line when it is fixed.
+ * they record a conflict that may describe a plan-specific rate or a cap rather than two rates. Remove a line when it is fixed.
  */
 const OPEN_FIELD_CONFLICTS = [
-  `adliked: commission.rate = "80%"`,
-  `review-reply-ai: commission.duration = "lifetime"`,
   `eleven-labs-inc: commission.rate = "22%"`,
   `flowmattic: commission.rate = "20%"`,
 ]
@@ -394,6 +394,12 @@ test("the checks catch each bug that shipped (fixtures)", () => {
   const seerist: Doc = { payout: { minimum: 50, currency: "USD" }, commission: { conditions: "At least $20 must be available before a withdrawal request." } }
   assert.equal(minimumMismatches(doc(seerist)).length, 1)
   assert.equal(minimumMismatches(doc({ ...seerist, payout: { minimum: 20, currency: "USD" } })).length, 0)
+  // The sentence the Affitor sync writes today, read from its config: new wording must not hide a wrong minimum or a conflict.
+  const affitor = AFFITOR.network_terms.payout_conditions
+  const synced = (minimum: number): Doc => ({ payout: { minimum, currency: "USD" }, commission: { conditions: affitor } })
+  assert.equal(minimumMismatches(doc(synced(50))).length, 1)
+  assert.equal(minimumMismatches(doc(synced(AFFITOR.network_terms.payout_minimum))).length, 0)
+  assert.equal(conflictStatements(doc({ payout: { currency: "USD" }, commission: { conditions: affitor }, conflicts: [{ field: "payout.minimum" }] })).length, 1)
   // Every minimum form found in the registry reads its figure.
   for (const [text, amount] of [
     ["Paid once you reach the $20 minimum.", 20],

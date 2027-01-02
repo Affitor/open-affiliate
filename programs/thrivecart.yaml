@@ -32,7 +32,8 @@ marketing_materials: true
 api_available: false
 dedicated_manager: false
 dashboard_url: null
-network: in-house
+# thrivecart.com refused our request on 2027-01-01; the old in-house value had no source
+network: null
 program_age: null
 description: ThriveCart is a shopping cart and checkout platform with built-in upsell funnels, affiliate management, and a
   lifetime-deal model popular with course creators.

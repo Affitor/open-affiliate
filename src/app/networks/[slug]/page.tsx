@@ -14,7 +14,8 @@ import {
   commissionRank,
   commissionStats,
   compareCommission,
-  formatCommissionDisplay,
+  formatRate,
+  topFigure,
   commissionLabel,
   commissionUnknown,
   networkKind,
@@ -23,7 +24,6 @@ import {
   networkHeading,
   livePrograms,
   liveNetworks,
-  IN_HOUSE,
   NETWORK_META,
   NETWORK_KIND_LABEL,
   confirmedTerms,
@@ -41,13 +41,14 @@ export function generateStaticParams() {
 }
 
 function liveOn(network: string): Program[] {
-  return livePrograms.filter((p) => (p.network ?? IN_HOUSE) === network);
+  return livePrograms.filter((p) => p.network === network);
 }
 
-/** "Acme, at 50% recurring/12mo — verified by OpenAffiliate." An unverified figure says it is unconfirmed. */
-function paidBy({ value, program }: PaidBy, flat: boolean): string {
+/** "Acme, paying 50% recurring/12mo — verified by OpenAffiliate." An unverified figure says it is unconfirmed. */
+function paidBy(top: PaidBy): string {
+  const { program } = top;
   return (
-    `${program.name}, at ${formatCommissionDisplay(value, flat)} ${commissionLabel(program.commission)}` +
+    `${program.name}, paying ${topFigure(top)} ${commissionLabel(program.commission)}` +
     (termsConfirmed(program) ? " — verified by OpenAffiliate." : " — community-submitted and unconfirmed.")
   );
 }
@@ -74,7 +75,7 @@ function networkDescription(network: string, count: number, verified: number): s
   const one = count === 1;
   const direct = networkKind(network) === "direct";
   let out = direct
-    ? `${count} affiliate ${one ? "program" : "programs"} run in-house by the brand, with no network account needed.`
+    ? `${count} affiliate ${one ? "program" : "programs"} listed as in-house, run by the brand itself.`
     : one
       ? `One ${name} affiliate program, with its commission rate, cookie window and payout terms.`
       : `Compare ${count} ${name} affiliate programs by commission rate, cookie window and payout terms.`;
@@ -160,7 +161,7 @@ export default async function NetworkPage({
 
   const answer =
     kind === "direct"
-      ? `${netPrograms.length} ${netPrograms.length === 1 ? "program runs" : "programs run"} directly by the brand, with no network in between. ${verifiedCount} ${verifiedCount === 1 ? "is" : "are"} verified.`
+      ? `${netPrograms.length} ${netPrograms.length === 1 ? "program is" : "programs are"} listed as in-house, run by the brand itself. ${verifiedCount} ${verifiedCount === 1 ? "is" : "are"} verified.`
       : `${netPrograms.length} affiliate ${netPrograms.length === 1 ? "program" : "programs"} on ${name}, across ${categoryCount} ${categoryCount === 1 ? "category" : "categories"}. ${verifiedCount} ${verifiedCount === 1 ? "is" : "are"} verified.`;
 
   return (
@@ -228,7 +229,7 @@ export default async function NetworkPage({
             { label: "Programs", value: String(netPrograms.length), note: null },
             {
               label: "Highest rate",
-              value: topRate ? formatCommissionDisplay(topRate.value, false) : "—",
+              value: topRate ? formatRate(topRate.value) : "—",
               note: topRate && !termsConfirmed(topRate.program) ? `${UNCONFIRMED}: ${topRate.program.name}` : null,
             },
             { label: "Verified", value: String(verifiedCount), note: null },
@@ -303,10 +304,10 @@ export default async function NetworkPage({
             <h2 className="text-sm font-semibold">Which pays the most?</h2>
             <p className="mt-1.5 text-sm text-muted-foreground max-w-prose">
               {topRate && topFlatUsd
-                ? `By rate, ${paidBy(topRate, false)} By flat payout, ${paidBy(topFlatUsd, true)} A rate and a flat amount compare only against a sale price, so both are given.`
+                ? `By rate, ${paidBy(topRate)} By flat payout, ${paidBy(topFlatUsd)} A rate and a flat amount compare only against a sale price, so both are given.`
                 : topRate
-                  ? paidBy(topRate, false)
-                  : paidBy(topFlatUsd!, true)}
+                  ? paidBy(topRate)
+                  : paidBy(topFlatUsd!)}
             </p>
           </div>
         )}

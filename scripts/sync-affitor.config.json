@@ -2,13 +2,14 @@
   "list_url": "https://api.affitor.com/api/marketplace/programs",
   "marketplace": "https://affitor.com/marketplace/",
   "max_pauses": 3,
+  "shared_hosts": ["linktr.ee", "github.io", "notion.site", "vercel.app", "netlify.app", "pages.dev", "substack.com", "medium.com", "carrd.co", "framer.website", "webflow.io", "wixsite.com", "bio.link", "beacons.ai"],
   "bot": "openaffiliate-sync[bot]",
   "label": "affitor-sync",
   "network_terms": {
-    "source": "Affitor's terms (https://affitor.com/terms, sections 7 and 8.3, effective 2026-01-28) and payout docs (https://affitor.com/docs/brand/quickstart/payouts), both linked from every marketplace listing; read 2026-10-19. payout_conditions: the partner payout docs (https://affitor.com/docs/partners/payouts, last updated 2026-10-18; read 2026-10-21). payout_minimum: every marketplace listing (\"Minimum payout $20 combined across all your programs\", e.g. https://affitor.com/marketplace/notroa, read 2026-10-21) and the partner payout docs above (\"At least $20 must be available before a withdrawal request\")",
+    "source": "Affitor's terms (https://affitor.com/terms, sections 7 and 8.3, effective 2026-01-28) and payout docs (https://affitor.com/docs/brand/quickstart/payouts), both linked from every marketplace listing; read 2026-10-19. payout_conditions: the partner payout docs (https://affitor.com/docs/partners/payouts, read 2027-01-01: \"For programs billed by invoice, these commissions are approved and waiting for the brand to pay.\" / \"Choose Withdraw when at least $20 USD is ready.\" / \"Arrival time depends on the payout provider and bank.\" / \"check Affitor fee and Amount sent, then choose Withdraw\"). payout_minimum: every marketplace listing (\"Minimum payout $20 combined across all your programs\", e.g. https://affitor.com/marketplace/notroa, read 2026-10-21) and the partner payout docs above",
     "payout_methods": ["wise", "bank"],
     "payout_minimum": 20,
-    "payout_conditions": "For commissions approved on or after October 9, 2026 at 00:00 Pacific, withdrawals require the brand to have paid the covering invoice; earlier approved commissions became withdrawable on approval. At least $20 must be available before a withdrawal request. Withdrawals undergo team review, and Wise or bank delivery timing varies. A processing fee may apply and is shown before confirmation.",
+    "payout_conditions": "For programs billed by invoice, approved commissions marked \"Awaiting brand payment\" stay out of your ready balance until the brand pays. At least $20 must be ready before you request a withdrawal. Arrival time depends on the payout provider and bank. Any Affitor fee is shown before you confirm.",
     "restrictions": [
       "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing",
       "No self-referrals: do not refer yourself or your own accounts",
