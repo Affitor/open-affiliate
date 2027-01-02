@@ -8,7 +8,11 @@ import { execSync, spawnSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
-import { directoryGroups, homepageSets, HUB_ROWS, programsHub } from "../src/lib/programs-directory"
+import { directoryGroups, homepageSets, HUB_ROWS, letterPath, letterSlug, programsHub } from "../src/lib/programs-directory"
+import AzPage from "../src/app/programs/a-z/page"
+import LetterPage, { generateMetadata as letterMetadata, generateStaticParams as letterParams } from "../src/app/programs/a-z/[letter]/page"
+import sitemap from "../src/app/sitemap"
+import { linkedSlugs, sectionProblems } from "./directory-checks"
 import { buildBoard, oasScores } from "../src/lib/oas"
 import { verifiedDate } from "../src/lib/best-lists"
 import type { OasScore } from "../src/lib/oas"
@@ -44,6 +48,42 @@ test("every live program exactly once, no other", () => {
   // client-programs filters on !status: the same set, or the two pages disagree.
   assert.deepEqual(clientPrograms.map((p) => p.slug).sort(), live)
   assert.ok(slugs.length >= 100)
+})
+
+test("letter pages: together every live program once, each with its own title and canonical, linked from A–Z and in the sitemap", async () => {
+  const groups = directoryGroups(programs)
+  assert.deepEqual(letterParams().map((p) => p.letter), groups.map((g) => letterSlug(g.letter)))
+  const az = renderToStaticMarkup(AzPage())
+  const urls = new Set(sitemap().map((e) => e.url))
+  const seen: string[] = []
+  const titles = new Set<unknown>()
+  for (const g of groups) {
+    const params = Promise.resolve({ letter: letterSlug(g.letter) })
+    const html = renderToStaticMarkup(await LetterPage({ params }))
+    assert.ok(g.programs.length > 0, g.letter)
+    assert.deepEqual(sectionProblems(html, "letter-programs", g.programs.map((p) => p.slug), true), [], g.letter)
+    seen.push(...linkedSlugs(html, "letter-programs")!)
+    const meta = await letterMetadata({ params })
+    titles.add(meta.title)
+    assert.equal(meta.alternates!.canonical, letterPath(g.letter))
+    assert.ok(az.includes(`href="${letterPath(g.letter)}"`), `A–Z links ${g.letter}`)
+    assert.ok(urls.has(`https://openaffiliate.dev${letterPath(g.letter)}`), `sitemap has ${g.letter}`)
+  }
+  assert.equal(titles.size, groups.length)
+  assert.deepEqual(seen.sort(), livePrograms.map((p) => p.slug).sort())
+  await assert.rejects(LetterPage({ params: Promise.resolve({ letter: "zz" }) }))
+})
+
+test("a letter page states a commission for verified programs only", async () => {
+  assert.ok(livePrograms.some((p) => !p.verified && commissionFigure(p)))
+  for (const g of directoryGroups(programs)) {
+    const html = renderToStaticMarkup(await LetterPage({ params: Promise.resolve({ letter: letterSlug(g.letter) }) }))
+    for (const p of g.programs.map((x) => getProgram(x.slug)!).filter((p) => !p.verified)) {
+      const facts = new RegExp(`href="/programs/${p.slug}"[^>]*>[^<]*</a><span[^>]*>([^<]*)</span>`).exec(html)![1]
+      assert.equal(facts.replaceAll("&amp;", "&"), p.category, p.slug)
+    }
+    assert.doesNotMatch(html, /recurring recurring/i, g.letter)
+  }
 })
 
 test("accents fold to their letter, digits go last, ties break on slug", () => {
