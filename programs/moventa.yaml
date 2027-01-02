@@ -19,7 +19,7 @@ commission:
   mode: tiered
   value: 30
   currency: USD
-  conditions: "25% cash on net sales excluding VAT on DIY, gift and made-for-you orders; approved B2B or high-volume partners can be upgraded manually to up to 30%. No sales cap. Commissions stay pending for 15 days after payment to cover the legal withdrawal window and are adjusted on refunds. Self-referrals are blocked."
+  conditions: "25% cash on net sales excluding VAT on DIY, gift and made-for-you orders; approved B2B or high-volume partners can be upgraded manually to up to 30%. No sales cap. Commissions stay pending for 15 days after payment to cover the legal withdrawal window and are adjusted or voided on refunds. Self-referrals are blocked."
 
 # "First-party moventa_ref cookie valid for 60 days, including guest gift and made-for-you checkouts." (moventa.sicena.com/affiliates, checked 2026-12-21)
 cookie_days: 60
@@ -32,7 +32,7 @@ payout:
   currency: EUR
   frequency: monthly
   methods: [bank, wise]
-  conditions: "Paid monthly by SEPA bank transfer (Europe) or international transfer via Wise (outside SEPA) once the payable balance reaches €50, against an invoice. Cash payouts are for businesses and freelancers able to issue an invoice; Spanish partners invoice with VAT and IRPF withholding where required, EU partners under reverse charge with a valid VAT/VIES number, non-EU partners without Spanish VAT."
+  conditions: "Paid monthly by SEPA bank transfer (Europe) or international transfer via Wise (outside SEPA) once the payable balance reaches €50, against an invoice. Cash payouts are for businesses and freelancers able to issue an invoice; Spanish partners invoice with VAT and IRPF withholding where required, EU partners under reverse charge with a valid VAT/VIES number, non-EU partners without Spanish VAT and with a tax residence certificate when a tax treaty requires one."
 
 # "Applications are reviewed manually to keep the network clean and prevent spam." (moventa.sicena.com/affiliates, checked 2026-12-21)
 signup_url: https://moventa.sicena.com/affiliates
