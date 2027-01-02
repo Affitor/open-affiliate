@@ -13,7 +13,7 @@ commission:
   duration: null
   conditions: Commissions are held 30 days after the sale for refunds and chargebacks. For programs billed by invoice, approved commissions marked "Awaiting brand payment" stay out of your ready balance until the brand pays. At least $20 must be ready before you request a withdrawal. Arrival time depends on the payout provider and bank. Any Affitor fee is shown before you confirm.
 
-# "Un cliente califica cuando crea su propio negocio en VozQI y anota movimientos en al menos 15 días distintos." (https://affitor.com/marketplace/vozqi, checked 2027-01-01)
+# "Un cliente califica cuando crea su propio negocio en VozQI y anota movimientos en al menos 15 días distintos." (https://affitor.com/marketplace/cuotas, checked 2027-01-01)
 cookie_days: 90
 attribution: last-click
 tracking_method: cookie
@@ -69,6 +69,7 @@ kind: affiliate
 source: affitor-api
 status: active
 restrictions:
+  - "A referred customer counts only after creating their own business and recording entries on at least 15 different days"
   - "No fraudulent traffic: bots, automated scripts, fake clicks or cookie stuffing"
   - "No self-referrals: do not refer yourself or your own accounts"
   - No bidding on the brand's keywords in paid search without its written permission
