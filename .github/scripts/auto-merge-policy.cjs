@@ -362,7 +362,6 @@ const WHOLE = new Set([
 ])
 // Keys that would make the list one page of several (see fetchList in the sync).
 const PAGING = ["meta", "pagination", "next", "next_cursor", "total"]
-const PAUSE_NOTE = /^No longer listed on the Affitor marketplace as of \d{4}-\d{2}-\d{2}\.$/
 
 const isRecord = (value) =>
   typeof value === "object" && value !== null && !Array.isArray(value)
@@ -560,9 +559,16 @@ function hasAnchors(content) {
 }
 
 /**
- * A brand's website as an identity, or null when the URL names no brand.
- * Mirrors siteOf() in scripts/sync-affitor.ts: the host without www, plus the
- * tenant's path segment on a shared host.
+ * A brand's website as an identity, or null when the URL names no brand. The
+ * sync imports this same function.
+ * Normally the host without www. config.shared_hosts are hosting and
+ * link-in-bio services (subdomains included), where the host says nothing
+ * about the brand: there it is the host plus the first path segment, the
+ * tenant, in its own case (linktr.ee/alpha-store); with no tenant there is no
+ * identity. Hosts are compared exactly, not by registrable domain: without a
+ * public suffix list a guessed one would make brand-a.herokuapp.com and
+ * brand-b.herokuapp.com the same site. Every rule here can only err toward a
+ * conflict or a create, never toward a take-over of another brand.
  */
 function siteOf(url, sharedHosts = AFFITOR_SYNC.shared_hosts) {
   let parsed
@@ -577,6 +583,9 @@ function siteOf(url, sharedHosts = AFFITOR_SYNC.shared_hosts) {
   const tenant = parsed.pathname.split("/")[1]
   return tenant ? `${host}/${tenant}` : null
 }
+
+/** Today as YYYY-MM-DD in UTC, for the sync and for this lane, whatever the machine's timezone. */
+const utcDay = () => new Date().toISOString().slice(0, 10)
 
 /** The dates a sync sets, when it changed them: real days, none after today. */
 function dateProblems(base, program, today) {
@@ -607,7 +616,7 @@ async function evaluateAffitorSyncPolicy({
   fetchJson = fetchAffitorJson,
   config = AFFITOR_SYNC,
   skip = AFFITOR_SKIP,
-  today = new Date().toISOString().slice(0, 10),
+  today = utcDay(),
 }) {
   const reasons = []
   const labels = labelNames(pullRequest.labels)
@@ -789,7 +798,7 @@ async function evaluateAffitorSyncPolicy({
       if (alsoOn) {
         allowed = [["also_on"], ["updated_at"]]
       } else {
-        if (!PAUSE_NOTE.test(String(program.status_note ?? ""))) {
+        if (program.status_note !== `No longer listed on the Affitor marketplace as of ${program.updated_at}.`) {
           reasons.push(`status_note is not the sync's pause note: ${name}`)
         }
         // The sync stops confirming the terms of a program that left.
@@ -944,6 +953,7 @@ module.exports = {
   finalMergeCheck,
   isAffitorSyncPullRequest,
   siteOf,
+  utcDay,
   reportMerge,
   requiredChecksPass,
   shouldArmAutoMerge,

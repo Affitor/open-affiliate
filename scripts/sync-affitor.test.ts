@@ -16,7 +16,6 @@ import {
   networkRestrictions,
   httpJson,
   run,
-  siteOf,
   slugify,
   type AffitorProgram,
   type Edit,
@@ -1072,7 +1071,7 @@ test("a listing linked to a skip-listed Affitor program stays out, whoever match
 })
 
 /** The files of the pull request one run would open, with each modified file's base version. */
-async function pullRequestFiles(dir: string, rows: AffitorProgram[], today: string) {
+async function pullRequestFiles(dir: string, rows: AffitorProgram[], today?: string) {
   const before = snapshot(dir)
   const { written } = await run({ args: [], programsDir: dir, today, fetchJson: api(rows) })
   return written.map((path) => {
@@ -1084,7 +1083,7 @@ async function pullRequestFiles(dir: string, rows: AffitorProgram[], today: stri
   })
 }
 
-test("the affitor-sync merge lane accepts what the sync writes, and only while the API agrees", async () => {
+test("the affitor-sync merge lane accepts what the sync writes, and only while the API agrees", async (t) => {
   // The lane re-derives every sync-owned field in CommonJS. Running it on
   // this script's own output is what keeps the two mappings from drifting.
   const policy = requireCjs("../.github/scripts/auto-merge-policy.cjs")
@@ -1240,9 +1239,45 @@ test("the affitor-sync merge lane accepts what the sync writes, and only while t
   for (const url of ["https://other-brand.example", "https://linktr.ee", "", null]) {
     assert.match((await lane([moving], onSite(url))).reasons.join("\n"), /website is citegraph\.app, Affitor says \S+, a person must confirm the brand/, String(url))
   }
-  // The lane names a brand's website exactly as the sync does.
-  for (const url of ["https://www.A.example/x", "https://a.example", "https://linktr.ee/Alpha", "https://linktr.ee/", "https://x.vercel.app/t/u", "not a url", "", null, undefined]) {
-    assert.equal(policy.siteOf(url), siteOf(url), String(url))
+  // A change of commission alone is held to the same rule.
+  const dearer = (url: string | null) => onSite(url).map((r) => ({ ...r, auto_accept: undefined, default_policy: { ...r.default_policy, commission_rate: 40 } }))
+  const raised = only(await pullRequestFiles(dirWith({ "citegraph.yaml": synced }), dearer("https://citegraph.app"), TODAY))!
+  assert.equal(approvalOf(raised), undefined)
+  assert.deepEqual((await lane([raised], dearer("https://citegraph.app"))).reasons, [])
+  for (const url of ["https://other-brand.example", null]) {
+    assert.match((await lane([raised], dearer(url))).reasons.join("\n"), /a person must confirm the brand/, String(url))
+  }
+  // A listing whose own url names no brand proves nothing, whatever Affitor says.
+  const nameless = (text: string) => text.replace(/^url: .*$/m, "url: https://linktr.ee/")
+  const unknown = { ...raised, baseContent: nameless(raised.baseContent!), content: nameless(raised.content!) }
+  assert.notEqual(unknown.content, raised.content)
+  for (const url of ["https://citegraph.app", "https://linktr.ee/", null]) {
+    assert.match((await lane([unknown], dearer(url))).reasons.join("\n"), /website is none, Affitor says \S+, a person must confirm the brand/, String(url))
+  }
+  for (const [url, site] of [
+    ["https://www.A.example/x", "a.example"],
+    ["https://linktr.ee/Alpha", "linktr.ee/Alpha"],
+    ["https://linktr.ee//Alpha", null],
+    ["https://linktr.ee/", null],
+    ["https://x.vercel.app/t/u", "x.vercel.app/t"],
+    ["not a url", null],
+    ["", null],
+    [null, null],
+  ]) assert.equal(policy.siteOf(url), site, String(url))
+
+  // The sync and the lane agree on the day, whatever the machine's timezone: here it is already 2 January.
+  const zone = process.env.TZ
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2027-01-01T20:00:00Z") })
+  try {
+    process.env.TZ = "Asia/Ho_Chi_Minh"
+    assert.equal(new Date().getDate(), 2)
+    const abroad = only(await pullRequestFiles(dirWith({ "citegraph.yaml": synced }), joins(true)))!
+    assert.equal(parse(abroad.content!).updated_at, "2027-01-01")
+    assert.deepEqual((await lane([abroad], joins(true))).reasons, [])
+  } finally {
+    t.mock.timers.reset()
+    if (zone === undefined) delete process.env.TZ
+    else process.env.TZ = zone
   }
 
   // The same pull request after Affitor changed again: blocked, and why.

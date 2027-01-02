@@ -57,6 +57,8 @@ import { Document, Scalar, isAlias, isNode, isScalar, parseDocument, visit, type
 // Shared with the affitor-sync lane of .github/scripts/auto-merge-policy.cjs,
 // which re-checks a sync pull request against the same API before merging it.
 import config from "./sync-affitor.config.json"
+// One rule for which website is which brand, and one for what day it is: the lane's own.
+import lane from "../.github/scripts/auto-merge-policy.cjs"
 // Brands a person decided the sync must never list, by OA or Affitor slug,
 // with the reason. Read by the merge lane too.
 import skipList from "../data/affitor-sync-skip.json"
@@ -69,6 +71,7 @@ const LIST_URL = config.list_url
  */
 const NETWORK = config.network_terms
 const MARKETPLACE = config.marketplace
+const siteOf: (url: unknown) => string | null = lane.siteOf
 const SKIP_FILE = "data/affitor-sync-skip.json"
 
 /**
@@ -79,13 +82,6 @@ const SKIP_FILE = "data/affitor-sync-skip.json"
  * to the same limit.
  */
 export const MAX_PAUSES: number = config.max_pauses
-
-/**
- * Hosting and link-in-bio services. Many brands share one of these hosts, so
- * a host match there says nothing about the brand: programs on them match by
- * slug only. Includes subdomains (brand.vercel.app). The merge lane reads the same list.
- */
-const SHARED_HOSTS: string[] = config.shared_hosts
 
 interface RichBlock {
   type?: string
@@ -287,26 +283,6 @@ function hostOf(url: unknown): string | null {
   } catch {
     return null
   }
-}
-
-const sharedHost = (host: string | null) => !!host && SHARED_HOSTS.some((s) => host === s || host.endsWith(`.${s}`))
-
-/**
- * A brand's website as an identity, or null when the URL names no brand.
- * Normally the host without www. On a shared host, the host plus the first
- * path segment, the tenant, in its own case (linktr.ee/alpha-store); with no
- * tenant there is no identity, since the bare host is the hosting service.
- * Hosts are compared exactly, not by registrable domain: without a public
- * suffix list a guessed one would make brand-a.herokuapp.com and
- * brand-b.herokuapp.com the same site. Every rule here can only err toward a
- * conflict or a create, never toward a take-over of another brand. The merge
- * lane re-checks with its own copy (siteOf in auto-merge-policy.cjs).
- */
-export function siteOf(url: unknown): string | null {
-  const host = hostOf(url)
-  if (!host || !sharedHost(host)) return host
-  const tenant = new URL(String(url).trim()).pathname.split("/")[1]
-  return tenant ? `${host}/${tenant}` : null
 }
 
 /** The Affitor slug a signup_url points at, when it is a marketplace page. */
@@ -983,14 +959,16 @@ function flag(args: string[], name: string): string | undefined {
 export interface RunOptions {
   args: string[]
   programsDir: string
-  today: string
+  /** YYYY-MM-DD. Defaults to today in UTC, the day the merge lane compares with. */
+  today?: string
   fetchJson: FetchJson
   log?: (line: string) => void
   /** Slug → reason. Defaults to the committed data/affitor-sync-skip.json. */
   skip?: Record<string, string>
 }
 
-export async function run(o: RunOptions): Promise<{ entries: Entry[]; written: string[] }> {
+export async function run(options: RunOptions): Promise<{ entries: Entry[]; written: string[] }> {
+  const o = { ...options, today: options.today ?? lane.utcDay() }
   const log = o.log ?? (() => {})
   const skip = o.skip ?? skipList
   const dryRun = o.args.includes("--dry-run")
@@ -1153,8 +1131,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   run({
     args: process.argv.slice(2),
     programsDir: join(process.cwd(), "programs"),
-    // The sync date in the machine's own timezone, as YYYY-MM-DD.
-    today: new Date().toLocaleDateString("en-CA"),
     fetchJson: httpJson,
     log: (line) => console.log(line),
   }).catch((err: Error) => {

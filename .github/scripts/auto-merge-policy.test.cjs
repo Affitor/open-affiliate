@@ -663,6 +663,21 @@ test("affitor-sync: a term that differs from the API, or a field the sync does n
     assert.match(unconfirmed.reasons.join("\n"), /a paused listing must be verified: false: programs\/gone\.yaml/, verified)
   }
 
+  // A pause is dated like any other change, and its note names that same day.
+  const day = gone.content.match(/updated_at: "?([\d-]+)/)[1]
+  const onPause = (edit, today = day) => {
+    const content = edit(gone.content)
+    return evaluateAffitorSyncPolicy({
+      pullRequest: syncPullRequest(), files: [{ ...gone, content }], fetchJson: affitorApi(SYNC_API), today,
+    })
+  }
+  assert.deepEqual((await onPause((text) => text)).reasons, [])
+  assert.match((await onPause((text) => text, "2026-01-01")).reasons.join("\n"), /updated_at is ".*", not a day up to 2026-01-01: programs\/gone\.yaml/)
+  for (const other of ["2099-12-31", "2027-02-30", "2026-01-01"]) {
+    const noted = await onPause((text) => text.replace(`as of ${day}.`, `as of ${other}.`))
+    assert.match(noted.reasons.join("\n"), /status_note is not the sync's pause note: programs\/gone\.yaml/, other)
+  }
+
   // The sync pauses active listings only, so a discontinued one stays with a person (Codex PR900 r1).
   assert.match(gone.baseContent, /status: active/)
   const baseContent = gone.baseContent.replace("status: active", "status: discontinued")
