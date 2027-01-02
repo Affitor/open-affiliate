@@ -50,7 +50,7 @@ export const NETWORKS_POST: NetworksPost = {
   description:
     "The best affiliate networks for partners, from PartnerStack and Impact to CJ and Awin: how many programs each one carries, what to check, and examples.",
   intro:
-    "An affiliate network gives you one partner account for many brands' programs and pays you on their behalf. These are the networks in our registry that do both, with how many programs we list on each and examples you can join.",
+    "An affiliate network carries many brands' programs and pays you on their behalf. These are the networks in our registry, with how many programs we list on each and examples you can join.",
   lookFor: {
     heading: "How to choose an affiliate network",
     intro: "Networks differ less in their pitch than in their terms. Check these before you open an account:",
@@ -70,7 +70,7 @@ export const NETWORKS_POST: NetworksPost = {
       },
       {
         name: "Network or software",
-        text: "Tracking software runs a brand's own program, and you apply to that brand. Only a network gives you one account for many brands.",
+        text: "Tracking software runs a brand's own program, and you apply to that brand.",
       },
     ],
   },
@@ -102,13 +102,13 @@ export const NETWORKS_POST: NetworksPost = {
     {
       network: "awin",
       partnerUrl: "https://www.awin.com/us/publishers/content-creator-influencer",
-      why: "Awin is an affiliate network where {publishers} join advertisers' programs from one account.",
+      why: "Awin is an affiliate network where {publishers} join advertisers' programs.",
       verdict: "A fit if the brands you want to promote run their programs here.",
     },
     {
       network: "cj-affiliate",
       partnerUrl: "https://www.cj.com/publisher",
-      why: "CJ Affiliate is an affiliate network where {publishers} apply to advertisers' programs from one account.",
+      why: "CJ Affiliate is an affiliate network where {publishers} apply to advertisers' programs.",
       verdict: "The shortest list of the networks here, so check that it carries brands your audience buys from.",
     },
   ],
@@ -183,7 +183,7 @@ export function networksFaq(entries: NetworkEntry[], esc: (t: string) => string 
   }
   faq.push({
     q: "What is the difference between an affiliate network and affiliate software?",
-    a: `A network gives you one partner account for many brands and pays you on their behalf. Affiliate software, such as ${andList(software.slice(0, 3).map((s) => esc(s.name)))}, runs a single brand's program: you apply to the brand. Who sends the payout depends on the software and the program, so check the program's terms.`,
+    a: `A network carries many brands' programs and pays you on their behalf. Affiliate software, such as ${andList(software.slice(0, 3).map((s) => esc(s.name)))}, runs a single brand's program: you apply to the brand. Who sends the payout depends on the software and the program, so check the program's terms.`,
   })
   faq.push({
     q: "How do affiliate networks pay partners?",
