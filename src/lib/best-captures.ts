@@ -47,10 +47,8 @@ export const CAPTURES: Record<string, Capture> = {
   "fathom-analytics": program("fathom-analytics", "https://usefathom.com/affiliates"),
   landbot: program("landbot", "https://landbot.io/affiliates"),
   blogify: program("blogify", "https://blogify.ai/partner-program/"),
-  "snov-io": program("snov-io", "https://snov.io/affiliate-program"),
   "123formbuilder": program("123formbuilder", "https://www.123formbuilder.com/affiliate-program/"),
   clickmagick: program("clickmagick", "https://www.clickmagick.com/referral-program/"),
-  fliki: program("fliki", "https://fliki.ai/affiliate-program"),
   helpcrunch: program("helpcrunch", "https://helpcrunch.com/affiliate-program.html"),
   mailerlite: program("mailerlite", "https://www.mailerlite.com/affiliate"),
   idrive: program("idrive", "https://www.idrive.com/reseller/"),
@@ -69,20 +67,17 @@ export const CAPTURES: Record<string, Capture> = {
   xtiles: program("xtiles", "https://xtiles.app/en/affiliate/"),
   vsub: program("vsub", "https://vsub.io/affiliate"),
   // Phase 1c (AI, marketing, design posts), captured 2026-10-21.
-  heygen: program("heygen", "https://www.heygen.com/geniverse/social-creator-program"),
   adcreative: program("adcreative", "https://www.adcreative.ai/affiliate"),
   synthesia: program("synthesia", "https://www.synthesia.io/partners/affiliates"),
   seobility: program("seobility", "https://www.seobility.net/en/affiliates/"),
   "frase-io": program("frase-io", "https://www.frase.io/partners/affiliates"),
   databox: program("databox", "https://databox.com/affiliate-program"),
   themify: program("themify", "https://themify.me/affiliates"),
-  brandbird: program("brandbird", "https://www.brandbird.app/affiliates"),
   "pineapple-builder": program("pineapple-builder", "https://www.pineapplebuilder.com/affiliates"),
   strikingly: program("strikingly", "https://www.strikingly.com/affiliate-program"),
   templatemonster: program("templatemonster", "https://affiliates.templatemonster.com/affiliates/"),
   "beaver-builder": program("beaver-builder", "https://www.wpbeaverbuilder.com/affiliates/"),
   visme: program("visme", "https://www.visme.co/partners/"),
-  pikzels: program("pikzels", "https://pikzels.com/affiliate"),
   fotor: program("fotor", "https://www.fotor.com/affiliates.html"),
   "kyma-api": program("kyma-api", `${AFFITOR_MARKETPLACE}/kyma-api`),
   // Phase 1d (sales, rewardful posts), captured 2026-10-21.
@@ -144,6 +139,9 @@ export const CAPTURE_SKIPPED: Record<string, string> = {
   zyte: "we have not captured this page yet, so we show the logo",
   // Added to the SEO post 2026-12-31 without a capture.
   writesonic: "we have not captured this page yet, so we show the logo",
+  // Read again 2026-12-20: the old captures show terms that no longer apply.
+  heygen: "the page changed since our capture, so we show the logo until a new one is taken",
+  pikzels: "the page changed since our capture, so we show the logo until a new one is taken",
   // Read again 2026-12-29: the old capture shows a flat reward that no longer applies.
   "bunny-net": "the page changed since our capture, so we show the logo until a new one is taken",
   // 2026-10-21: robots.txt and the affiliate page both answered 403 to an automated client.

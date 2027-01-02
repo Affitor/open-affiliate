@@ -5,8 +5,8 @@ url: https://helpcrunch.com
 category: Customer Support
 tags: [live-chat, ai-chatbot, shared-inbox, knowledge-base, help-desk, email-marketing]
 
-# "earn a 30% recurring commission on every referral." (helpcrunch.com/affiliate-program.html, checked 2026-10-17)
-# "For as long as referred customers stay with HelpCrunch, you get your commission on a recurring basis." (helpcrunch.com/affiliate-program.html, checked 2026-10-17)
+# "earn a 30% recurring commission on every referral." (helpcrunch.com/affiliate-program.html, checked 2026-12-20)
+# "For as long as referred customers stay with HelpCrunch, you get your commission on a recurring basis." (helpcrunch.com/affiliate-program.html, checked 2026-12-20)
 # "Get 30% recurring commission for every customer you refer to HelpCrunch." (helpcrunch.firstpromoter.com/signup/2611, checked 2026-10-17)
 commission:
   type: recurring
@@ -22,7 +22,7 @@ commission:
 
 signup_url: https://helpcrunch.com/affiliate-program.html
 
-# "we’ll provide you with all the marketing materials and support you may need." (helpcrunch.com/affiliate-program.html, checked 2026-10-17)
+# "we’ll provide you with all the marketing materials and support you may need." (helpcrunch.com/affiliate-program.html, checked 2026-12-20)
 marketing_materials: true
 dashboard_url: null
 # The page's "Become a partner" buttons link to helpcrunch.firstpromoter.com/signup/2611
@@ -58,8 +58,8 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-17"
-updated_at: "2026-10-17"
-last_verified_at: "2026-10-17"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
 kind: affiliate
 source: manual

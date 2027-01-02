@@ -84,10 +84,12 @@ function thirdPartyNetwork(p: Program): string | null {
  * The commission as the standard layout shows it: earnText, with its pointer
  * to full terms (which this layout does not link) said as what the data
  * holds: "length not published" when the brand does not publish one,
- * "length not recorded" otherwise.
+ * "length stated two ways" when its pages disagree, "length not recorded"
+ * otherwise.
  */
 export function earnShown(p: Program): string {
-  const length = termNotes(p.slug).notPublished.has("commission.duration") ? "length not published" : "length not recorded"
+  const notes = termNotes(p.slug)
+  const length = notes.conflicts.has("commission.duration") ? "length stated two ways" : notes.notPublished.has("commission.duration") ? "length not published" : "length not recorded"
   return earnText(p).replace("length: see full terms", length)
 }
 

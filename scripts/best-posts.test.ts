@@ -494,6 +494,8 @@ test("standard sections: no team note on any program or post; requirements are a
   // Fathom records its commission length as unpublished; Raycast simply has none on record.
   assert.match(tableRow(byslug("fathom-analytics")).commission, /length not published/)
   assert.match(tableRow(byslug("raycast")).commission, /length not recorded/)
+  // Snov.io states its length two ways.
+  assert.match(tableRow(byslug("snov-io")).commission, /length stated two ways/)
 })
 
 test("the payout FAQ says a program pays on its network's terms only when it has no schedule of its own", () => {

@@ -24,7 +24,7 @@ payout:
   currency: USD
   methods: [paypal]
 signup_url: https://betterstack.com/affiliates
-# "You should not spam or engage in any evil activity that might hurt betterstack.com reputation." (https://betterstack.com/affiliates, checked 2026-10-18)
+# "You should not spam or engage in any evil activity that might hurt betterstack.com reputation." (https://betterstack.com/affiliates, checked 2026-12-20)
 restrictions:
   - "No spam or other activity that harms Better Stack's reputation"
 marketing_materials: true
@@ -54,7 +54,7 @@ not_published:
 verified: true
 submitted_by: community
 created_at: '2026-04-18'
-updated_at: "2026-10-18"
-last_verified_at: "2026-10-12"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 kind: affiliate
 source: firstpromoter
