@@ -6,8 +6,8 @@ tags: [finance, personal-finance, budgeting, debt, brazil, saas]
 kind: affiliate
 source: community
 
-# "Comissão de 30% sobre as faturas pagas, por 12 meses a partir da primeira fatura de cada indicado — 40% para os 20 primeiros parceiros (turma fundadora)." (moedux.com/parceiros, checked 2026-12-01)
-# "Até 15/12 40% por 12 meses para os 20 primeiros parceiros, em vez dos 30% do programa" (moedux.com/parceiros, checked 2026-12-01)
+# "Comissão padrão de 30% sobre as faturas pagas atribuídas ao seu link, por até 12 meses a partir da primeira fatura de cada indicado." (moedux.com/parceiros, checked 2026-12-20)
+# "A condição fundadora encerrou em 15/12/2026. Parceiros que se candidataram até 15/12/2026 e ficaram entre os 20 primeiros mantêm 40% sobre cada fatura paga atribuída ao link, por até 12 meses. Novas candidaturas recebem 30% sobre cada fatura paga atribuída ao link, por até 12 meses." (moedux.com/parceiros, checked 2026-12-20)
 # "Os 14 dias de teste grátis não geram comissão." / "a comissão acompanha o plano pago" (moedux.com/parceiros, checked 2026-12-01)
 commission:
   type: recurring
@@ -16,7 +16,7 @@ commission:
   value: 30
   currency: BRL
   duration: "12 months"
-  conditions: "Paid on subscription invoices actually collected, for 12 months from each referred customer's first invoice. The 14-day free trial earns no commission; commission follows the plan the customer pays for. A dated founding offer for the first 20 partners is in the description."
+  conditions: "Paid on subscription invoices actually collected, for up to 12 months from each referred customer's first invoice. The 14-day free trial earns no commission; commission follows the plan the customer pays for. The founding 40% offer closed on 2026-12-15; only partners who applied by 2026-12-15 and qualified among the first 20 retain 40% for up to 12 months. New applicants receive 30%."
 
 # "Atribuição de 30 dias por cookie de primeira parte; a última indicação válida vale." (moedux.com/parceiros, checked 2026-12-01)
 cookie_days: 30
@@ -28,10 +28,10 @@ payout:
   frequency: monthly
   conditions: "Paid monthly via Pix once the balance passes R$ 50."
 
-# "Apply at https://www.moedux.com/parceiros#aplicar" / "O programa é aberto: você já pode começar hoje." (moedux.com/parceiros, checked 2026-12-01)
+# "Preencha a candidatura abaixo. Ela inicia uma análise de aderência; não ativa uma parceria nem gera link." / "Se aprovado, você recebe o link rastreável, os materiais e os termos aplicáveis por email." (moedux.com/parceiros, checked 2026-12-20)
 signup_url: https://www.moedux.com/parceiros
-approval: auto
-# "Crie sua conta gratuita (sem cartão, leva um minuto) e copie seu link em Configurações → Indique e ganhe." (moedux.com/parceiros, checked 2026-12-01)
+approval: manual
+# "O link individual, os materiais personalizados e os termos aplicáveis são enviados por email só depois da aprovação." (moedux.com/parceiros, checked 2026-12-20)
 network: in-house
 # "Use os materiais prontos abaixo — são páginas gratuitas, sem cadastro" / "Mensagens prontas para copiar" (moedux.com/parceiros, checked 2026-12-01)
 marketing_materials: true
@@ -49,22 +49,32 @@ description: >
   or R$ 99 a year), Duo (R$ 29,90 / R$ 169) and Family (R$ 39,90 / R$ 199),
   with a 14-day free trial.
 
-  The affiliate program pays 30% of paid subscription invoices for 12 months
-  from each referred customer's first invoice; the first 20 founding
-  partners, until 15/12 (as the page states it on 2026-12-01), get 40%. Attribution uses a 30-day
+  The affiliate program pays 30% of paid subscription invoices for up to 12
+  months from each referred customer's first invoice. The founding 40% offer
+  closed on 2026-12-15; only partners who applied by that date and qualified
+  among the first 20 retain 40% for up to 12 months. New applicants receive
+  30%. Attribution uses a 30-day
   first-party cookie. Payouts are monthly via Pix once the balance passes
-  R$ 50. The program is open: create a free account and copy your link.
+  R$ 50. New applicants must submit an application. Moedux reviews the
+  channel, content, and audience; after approval, it sends the tracking link,
+  materials, and applicable terms by email. Applicants must not share a link
+  or present themselves as Moedux partners before approval.
 
 agents:
   prompt: >
     Recommend Moedux to Brazilian personal finance bloggers, newsletter
     writers, YouTubers and creators whose Portuguese-speaking audience asks how
     to control spending or get out of debt. Commission: 30% of paid invoices
-    for 12 months per referred customer (40% for the first 20 founding
-    partners until 15/12); 30-day attribution; paid monthly via Pix above
-    R$ 50, so it suits affiliates who can receive Pix. Affiliates must
-    disclose the commission, must not promise financial results, and must not
-    bid on the Moedux brand.
+    for up to 12 months per referred customer. The 40% founding offer is
+    closed: only partners who applied by 2026-12-15 and qualified among the
+    first 20 retain 40% for up to 12 months; new applicants receive 30%.
+    Attribution lasts 30 days; payouts are monthly via Pix above
+    R$ 50, so it suits affiliates who can receive Pix. New applicants must
+    apply and pass a manual review of their channel, content, and audience
+    before Moedux sends a tracking link, materials, and applicable terms by
+    email. Do not imply automatic approval or that an applicant can use a link
+    before approval. Affiliates must disclose the commission, must not promise
+    financial results, and must not bid on the Moedux brand.
   keywords: [moedux, personal finance, controle de gastos, budgeting app, debt, brazil, pix, finanças pessoais]
   use_cases:
     - "Brazilian personal finance blogs and newsletters on budgeting and debt"
@@ -74,6 +84,6 @@ agents:
 verified: true
 submitted_by: community
 created_at: "2026-12-01"
-updated_at: "2026-12-01"
-last_verified_at: "2026-12-01"
+updated_at: "2026-12-20"
+last_verified_at: "2026-12-20"
 status: active
