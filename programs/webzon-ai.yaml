@@ -13,7 +13,7 @@ commission:
   value: 20
   currency: USD
   duration: 12 months
-  conditions: Commissions are held 15 days after the sale for refunds and chargebacks. For programs billed by invoice, an approved commission stays out of your ready balance until the brand pays. Arrival time depends on the payout provider and bank. Any Affitor fee is shown before you confirm.
+  conditions: Commissions are held 15 days after the sale for refunds and chargebacks. For programs billed by invoice, approved commissions marked "Awaiting brand payment" stay out of your ready balance until the brand pays. Arrival time depends on the payout provider and bank. Any Affitor fee is shown before you confirm.
 
 # cookie_days: stated two ways ("Attribution window 90 days" on affitor.com/marketplace/webzon-ai, "60 Days Attribution Window" on webzon.ai/affiliate), see conflicts (checked 2026-10-21)
 # attribution left out: Affitor publishes no model; the brand's page says "We use a 60-day first-click attribution window." (webzon.ai/affiliate, checked 2026-10-20)

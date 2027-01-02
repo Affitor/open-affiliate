@@ -11,7 +11,8 @@ commission:
   currency: USD
   duration: 12 months
   conditions: Commissions are held 30 days after the sale for refunds and chargebacks. For programs
-    billed by invoice, an approved commission stays out of your ready balance until the brand pays. Arrival time
+    billed by invoice, approved commissions marked "Awaiting brand payment" stay out of your ready
+    balance until the brand pays. Arrival time
     depends on the payout provider and bank. Any Affitor fee is shown before you confirm.
 
 cookie_days: 60

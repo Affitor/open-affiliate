@@ -264,7 +264,7 @@ export function affitorTerms(p: AffitorProgram): Terms | string {
  * When a commission becomes withdrawable. default_hold_period_days is a hold
  * against refunds and chargebacks (Affitor's terms, "Hold Period"), not a
  * date the partner is paid: after it come the $20 withdrawal
- * minimum and, for programs billed by invoice, the brand's payment, as the
+ * minimum and, for commissions awaiting brand payment, that payment, as the
  * network's payout docs say (config network_terms.payout_conditions). A term the listing's
  * `conflicts` names (payout.frequency for the hold, payout.minimum for the
  * $20) is left out of the prose too, as its field is left blank.
