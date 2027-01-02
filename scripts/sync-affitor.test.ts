@@ -259,7 +259,7 @@ test("each Affitor commission type maps to the terms Affitor states", () => {
 test("a hold is a hold, never a payout date, and the network's withdrawal rules always follow", () => {
   // Affitor's terms: commissions are "subject to a hold period ... to mitigate
   // the risk of refunds and chargebacks". Payment needs brand funding, the $20
-  // withdrawal minimum and team review after that, so no day count is a payout date.
+  // withdrawal minimum after that, so no day count is a payout date.
   for (const hold of [0, 1, 15, 30]) {
     const text = affitorConditions(hold)
     assert.doesNotMatch(text, /\bpaid\s+\d+\s+days?\b/i, String(hold))
@@ -268,12 +268,12 @@ test("a hold is a hold, never a payout date, and the network's withdrawal rules 
   assert.equal(affitorConditions(0), config.network_terms.payout_conditions, "no hold, no hold sentence")
   assert.equal(affitorConditions(30), `Commissions are held 30 days after the sale for refunds and chargebacks. ${config.network_terms.payout_conditions}`)
   // The withdrawal minimum is the account's, not the program threshold the API calls payout_threshold.
-  assert.match(config.network_terms.payout_conditions, /\$20 must be available before a withdrawal request/)
+  assert.match(config.network_terms.payout_conditions, /At least \$20 must be ready before you request a withdrawal\./)
   // A term the listing records as stated two ways keeps its figure out of the prose too.
   const minimum = `$${config.network_terms.payout_minimum}`
   const noMinimum = affitorConditions(30, [{ field: "payout.minimum" }])
   assert.ok(noMinimum.startsWith("Commissions are held 30 days") && !noMinimum.includes(minimum), noMinimum)
-  assert.ok(noMinimum.includes("Withdrawals undergo team review"), "only the minimum sentence is left out")
+  assert.ok(noMinimum.includes("once the brand has paid") && noMinimum.includes("Arrival time depends"), "only the minimum sentence is left out")
   assert.equal(affitorConditions(30, [{ field: "payout.frequency" }]), config.network_terms.payout_conditions, "no hold sentence")
   assert.equal(affitorConditions(30, [{ field: "cookie_days" }]), affitorConditions(30), "other conflicts change nothing")
 })
