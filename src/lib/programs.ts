@@ -502,6 +502,8 @@ export function networkHowToJoin(network: string): string {
   // "Browse the Marketplace without an account. To apply, choose a product, review its terms
   // and confirm the account you want to use." "Look at the Marketplace with the same account
   // you used to apply." (affitor.com/docs/partners/quickstart/find-and-join-programs, checked 2027-01-01)
+  // "An Affitor account gives you access to the Marketplace. You still need to join a program."
+  // (affitor.com/docs/partners/faq, checked 2027-01-01)
   if (network === "affitor") {
     return "Affitor runs a marketplace: you create one partner account, then apply to each program inside it."
   }
