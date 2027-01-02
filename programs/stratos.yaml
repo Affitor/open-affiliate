@@ -4,7 +4,8 @@ url: https://stratosapp.dev
 category: Developer Tools
 tags: [macos, php, laravel, wordpress, nodejs, local-development]
 
-# "35% on $89 Lifetime (~$31 / sale)", "30% recurring on Annual" (stratosapp.dev/affiliates/, checked 2027-01-01); "Pro Annual ($39/yr): 30% Recurring" / "Team 5-Seat ($129/yr): 30% Recurring" (stratosapp.dev/affiliates/, checked 2026-11-15)
+# "35% on $89 Lifetime (~$31 / sale)", "30% recurring on Annual", "30% recurring on annual subscriptions" (stratosapp.dev/affiliates/, checked 2027-01-01)
+# The plan prices ($39/yr Pro Annual, $129/yr Team 5-seat) were last read on that page 2026-11-15
 commission:
   type: hybrid
   rate: "35% one-time / 30% recurring"
