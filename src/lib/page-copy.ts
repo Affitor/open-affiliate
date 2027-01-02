@@ -56,13 +56,13 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     seen: "c9a2fe820bcd",
   },
   "dreamhost": {
-    description: "DreamHost pays $15 to $1,000 per referral by plan and billing term, approved after 97 days. 30-day cookie, no minimum payout. See how to join.",
+    description: "DreamHost pays $15 to $1,000 per referral by plan and billing term, approved after 97 days if they stay. 30-day cookie, no minimum payout. See how to join.",
     reads: ["cookieDays", "payout"],
     seen: "b0ecf3dff3bc",
   },
   "apify": {
     title: "Apify Affiliate Program: 20%, Then 30% From Month 4",
-    description: "Apify pays 20% for a customer's first 3 months, then 30%, up to $2,500 per customer below 50 active ones. Payout needs 3 customers and $100.",
+    description: "Apify pays 20% for a customer's first 3 months, then 30%, up to $2,500 per customer until you have 50 active. Payout needs 3 customers and $100.",
     reads: ["payout"],
     seen: "b871ccb3bcf9",
   },
@@ -72,7 +72,7 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     seen: "adf7801597ec",
   },
   "webflow": {
-    description: "Webflow pays content creators 50% of a new customer's first subscription for up to 12 months. 90-day cookie, monthly payouts through PartnerStack.",
+    description: "Webflow pays content creators 50% of a new customer's first subscription for up to 12 months. 90-day cookie, monthly payouts. Runs on PartnerStack.",
     reads: ["cookieDays", "payout", "restrictions", "network"],
     seen: "a5273176a97b",
   },
@@ -83,7 +83,7 @@ export const PAGE_COPY: Record<string, PageCopy> = {
   },
   "wix": {
     title: "Wix Affiliate Program: 30-Day Cookie, $300 Payout Min",
-    description: "Wix pays on a user's first Premium plan, not renewals, at an unpublished rate. 30-day cookie. Three months under $300 can void unpaid fees.",
+    description: "Wix pays on a user's first Premium plan, not renewals, at an unpublished rate. 30-day cookie. Earn under $300 a month for 3 months and fees can be voided.",
     reads: ["cookieDays", "payout", "restrictions"],
     seen: "0eb699a9a939",
   },
@@ -100,7 +100,7 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     seen: "0f4cebd6ac0b",
   },
   "hosting-com": {
-    description: "hosting.com, formerly A2 Hosting, pays 50% of a new customer's first hosting invoice, up to $400 a sale, approved after 45 days. $100 minimum.",
+    description: "hosting.com, formerly A2 Hosting, pays 50% of a new customer's first hosting invoice, up to $400 a sale, approved after 45 days if they stay. $100 minimum.",
     reads: ["payout"],
     seen: "af25e314497b",
   },
@@ -116,18 +116,18 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     seen: "120c07f80b03",
   },
   "google-workspace": {
-    description: "Google's referral program pays $8, $15 or $23 per new US user on Starter, Standard or Plus, once the account pays for 90 days. Max 200 users a year.",
+    description: "Google's referral program pays $8, $15 or $23 per new US user by edition, after the account pays for 90 days. Max 100 per account, 200 a year.",
     reads: [],
     seen: "555d5420542d",
   },
   "wp-engine": {
-    description: "WP Engine pays $100 for a Lite plan and at least $200 for any other plan. 180-day cookie, paid after 62 days. No commission on upgrades.",
+    description: "WP Engine pays $100 for a Lite plan and at least $200 for any other plan. 180-day cookie, paid after 62 days if they stay. No commission on upgrades.",
     reads: ["cookieDays", "payout"],
     seen: "3a95cd56b0ec",
   },
   "helium-10": {
     title: "Helium 10 Affiliate Program: up to 125% of Month One",
-    description: "Helium 10 pays 100% or 125% of a first monthly payment by tier, or 25% once on annual plans. Past 10 subscribers a month, 25% recurs for 12 months.",
+    description: "Helium 10 pays 100% or 125% of a first monthly payment by tier, or 25% once on annual plans. Each monthly subscriber after the 10th adds 25% for 12 months.",
     reads: [],
     seen: "2e4e8774161f",
   },

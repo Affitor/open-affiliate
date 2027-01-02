@@ -10,6 +10,7 @@ import { test } from "node:test"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { getRelatedPrograms, ProgramCompare } from "../src/components/related-programs"
+import { generateMetadata } from "../src/app/programs/[slug]/page"
 import { ALSO_COMPARE, alsoCompare, PAGE_COPY, pageDescription, pageTitle, termsKey } from "../src/lib/page-copy"
 import { seoDescription, seoTitle } from "../src/lib/program-seo"
 import { getProgram, isLive, programs, type Program } from "../src/lib/programs"
@@ -97,5 +98,14 @@ test("extra comparison rows come after the picked ones, live programs only", () 
     const extra = isLive(source) ? targets.filter((t) => isLive(getProgram(t)!) && !picked.some((p) => p.slug === t)) : []
     assert.deepEqual(rows, [...picked.map((p) => p.slug), ...extra], slug)
     assert.deepEqual(alsoCompare({ ...source, status: "paused" }, picked), [], `${slug} paused`)
+  }
+})
+
+test("the program page serves the written text, in its title, description and share card", async () => {
+  for (const slug of Object.keys(PAGE_COPY)) {
+    const p = getProgram(slug)!
+    const meta = await generateMetadata({ params: Promise.resolve({ slug }) })
+    assert.deepEqual([meta.title, meta.description], [pageTitle(p), pageDescription(p)], slug)
+    assert.equal(meta.openGraph?.description, pageDescription(p), slug)
   }
 })
