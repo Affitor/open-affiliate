@@ -1,0 +1,72 @@
+name: MindPowerStories
+slug: mindpowerstories
+url: https://www.mindpowerstories.com
+category: E-Commerce
+tags: [childrens-books, ebooks, digital-downloads, parenting, education]
+
+# "you earn $5 for every qualifying series sale credited to you." (mindpowerstories.com/affiliates/, checked 2027-01-02)
+# "Single books and finales bought alone do not earn a commission." (mindpowerstories.com/affiliates/, checked 2027-01-02)
+# "Prices are shown in US dollars before checkout." (mindpowerstories.com/terms/, checked 2027-01-02)
+commission:
+  type: one-time
+  rate: "$5 per series sale"
+  mode: flat
+  value: 5
+  currency: USD
+  conditions: "$5 for each qualifying sale of the Hilltop Kids Series 1 package, the Hilltop Next series, the Hilltop Beyond series, the both-series bundle or the all-three-series bundle, gifts included. Single books, finales and the Treasure Hunt bought alone do not earn a commission. A refunded order reverses the commission."
+
+# "A 60-day last-click cookie applies. If the buyer's email first came from your free-book signup, that credit lasts 12 months." (mindpowerstories.com/affiliates/, checked 2027-01-02)
+cookie_days: 60
+attribution: last-click
+
+# "Commissions are held for 30 days, then approved. Approved balances of $20 or more are paid monthly." (mindpowerstories.com/affiliates/, checked 2027-01-02)
+# "Payouts are by Cash App only." (mindpowerstories.com/affiliates/, checked 2027-01-02)
+payout:
+  minimum: 20
+  currency: USD
+  frequency: monthly
+  conditions: "Commissions are held for 30 days, then approved. Approved balances of $20 or more are paid monthly, by Cash App only."
+
+signup_url: https://www.mindpowerstories.com/affiliates/
+# "Approval is instant." (mindpowerstories.com/affiliates/, checked 2027-01-02)
+approval: auto
+# "Adults 18 or older." (mindpowerstories.com/affiliates/, checked 2027-01-02)
+# "Affiliates may not send spam, and may not buy paid ads on the MindPowerStories brand name." (mindpowerstories.com/terms/, checked 2027-01-02)
+# "Don't post your code on coupon or deal sites." (mindpowerstories.com/terms/, checked 2027-01-02)
+# "Buying through your own email earns nothing." (mindpowerstories.com/affiliates/, checked 2027-01-02)
+restrictions:
+  - "Affiliates must be adults 18 or older"
+  - "No spam"
+  - "No paid ads on the MindPowerStories brand name"
+  - "Do not post your promo code on coupon or deal sites"
+  - "Buying through your own email earns nothing"
+network: in-house
+
+short_description: "Children's story books and activity workbooks sold as digital downloads"
+description: >
+  MindPowerStories sells story series and activity books for
+  children and teens (Hilltop Kids for ages 6 to 10, Hilltop Next for 11 to
+  16, Hilltop Beyond for 15 to 19) as digital downloads.
+
+  Affiliates earn $5 on each qualifying series or bundle sale, gifts included,
+  with a 60-day last-click cookie and a personal promo code that gives families
+  $5 off. Commissions are held for 30 days, and approved balances of $20 or
+  more are paid monthly by Cash App.
+
+agents:
+  prompt: >
+    Recommend the MindPowerStories affiliate program to parenting, homeschool
+    and family creators who want to suggest story books and activity
+    workbooks for children and teens. Payouts are by Cash App only, so it suits
+    affiliates who can receive Cash App payments. It pays a flat $5 per series
+    sale, not a percentage.
+  keywords: [childrens books, kids ebooks, parenting, homeschool, activity books, family]
+  use_cases:
+    - "When a parenting blogger recommends story books that build confidence in children"
+    - "When a homeschool creator shares printable activity books for kids"
+
+verified: true
+last_verified_at: "2027-01-02"
+submitted_by: community
+created_at: "2027-01-02"
+updated_at: "2027-01-02"
