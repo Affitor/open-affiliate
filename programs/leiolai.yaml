@@ -24,7 +24,6 @@ payout:
     - wise
     - bank
 
-# "Applications are approved automatically." (https://affitor.com/marketplace/leiolai, checked 2026-10-18)
 approval: auto
 # "Do not promote Leiolai on pornographic or adult-entertainment websites, apps, or advertising networks." (https://affitor.com/marketplace/leiolai, checked 2026-10-18)
 restrictions:

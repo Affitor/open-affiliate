@@ -26,7 +26,6 @@ payout:
     - wise
     - bank
 
-# "This program approves partners automatically, so you get your referral link right away in your Affitor dashboard." (https://affitor.com/marketplace/riley-ai, checked 2027-01-01)
 approval: auto
 # "Rules: no paid search bidding on the Riley brand name, no spam, and no claims Riley doesn't make (Riley never quotes prices or books jobs without the owner's OK)." (https://affitor.com/marketplace/riley-ai, checked 2026-10-18)
 restrictions:
@@ -71,7 +70,7 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-10-12"
-updated_at: "2026-11-17"
+updated_at: "2027-01-01"
 last_verified_at: "2026-11-17"
 kind: affiliate
 source: affitor-api

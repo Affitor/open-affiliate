@@ -26,6 +26,7 @@ payout:
     - wise
     - bank
 
+approval: auto
 signup_url: https://affitor.com/marketplace/wagcoder-2
 network: affitor
 
@@ -45,7 +46,7 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-11-17"
-updated_at: "2026-11-17"
+updated_at: "2027-01-01"
 last_verified_at: "2026-11-17"
 kind: affiliate
 source: affitor-api

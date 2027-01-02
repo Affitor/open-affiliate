@@ -26,6 +26,7 @@ payout:
     - wise
     - bank
 
+approval: manual
 signup_url: https://affitor.com/marketplace/brandora-ai
 network: affitor
 
@@ -47,7 +48,7 @@ agents:
 verified: true
 submitted_by: affitor
 created_at: "2026-11-17"
-updated_at: "2026-11-17"
+updated_at: "2027-01-01"
 last_verified_at: "2026-11-17"
 kind: affiliate
 source: affitor-api

@@ -26,7 +26,6 @@ payout:
     - wise
     - bank
 
-# "This program approves partners automatically, so you get your referral link right away in your Affitor dashboard." (https://affitor.com/marketplace/bankstatementtoexcel, checked 2027-01-01)
 approval: auto
 signup_url: https://affitor.com/marketplace/bankstatementtoexcel
 network: affitor

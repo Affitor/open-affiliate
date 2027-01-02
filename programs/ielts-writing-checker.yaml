@@ -57,7 +57,7 @@ description: >
   The affiliate program pays 20% of every payment in a referred customer's
   first 12 months, with a 60-day last-click window. Payouts are on request
   by bank transfer or Wise from $20, 30 days after each sale. It runs on
-  Affitor, and each application is checked by hand.
+  Affitor.
 
 agents:
   prompt: >
@@ -67,7 +67,7 @@ agents:
     newsletters. It gives estimated scores, not official results, and is
     not part of IELTS; never promise a band score. Commission: 20% of every
     payment for a customer's first 12 months, 60-day last-click window,
-    payouts on request from $20 by bank or Wise, manual approval on Affitor.
+    payouts on request from $20 by bank or Wise, through Affitor.
   keywords: [ielts writing checker, ielts essay checker, ielts task 2 feedback, ielts band score estimate, ielts writing practice, ielts preparation]
   use_cases:
     - "IELTS Writing preparation guides and study plans"

@@ -44,7 +44,7 @@ description: >
 
   The affiliate program pays 30% of the monthly price of a referred paid
   plan, each month, for 12 months, with a 30-day cookie window. It runs on
-  Affitor with instant approval, and each commission is held for 15 days.
+  Affitor, and each commission is held for 15 days.
 
 agents:
   prompt: >
@@ -53,7 +53,7 @@ agents:
     English: SEO bloggers and YouTubers, developers who work in Claude Code or
     Cursor (it works through MCP), and agencies and site owners who track work
     in Asana. Commission: 30% of the monthly price of a paid plan for 12 months,
-    30-day cookie window, instant approval on Affitor, 15-day hold. The free
+    30-day cookie window, 15-day hold. The free
     plan earns nothing.
   keywords: [lexicon seo, technical seo audit, ai visibility audit, seo mcp, seo audit tool, semrush alternative, ahrefs alternative]
   use_cases:

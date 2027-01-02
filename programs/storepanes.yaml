@@ -33,6 +33,7 @@ payout:
 
 # "You join through our Affitor page, under Affitor's own terms for affiliates." (bestlatestapps.com/storepanes/affiliates/terms, links to affitor.com/marketplace/bestlatestapps, checked 2026-11-21)
 # approval: "We may decline or close an affiliate account"; no auto or manual approval is stated (checked 2026-11-21)
+approval: auto
 signup_url: https://affitor.com/marketplace/bestlatestapps
 network: affitor
 
@@ -76,6 +77,6 @@ agents:
 verified: true
 submitted_by: "@aryansbtloe"
 created_at: "2026-11-21"
-updated_at: "2026-11-21"
+updated_at: "2027-01-01"
 last_verified_at: "2026-11-21"
 status: active

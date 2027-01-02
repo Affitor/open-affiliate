@@ -1,5 +1,5 @@
 {
-  "note": "Hosts no script may request: a listed host blocks itself and every subdomain, at every redirect hop. Network-level holds are listed here by cos-oa; the data lane adds a brand's host when its terms bar automated access (HOLD). Remove a host only when its owner's terms change, with the date and the reason.",
+  "note": "Hosts no script may request: a listed host blocks itself and every subdomain, at every redirect hop. Network-level holds are listed here by a maintainer; the data lane adds a brand's host when its terms bar automated access (HOLD). Remove a host only when its owner's terms change, with the date and the reason.",
   "hosts": {
     "adguard-dns.io": "Website terms restrict automated access or collection",
     "adguard-mail.com": "Website terms restrict automated access or collection",
