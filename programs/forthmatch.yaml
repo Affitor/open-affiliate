@@ -29,6 +29,7 @@ payout:
 # "Get your tracked partner link instantly" / "Sign up below to get an active link right away in the form forthmatch.io/quote?ref=your-company, plus a private partner portal to track referred brands and save bank or Wise payout details." (forthmatch.io/for-3pls, checked 2026-12-31)
 signup_url: https://forthmatch.io/for-3pls
 approval: auto
+# "a private partner portal to track referred brands" (forthmatch.io/for-3pls, checked 2026-12-31)
 network: in-house
 
 # "Promotion rules: do not bid on ForthMatch brand keywords in paid search or describe ForthMatch as the warehouse or 3PL." (forthmatch.io/for-3pls, checked 2026-12-31)

@@ -6,7 +6,7 @@ kind: affiliate
 source: community
 tags: [ai, image-generation, video-generation, api]
 
-# "Base commission is 8% of your referred customers' valid spending." / "Spending paid with promotional or free credit is excluded" / "the commission cannot exceed 35% of the contribution profit that spending generated" / "every month, for as long as they keep using it" (i2v.ai/partners, checked 2026-12-31)
+# "Base commission is 8% of your referred customers' valid spending." / "Spending paid with promotional or free credit is excluded" / "the commission cannot exceed 35% of the contribution profit that spending generated" / "every month, for as long as they keep using it" / "Refunds are deducted from the contribution profit before the commission is calculated" (i2v.ai/partners, checked 2026-12-31)
 commission:
   type: recurring
   rate: "8%"
@@ -17,7 +17,8 @@ commission:
   conditions: >-
     8% of the valid spending of customers you refer, paid every month for as long as they keep spending.
     Spending paid with promotional or free credit is excluded. Commission is capped at 35% of the
-    contribution profit that spending generated, calculated per model.
+    contribution profit that spending generated, calculated per model. Refunds are deducted from the
+    contribution profit before the commission is calculated.
 
 # "Apply as a partner" / "We reply to every application, and there is no minimum audience size." (i2v.ai/partners, checked 2026-12-31)
 signup_url: https://i2v.ai/partners

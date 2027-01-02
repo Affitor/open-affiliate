@@ -13,8 +13,8 @@ commission:
   mode: hybrid
   value: 80
   currency: USD
-  # "For each publisher you refer and we approve, you earn 5% of that publisher's earnings, from the day we approve them." "Referrals are one level only" (revify.club/publisher-terms, checked 2026-12-31)
-  conditions: "Share of the net revenue Revify receives for the publisher's traffic, up to 80%. The rate depends on the offer and the channel and is confirmed on approval. Publishers also earn 5% of the earnings of publishers they refer, one level only, while they stay active (at least $1 of their own earnings in a calendar month)."
+  # "For each publisher you refer and we approve, you earn 5% of that publisher's earnings, from the day we approve them." "Referrals are one level only" "After six calendar months in a row under that, referral earnings stop from the start of the following month." (revify.club/publisher-terms, checked 2026-12-31)
+  conditions: "Share of the net revenue Revify receives for the publisher's traffic, up to 80%. The rate depends on the offer and the channel and is confirmed on approval. Publishers also earn 5% of the earnings of publishers they refer, one level only. Referral earnings stop after six calendar months in a row in which the publisher's own earnings are under $1."
 
 # "Payment schedule: monthly, in the first week of the month for the previous month" "Minimum payout: $20 by PayPal, $500 by wire transfer" "Balances below the minimum carry over to the next month." (revify.club/publisher-terms, checked 2026-12-31)
 payout:
