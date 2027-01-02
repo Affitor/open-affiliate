@@ -170,6 +170,7 @@ const REVIEWED_LINKS = new Set([
   "src/app/layout.tsx | href", // footer list
   "src/app/page.tsx | e.href", // homepage posts: blogEntries()
   "src/app/page.tsx | href",
+  "src/app/programs/page.tsx | letterPath(g.letter)", // the same letter pages
   "src/app/programs/a-z/[letter]/page.tsx | letterPath(g.letter)", // the letter pages, internal
   "src/app/rankings/leaderboard/leaderboard-table.tsx | full",
   "src/app/rankings/leaderboard/leaderboard-table.tsx | slug ? `${basePath}?category=${slug}` : basePath",

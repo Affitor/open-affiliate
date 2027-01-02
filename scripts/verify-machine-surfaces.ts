@@ -1731,6 +1731,8 @@ async function checkServedPages(): Promise<string> {
     // Mutations of the fetched HTML must fail, so the checks read what they claim to.
     {
       const programsHtml = await (await fetch(`${base}/programs`)).text();
+      const unlinkedLetters = directoryGroups(programs).filter((g) => !programsHtml.includes(`href="${letterPath(g.letter)}"`));
+      if (unlinkedLetters.length) fail(`/programs does not link the letter pages ${unlinkedLetters.map((g) => g.letter).join(", ")}`);
       if (!/<a\b[^>]*\shref="\/programs\/a-z"/.test(programsHtml)) fail("/programs does not link /programs/a-z");
       const listHtml = await (await fetch(`${base}/programs/a-z`)).text();
       const order = directoryGroups(programs).flatMap((g) => g.programs.map((p) => p.slug));
