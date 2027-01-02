@@ -16,7 +16,7 @@ commission:
   mode: percentage
   value: 30
   currency: USD
-  conditions: "30% of the eligible fees collected on a new customer's first custom voice project, counting fees invoiced in the 12 months from the first invoice. 30% is a limited-time launch rate; the standard rate after launch is 10%, and a link keeps the rate it was made with. Excludes indirect taxes, refunds, chargebacks, itemised third-party costs passed through at cost, renewals and later projects. No cap and no bonus."
+  conditions: "30% of the eligible fees collected on a new customer's first custom voice project, counting fees invoiced in the 12 months from the first invoice. 30% is a limited-time launch rate; new links get a lower standard rate after launch, and a link keeps the rate it was made with. Excludes indirect taxes, refunds, chargebacks, itemised third-party costs passed through at cost, renewals and later projects. No cap and no bonus."
 
 # "We lock your terms and track by company name, without cookies." (kantiai.com/refer/, checked 2027-01-02)
 # "The first valid introduction we accept wins. The buyer must sign within 6 calendar months of acceptance." (kantiai.com/refer/, checked 2027-01-02)
