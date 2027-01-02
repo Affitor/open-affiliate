@@ -30,7 +30,7 @@ test("only a network with a source says how to join it", () => {
   for (const [n, meta] of Object.entries(NETWORK_META)) {
     const text = networkHowToJoin(n)
     assert.doesNotMatch(text, /apply once|request access|from inside it/i, n)
-    if (meta.kind === "marketplace" && n !== "affitor") assert.equal(text, `These programs are listed on ${meta.name}. Check each brand's own page for how to join.`)
+    if (meta.kind === "marketplace" && n !== "affitor") assert.equal(text, `For programs on ${meta.name}, check the brand's own page for how to join.`)
   }
   assert.match(networkHowToJoin("affitor"), /one partner account/)
 })
