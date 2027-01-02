@@ -132,11 +132,13 @@ export function saysLength(amount: string, duration: string | null | undefined):
 
 /**
  * Figure, payment type and length in one phrase, each said once: "30% recurring for
- * 12 months", and for a rate stored as "20% for 12 months" just that.
+ * 12 months". A rate that states its own length keeps its wording, and says it repeats
+ * when the figure does not: "20% for 12 months (recurring)".
  */
 export function commissionWords(amount: string, type?: string | null, duration?: string | null): string {
-  if (saysLength(amount, duration)) return amount
-  const typed = type && !new RegExp(`\\b${type}\\b`, "i").test(amount) ? `${amount} ${type}` : amount
+  const saysType = !type || new RegExp(`\\b${type}\\b`, "i").test(amount)
+  if (saysLength(amount, duration)) return type === "recurring" && !saysType ? `${amount} (recurring)` : amount
+  const typed = saysType ? amount : `${amount} ${type}`
   const d = duration?.trim().replace(/^for /i, "")
   if (!d) return typed
   return `${typed}${!type || typed.toLowerCase().endsWith(type) ? "" : ","} for ${d}`

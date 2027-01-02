@@ -1123,7 +1123,7 @@ export function rankingsMd(): string {
   const programLines = (g: CommissionGroup) => inGroup(g)
     .map((p, i) => {
       const terms = [
-        `${commissionDisplay(p.commission)} ${p.commission.type}`,
+        commissionWords(commissionDisplay(p.commission), p.commission.type),
         `recurring: ${recurringText(recurringMonths(p.commission)).toLowerCase()}`,
         `cookie: ${p.cookieDays != null ? `${p.cookieDays} days` : "not published"}`,
         `payout minimum: ${(payoutMinText(p.payout.minimum, p.payout.currency) ?? "not published").toLowerCase()}`,

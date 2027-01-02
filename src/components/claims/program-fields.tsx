@@ -1,7 +1,7 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
-import { commissionWords, formatFlat, formatPercentage, parseCommissionMode } from "@/lib/commission-mode";
+import { commissionWords, isFlatRange, formatFlat, formatPercentage, parseCommissionMode } from "@/lib/commission-mode";
 import {
   APPROVALS,
   COMMISSION_TYPES,
@@ -93,7 +93,7 @@ export function termsPreview(v: ProgramValues): string {
       ? "Not published (no number we can read)"
       : parsed.mode === "percentage"
         ? formatPercentage(v.rate, parsed.value)
-        : parsed.mode === "flat"
+        : parsed.mode === "flat" && (isFlatRange({ ...parsed, rate: v.rate }) || v.rate.split("$").length === 2)
           ? formatFlat({ mode: "flat", rate: v.rate, value: parsed.value, currency: v.currency })
           : v.rate.trim();
   const parts = [commissionWords(rate, v.type, v.duration)];

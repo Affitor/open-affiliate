@@ -58,7 +58,8 @@ export function earningPhrase(p: Program): string | null {
   const amount = commissionDisplay(c)
   // A two-part deal already says what it pays per what; "per sale" after it misreads.
   if (c.mode === "hybrid") return c.duration && !saysLength(amount, c.duration) ? `${amount}, for ${c.duration}` : amount
-  if (c.type === "recurring") return commissionWords(amount, c.type, c.duration)
+  // In a sentence "20% for 12 months" already reads as paid for that long.
+  if (c.type === "recurring") return saysLength(amount, c.duration) ? amount : commissionWords(amount, c.type, c.duration)
   if (isCreditReward(c)) return `${amount} per referral`
   if (isGiftCard(c)) return `${amount} gift card per referral`
   // Trial, line, call: no single unit is true.
