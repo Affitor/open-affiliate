@@ -1212,7 +1212,9 @@ test("the affitor-sync merge lane accepts what the sync writes, and only while t
   }
   // Recorded as stated two ways: stays blank, and filling it is blocked.
   const disputed = `${synced}conflicts:\n  - field: approval\n    quote: "Brand page: reviewed by hand. Affitor: automatic."\n`
-  assert.equal(only(await pullRequestFiles(dirWith({ "citegraph.yaml": disputed }), joins(true), TODAY)), undefined)
+  for (const auto of [true, false]) {
+    assert.equal(only(await pullRequestFiles(dirWith({ "citegraph.yaml": disputed }), joins(auto), TODAY)), undefined, `auto_accept ${auto}`)
+  }
   const settled = { filename: "programs/citegraph.yaml", status: "modified", baseContent: disputed, content: `${disputed}approval: auto\n` }
   assert.equal((await lane([settled], joins(true))).eligible, false)
   // A new listing starts with it.
