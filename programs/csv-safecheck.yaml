@@ -16,7 +16,7 @@ commission:
   rate: "10%"
   mode: percentage
   value: 10
-  currency: USD
+  currency: ZAR
   duration: null
   conditions: 10% of each attributed paid Local Batch Audit Pack or Agency Batch License sale.
 
