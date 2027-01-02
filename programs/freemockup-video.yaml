@@ -24,8 +24,8 @@ payout:
     - wise
     - bank
 
-# "Apply on Affitor. Once Freemockup.video approves you" (https://affitor.com/marketplace/freemockupvideo, checked 2026-10-18)
-approval: manual
+# "This program approves partners automatically, so you get your referral link right away in your Affitor dashboard." (https://affitor.com/marketplace/freemockupvideo, checked 2027-01-01)
+approval: auto
 signup_url: https://affitor.com/marketplace/freemockupvideo
 network: affitor
 

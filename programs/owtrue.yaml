@@ -27,8 +27,8 @@ payout:
     - wise
     - bank
 
-# "Once Owtrue approves you, you get your referral link in your Affitor dashboard." (https://affitor.com/marketplace/owtrue-affiliate, checked 2026-10-18)
-approval: manual
+# "This program approves partners automatically, so you get your referral link right away in your Affitor dashboard." (https://affitor.com/marketplace/owtrue-affiliate, checked 2027-01-01)
+approval: auto
 signup_url: https://affitor.com/marketplace/owtrue-affiliate
 network: affitor
 
