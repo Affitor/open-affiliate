@@ -208,7 +208,7 @@ export function buildFaq(p: Program): Faq[] {
 }
 
 /** WebPage + BreadcrumbList + FAQPage. Not Product: a Product without a price gets flagged by Google. */
-export function programJsonLd(p: Program, faq: Faq[]) {
+export function programJsonLd(p: Program, faq: Faq[], description = seoDescription(p)) {
   const url = `${SITE}/programs/${p.slug}`
   return {
     "@context": "https://schema.org",
@@ -218,7 +218,7 @@ export function programJsonLd(p: Program, faq: Faq[]) {
         "@id": url,
         url,
         name: `${p.name} Affiliate Program`,
-        description: seoDescription(p),
+        description,
         about: { "@type": "Organization", name: p.name, url: p.url },
         ...(p.createdAt ? { datePublished: p.createdAt } : {}),
         ...(p.lastVerifiedAt ? { dateModified: p.lastVerifiedAt } : {}),

@@ -4,6 +4,7 @@ import { ProgramLogo } from "@/components/program-logo"
 import { programs, byOas, isLive, type Program } from "@/lib/programs"
 import { hasNoProgram, keywordWords as words, noProgramAlternatives } from "@/lib/no-program"
 import { commissionFigure, pageState } from "@/lib/program-page"
+import { alsoCompare } from "@/lib/page-copy"
 
 export function getRelatedPrograms(current: Program, limit = 4): Program[] {
   // A page that answers "no program" points only at verified programs that pay.
@@ -61,7 +62,8 @@ function TermsChip({ verified }: { verified: boolean }) {
  * marks the table for the page checks' probes.
  */
 export function ProgramCompare({ current, title }: { current: Program; title: string }) {
-  const related = getRelatedPrograms(current)
+  const similar = getRelatedPrograms(current)
+  const related = [...similar, ...alsoCompare(current, similar)]
   if (related.length === 0) return null
   const own = !hasNoProgram(current)
   const ownState = pageState(current)

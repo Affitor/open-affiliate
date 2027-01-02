@@ -23,7 +23,8 @@ import { ProgramCompare, getRelatedPrograms } from "@/components/related-program
 import { ClaimChip } from "@/components/claim-chip";
 import { EarningsCalculator } from "@/components/earnings-calculator";
 import { serializeJsonLd } from "@/lib/json-ld";
-import { seoTitle, seoDescription, buildFaq, programJsonLd, networkName } from "@/lib/program-seo";
+import { buildFaq, programJsonLd, networkName } from "@/lib/program-seo";
+import { pageDescription, pageTitle } from "@/lib/page-copy";
 import { programs, getProgram, byOas, IN_HOUSE, categoryToSlug, confirmedTerms, networkHowToJoin, UNCONFIRMED_NOTE } from "@/lib/programs";
 import { alsoOnAffitor, applyButton } from "@/lib/apply-cta";
 import { outboundUrl } from "@/lib/outbound-link";
@@ -69,8 +70,8 @@ export async function generateMetadata({
   const program = getProgram(slug);
   if (!program) return { title: "Program Not Found" };
 
-  const title = seoTitle(program);
-  const description = seoDescription(program);
+  const title = pageTitle(program);
+  const description = pageDescription(program);
 
   return {
     title,
@@ -240,7 +241,7 @@ export default async function ProgramPage({
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(programJsonLd(program, faq)),
+          __html: serializeJsonLd(programJsonLd(program, faq, pageDescription(program))),
         }}
       />
 
