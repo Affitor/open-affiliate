@@ -14,6 +14,7 @@ import {
   TONES,
   MODELS,
 } from "@/lib/content-lab-types";
+import { commissionWords } from "@/lib/commission-mode";
 import { termsConfirmed, UNCONFIRMED } from "@/lib/confirmed-terms";
 
 const MAX_PROGRAMS = 5;
@@ -35,9 +36,6 @@ interface ApiProgram {
 }
 
 function toContentLabProgram(program: ApiProgram): Program {
-  const duration = program.commission.duration
-    ? ` (${program.commission.duration})`
-    : "";
   return {
     name: program.name,
     slug: program.slug,
@@ -46,7 +44,7 @@ function toContentLabProgram(program: ApiProgram): Program {
     description: program.description,
     cookie_days: program.cookieDays,
     verified: program.verified,
-    commission: `${program.commission.rate} ${program.commission.type}${duration}${termsConfirmed(program) ? "" : ` (${UNCONFIRMED.toLowerCase()})`}`,
+    commission: `${commissionWords(String(program.commission.rate), program.commission.type, program.commission.duration)}${termsConfirmed(program) ? "" : ` (${UNCONFIRMED.toLowerCase()})`}`,
   };
 }
 

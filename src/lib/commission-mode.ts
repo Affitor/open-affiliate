@@ -119,3 +119,25 @@ export function formatFlat(c: FlatCommission): string {
     return `${q}${c.value.toLocaleString()} ${code}${credits}`
   }
 }
+
+/** True when the figure already says how long it is paid: "20% for one year" for 12 months, "50%, then 25% for life" for lifetime. */
+export function saysLength(amount: string, duration: string | null | undefined): boolean {
+  const d = duration?.trim().toLowerCase()
+  if (!d) return false
+  const text = amount.toLowerCase()
+  if (d === "lifetime") return /\blifetime\b|\bfor life\b/.test(text)
+  if (d === "12 months" && /\bfor (?:the )?(?:first|one|1) year\b/.test(text)) return true
+  return text.includes(`for ${d}`) || text.includes(`for the first ${d}`)
+}
+
+/**
+ * Figure, payment type and length in one phrase, each said once: "30% recurring for
+ * 12 months", and for a rate stored as "20% for 12 months" just that.
+ */
+export function commissionWords(amount: string, type?: string | null, duration?: string | null): string {
+  if (saysLength(amount, duration)) return amount
+  const typed = type && !new RegExp(`\\b${type}\\b`, "i").test(amount) ? `${amount} ${type}` : amount
+  const d = duration?.trim().replace(/^for /i, "")
+  if (!d) return typed
+  return `${typed}${!type || typed.toLowerCase().endsWith(type) ? "" : ","} for ${d}`
+}

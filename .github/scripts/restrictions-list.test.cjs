@@ -35,11 +35,11 @@ restrictions: No self-referrals, trademark bidding, cookie stuffing.
       cwd: root,
       encoding: "utf8",
     })
-    assert.notEqual(run.status, 0)
+    assert.equal(run.status, 1)
     const output = `${run.stdout}\n${run.stderr}`
     // The probe is valid but for its restrictions. Any other error about it means a
     // field became required: add that field to the probe.
-    const errors = output.split("\n").filter((line) => line.startsWith("  - zz-pr92-probe.yaml"))
+    const errors = output.split("\n").filter((line) => line.startsWith("  - zz-pr92-probe.yaml:"))
     assert.equal(errors.length, 1, output)
     assert.match(errors[0], /restrictions must be a list/)
   } finally {

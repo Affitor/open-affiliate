@@ -34,7 +34,7 @@ import { generateSkills } from "./generate-skills"
 import { generateArd } from "./generate-ard"
 
 import registry from "../src/lib/registry.json"
-import { formatFlat, formatPercentage } from "../src/lib/commission-mode"
+import { commissionWords, formatFlat, formatPercentage } from "../src/lib/commission-mode"
 import { docsNav } from "../src/app/docs/_config"
 import { changelog } from "../src/lib/changelog"
 import { commissionUnknown, compareText } from "../src/lib/commission-order"
@@ -266,10 +266,7 @@ function rate(c: Commission): string {
 
 /** "30% recurring for 12 months" — the line an agent is actually asked about. */
 function commissionLine(c: Commission): string {
-  const parts = [rate(c)]
-  if (c.type) parts.push(String(c.type))
-  if (c.duration) parts.push(`for ${c.duration}`)
-  return parts.join(" ")
+  return commissionWords(rate(c), c.type, c.duration)
 }
 
 /**
@@ -1238,9 +1235,7 @@ function listRowMd(list: BestList, p: BestListData["rows"][number]): string {
     list.unpublishedLast && commissionUnknown(p.commission)
       ? listCommissionText(p, list)
       : p.kind === "referral"
-      ? [listCommissionText(p), p.commission.type, p.commission.duration ? `for ${p.commission.duration}` : null]
-          .filter(Boolean)
-          .join(" ")
+      ? commissionWords(listCommissionText(p), p.commission.type, p.commission.duration)
       : commissionLine(p.commission)
   const facts = mdEscape(`${terms}${cookie}, network: ${networkName(p.network ?? NOT_ON_RECORD)}`)
   return `[${mdEscape(p.name)}](${BASE}/programs/${p.slug}.md) — ${facts}${statusMark(p)}, sign up: ${mdUrl(applyButton(p, "list").href)}`
