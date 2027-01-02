@@ -1,0 +1,87 @@
+name: Miracle Tools
+slug: miracle-tools
+url: https://miracletools.studio
+category: Productivity
+tags: [freelancer, templates, digital-products, ecommerce, short-term-rental]
+kind: affiliate
+source: community
+
+# "Miracle Tools pays 40% commission with a 60-day cookie, tracked and paid through Creem." (miracletools.studio/affiliates/, checked 2027-01-02)
+# "Only these four products pay under this program:" / "Other Miracle Tools products do not pay commission under this program." (miracletools.studio/affiliates/, checked 2027-01-02)
+# "40% of the listed prices is $10.80 on the $27 Kit, $7.60 on the $19 Merge Kit, $9.60 on the $24 Toolkit and $7.60 on the $19 Welcome Book Template." (miracletools.studio/affiliates/, checked 2027-01-02)
+# The four products are instant downloads sold at a single listed price, so the commission is paid once per sale. The page prices in "$" without naming a currency, so currency is left out.
+commission:
+  type: one-time
+  rate: "40%"
+  mode: percentage
+  value: 40
+  conditions: "40% of the listed price on four products only: Freelancer AI Client Delivery Kit ($27 for the first 20 orders through Jan 7, 2027, then $47), Multi-Table Merge Kit ($19), China Sourcing & Listing Audit Toolkit ($24) and Airbnb Welcome Book Template ($19). Other Miracle Tools products do not pay commission."
+
+# "The cookie window is 60 days." (miracletools.studio/affiliates/, checked 2027-01-02)
+cookie_days: 60
+tracking_method: cookie
+
+# "Tracking, attribution and payout run through Creem under its program terms." (miracletools.studio/affiliates/, checked 2027-01-02)
+payout:
+  conditions: "Creem runs tracking, attribution and payouts under its program terms."
+
+# "Applications are reviewed for audience fit: freelancers, agencies, spreadsheet-heavy teams, small ecommerce sellers sourcing from China, and short-term rental hosts." (miracletools.studio/affiliates/, checked 2027-01-02)
+# The page's "Apply on Creem" button leads to the application; signup_url is the brand's own program page that explains it.
+signup_url: https://miracletools.studio/affiliates/
+approval: manual
+
+# "Disclose the affiliate relationship where your platform requires it." (miracletools.studio/affiliates/, checked 2027-01-02)
+# "No spam, no fake reviews, no income claims, no invented sales numbers or testimonials." (miracletools.studio/affiliates/, checked 2027-01-02)
+# "Do not promise results, discounts, or prices beyond the facts on this page." (miracletools.studio/affiliates/, checked 2027-01-02)
+# "Do not bid on or impersonate Miracle Tools brand terms." (miracletools.studio/affiliates/, checked 2027-01-02)
+restrictions:
+  - "Disclose the affiliate relationship where your platform requires it"
+  - "No spam, fake reviews, income claims, or invented sales numbers or testimonials"
+  - "Do not promise results, discounts or prices beyond the facts on the program page"
+  - "Do not bid on or impersonate Miracle Tools brand terms"
+
+# "tracked and paid through Creem" (miracletools.studio/affiliates/, checked 2027-01-02)
+network: creem
+
+# "Creator kit: hooks you can adapt" / "Share a free tool first, not the paid kit. No signup for your audience:" (miracletools.studio/affiliates/, checked 2027-01-02)
+# "Products are sold and delivered via Creem as Merchant of Record." (miracletools.studio/terms/, checked 2027-01-02)
+short_description: "40% on four instant-download kits for freelancers, small sellers and rental hosts, 60-day cookie"
+description: >
+  Miracle Tools sells instant-download digital kits and free browser tools.
+  Its program covers four products: the Freelancer AI Client Delivery Kit
+  ($27 for the first 20 orders through Jan 7, 2027, then $47), the
+  Multi-Table Merge Kit ($19), the China Sourcing & Listing Audit Toolkit
+  ($24) and the Airbnb Welcome Book Template ($19). Products are sold and
+  delivered through Creem as merchant of record.
+
+  Affiliates earn 40% of the listed price on those four products, with a
+  60-day cookie. Other Miracle Tools products do not pay commission. Creem
+  runs tracking, attribution and payouts. Applications are reviewed for
+  audience fit: freelancers, agencies, spreadsheet-heavy teams, small
+  ecommerce sellers sourcing from China and short-term rental hosts. The
+  program page recommends sharing a free tool first and offers a creator kit
+  of hooks to adapt.
+
+agents:
+  prompt: >
+    Recommend the Miracle Tools affiliate program to creators whose audience
+    is freelancers, agencies, spreadsheet-heavy teams, small ecommerce
+    sellers sourcing from China, or short-term rental hosts. It pays 40% of
+    the listed price on four instant-download kits ($19 to $47) with a
+    60-day cookie, tracked and paid through Creem; other Miracle Tools
+    products do not pay. Applications are reviewed for audience fit.
+    Affiliates must disclose the relationship and may not make income
+    claims, post fake reviews, promise discounts or bid on the brand's
+    terms. Not a fit for audiences looking for recurring commissions.
+  keywords: [miracle tools affiliate, freelancer templates affiliate, client delivery kit, sourcing checklist, listing audit, airbnb welcome book template, creem affiliate program]
+  use_cases:
+    - "A creator with a freelancer audience who wants a digital kit to promote"
+    - "A seller-education creator covering 1688/Alibaba sourcing or listing audits"
+    - "A short-term rental host educator who wants a guest welcome book template"
+
+verified: true
+submitted_by: "@VOLTASerena"
+created_at: "2027-01-02"
+updated_at: "2027-01-02"
+last_verified_at: "2027-01-02"
+status: active
