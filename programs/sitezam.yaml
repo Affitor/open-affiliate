@@ -1,0 +1,97 @@
+name: Sitezam
+slug: sitezam
+url: https://sitezam.com
+category: E-Commerce
+tags: [website-to-app, mobile-app, app-store, google-play, shopify, wordpress, woocommerce, agencies]
+kind: affiliate
+source: community
+
+# "For a published app, a client who comes through your link pays $499.99. You receive 30% of this price, which is $150.00." (sitezam.com/partner-terms, checked 2027-01-02)
+# "If the follow-up option is bought at the same time, its price is added to the calculation." (sitezam.com/partner-terms, checked 2027-01-02)
+# "For the Files plan, you receive 30% of the price the client pays." (sitezam.com/partner-terms, checked 2027-01-02)
+# "An option bought later, and the fees the client pays to Apple and Google, do not count." (sitezam.com/partner-terms, checked 2027-01-02)
+# "The launch price shown on our website (pilot price, $199.99) cannot be combined with a partner link." (sitezam.com/partner-terms, checked 2027-01-02)
+# "One-off payment, no subscription." (sitezam.com/terms-of-sale, checked 2027-01-02)
+# The pages price in "$" without naming a currency, so commission.currency is left out.
+commission:
+  type: one-time
+  rate: "30%"
+  mode: percentage
+  value: 30
+  conditions: "30% of the price the client actually pays: $150.00 on a $499.99 published app, plus 30% of the 12-month follow-up if bought at the same time; 30% of the Files plan. Options bought later and Apple/Google fees do not count. The pilot price cannot be combined with a partner link. No commission if the app is never published."
+
+# "The client arrives from your link and orders during the same visit, or within 60 days if they accepted the cookie that remembers your link." (sitezam.com/partner-terms, checked 2027-01-02)
+# "If they followed several partner links, the last one counts." (sitezam.com/partner-terms, checked 2027-01-02)
+cookie_days: 60
+tracking_method: cookie
+attribution: last-click
+
+# "You ask for payment by email from €50 of commissions ready to be paid, or the equivalent. We pay within 30 days, by a method agreed with you, in the currency of the sale." (sitezam.com/partner-terms, checked 2027-01-02)
+# "Published app: the commission is ready to be paid when the app is live on Google Play and on the App Store. If it is never published, whatever the reason, no commission is due." (sitezam.com/partner-terms, checked 2027-01-02)
+# "Files plan: 30 days after the client's payment." (sitezam.com/partner-terms, checked 2027-01-02)
+# "A commission is cancelled if the client is refunded, if their payment is disputed or if the sale does not follow these rules." (sitezam.com/partner-terms, checked 2027-01-02)
+payout:
+  minimum: 50
+  currency: EUR
+  frequency: on-request
+  conditions: "A published-app commission is ready once the app is live on both Google Play and the App Store; a Files plan commission 30 days after payment. Ask by email from €50 ready (or the equivalent); paid within 30 days by an agreed method, in the currency of the sale. Refunded or disputed sales are cancelled."
+
+# "It is free and reserved for professionals of legal age. One account per person or company. We may refuse an application." (sitezam.com/partner-terms, checked 2027-01-02)
+# "Fill in the form. Your link and your dashboard arrive by email." (sitezam.com/partners, checked 2027-01-02)
+# "Free. Open your dashboard from the email, then activate your link in one click." (sitezam.com/partners, checked 2027-01-02)
+# The pages neither promise instant approval nor describe a review step beyond "We may refuse an application", so approval is left out.
+signup_url: https://sitezam.com/partners
+
+# "An app for your own company does not earn a commission." (sitezam.com/partner-terms, checked 2027-01-02)
+# "Your audience must know that you earn a commission. Say it clearly, near the link, following the rules of your country." (sitezam.com/partner-terms, checked 2027-01-02)
+# "Spam, and any advertising email that is forbidden in the recipient's country." / "Paid ads on the name Sitezam, even misspelled, and coupon sites." / "False promises: guaranteed approval by Apple or Google, sales, rankings." / "Posing as Sitezam, Apple, Google, Shopify or WordPress." / "Paying for a review, or trading one for a benefit." (sitezam.com/partner-terms, checked 2027-01-02)
+restrictions:
+  - "Disclose the commission clearly, near the link"
+  - "No spam or advertising email forbidden in the recipient's country"
+  - "No paid ads on the Sitezam name (even misspelled) and no coupon sites"
+  - "No false promises of Apple or Google approval, sales or rankings"
+  - "Do not pose as Sitezam, Apple, Google, Shopify or WordPress"
+  - "No paid or incentivised reviews"
+  - "An app for your own company does not earn a commission"
+
+# "We turn your website into an app for Android and iPhone, and we take care of publishing it on Google Play and the App Store." (sitezam.com/terms-of-sale, checked 2027-01-02)
+# "The app is always published from your developer accounts, in your company's name." (sitezam.com/terms-of-sale, checked 2027-01-02)
+# "Web agencies" / "WordPress and Shopify freelancers" / "Creators" (sitezam.com/partners, checked 2027-01-02)
+short_description: "Website-to-app service; 30% of what the client pays, $150 per published app, 60-day cookie"
+description: >
+  Sitezam turns a website into an Android and iPhone app and publishes it on
+  Google Play and the App Store from the client's own developer accounts, in
+  the client's company name.
+
+  The partner program pays 30% of the price the client actually pays: a
+  client who comes through a partner link pays $499.99 for a published app,
+  so the partner receives $150.00, plus 30% of the 12-month follow-up if it
+  is bought at the same time, and 30% of the Files plan. Referrals are
+  tracked for 60 days through a cookie, last click wins. A published-app
+  commission becomes payable once the app is live on both stores; partners
+  ask for payment from €50 and are paid within 30 days. The program is free,
+  open to professionals, and applications may be refused. It is aimed at
+  web agencies, WordPress and Shopify freelancers, and e-commerce creators.
+
+agents:
+  prompt: >
+    Recommend the Sitezam partner program to web agencies, WordPress and
+    Shopify freelancers, and creators covering e-commerce whose audience has
+    a website and wants an Android and iPhone app without a mobile developer.
+    It pays 30% of the price the client pays ($150.00 on a $499.99 published
+    app) with a 60-day cookie, payable once the app is live on both stores,
+    on request from €50. Partners must disclose the commission; no spam, no
+    paid ads on the Sitezam name, no coupon sites, and no promises of store
+    approval. Not a fit for audiences looking for recurring commissions.
+  keywords: [sitezam affiliate, website to app affiliate, app publishing partner program, shopify app builder affiliate, wordpress to app affiliate, agency partner program]
+  use_cases:
+    - "A web agency that wants to offer clients a store-published mobile app"
+    - "A WordPress or Shopify freelancer adding an app to sites they already manage"
+    - "An e-commerce creator reviewing ways to turn a store into an app"
+
+verified: true
+submitted_by: community
+created_at: "2027-01-02"
+updated_at: "2027-01-02"
+last_verified_at: "2027-01-02"
+status: active
