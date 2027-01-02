@@ -8,12 +8,12 @@ import { compareByOas } from "./oas-shown"
 import { confirmedPitch, confirmedPrompt, confirmedProse, confirmedProseList, termsConfirmed, UNCONFIRMED, UNCONFIRMED_NOTE } from "./confirmed-terms"
 
 /**
- * Fallback network for programs whose YAML omits `network`.
+ * The network key of a program the brand runs itself. A program whose YAML
+ * omits `network` is unknown (NOT_ON_RECORD), never in-house.
  *
  * Must stay lowercase: the schema documents network values as
- * "lowercase, hyphenated" and its enum carries "in-house", so 291 programs
- * already store that literal string. Using "In-house" here instead produced
- * two distinct buckets — "in-house" (291) and "In-house" (4) — that both
+ * "lowercase, hyphenated" and its enum carries "in-house". Using "In-house"
+ * here instead once produced two buckets, "in-house" and "In-house", that both
  * slugify to /networks/in-house, so the networks index rendered the same
  * network as two separate cards pointing at one page.
  */

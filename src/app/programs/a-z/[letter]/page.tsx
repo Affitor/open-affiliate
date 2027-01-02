@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ letter: s
       siteName: "OpenAffiliate",
       images: ["/opengraph-image"],
     },
+    twitter: { card: "summary", title: `${title} | OpenAffiliate`, description: page.sentence, images: ["/opengraph-image"] },
   };
 }
 

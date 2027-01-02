@@ -1,4 +1,5 @@
-import { commissionDisplay, commissionLabel, commissionUnknown, isCreditReward, isLive, type Program } from "@/lib/programs"
+import { labelledFigure } from "@/lib/program-chips"
+import { commissionDisplay, commissionUnknown, isCreditReward, isLive, type Program } from "@/lib/programs"
 import { withoutCustomerUnit } from "@/lib/commission-mode"
 import { isUnverified } from "@/lib/program-seo"
 import { affitorUrl } from "@/lib/affitor-link"
@@ -93,6 +94,6 @@ export function alsoOnAffitor(program: Program): { line: string; label: string; 
   const entry = program.alsoOn?.affitor
   if (!entry) return null
   const c = entry.commission
-  const figure = c && !commissionUnknown(c) ? `: ${commissionDisplay(c)} ${commissionLabel(c)}` : ""
+  const figure = c && !commissionUnknown(c) ? `: ${labelledFigure(commissionDisplay(c), c)}` : ""
   return { line: `Also on Affitor${figure}`, label: "Apply on Affitor", href: affitorHref(entry.url, program.slug) }
 }

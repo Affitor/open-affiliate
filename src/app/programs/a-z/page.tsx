@@ -74,7 +74,7 @@ export default function ProgramsAzPage() {
           {groups.map((g) => (
             <div key={g.letter}>
               <h2 id={letterId(g.letter)} tabIndex={-1} className="oa-label scroll-mt-20 border-b border-line-strong pb-2 focus:outline-none">
-                <a href={letterPath(g.letter)} className="hover:underline">
+                <a href={letterPath(g.letter)} className="inline-block py-1.5 pr-3 underline decoration-line-strong underline-offset-4 hover:decoration-current">
                   {g.letter === "#" ? "0–9 and other" : letterLabel(g.letter)}
                 </a>
               </h2>
