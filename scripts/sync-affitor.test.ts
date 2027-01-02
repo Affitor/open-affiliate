@@ -1274,6 +1274,9 @@ test("the affitor-sync merge lane accepts what the sync writes, and only while t
     const abroad = only(await pullRequestFiles(dirWith({ "citegraph.yaml": synced }), joins(true)))!
     assert.equal(parse(abroad.content!).updated_at, "2027-01-01")
     assert.deepEqual((await lane([abroad], joins(true))).reasons, [])
+    // The machine's own 2 January is still tomorrow for the lane.
+    const early = { ...abroad, content: abroad.content!.replace(/^updated_at: .*$/m, 'updated_at: "2027-01-02"') }
+    assert.match((await lane([early], joins(true))).reasons.join("\n"), /updated_at is "2027-01-02", not a day up to 2027-01-01/)
   } finally {
     t.mock.timers.reset()
     if (zone === undefined) delete process.env.TZ

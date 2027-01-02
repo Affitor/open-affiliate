@@ -677,6 +677,24 @@ test("affitor-sync: a term that differs from the API, or a field the sync does n
     const noted = await onPause((text) => text.replace(`as of ${day}.`, `as of ${other}.`))
     assert.match(noted.reasons.join("\n"), /status_note is not the sync's pause note: programs\/gone\.yaml/, other)
   }
+  const longer = await onPause((text) => text.replace(`as of ${day}.`, `as of ${day}. Apply at example.com.`))
+  assert.match(longer.reasons.join("\n"), /status_note is not the sync's pause note: programs\/gone\.yaml/)
+  // The note repeats updated_at, so a date the pause left as it was is checked too.
+  for (const [line, said, good] of [
+    ["", "undefined"],
+    ["updated_at: null\n", "null"],
+    ['updated_at: "2027-02-30"\n', "2027-02-30"],
+    ['updated_at: "2099-12-31"\n', "2099-12-31"],
+    ['updated_at: "2027-01-01"\n', "2027-01-01", true],
+  ]) {
+    const undated = (text) => text.replace(/^updated_at: .*\n/m, line)
+    const files = [{ ...gone, baseContent: undated(gone.baseContent), content: undated(gone.content).replace(`as of ${day}.`, `as of ${said}.`) }]
+    const { reasons } = await evaluateAffitorSyncPolicy({
+      pullRequest: syncPullRequest(), files, fetchJson: affitorApi(SYNC_API), today: "2027-03-15",
+    })
+    if (good) assert.deepEqual(reasons, [])
+    else assert.match(reasons.join("\n"), /updated_at is .*, not a day up to 2027-03-15: programs\/gone\.yaml/, said)
+  }
 
   // The sync pauses active listings only, so a discontinued one stays with a person (Codex PR900 r1).
   assert.match(gone.baseContent, /status: active/)

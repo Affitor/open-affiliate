@@ -587,10 +587,13 @@ function siteOf(url, sharedHosts = AFFITOR_SYNC.shared_hosts) {
 /** Today as YYYY-MM-DD in UTC, for the sync and for this lane, whatever the machine's timezone. */
 const utcDay = () => new Date().toISOString().slice(0, 10)
 
-/** The dates a sync sets, when it changed them: real days, none after today. */
-function dateProblems(base, program, today) {
+/**
+ * The dates a sync sets, when it changed them: real days, none after today.
+ * A pause's note repeats updated_at, so there it is checked even unchanged.
+ */
+function dateProblems(base, program, today, pause) {
   return ["updated_at", "last_verified_at"]
-    .filter((key) => program[key] !== base[key])
+    .filter((key) => program[key] !== base[key] || (pause && key === "updated_at"))
     .filter((key) => {
       const day = program[key]
       const real = typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) && new Date(`${day}T00:00:00Z`).toJSON()?.slice(0, 10) === day
@@ -779,7 +782,7 @@ async function evaluateAffitorSyncPolicy({
   const listed = new Set(list.data.map((row) => (isRecord(row) ? row.slug : null)))
 
   for (const { name, program, base, slug, pause, alsoOn } of programs) {
-    reasons.push(...dateProblems(base, program, today).map((problem) => `${problem}: ${name}`))
+    reasons.push(...dateProblems(base, program, today, pause).map((problem) => `${problem}: ${name}`))
     let detail
     try {
       detail = await fetchJson(`${config.list_url}/${encodeURIComponent(slug)}`)
