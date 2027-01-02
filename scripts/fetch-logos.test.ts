@@ -318,7 +318,7 @@ test("a literal address or plain http is refused even when listed", (t) => {
 
 test("what an editor wrote in a PNG is not saved; the pixels and colour chunks are", (t) => {
   const colour = [chunk("gAMA", Buffer.from([0, 0, 0xb1, 0x8f])), chunk("sRGB", Buffer.from([0]))]
-  const notes = [chunk("tEXt", "Author\0Someone"), chunk("iTXt", "XML:com.adobe.xmp\0\0\0\0\0<x/>"), chunk("zTXt", Buffer.concat([Buffer.from("Comment\0\0"), deflateSync("made by someone")])), chunk("eXIf", Buffer.from("4d4d002a00000008000000000000", "hex")), chunk("tIME", Buffer.from([0x07, 0xea, 12, 31, 23, 59, 59])), chunk("pHYs", Buffer.alloc(9))]
+  const notes = [chunk("tEXt", "Author\0Someone"), chunk("iTXt", "XML:com.adobe.xmp\0\0\0\0\0<x/>"), chunk("zTXt", Buffer.concat([Buffer.from("Comment\0\0"), deflateSync("made by someone")])), chunk("eXIf", Buffer.from("4d4d002a00000008" + "0001" + "011200030000000100010000" + "00000000", "hex")), chunk("tIME", Buffer.from([0x07, 0xea, 12, 31, 23, 59, 59])), chunk("pHYs", Buffer.alloc(9))]
   const noted = png(96, 96, [colour[0], ...notes, colour[1]])
   assert.equal(logoProblem(noted), null)
   assert.deepEqual(withoutMetadata(noted), png(96, 96, colour))
