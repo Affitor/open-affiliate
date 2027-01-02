@@ -1,7 +1,7 @@
 import { type CommissionOrdered, compareCommission, compareText } from "./commission-order"
 import { NOT_ON_RECORD } from "./network-meta"
 import { compareByOas } from "./oas-shown"
-import { matchQuery, wordsOnly } from "./query-match"
+import { matchQuery, type SearchFields, wordsOnly } from "./query-match"
 
 export type SortOption = "relevance" | "az" | "za" | "commission_desc" | "newest"
 
@@ -26,11 +26,11 @@ interface Searchable extends CommissionOrdered {
 
 /** What a search needs to know of a program that the server and the browser store differently. */
 export interface ProgramReader<P> {
-  /** The sentences a words-only query reads: the ones a reader sees. */
-  sentences: (p: P) => string[]
-  /** The sentences a query with a number or a sign is matched in, as typed. */
-  typedSentences: (p: P) => string[]
-  oas: (p: P) => number | null
+  /** What a words-only query reads: the labels, and the sentences a reader sees. */
+  fields: (p: P) => SearchFields
+  /** Whether a query with a number or a sign, in lower case, is in the program's sentences. */
+  typed: (p: P, query: string) => boolean
+  oas: (p: P, today: Date) => number | null
   commissionRank: (p: P) => number
 }
 
@@ -63,41 +63,46 @@ const SOURCE_WEIGHT: Record<string, number> = {
  */
 export function findPrograms<P extends Searchable>(items: readonly P[], options: BaseSearchOptions, reader: ProgramReader<P>): P[] {
   const { query, category, commissionType, network, verified, sort } = options
-  let results = items.filter(
-    (p) =>
-      (!category || p.category === category) &&
-      (!commissionType || p.commission.type === commissionType) &&
-      (!network || (p.network ?? NOT_ON_RECORD) === network) &&
-      (!verified || p.verified)
-  )
+  let results = [...items]
+  if (category) results = results.filter((p) => p.category === category)
+  if (commissionType) results = results.filter((p) => p.commission.type === commissionType)
+  if (network) results = results.filter((p) => (p.network ?? NOT_ON_RECORD) === network)
+  if (verified) results = results.filter((p) => p.verified)
 
   let rank: (p: P) => number
   if (query && !wordsOnly(query)) {
     const q = query.toLowerCase()
     const named = (p: P) => p.name.toLowerCase().includes(q)
     results = results.filter(
-      (p) => named(p) || p.category.toLowerCase().includes(q) || p.tags.some((t) => t.includes(q)) || reader.typedSentences(p).some((s) => s.toLowerCase().includes(q))
+      (p) => named(p) || p.category.toLowerCase().includes(q) || p.tags.some((t) => t.includes(q)) || reader.typed(p, q)
     )
     rank = (p) => (named(p) ? 0 : 1)
   } else {
-    ({ results, rank } = matchQuery(results, query, (p) => ({ labels: [p.name, p.category, ...p.tags], sentences: reader.sentences(p) })))
+    ({ results, rank } = matchQuery(results, query, reader.fields))
   }
 
-  // Each score is read once: a sort asks for it many times.
-  const scores = new Map<P, number | null>()
-  const oas = (p: P) => {
-    if (!scores.has(p)) scores.set(p, reader.oas(p))
-    return scores.get(p)!
+  // Each score is read once, as of one moment: a sort asks for it many times.
+  const byOas = () => {
+    const today = new Date()
+    const scores = new Map(results.map((p) => [p, reader.oas(p, today)]))
+    return (a: P, b: P) => compareByOas(a, b, (p) => scores.get(p) ?? null, reader.commissionRank)
   }
-  const byOas = (a: P, b: P) => compareByOas(a, b, oas, reader.commissionRank)
-  const weight = (p: P) => SOURCE_WEIGHT[p.source ?? ""] ?? 2
-  const relevance = (a: P, b: P) => rank(a) - rank(b) || byOas(a, b)
-  // The page passes ?sort= on unchecked, so an unknown value means relevance.
-  const orders = new Map<string | undefined, typeof relevance>([
-    ["az", (a, b) => compareText(a.name, b.name)],
-    ["za", (a, b) => compareText(b.name, a.name)],
-    ["commission_desc", (a, b) => compareCommission(a, b, reader.commissionRank)],
-    ["newest", (a, b) => compareText(b.createdAt ?? "", a.createdAt ?? "") || weight(b) - weight(a) || byOas(a, b)],
-  ])
-  return results.sort(orders.get(sort) ?? relevance)
+  switch (sort) {
+    case "az":
+      return results.sort((a, b) => compareText(a.name, b.name))
+    case "za":
+      return results.sort((a, b) => compareText(b.name, a.name))
+    case "commission_desc":
+      return results.sort((a, b) => compareCommission(a, b, reader.commissionRank))
+    case "newest": {
+      const weight = (p: P) => SOURCE_WEIGHT[p.source ?? ""] ?? 2
+      const oas = byOas()
+      return results.sort((a, b) => compareText(b.createdAt ?? "", a.createdAt ?? "") || weight(b) - weight(a) || oas(a, b))
+    }
+    // The page passes ?sort= on unchecked, so an unknown value means relevance.
+    default: {
+      const oas = byOas()
+      return results.sort((a, b) => rank(a) - rank(b) || oas(a, b))
+    }
+  }
 }

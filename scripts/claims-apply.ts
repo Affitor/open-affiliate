@@ -6,8 +6,8 @@
  *   npx tsx scripts/claims-apply.ts --write   # opens PRs, records pr_url, marks merged ones applied
  *   npx tsx scripts/claims-apply.ts --record <edit-id> <pr-url>   # a new program's intake PR
  *
- * Needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (run it under a
- * wrapper that masks secrets in its output) and an authenticated `gh`. It never requests an owner's
+ * Needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (run it under
+ * ~/cos/bin/run-masked) and an authenticated `gh`. It never requests an owner's
  * URL: the reviewer opens terms_url, so there is nothing here to point inward.
  *
  * Owner text is data. The PR body shows it in fences, every invisible code

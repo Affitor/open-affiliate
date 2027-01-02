@@ -1,4 +1,5 @@
 import { type BaseSearchOptions, findPrograms } from "./program-search"
+import { type SearchFields, wordsOnly } from "./query-match"
 import { formatFlat, formatPercentage } from "./commission-mode"
 import registryData from "./registry.json"
 import { NOT_ON_RECORD, networkKind, networkName } from "./network-meta"
@@ -304,26 +305,24 @@ export function byOas(a: Program, b: Program): number {
   return compareByOas(a, b, programOas, commissionRank)
 }
 
-type SearchTexts = { short: string[]; full: string[] }
+type SearchTexts = { short: SearchFields; full: SearchFields }
+
+/** A program's text as a reader sees it: what we hide as unconfirmed, no search finds. */
+function readableTexts(p: Program): SearchTexts {
+  const labels: SearchFields["labels"] = [p.name, p.category, ...p.tags]
+  const pitch = confirmedPitch(p, p.shortDescription)
+  return { short: { labels, sentences: [pitch] }, full: { labels, sentences: [pitch, confirmedPitch(p, p.description)] } }
+}
 
 let searchTexts: Map<string, SearchTexts> | undefined
 
-/** A program's sentences as a reader sees them: what we hide as unconfirmed, no search finds. */
-function readableTexts(p: Program): SearchTexts {
-  const pitch = confirmedPitch(p, p.shortDescription)
-  return { short: [pitch], full: [pitch, confirmedPitch(p, p.description)] }
-}
-
 /**
  * Filtering is slow, so the first search by words prepares every program, with
- * and without its description, and no later search pays for it. A program
- * added since then is prepared when a search first reads it.
+ * and without its description, whatever its other filters leave. No later
+ * search pays for it.
  */
-function preparedTexts(p: Program): SearchTexts {
-  searchTexts ??= new Map(livePrograms.map((live) => [live.slug, readableTexts(live)]))
-  let texts = searchTexts.get(p.slug)
-  if (!texts) searchTexts.set(p.slug, (texts = readableTexts(p)))
-  return texts
+function preparedTexts(): Map<string, SearchTexts> {
+  return (searchTexts ??= new Map(livePrograms.map((p) => [p.slug, readableTexts(p)])))
 }
 
 export function searchPrograms(query: string, category?: string): Program[]
@@ -332,11 +331,15 @@ export function searchPrograms(queryOrOptions: string | SearchOptions, category?
   const opts: SearchOptions = typeof queryOrOptions === "string"
     ? { query: queryOrOptions, category }
     : queryOrOptions
-  const today = new Date()
+  const texts = opts.query && wordsOnly(opts.query) ? preparedTexts() : new Map<string, SearchTexts>()
   return findPrograms(livePrograms, opts, {
-    sentences: (p) => preparedTexts(p)[opts.includeDescription ? "full" : "short"],
-    typedSentences: (p) => (opts.includeDescription ? [p.shortDescription, p.description] : [p.shortDescription]),
-    oas: (p) => programOas(p, today),
+    fields: (p) => {
+      let text = texts.get(p.slug)
+      if (!text) texts.set(p.slug, (text = readableTexts(p)))
+      return opts.includeDescription ? text.full : text.short
+    },
+    typed: (p, q) => p.shortDescription.toLowerCase().includes(q) || (!!opts.includeDescription && p.description.toLowerCase().includes(q)),
+    oas: programOas,
     commissionRank,
   })
 }

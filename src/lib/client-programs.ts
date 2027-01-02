@@ -103,19 +103,20 @@ export function searchPrograms(
       : queryOrOptions
   const { payout, noMinimum, longCookie } = options
   // Payout and cookie fields ship for confirmed terms only, so these keep unverified programs out.
-  const items = programs.filter(
-    (program) =>
-      (!payout || paysBy(program.payoutMethods, payout)) &&
-      (!noMinimum || program.payoutMinimum === 0) &&
-      (!longCookie || (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
-  )
-  const today = new Date()
+  const items =
+    payout || noMinimum || longCookie
+      ? programs.filter(
+          (program) =>
+            (!payout || paysBy(program.payoutMethods, payout)) &&
+            (!noMinimum || program.payoutMinimum === 0) &&
+            (!longCookie || (program.cookieDays ?? 0) >= LONG_COOKIE_DAYS)
+        )
+      : programs
   // shortDescription is already the one a reader sees.
-  const sentences = (program: ClientProgram) => [program.shortDescription]
   return findPrograms(items, options, {
-    sentences,
-    typedSentences: sentences,
-    oas: (program) => programOas(program, today),
+    fields: (program) => ({ labels: [program.name, program.category, ...program.tags], sentences: [program.shortDescription] }),
+    typed: (program, q) => program.shortDescription.toLowerCase().includes(q),
+    oas: programOas,
     commissionRank: (program) => program.commissionRank,
   })
 }

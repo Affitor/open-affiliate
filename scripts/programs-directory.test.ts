@@ -567,3 +567,26 @@ test("search by words: letters and spaces in any script, trimmed; anything else 
   assert.deepEqual(voila, ["voila"])
   assert.deepEqual(searchPrograms({ query: "  Voilà\tAI  " }).map((p) => p.slug), voila)
 })
+
+test("the first search by words prepares every program's text, even when its other filters leave none", () => {
+  // In a process of its own: here an earlier test has already searched.
+  const code = `
+    const { livePrograms, searchPrograms } = require("./src/lib/programs")
+    let reads = 0
+    for (const p of livePrograms) {
+      const text = p.description
+      Object.defineProperty(p, "description", { get() { reads++; return text } })
+    }
+    const counts = [{ query: "20%" }, { query: "email", category: "no such category" }, { query: "email" }].map((o) => {
+      reads = 0
+      searchPrograms(o)
+      return reads
+    })
+    console.log(JSON.stringify([livePrograms.length, ...counts]))`
+  const run = spawnSync(join(root, "node_modules/.bin/tsx"), ["-e", code], { cwd: root, encoding: "utf8" })
+  assert.equal(run.status, 0, run.stderr)
+  const [programs, typed, first, second] = JSON.parse(run.stdout) as number[]
+  assert.equal(typed, 0, "a query with a sign reads no prepared text")
+  assert.ok(first >= programs, `${first} of ${programs} read by the first search`)
+  assert.equal(second, 0, "and the next search reads none again")
+})
