@@ -5,8 +5,8 @@ category: E-Commerce
 kind: affiliate
 tags: [travel, food-travel, food-tours, hotels, mcp, ai-agents]
 
-# "of the commission our booking partners pay us, rising to" / "for any calendar month in which your confirmed earnings pass" (tablejourney.com/partners/terms/, version 2026-12-30, checked 2027-01-01)
-# "Bookings that a partner cancels, refunds or does not pay us for earn nothing" / "of what a buyer pays for our own PDF city guides, single or as a bundle," (tablejourney.com/partners/terms/, version 2026-12-30, checked 2027-01-01)
+# "You earn 50% of the commission our booking partners pay us, rising to 60% for any calendar month in which your confirmed earnings pass $500" (tablejourney.com/partners/terms/, version 2026-12-30, checked 2027-01-01)
+# "Bookings that a partner cancels, refunds or does not pay us for earn nothing" / "You also earn 50% of what a buyer pays for our own PDF city guides, single or as a bundle," (tablejourney.com/partners/terms/, version 2026-12-30, checked 2027-01-01)
 commission:
   type: tiered
   rate: "50% of TableJourney's commission, 60% in a month above $500"
@@ -17,7 +17,7 @@ commission:
 
 # "Bookings your visitors make with our partners within 30 days of following your link" (tablejourney.com/partners/, checked 2027-01-01)
 cookie_days: 30
-# "If another member's link is used later, that" (tablejourney.com/partners/terms/, version 2026-12-30, checked 2027-01-01)
+# "If another member's link is used later, that member's link counts instead." (tablejourney.com/partners/terms/, version 2026-12-30, checked 2027-01-01)
 attribution: last-click
 signup_url: https://tablejourney.com/partners/
 # "No website, follower threshold or manual approval required to get started." (tablejourney.com/partners/, checked 2027-01-01)
@@ -26,10 +26,11 @@ approval: auto
 api_available: true
 
 # "Earnings become payable 3 days after the booking partner pays us, and we pay once a month when your balance is at least $10 by PayPal or crypto ($25 in Bitcoin, $50 by bank)." (tablejourney.com/partners/, checked 2027-01-01)
-# payout.frequency: left out, two clocks (see conflicts): "31 days" / "after the sale. We pay once a month" (tablejourney.com/partners/terms/, version 2026-12-30, checked 2027-01-01)
+# payout.frequency: one monthly run; a booking becomes payable after the trip and a guide sale "31 days after the sale" (tablejourney.com/partners/, checked 2027-01-01), so the payout comes more than 30 days after the sale: net-60
 payout:
   minimum: 10
   currency: USD
+  frequency: net-60
   methods: [paypal, crypto, bank]
   conditions: "Earnings become payable 3 days after the booking partner pays TableJourney, usually after the trip, and 31 days after the sale for a PDF city guide. Paid once a month when the payable balance is at least $10 by PayPal or crypto (USDC, ETH or SOL; $25 for BTC), or $50 by bank transfer. A tax form is required before the first payout."
 
@@ -42,11 +43,6 @@ restrictions:
   - "No cookie stuffing, hidden frames, forced clicks, automated or fake traffic"
   - "No earning on your own bookings or guide purchases, or those of your household or company"
   - "Tax form (W-9 or W-8BEN) required before the first payout"
-
-# Two clocks on one page: bookings follow the monthly run, PDF guide sales wait 31 days first.
-conflicts:
-  - field: payout.frequency
-    quote: 'Partner terms: "We pay once a month" for bookings, payable "3 days" after the partner pays, and "31 days" after the sale for a PDF city guide (https://tablejourney.com/partners/terms/). No single label covers both, so the field is left out. Checked 2027-01-01.'
 
 short_description: "Food travel guide to cities worldwide; share of commission on tours, classes and hotels"
 description: >
