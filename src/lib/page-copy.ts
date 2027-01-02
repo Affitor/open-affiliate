@@ -83,7 +83,7 @@ export const PAGE_COPY: Record<string, PageCopy> = {
   },
   "wix": {
     title: "Wix Affiliate Program: 30-Day Cookie, $300 Payout Min",
-    description: "Wix pays on a user's first Premium plan, not renewals, at an unpublished rate. 30-day cookie. Earn under $300 a month for 3 months and fees can be voided.",
+    description: "Wix pays on a user's first Premium plan, not renewals, at an unpublished rate. 30-day cookie. Under $300 a month for 3 months can void unpaid fees.",
     reads: ["cookieDays", "payout", "restrictions"],
     seen: "0eb699a9a939",
   },
@@ -116,18 +116,18 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     seen: "120c07f80b03",
   },
   "google-workspace": {
-    description: "Google's referral program pays $8, $15 or $23 per new US user by edition, after the account pays for 90 days. Max 100 per account, 200 a year.",
+    description: "Google's referral program pays $8, $15 or $23 per new US user by edition, after the account pays for 90 days. Max 100 users per account, 200 a year.",
     reads: [],
     seen: "555d5420542d",
   },
   "wp-engine": {
-    description: "WP Engine pays $100 for a Lite plan and at least $200 for any other plan. 180-day cookie, paid after 62 days if they stay. No commission on upgrades.",
+    description: "WP Engine pays $100 for a Lite plan and at least $200 for any other plan. 180-day cookie, paid after 62 days if the buyer stays. No commission on upgrades.",
     reads: ["cookieDays", "payout"],
     seen: "3a95cd56b0ec",
   },
   "helium-10": {
     title: "Helium 10 Affiliate Program: up to 125% of Month One",
-    description: "Helium 10 pays 100% or 125% of a first monthly payment by tier, or 25% once on annual plans. Each monthly subscriber after the 10th adds 25% for 12 months.",
+    description: "Helium 10 pays 100% or 125% of month one by tier, or 25% once on annual plans. Each monthly subscriber past 10 a month adds 25% for 12 months.",
     reads: [],
     seen: "2e4e8774161f",
   },
