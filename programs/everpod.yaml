@@ -20,17 +20,18 @@ attribution: last-click
 signup_url: https://everpod.ai/affiliates
 approval: manual
 
+# "A commission clears 30 days after the payment, and we pay cleared commissions monthly in US dollars once they reach $25" (everpod.ai/affiliate-terms, checked 2026-12-31)
 payout:
   minimum: 25
   currency: USD
-  frequency: monthly
+  frequency: net-60
   methods: [bank]
 
+# "Describe Everpod as our site does." / "Don’t use our name or our web address in a domain, account, app or business name, or present yourself as Everpod or as speaking for us." / "Your link counts when someone chooses to open it." (everpod.ai/affiliate-terms, checked 2026-12-31)
 restrictions:
-  - "Say clearly, next to your link or your mention, that you earn a commission if someone buys."
-  - "Describe Everpod as our site does, and offer no price, discount or feature we don't."
-  - "Don't bid on \"Everpod\" in search ads, or use it in a domain, an account name or an app name."
-  - "No unsolicited messages, and nothing posted where the rules of the place forbid it."
+  - "Describe Everpod as its site does, and offer no price, discount or feature it doesn't."
+  - "Don't use Everpod's name or web address in a domain, an account name, an app name or a business name, or present yourself as Everpod."
+  - "Your link counts when someone chooses to open it. Don't have a page, an app or a browser extension open it for them."
   - "Your own account, or one you control, earns no commission."
   - "You need to be at least 18, and the program is not open in countries or regions under comprehensive US sanctions."
 

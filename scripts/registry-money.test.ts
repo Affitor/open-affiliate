@@ -182,6 +182,7 @@ const REVIEWED_MULTI_RATE: Record<string, string> = {
   logoai: "20% is the customer's discount",
   manychat: "40% and 50% are volume tiers",
   "merlin-ai": "10% is for special-price plans, a plan split",
+  moedux: "40% was a founding offer for the first 20 partners, closed on 2026-12-15",
   monica: "70% is the share of in-app purchases commission is calculated on",
   mylens: "10% is the customer's discount",
   nexapilot: "30% is a separate pre-approved tier on setup and white-label deals, not a step of the 40%",
