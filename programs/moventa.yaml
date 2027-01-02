@@ -6,6 +6,8 @@ tags: [ai-video, photo-to-video, video-gifts, tributes, weddings, made-for-you]
 kind: affiliate
 source: community
 
+# "Approved partners earn 25% cash on net sales ex-VAT (up to 30% for B2B partners) attributed via moventa_ref for 60 days. Self-referrals are prohibited. Commissions remain pending for 15 days" (moventa.sicena.com/terms, updated 2026-12-28, checked 2027-01-01)
+# "Accrued balances represent the taxable base and are paid monthly from €50 upon valid invoice" (same page, checked 2027-01-01)
 # "Join our partner program and earn 25% cash on net sales ex-VAT (up to 30% for approved B2B volume partners — up to $192 per sale). 60-day cookie, 15-day withdrawal hold, monthly payouts from €50, with no sales cap." (moventa.sicena.com/affiliates, checked 2026-12-21, re-checked after issue #778)
 # "Standard rate ex-VAT on DIY, gifts and made-for-you orders. Expandable up to 30% for B2B or high-volume partners." (moventa.sicena.com/affiliates, checked 2026-12-21)
 # "Prices in US dollars (USD)." (moventa.sicena.com/affiliates, checked 2026-12-21)
@@ -69,6 +71,6 @@ agents:
 verified: true
 submitted_by: dportabella
 created_at: "2026-12-21"
-updated_at: "2026-12-21"
-last_verified_at: "2026-12-21"
+updated_at: "2027-01-01"
+last_verified_at: "2027-01-01"
 status: active
